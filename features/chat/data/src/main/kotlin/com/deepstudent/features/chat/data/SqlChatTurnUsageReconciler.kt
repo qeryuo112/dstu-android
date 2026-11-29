@@ -38,7 +38,7 @@ class SqlChatTurnUsageReconciler(
     /** Writes a stable usage row first, then acknowledges only the usage consumer.
      * Incomplete provider counters remain queryable in the private outbox.
      */
-    suspend fun reconcile(taskId: TaskId, generation: Long): Boolean = operation("reconcile") { context ->
+    suspend fun reconcile(taskId: TaskId, generation: Long): Boolean = operation("reconcile", taskId) { context ->
         val sharedDb = chatDatabase()
         val row = sharedDb.readSnapshot {
             readChatTurnFact(this, taskId, generation)?.let { readChatTurnUsageCandidate(this, taskId, generation) }
@@ -57,34 +57,35 @@ class SqlChatTurnUsageReconciler(
         true
     }
 
-    private suspend fun <T> operation(stage: String, body: suspend (kotlin.coroutines.CoroutineContext) -> T): T =
+    private suspend fun <T> operation(stage: String, taskId: TaskId? = null, body: suspend (kotlin.coroutines.CoroutineContext) -> T): T =
         withContext(Dispatchers.IO) {
             val started = System.nanoTime()
             try {
                 val active = currentCoroutineContext()
                 active.ensureActive()
                 val result = body(active)
-                trace(stage, "completed", started)
+                trace(stage, "completed", started, taskId)
                 result
             } catch (failure: CancellationException) {
-                trace(stage, "cancelled", started)
+                trace(stage, "cancelled", started, taskId)
                 throw failure
             } catch (failure: Exception) {
-                trace(stage, "failed", started)
+                trace(stage, "failed", started, taskId)
                 throw failure
             }
         }
 
-    private fun trace(stage: String, outcome: String, started: Long) {
+    private fun trace(stage: String, outcome: String, started: Long, taskId: TaskId?) {
         try {
             logger.log(
                 LogRecord(
                     level = if (outcome == "failed") LogLevel.WARN else LogLevel.INFO,
                     event = "chat.turn_usage.$stage",
+                    taskId = taskId,
                     fields = com.deepstudent.core.common.json.JsonValue.Object.Builder()
-                        .put("owner", "features/chat/data").put("database", "chat_v2+llm_usage")
+                        .put("owner", "features/chat/data").put("database", "llm_usage")
                         .put("stage", stage).put("outcome", outcome)
-                        .put("duration", ClockChecks.monotonicElapsedMillis(started, System.nanoTime()) ?: 0L).build(),
+                        .put("duration_ms", ClockChecks.monotonicElapsedMillis(started, System.nanoTime()) ?: 0L).build(),
                 ),
             )
         } catch (_: Exception) { }
@@ -103,13 +104,13 @@ private fun usageInsertArgs(row: ChatTurnUsageRow): List<SqlValue> = listOf(
     SqlValue.Integer(checkNotNull(row.counts.promptTokens)), SqlValue.Integer(checkNotNull(row.counts.completionTokens)),
     SqlValue.Integer(checkNotNull(row.counts.totalTokens)),
     row.counts.reasoningTokens.toSql(), row.counts.cachedTokens.toSql(), row.counts.cacheWriteTokens.toSql(),
-    text(row.identity.sessionId), text(row.identity.variantId), text(row.identity.taskId.value), text(row.outcome.status),
-    text(row.outcome.errorMessage),
+    text(row.outcome.tokenSource), text(row.identity.sessionId), text(row.identity.variantId), text(row.identity.taskId.value),
+    text(row.outcome.status), text(row.outcome.errorMessage), row.outcome.estimatedCostUsd?.let(SqlValue::Real) ?: SqlValue.Null,
 )
 
 private const val USAGE_INSERT = """INSERT INTO llm_usage_logs(
 id,timestamp,provider,model,adapter,api_config_id,prompt_tokens,completion_tokens,total_tokens,
 reasoning_tokens,cached_tokens,cache_write_tokens,token_source,caller_type,session_id,
-variant_id,run_id,status,error_message) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,'api','chat_v2',?,?,?,?,?)
+variant_id,run_id,status,error_message,cost_estimate) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,'chat_v2',?,?,?,?,?,?)
 ON CONFLICT(id) DO NOTHING
 """

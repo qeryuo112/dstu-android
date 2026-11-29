@@ -80,14 +80,24 @@ class S303TurnDeviceTest {
         }
     }
 
-    @Test fun incompleteUsageDoesNotBlockCompletionOrCreateAnEstimatedRow(): Unit = runBlocking {
+    @Test fun incompleteUsagePreservesMeasuredInputAndEstimatesOnlyOutput(): Unit = runBlocking {
         val runtime = app.runtime()
         withPeer(response(FIRST + PARTIAL_USAGE + DONE)) { peer ->
             val task = start(runtime, peer)
             val snapshot = withTimeout(10_000) { runtime.chatStreams.observe(task).first { it.phase != ChatStreamPhase.Running } }
             assertEquals(ChatStreamPhase.Completed, snapshot.phase)
             assertEquals("第一段", snapshot.text)
-            assertTrue(usage(task).isEmpty())
+            assertEquals(listOf(listOf("mixed", "success", "11", "3", "14")), usageWithSource(task))
+        }
+    }
+
+    @Test fun successfulTurnWithoutUsageRecordsFrozenHeuristicAndMarksItsSource(): Unit = runBlocking {
+        val runtime = app.runtime()
+        withPeer(response(FIRST + DONE)) { peer ->
+            val task = start(runtime, peer)
+            val snapshot = withTimeout(10_000) { runtime.chatStreams.observe(task).first { it.phase != ChatStreamPhase.Running } }
+            assertEquals(ChatStreamPhase.Completed, snapshot.phase)
+            assertEquals(listOf(listOf("heuristic", "success", "9", "3", "12")), usageWithSource(task))
         }
     }
 
@@ -116,7 +126,23 @@ class S303TurnDeviceTest {
             assertTrue(peer.awaitDisconnect())
             assertEquals("第一段", assistant(task).details.content)
             assertNotEquals("success", assistant(task).status)
-            assertTrue(usage(task).isEmpty())
+            assertEquals(listOf(listOf("heuristic", "cancelled", "9", "3", "12")), usageWithSource(task))
+        }
+    }
+
+    @Test fun cancellationKeepsMeasuredUsageWithoutCreatingAnotherLedgerRow(): Unit = runBlocking {
+        val runtime = app.runtime()
+        OpenSseTurnPeer(USAGE + FIRST).use { peer ->
+            val task = start(runtime, peer.url)
+            waitForReply(task)
+            runtime.chatStreams.cancel(task)
+            val settled = withTimeout(10_000) { runtime.chatStreams.observe(task).first { it.phase != ChatStreamPhase.Running } }
+            assertEquals(ChatStreamPhase.Cancelled, settled.phase)
+            assertTrue(peer.awaitDisconnect())
+            val expected = listOf(listOf("api", "cancelled", "11", "4", "15"))
+            assertEquals(expected, usageWithSource(task))
+            runtime.startup.recover()
+            assertEquals(expected, usageWithSource(task))
         }
     }
 
@@ -177,6 +203,11 @@ class S303TurnDeviceTest {
         "SELECT prompt_tokens,completion_tokens,total_tokens,cached_tokens FROM llm_usage_logs WHERE session_id=?",
         listOf(SqlValue.Text(session(task))),
     ) { row -> List(4) { row.long(it) } }
+
+    private suspend fun usageWithSource(task: TaskId): List<List<String>> = app.storage().chatUsageDatabase().query(
+        "SELECT token_source,status,prompt_tokens,completion_tokens,total_tokens FROM llm_usage_logs WHERE session_id=?",
+        listOf(SqlValue.Text(session(task))),
+    ) { row -> listOf(row.text(0), row.text(1), row.long(2).toString(), row.long(3).toString(), row.long(4).toString()) }
 
     private fun session(task: TaskId) = "sess_${task.value.removePrefix("task_")}"
 

@@ -7,6 +7,7 @@ import com.deepstudent.core.common.id.TaskId
 import com.deepstudent.features.chat.api.ChatTurnContract
 import com.deepstudent.features.chat.backend.application.ChatTurnPipeline
 import com.deepstudent.features.chat.backend.application.ChatTurnRecoveryHandler
+import com.deepstudent.features.chat.backend.application.ChatTurnUsageAccountingPolicy
 import com.deepstudent.features.chat.data.NetworkChatStream
 import com.deepstudent.features.chat.data.SqlChatTurnStore
 import com.deepstudent.features.chat.data.SqlChatTurnUsageReconciler
@@ -37,7 +38,12 @@ internal class MainChatRuntime private constructor(
             )
             return MainChatRuntime(
                 store,
-                ChatTurnPipeline(transport, store, logger = AndroidOperationLogger),
+                ChatTurnPipeline(
+                    transport,
+                    store,
+                    accounting = ChatTurnUsageAccountingPolicy { request -> directChatUsageIdentity(request.model) },
+                    logger = AndroidOperationLogger,
+                ),
                 UsageReconciledChatCompletion(store, usage),
                 ChatTurnRecoveryHandler(store),
             )

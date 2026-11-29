@@ -9,6 +9,7 @@ import com.deepstudent.core.common.time.ClockChecks
 import com.deepstudent.features.chat.api.BlockDetails
 import com.deepstudent.features.chat.api.BlockTiming
 import com.deepstudent.features.chat.api.ChatBlock
+import com.deepstudent.features.chat.api.ChatBudgetPolicy
 import com.deepstudent.features.chat.api.ChatMessage
 import com.deepstudent.features.chat.api.ChatSession
 import com.deepstudent.features.chat.api.ChatTurnBlock
@@ -37,18 +38,24 @@ class SqlChatTurnStore(
     private val database: () -> SqlDatabase,
     private val clock: () -> Instant = { Instant.now() },
     private val logger: Logger = NoopLogger,
+    budgetPolicy: ChatBudgetPolicy? = null,
 ) : ChatTurnWritePort,
     ChatTurnRecoveryPort,
     BusinessCompletionSource {
     constructor(database: SqlDatabase, logger: Logger = NoopLogger) : this({ database }, { Instant.now() }, logger)
 
+    private val budget = budgetPolicy?.let(::SqlChatBudget)
+
     init {
-        database().ensureChatTurnSchema()
+        val db = database()
+        db.ensureChatTurnSchema()
+        budget?.initialize(db)
     }
 
     override suspend fun begin(request: ChatTurnRequest, startedAt: Instant) = operation("begin") { context ->
         database().transaction {
             context.ensureActive()
+            request.budget?.let { checkNotNull(budget).reserve(this, it, request.budgetAttempt(), startedAt) }
             val ids = ChatTurnIds.of(request.taskId, request.generation)
             val at = startedAt.toEpochMilli()
             putSession(
@@ -148,6 +155,7 @@ class SqlChatTurnStore(
             database().transaction {
                 context.ensureActive()
                 readChatTurnFact(this, taskId, generation)?.let { return@transaction it.completion.state }
+                budget?.settle(this, ChatBudgetAttempt(taskId, generation), null, at)
                 val settled = settleRunningTurnBlocks(ChatTurnIds.of(taskId, generation).assistantId, sessionId, at, INTERRUPTED_ERROR)
                 if (settled == 0) return@transaction null
                 context.ensureActive()
@@ -248,8 +256,9 @@ class SqlChatTurnStore(
             receipt(request),
             endedAt,
         )
+        val cost = request.budget?.let { checkNotNull(budget).settle(this, request.budgetAttempt(), usage, endedAt) }
         putFact(terminal)
-        putUsageCandidate(terminal, usage)
+        putUsageCandidate(terminal, usage, cost)
     }
 
     private fun SqlOperations.sessionCreatedAt(sessionId: String): Instant? =
@@ -324,13 +333,15 @@ private fun receipt(request: ChatTurnRequest): String =
     UUID.nameUUIDFromBytes("${request.taskId.value}:${request.generation}:receipt".encodeToByteArray()).toString()
 private fun databaseTimestamp(time: Instant): String = time.toString().removeSuffix("Z") + "+00:00"
 
-internal fun SqlOperations.putUsageCandidate(fact: ChatTurnFact, usage: ChatTurnUsage?) {
+private fun ChatTurnRequest.budgetAttempt() = ChatBudgetAttempt(taskId, generation)
+
+internal fun SqlOperations.putUsageCandidate(fact: ChatTurnFact, usage: ChatTurnUsage?, cost: Double? = null) {
     if (usage == null) return
     execute(
         """INSERT OR IGNORE INTO __android_chat_turn_usage(
         fact_id,task_id,generation,session_id,variant_id,provider,model,api_config_id,adapter,
         prompt_tokens,completion_tokens,total_tokens,reasoning_tokens,cached_tokens,cache_write_tokens,
-        status,error_message,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        token_source,status,error_message,created_at,cost_estimate) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         """.trimIndent(),
         listOf(
             text(fact.factId), text(fact.taskId.value), SqlValue.Integer(fact.generation),
@@ -338,8 +349,8 @@ internal fun SqlOperations.putUsageCandidate(fact: ChatTurnFact, usage: ChatTurn
             text(usage.metadata.provider), text(usage.metadata.model), text(usage.metadata.configId),
             text(usage.metadata.adapter), usage.promptTokens.toSql(), usage.completionTokens.toSql(),
             reportedTotal(usage).toSql(), usage.reasoningTokens.toSql(), usage.cachedTokens.toSql(),
-            usage.cacheWriteTokens.toSql(), text(fact.status),
-            text(usageError(fact.status)), text(fact.committedAt.toString()),
+            usage.cacheWriteTokens.toSql(), text(usage.accounting.source.wireValue), text(fact.status),
+            text(usageError(fact.status)), text(fact.committedAt.toString()), cost?.let(SqlValue::Real) ?: SqlValue.Null,
         ),
     )
 }
@@ -350,7 +361,7 @@ internal fun readChatTurnUsageCandidate(
     generation: Long,
 ): ChatTurnUsageRow? = scope.query(
     """SELECT fact_id,task_id,generation,provider,model,api_config_id,adapter,prompt_tokens,completion_tokens,total_tokens,
-        reasoning_tokens,cached_tokens,cache_write_tokens,status,error_message,created_at,session_id,variant_id
+        reasoning_tokens,cached_tokens,cache_write_tokens,status,error_message,created_at,session_id,variant_id,token_source,cost_estimate
         FROM __android_chat_turn_usage WHERE task_id=? AND generation=?
     """.trimIndent(),
     listOf(text(taskId.value), SqlValue.Integer(generation)),
@@ -359,7 +370,7 @@ internal fun readChatTurnUsageCandidate(
         identity = ChatTurnUsageIdentity(row.text(0), TaskId.parse(row.text(1)), row.long(2), row.text(16), row.text(17)),
         provider = ChatTurnUsageProvider(row.text(3), row.text(4), row.text(5), row.text(6)),
         counts = ChatTurnUsageCounts(row.optLong(7), row.optLong(8), row.optLong(9), row.optLong(10), row.optLong(11), row.optLong(12)),
-        outcome = ChatTurnUsageOutcome(row.text(13), row.optText(14), row.text(15)),
+        outcome = ChatTurnUsageOutcome(row.text(13), row.optText(14), row.text(15), row.text(18), row.optDouble(19)),
     )
 }.singleOrNull()
 
@@ -380,8 +391,15 @@ data class ChatTurnUsageCounts(
     val cachedTokens: Long?,
     val cacheWriteTokens: Long?,
 )
-data class ChatTurnUsageOutcome(val status: String, val errorMessage: String?, val createdAt: String)
+data class ChatTurnUsageOutcome(
+    val status: String,
+    val errorMessage: String?,
+    val createdAt: String,
+    val tokenSource: String,
+    val estimatedCostUsd: Double?,
+)
 
+private fun com.deepstudent.platform.database.SqlRow.optDouble(index: Int): Double? = if (isNull(index)) null else double(index)
 private fun com.deepstudent.platform.database.SqlRow.optLong(index: Int): Long? = if (isNull(index)) null else long(index)
 private fun com.deepstudent.platform.database.SqlRow.optText(index: Int): String? = if (isNull(index)) null else text(index)
 private fun Long?.toSql() = this?.let(SqlValue::Integer) ?: SqlValue.Null

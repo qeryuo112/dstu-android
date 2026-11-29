@@ -17,6 +17,7 @@ data class ChatTurnRequest(
     val prompt: String,
     val model: String? = null,
     val credentialReference: String? = null,
+    val budget: ChatRunBudget? = null,
 ) {
     init {
         require(generation > 0) { "invalid chat turn generation" }
@@ -53,6 +54,7 @@ data class ChatTurnUsage(
     val reasoningTokens: Long? = null,
     val cachedTokens: Long? = null,
     val cacheWriteTokens: Long? = null,
+    val accounting: ChatUsageAccounting = ChatUsageAccounting(ChatUsageSource.API),
 ) {
     init {
         require(
@@ -63,6 +65,16 @@ data class ChatTurnUsage(
 
     override fun toString(): String = "ChatTurnUsage(redacted)"
 }
+
+/** Public provenance labels for persisted token counts (frozen desktop TokenSource wire values). */
+enum class ChatUsageSource(val wireValue: String) {
+    API("api"),
+    HEURISTIC("heuristic"),
+    MIXED("mixed"),
+}
+
+/** Accounting provenance accompanies the reported or estimated counts. */
+data class ChatUsageAccounting(val source: ChatUsageSource)
 
 /** Normalized live events. Transport failures throw; cancellation is always CancellationException. */
 sealed interface ChatTurnEvent {
@@ -117,6 +129,7 @@ object ChatTurnPayloadDecoder {
             prompt = prompt,
             model = model,
             credentialReference = credentialReference,
+            budget = JsonFields.optionalObject(values, "budget")?.let(ChatRunBudgetPayload::decode),
         )
     }
 }

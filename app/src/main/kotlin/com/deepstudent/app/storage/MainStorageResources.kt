@@ -7,7 +7,10 @@ import com.deepstudent.core.common.id.ResourceId
 import com.deepstudent.core.common.logging.Logger
 import com.deepstudent.core.common.time.SystemWallClock
 import com.deepstudent.features.chat.api.ChatRepository
+import com.deepstudent.features.chat.api.ChatUsageDailyReader
+import com.deepstudent.features.chat.backend.application.ChatRunBudgetPolicy
 import com.deepstudent.features.chat.data.SqlChatRepository
+import com.deepstudent.features.chat.data.SqlChatUsageDailyReader
 import com.deepstudent.features.notes.api.Notes
 import com.deepstudent.features.notes.backend.application.NotesService
 import com.deepstudent.features.notes.data.NoteResourceWriter
@@ -43,9 +46,12 @@ internal class MainStorageResources private constructor(
     private val chatStorage = SqlChatRepository(
         database = ::chatDatabase,
         logger = AndroidOperationLogger,
+        budgetPolicy = ChatRunBudgetPolicy,
     )
     val chatRepository: ChatRepository get() = chatStorage
     internal val chatTurns get() = chatStorage.turns
+    private val chatUsageReader = SqlChatUsageDailyReader(::chatUsageDatabase, AndroidOperationLogger)
+    val chatUsageDays: ChatUsageDailyReader get() = chatUsageReader
     val notes: Notes get() = notePorts.notes
     val noteTasks: SqlNoteTaskStore get() = notePorts.tasks
     val noteCancellations: NoteTaskCancellations get() = notePorts.cancellations
