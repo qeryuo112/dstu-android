@@ -8,6 +8,7 @@ import com.deepstudent.core.common.logging.NoopLogger
 import com.deepstudent.core.common.time.ClockChecks
 import com.deepstudent.features.chat.api.BlockDetails
 import com.deepstudent.features.chat.api.BlockTiming
+import com.deepstudent.features.chat.api.ChatAttachmentRecord
 import com.deepstudent.features.chat.api.ChatBlock
 import com.deepstudent.features.chat.api.ChatBudgetPolicy
 import com.deepstudent.features.chat.api.ChatMessage
@@ -93,6 +94,17 @@ class SqlChatTurnStore(
             context.ensureActive()
         }
     }
+
+    override suspend fun attachPrepared(request: ChatTurnRequest, records: List<ChatAttachmentRecord>) =
+        operation("attach_prepared") { context ->
+            database().transaction {
+                context.ensureActive()
+                check(readChatTurnFact(this, request.taskId, request.generation) == null) { "chat turn already settled" }
+                val message = ChatTurnIds.of(request.taskId, request.generation).userId
+                putPreparedChatAttachments(message, records, databaseTimestamp(clock()))
+                context.ensureActive()
+            }
+        }
 
     override suspend fun append(request: ChatTurnRequest, blocks: List<ChatTurnBlock>, firstChunkAt: Instant?, updatedAt: Instant) =
         operation("append") { context ->

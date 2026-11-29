@@ -68,6 +68,7 @@ internal object OpenAiShape {
     sealed interface Part {
         data class Text(val text: String) : Part
         data class Image(val url: String) : Part
+        data class Inline(val data: JsonValue.Object) : Part
         data object Unsupported : Part
     }
 
@@ -100,12 +101,27 @@ internal object OpenAiShape {
 
     private fun part(value: JsonValue): Part {
         val body = value as? JsonValue.Object ?: fail("invalid type in `messages[].content`")
+        inlinePart(body)?.let { return it }
         val type = (body["type"] as? JsonValue.Text)?.value ?: fail("invalid type in `messages[].content`")
         return when (type) {
             "text" -> Part.Text(body.requiredText("text"))
             "image_url" -> imagePart(body)
             else -> Part.Unsupported
         }
+    }
+
+    private fun inlinePart(body: JsonValue.Object): Part? {
+        if (body.containsKey("type")) return null
+        val inline = body["inlineData"] as? JsonValue.Object
+        if (inline != null) {
+            return Part.Inline(
+                JsonValue.obj(
+                    "mimeType" to JsonValue.text(inline.requiredText("mimeType")),
+                    "data" to JsonValue.text(inline.requiredText("data")),
+                ),
+            )
+        }
+        return (body["text"] as? JsonValue.Text)?.value?.let { Part.Text(it) }
     }
 
     private fun imagePart(body: JsonValue.Object): Part.Image {

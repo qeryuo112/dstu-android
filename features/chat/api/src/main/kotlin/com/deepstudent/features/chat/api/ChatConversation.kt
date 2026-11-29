@@ -158,4 +158,9 @@ interface ChatRepository {
 
     /** Atomically upserts the supplied rows and retains all other rows. */
     suspend fun save(conversation: ChatConversation)
+
+    suspend fun saveWithAttachments(conversation: ChatConversation, userId: String, attachments: List<ChatAttachmentRecord>) {
+        check(attachments.isEmpty()) { "attachment persistence unavailable" }
+        save(conversation)
+    }
 }

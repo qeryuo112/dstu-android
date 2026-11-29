@@ -33,10 +33,15 @@ import kotlinx.coroutines.launch
 
 @Suppress("ktlint:standard:function-naming") // Compose entry points use PascalCase.
 @Composable
-fun ChatStreamPanel(streams: ChatStreams, taskId: TaskId?, onTask: (TaskId) -> Unit, modifier: Modifier = Modifier) {
-    var endpoint by remember { mutableStateOf("") }
-    var prompt by remember { mutableStateOf("") }
-    var model by remember { mutableStateOf("") }
+fun ChatStreamPanel(
+    streams: ChatStreams,
+    taskId: TaskId?,
+    onTask: (TaskId) -> Unit,
+    modifier: Modifier = Modifier,
+    attachments: ChatAttachmentUi? = null,
+) {
+    val editor = rememberChatDraft(attachments)
+    val draft = editor.value
     var snapshot by remember(taskId) { mutableStateOf<ChatStreamSnapshot?>(null) }
     val scope = rememberCoroutineScope()
     val onTaskState = rememberUpdatedState(onTask)
@@ -46,22 +51,9 @@ fun ChatStreamPanel(streams: ChatStreams, taskId: TaskId?, onTask: (TaskId) -> U
     }
     val running = actions.submitting || isRunning(taskId, snapshot)
     Column(modifier.fillMaxSize().padding(12.dp)) {
-        OutlinedTextField(
-            endpoint,
-            { endpoint = it },
-            Modifier.fillMaxWidth().testTag("chat-endpoint"),
-            label = { Text("SSE 地址") },
-            singleLine = true,
-            enabled = !running,
-        )
-        OutlinedTextField(
-            model,
-            { model = it },
-            Modifier.fillMaxWidth().testTag("chat-model"),
-            label = { Text("模型（可选）") },
-            singleLine = true,
-            enabled = !running,
-        )
+        val editable = canEdit(running, editor, attachments)
+        ChatEndpointFields(editor, editable)
+        attachments?.let { ChatAttachmentControls(it, editor, running) }
         Text(
             snapshot?.text.orEmpty(),
             Modifier.weight(1f).fillMaxWidth()
@@ -71,16 +63,16 @@ fun ChatStreamPanel(streams: ChatStreams, taskId: TaskId?, onTask: (TaskId) -> U
         if (actions.failed) Text("无法启动请求，请检查地址")
         Row(Modifier.fillMaxWidth()) {
             OutlinedTextField(
-                prompt,
-                { prompt = it },
+                draft.prompt,
+                { editor.change(draft.copy(prompt = it)) },
                 Modifier.weight(1f).testTag("chat-prompt"),
                 label = { Text("消息") },
-                enabled = !running,
+                enabled = editable,
                 maxLines = 4,
             )
             IconButton(onClick = {
-                scope.launch { actions.submit(running, taskId, endpoint, prompt, model) }
-            }, enabled = !actions.submitting, modifier = Modifier.testTag("chat-submit")) {
+                scope.launch { actions.submit(running, taskId, editor.value, attachments?.drafts) }
+            }, enabled = canSubmit(actions, editor, attachments), modifier = Modifier.testTag("chat-submit")) {
                 Icon(
                     if (running) Icons.Default.Stop else Icons.AutoMirrored.Filled.Send,
                     if (running) "停止" else "发送",
@@ -89,6 +81,34 @@ fun ChatStreamPanel(streams: ChatStreams, taskId: TaskId?, onTask: (TaskId) -> U
         }
     }
 }
+
+@Suppress("ktlint:standard:function-naming")
+@Composable
+private fun ChatEndpointFields(editor: ChatDraftEditor, editable: Boolean) {
+    val draft = editor.value
+    OutlinedTextField(
+        draft.endpoint,
+        { editor.change(draft.copy(endpoint = it)) },
+        Modifier.fillMaxWidth().testTag("chat-endpoint"),
+        label = { Text("SSE 地址") },
+        singleLine = true,
+        enabled = editable,
+    )
+    OutlinedTextField(
+        draft.model,
+        { editor.change(draft.copy(model = it)) },
+        Modifier.fillMaxWidth().testTag("chat-model"),
+        label = { Text("模型（可选）") },
+        singleLine = true,
+        enabled = editable,
+    )
+}
+
+private fun canEdit(running: Boolean, editor: ChatDraftEditor, attachments: ChatAttachmentUi?): Boolean =
+    !running && editor.ready && attachments?.busy != true
+
+private fun canSubmit(actions: ChatPanelActions, editor: ChatDraftEditor, attachments: ChatAttachmentUi?): Boolean =
+    !actions.submitting && editor.ready && attachments?.busy != true
 
 private fun isRunning(taskId: TaskId?, snapshot: ChatStreamSnapshot?): Boolean =
     taskId != null && (snapshot == null || snapshot.phase == ChatStreamPhase.Running)

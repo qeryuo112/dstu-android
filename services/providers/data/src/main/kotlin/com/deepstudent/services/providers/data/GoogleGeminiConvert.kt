@@ -166,14 +166,17 @@ private fun convertContentToParts(content: OpenAiShape.Content, stats: GoogleGem
         is OpenAiShape.Content.Text -> listOf(OpenAiShape.Part.Text(content.text))
         is OpenAiShape.Content.Parts -> content.parts
     }
-    for (part in items) {
-        when (part) {
-            is OpenAiShape.Part.Text -> if (part.text.isNotEmpty()) parts += JsonValue.obj("text" to JsonValue.text(part.text))
-            is OpenAiShape.Part.Image -> imageData(part.url)?.let { parts += JsonValue.obj("inlineData" to it) }
-            OpenAiShape.Part.Unsupported -> stats.unsupportedParts += 1
-        }
-    }
+    for (part in items) appendGeminiPart(part, parts, stats)
     return parts
+}
+
+private fun appendGeminiPart(part: OpenAiShape.Part, output: MutableList<JsonValue>, stats: GoogleGeminiConverter.Stats) {
+    when (part) {
+        is OpenAiShape.Part.Text -> if (part.text.isNotEmpty()) output += JsonValue.obj("text" to JsonValue.text(part.text))
+        is OpenAiShape.Part.Image -> imageData(part.url)?.let { output += JsonValue.obj("inlineData" to it) }
+        is OpenAiShape.Part.Inline -> output += JsonValue.obj("inlineData" to part.data)
+        OpenAiShape.Part.Unsupported -> stats.unsupportedParts += 1
+    }
 }
 
 /** Frozen `image_url_to_inline_data`: data URLs inline; anything else has no injected bytes here. */

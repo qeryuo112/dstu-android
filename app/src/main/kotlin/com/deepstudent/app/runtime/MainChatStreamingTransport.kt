@@ -15,7 +15,9 @@ import com.deepstudent.platform.security.CredentialStore
 import com.deepstudent.platform.security.CredentialStoreException
 import com.deepstudent.services.providers.api.AuthMode
 import com.deepstudent.services.providers.api.CredentialReference
+import com.deepstudent.services.providers.api.ModelCapabilities
 import com.deepstudent.services.providers.api.ModelProfile
+import com.deepstudent.services.providers.api.ModelRuntime
 import com.deepstudent.services.providers.api.ProviderAdapterLocator
 import com.deepstudent.services.providers.api.ProviderCallAccess
 import com.deepstudent.services.providers.api.ProviderConfigService
@@ -26,6 +28,7 @@ import com.deepstudent.services.providers.api.ProviderException
 import com.deepstudent.services.providers.api.ProviderFailure
 import com.deepstudent.services.providers.api.ProviderFailureCode
 import com.deepstudent.services.providers.api.ProviderMessage
+import com.deepstudent.services.providers.api.ProviderNativeMessage
 import com.deepstudent.services.providers.api.ProviderProtocol
 import com.deepstudent.services.providers.api.ProviderResult
 import com.deepstudent.services.providers.api.ProviderRole
@@ -45,27 +48,34 @@ internal class MainChatStreamingTransport(
     private val credentials: ProviderCredentialStore,
     private val adapters: ProviderAdapterLocator,
     private val context: MainCompiledChatContext,
+    private val attachments: MainChatAttachments? = null,
 ) : ChatTurnTransport {
     override suspend fun collect(request: ChatTurnRequest, sink: ChatTurnEventSink) {
         val model = request.model
         if (model == null) {
-            legacy.collect(ChatStreamRequest(request.endpoint, request.prompt)) { sink.emit(ChatTurnEvent.Text(it)) }
-            sink.emit(ChatTurnEvent.Completed)
+            collectLegacy(request, sink)
             return
         }
         val selection = select(request, model)
+        val prepared = prepareAttachments(request, selection)
         val ids = ChatTurnIds.of(request.taskId, request.generation)
-        val turn = MainProviderTurn(selection, request.sessionId, ProviderMessage(ProviderRole.USER, request.prompt))
+        val turn = MainProviderTurn(
+            selection,
+            request.sessionId,
+            ProviderMessage(ProviderRole.USER, request.prompt),
+            context = MainTurnContext(references = prepared?.text.orEmpty()),
+        )
         val compiled = context.compile(
             turn,
             request.taskId.value,
             ContextTurn(request.sessionId, request.prompt, ids.userId, ids.assistantId),
         )
         if (!compiled.fits) throw ProviderException(ProviderFailure(ProviderFailureCode.CONTEXT_WINDOW_EXCEEDED))
+        prepared?.let { sink.emit(ChatTurnEvent.PreparedAttachments(it.records)) }
         sink.emit(ChatTurnEvent.CompiledInputEstimate(compiled.estimatedInputTokens))
         val result = providers.call(
             selection = selection,
-            messages = compiled.messages(),
+            messages = compiled.messages(prepared?.media),
             sessionId = request.sessionId,
             access = ProviderCallAccess(credentials, adapters),
             events = directTurnEvents(model, sink),
@@ -85,6 +95,25 @@ internal class MainChatStreamingTransport(
         }
     }
 
+    private suspend fun collectLegacy(request: ChatTurnRequest, sink: ChatTurnEventSink) {
+        if (!request.attachments?.references.isNullOrEmpty()) {
+            throw ProviderException(ProviderFailure(ProviderFailureCode.ATTACHMENT_UNSUPPORTED))
+        }
+        legacy.collect(ChatStreamRequest(request.endpoint, request.prompt)) { sink.emit(ChatTurnEvent.Text(it)) }
+        sink.emit(ChatTurnEvent.Completed)
+    }
+
+    private suspend fun prepareAttachments(request: ChatTurnRequest, selection: ProviderSelection): PreparedChatAttachments? {
+        val options = request.attachments?.takeIf { it.references.isNotEmpty() } ?: return null
+        val target = when (val resolved = providers.resolve(selection)) {
+            is ProviderResult.Success -> resolved.value
+            is ProviderResult.Failure -> throw ProviderException(resolved.failure)
+            ProviderResult.Cancelled -> throw CancellationException("provider route selection cancelled")
+        }
+        val preparation = checkNotNull(attachments) { "chat attachment preparation unavailable" }
+        return preparation.prepare(options, target, request.taskId)
+    }
+
     private fun directTurnEvents(model: String, sink: ChatTurnEventSink) = ProviderEventSink { event ->
         when (event) {
             is ProviderStreamEvent.UsageReported -> sink.emit(ChatTurnEvent.Usage(event.usage.forModel(model)))
@@ -102,7 +131,9 @@ internal class MainChatStreamingTransport(
             connection = VendorConnection(request.endpoint, if (reference == null) AuthMode.NONE else AuthMode.BEARER_API_KEY, reference),
             protocolDefaults = VendorProtocolDefaults(ProviderProtocol.OPENAI_CHAT_COMPLETIONS),
         )
-        return ProviderSelection(vendor, ModelProfile(DIRECT_CHAT_PROFILE, DIRECT_CHAT_VENDOR, model))
+        val media = request.attachments
+        val runtime = ModelRuntime(capabilities = ModelCapabilities(images = media?.images == true, audio = media?.audio == true))
+        return ProviderSelection(vendor, ModelProfile(DIRECT_CHAT_PROFILE, DIRECT_CHAT_VENDOR, model), runtime)
     }
 
     private fun ProviderUsage.forModel(model: String) = ChatTurnUsage(

@@ -36,6 +36,7 @@ internal class MainChatRuntime private constructor(
                 providers.access.credentials,
                 providers.access.adapters,
                 providers.context,
+                MainChatAttachments(storage, MainDeepSeekFiles(storage.network, providers.access.credentials)),
             )
             return MainChatRuntime(
                 store,

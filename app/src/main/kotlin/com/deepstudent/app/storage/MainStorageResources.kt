@@ -58,6 +58,7 @@ internal class MainStorageResources private constructor(
     val noteTasks: SqlNoteTaskStore get() = notePorts.tasks
     val noteCancellations: NoteTaskCancellations get() = notePorts.cancellations
     val attachments: Attachments get() = assetPorts.attachments
+    val attachmentStreams: com.deepstudent.services.resources.api.AttachmentStreams get() = assetPorts.attachments
     val documentTransfers: MainDocumentTransfers get() = assetPorts.documentTransfers
     val workspaceFiles: WorkspaceFiles get() = assetPorts.workspaceFiles
     val assetLedger: AssetLedger get() = assetPorts.ledger

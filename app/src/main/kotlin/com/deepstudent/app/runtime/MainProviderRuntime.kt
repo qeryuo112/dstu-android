@@ -37,6 +37,7 @@ internal class MainProviderRuntime private constructor(
             network: NetworkTransport,
             conversations: ChatRepository,
             contextHistory: ChatContextHistoryReader,
+            storage: com.deepstudent.app.storage.MainStorageResources,
             credentials: suspend () -> CredentialStore?,
         ): MainProviderRuntime {
             val auth = CodexOAuthService(network, MainCodexSessionVault(credentials), logger = AndroidOperationLogger)
@@ -44,7 +45,8 @@ internal class MainProviderRuntime private constructor(
             val config = ProviderConfigResolver(allowLoopback = BuildConfig.DEBUG)
             val access = ProviderCallAccess(mainProviderCredentials(credentials), adapters)
             val context = MainCompiledChatContext(contextHistory, ContextCompiler(logger = AndroidOperationLogger))
-            val chat = MainProviderConversations(conversations, config, access, context)
+            val attachments = MainChatAttachments(storage, MainDeepSeekFiles(network, access.credentials))
+            val chat = MainProviderConversations(conversations, config, access, context, attachments)
             val playground = if (BuildConfig.DEBUG) {
                 MainModelPlayground(chat, vendorModelListPort(network, AndroidOperationLogger), access.credentials, allowLoopback = true)
             } else {

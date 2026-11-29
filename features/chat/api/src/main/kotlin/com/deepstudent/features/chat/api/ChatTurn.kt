@@ -17,8 +17,11 @@ data class ChatTurnRequest(
     val prompt: String,
     val model: String? = null,
     val credentialReference: String? = null,
-    val budget: ChatRunBudget? = null,
+    val options: ChatTurnOptions = ChatTurnOptions(),
 ) {
+    val budget: ChatRunBudget? get() = options.budget
+    val attachments: ChatAttachmentOptions? get() = options.attachments
+
     init {
         require(generation > 0) { "invalid chat turn generation" }
         require(endpoint.length <= 2048 && endpoint.isNotBlank()) { "invalid chat endpoint" }
@@ -31,6 +34,8 @@ data class ChatTurnRequest(
     /** Endpoint, prompt and credential reference must never reach logs through this value. */
     override fun toString(): String = "ChatTurnRequest(redacted)"
 }
+
+data class ChatTurnOptions(val budget: ChatRunBudget? = null, val attachments: ChatAttachmentOptions? = null)
 
 /** Provider-reported identity. None of these fields is persisted as credentials. */
 data class ChatTurnUsageMetadata(val provider: String, val model: String, val configId: String, val adapter: String) {
@@ -96,6 +101,10 @@ sealed interface ChatTurnEvent {
         override fun toString(): String = "ChatTurnEvent.ToolDelta(index=$index,args=redacted)"
     }
 
+    class PreparedAttachments(val records: List<ChatAttachmentRecord>) : ChatTurnEvent {
+        override fun toString(): String = "PreparedAttachments(count=${records.size})"
+    }
+
     data class CompiledInputEstimate(val tokens: Long) : ChatTurnEvent {
         init {
             require(tokens >= 0)
@@ -135,7 +144,10 @@ object ChatTurnPayloadDecoder {
             prompt = prompt,
             model = model,
             credentialReference = credentialReference,
-            budget = JsonFields.optionalObject(values, "budget")?.let(ChatRunBudgetPayload::decode),
+            options = ChatTurnOptions(
+                budget = JsonFields.optionalObject(values, "budget")?.let(ChatRunBudgetPayload::decode),
+                attachments = JsonFields.optionalObject(values, "attachments")?.let(ChatAttachmentOptionsPayload::decode),
+            ),
         )
     }
 }
@@ -173,6 +185,10 @@ data class ChatTurnBlock(val id: String, val kind: ChatTurnBlockKind, val text: 
 /** Narrow persistence boundary used by the backend pipeline and recovery handler. */
 interface ChatTurnWritePort {
     suspend fun begin(request: ChatTurnRequest, startedAt: Instant)
+
+    suspend fun attachPrepared(request: ChatTurnRequest, records: List<ChatAttachmentRecord>) {
+        check(records.isEmpty()) { "attachment persistence unavailable" }
+    }
 
     /** Blocks are in first-appearance order; only the final block may have changed. */
     suspend fun append(request: ChatTurnRequest, blocks: List<ChatTurnBlock>, firstChunkAt: Instant?, updatedAt: Instant)

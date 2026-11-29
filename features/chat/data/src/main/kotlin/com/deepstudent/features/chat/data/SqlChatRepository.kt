@@ -7,6 +7,7 @@ import com.deepstudent.core.common.logging.LogRecord
 import com.deepstudent.core.common.logging.Logger
 import com.deepstudent.core.common.logging.NoopLogger
 import com.deepstudent.core.common.time.ClockChecks
+import com.deepstudent.features.chat.api.ChatAttachmentRecord
 import com.deepstudent.features.chat.api.ChatBudgetPolicy
 import com.deepstudent.features.chat.api.ChatConversation
 import com.deepstudent.features.chat.api.ChatRepository
@@ -35,18 +36,26 @@ class SqlChatRepository(
         database().readSnapshot { readChat(sessionId) }
     }
 
-    override suspend fun save(conversation: ChatConversation): Unit = operation("save") { context ->
-        validateChat(conversation)
-        context.ensureActive()
-        database().transaction {
-            context.ensureActive()
-            putSession(conversation.session)
-            conversation.messages.forEach { putMessage(it) }
-            conversation.blocks.forEach { putBlock(it, conversation.session.id) }
-            // Throw inside the transaction so cancellation rolls back the batch.
-            context.ensureActive()
-        }
+    override suspend fun save(conversation: ChatConversation) = saveRows(conversation, null, emptyList())
+
+    override suspend fun saveWithAttachments(conversation: ChatConversation, userId: String, attachments: List<ChatAttachmentRecord>) {
+        require(conversation.messages.any { it.id == userId && it.role == "user" }) { "attachment owner is not a user message" }
+        saveRows(conversation, userId, attachments)
     }
+
+    private suspend fun saveRows(conversation: ChatConversation, userId: String?, attachments: List<ChatAttachmentRecord>) =
+        operation("save") { context ->
+            validateChat(conversation)
+            context.ensureActive()
+            database().transaction {
+                context.ensureActive()
+                putSession(conversation.session)
+                conversation.messages.forEach { putMessage(it) }
+                conversation.blocks.forEach { putBlock(it, conversation.session.id) }
+                userId?.let { putPreparedChatAttachments(it, attachments, conversation.session.updatedAt) }
+                context.ensureActive()
+            }
+        }
 
     private suspend fun <T> operation(stage: String, run: (CoroutineContext) -> T): T = withContext(Dispatchers.IO) {
         val trace = ChatRepositoryTrace(logger, stage)

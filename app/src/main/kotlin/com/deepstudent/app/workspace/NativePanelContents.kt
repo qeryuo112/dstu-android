@@ -9,8 +9,6 @@ import com.deepstudent.app.content.BrowserEntryHost
 import com.deepstudent.app.content.ContentEntry
 import com.deepstudent.app.execution.ExecutionPanel
 import com.deepstudent.app.terminal.TerminalPanel
-import com.deepstudent.core.common.id.TaskId
-import com.deepstudent.features.chat.ui.ChatStreamPanel
 import com.deepstudent.features.workspace.api.PanelInstance
 import com.deepstudent.features.workspace.api.PanelKey
 import com.deepstudent.features.workspace.api.ResourceKey
@@ -28,9 +26,9 @@ internal fun nativePanelContents(ports: WorkspacePorts): Map<PanelKey, NativePan
             WorkspacePanelKeys.Notes to { panel, active -> PanelViewModels(panel.id) { WorkspaceNotesEntry(ports, panel, active) } },
             WorkspacePanelKeys.Pdf to { panel, _ -> WorkspacePdfEntry(ports, panel) },
             WorkspacePanelKeys.Chat to { panel, _ ->
-                ChatStreamPanel(ports.chat, panel.resource?.id?.let(TaskId::parse), { task ->
+                WorkspaceChatEntry(ports, panel) { task ->
                     scope.launch { ports.workspace.updateResource(panel.id, ResourceKey("chat-task", task.value)) }
-                })
+                }
             },
             WorkspacePanelKeys.Browser to { panel, active ->
                 BrowserEntry(
@@ -105,5 +103,5 @@ private fun backgroundPanels(tools: WorkspaceRuntimeTools): Map<PanelKey, Native
 )
 
 private fun sharingPanels(tools: WorkspaceToolPorts): Map<PanelKey, NativePanelContent> = mapOf(
-    WorkspaceSharingPanelKey to { _, _ -> tools.documents?.let { WorkspaceSharingPanel(it) } },
+    WorkspaceSharingPanelKey to { _, _ -> tools.files.documents?.let { WorkspaceSharingPanel(it) } },
 )

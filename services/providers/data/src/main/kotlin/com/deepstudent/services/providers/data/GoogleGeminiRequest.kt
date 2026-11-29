@@ -63,6 +63,12 @@ internal class GoogleGeminiRequest(
 
     /** User images arrive preprocessed; the port never downloads remote URLs. */
     private fun content(index: Int, message: ProviderMessage): JsonValue {
+        ProviderMediaPartEncoder.preparedContent(
+            com.deepstudent.services.providers.api.ProviderProtocol.GOOGLE_GENERATE_CONTENT,
+            message,
+        )?.let {
+            return it
+        }
         val imageParts = if (message.role == ProviderRole.USER) userImageParts(index, message) else emptyList()
         if (imageParts.isEmpty()) return JsonValue.text(message.text)
         val parts = mutableListOf<JsonValue>()

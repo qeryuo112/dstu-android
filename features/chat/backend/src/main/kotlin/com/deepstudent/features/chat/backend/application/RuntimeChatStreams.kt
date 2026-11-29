@@ -2,6 +2,7 @@ package com.deepstudent.features.chat.backend.application
 
 import com.deepstudent.core.common.id.TaskId
 import com.deepstudent.core.common.json.JsonValue
+import com.deepstudent.features.chat.api.ChatAttachmentOptionsPayload
 import com.deepstudent.features.chat.api.ChatRunBudgetPayload
 import com.deepstudent.features.chat.api.ChatStreamPhase
 import com.deepstudent.features.chat.api.ChatStreamRequest
@@ -29,6 +30,7 @@ class RuntimeChatStreams(
         request.model?.let { payload.put("model", it) }
         request.credentialReference?.let { payload.put("credentialReference", it) }
         request.budget?.let { payload.put("budget", ChatRunBudgetPayload.encode(it)) }
+        request.attachments?.let { payload.put("attachments", ChatAttachmentOptionsPayload.encode(it)) }
         return submitter.submit(TaskSubmission(taskKind, payload.build())).taskId
     }
 

@@ -110,6 +110,7 @@ internal class MainRuntimeResources private constructor(
                     storage.network,
                     storage.chatRepository,
                     storage.chatContextHistory,
+                    storage,
                     credentials,
                 )
                 providers = openedProviders

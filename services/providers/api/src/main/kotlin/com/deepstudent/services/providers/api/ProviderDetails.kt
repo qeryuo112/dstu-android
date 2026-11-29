@@ -27,7 +27,11 @@ data class ProviderMessage(
  * provider issued for this message. Both are bounded so a provider payload
  * cannot grow without limit.
  */
-data class ProviderNativeMessage(val imageDataUrls: List<String> = emptyList(), val state: ProviderNativeHistory? = null) {
+data class ProviderNativeMessage(
+    val imageDataUrls: List<String> = emptyList(),
+    val state: ProviderNativeHistory? = null,
+    val media: ProviderMediaTurn? = null,
+) {
     init {
         require(imageDataUrls.size <= MAX_IMAGE_DATA_URLS) { "too many native image data URLs" }
         require(imageDataUrls.all { it.isNotBlank() && it.length <= MAX_IMAGE_DATA_URL_CHARS }) {

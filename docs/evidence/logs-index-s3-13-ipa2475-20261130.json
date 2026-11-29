@@ -1,0 +1,720 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-11-29T18:52:48.735Z",
+  "source": {
+    "repository": ".dstu-s313",
+    "ref": "HEAD",
+    "revision": "5c08f7a118483ea64f69ef2533ea3fe735133b3b",
+    "selection": "worktree",
+    "entryCount": 85,
+    "trackedCount": 0,
+    "presentCount": 85,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-13-ipa2475-20261130/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-13-ipa2475-20261130/evidence.tar.gz",
+    "size": 106432,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "995b60ba8352a74afc35710317049ff672bc91b2c2313a53696d4adf6a17f373"
+    },
+    "manifest": {
+      "relativeLocation": "s3-13-ipa2475-20261130/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-13-ipa2475-20261130/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "bf50de2fdbdbe2fbd11ee1be8bc092e517d4fdbdcae98425005480485529fb79"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/host-suites.py",
+      "size": 1276,
+      "sha256": "a15b7afe3fccea108f49055d39966835b0696f106094afb3713da6a4895369ce",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/run-tablet-phone-matrix.mjs",
+      "size": 4227,
+      "sha256": "b5079a2d03ea66e1beac641f33629f1df39d4afd72cf1830c918c663739a7be5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-apk-set.sha256",
+      "size": 172,
+      "sha256": "dac3c176615c0591f9d777677ebfdd016523d6e8df0627b057c0174cc8425462",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-artifact-root.txt",
+      "size": 68,
+      "sha256": "d9e69661c60a29e52a7090cb178f69ba3e831beeab274127e49e630adcaf27c8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-build-smoke.log",
+      "size": 99873,
+      "sha256": "a5faad1f04b069c75979f54c2f3b296cc8338969a2420e3bc787700dfab654db",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-compile.log",
+      "size": 96874,
+      "sha256": "80f1d6b79b270b3db5c4cdc8db4c9b165ce4255e30ce3cfd0e636338900c3079",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-fixture-first-failure.log",
+      "size": 4648,
+      "sha256": "b452e8e2512c581702ea262c8cf006a0e80e75c3ed76a0b1fb7d7e2e95ea75c2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-format-sealed.log",
+      "size": 13274,
+      "sha256": "bf6475d651a1fb68e0585c12f6bba6f0ac77fa0fb438264698d6de9401370fc9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-format-sealed2.log",
+      "size": 13274,
+      "sha256": "bf6475d651a1fb68e0585c12f6bba6f0ac77fa0fb438264698d6de9401370fc9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-format.log",
+      "size": 14372,
+      "sha256": "74c350186e0107f1a66e538a5b241c5903efe9cfa6b72e2c0cab00c1f60da539",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-format2.log",
+      "size": 13349,
+      "sha256": "4a6845f3ef2416925cbc31287a5cfb7d997f63fdc12d787e9a4a46285e842266",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-format3.log",
+      "size": 13360,
+      "sha256": "05d916669bcbcabbd524e4210085a1f672d7265563b82ca2279f060aac82cf3c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-format4.log",
+      "size": 13360,
+      "sha256": "05d916669bcbcabbd524e4210085a1f672d7265563b82ca2279f060aac82cf3c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-frozen-providers.log",
+      "size": 7577,
+      "sha256": "40984678e02b131229076e8462c1ec99083a41baa7aeedf833863ca564202ece",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-frozen.log",
+      "size": 260,
+      "sha256": "5225785e218d37094ba2a8d8b9616e08f5c7f54d12dc98f2a1e162f3578ff2d1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-gate2.log",
+      "size": 47462,
+      "sha256": "9162d79bca94145c3f4a73fe48085931321b0d6740c5bd3ec88c2ae4ac4eb041",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-gate3.log",
+      "size": 42186,
+      "sha256": "b4b1bfc1aa608f0540a959847be756bfd7ea7bab3384ad84a9cf992df98b1720",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-gate4.log",
+      "size": 93008,
+      "sha256": "84cebd2dc685d849d279a606819d43f46391324e9d44da962cf91bbb4aae9221",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-gate5.log",
+      "size": 152736,
+      "sha256": "aaea8f23f7655f80522d655d68cefd2985afc4dd825014a526c2dcbcd603c8e6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-host-suites.json",
+      "size": 1134,
+      "sha256": "7ef267996565afd55ca83105a4c418dce005912c51c9c18b01807fdcd7a5ee64",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-phone-replay.sha256",
+      "size": 86,
+      "sha256": "b13df3a54c8704b95b71405bb2aae6346e554c5524681af74c7e5b26686945e7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-repository.log",
+      "size": 25805,
+      "sha256": "fd2ec72b1f03e9c1eada07709e423c3760933f0248fb50b4f3fb59c0aabc6b5a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-sealed.log",
+      "size": 41117,
+      "sha256": "407abfe07b2cc3e546d67836ec85a79db6a610e48e0d787f1f3c54d7357a3679",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-sealed2.log",
+      "size": 148645,
+      "sha256": "b5ecdf117ccd086256bfc988031a557fa068b6d59e6873d3b38df9271c302d2c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-source-revision.txt",
+      "size": 41,
+      "sha256": "b99afe84a9a1328fc08a6f08d44c11ce3488ca63c07e5ba9d6b91a857e1320c4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-source-tree.txt",
+      "size": 41,
+      "sha256": "ca380727d67f822baad477c8c4e498f10e09fe11e302e6ecbd2f524d7fdc815e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-001.log",
+      "size": 897,
+      "sha256": "a8ac2108e8611fb9556c07c046cd5983e7e1d560a04e988f39a2bf2d651a5f10",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-002.log",
+      "size": 903,
+      "sha256": "30e3a69fa16494ac5034f9d8c52525dc495978d309b7609b247b6edd5f9a838d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-003.log",
+      "size": 907,
+      "sha256": "0d686e17b58148ea5cd1db46c64d87318c49013666b91d0cf17c58a9ac37b3aa",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-004.log",
+      "size": 901,
+      "sha256": "e60b7b1a9d32395af919dd0d5982e15bdd63d05d835cf4457e3a89b3d2eb264f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-005.log",
+      "size": 929,
+      "sha256": "d0258bfc77a7df86ed7ae21d858e951e533d89e6f61dec64992e34421d9c5b3c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-006.log",
+      "size": 900,
+      "sha256": "deb600498ffe03d66ed7c337cbd9747fbcf5a55a64a3d8cd33a3430f14ea5f0b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-007.log",
+      "size": 894,
+      "sha256": "7113f9d92cd4042e26fa02ddefe9b04d14aa9fbac4ec06cecf442b8748b30d7d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-008.log",
+      "size": 899,
+      "sha256": "043571a7877a9216683c81c8589943bfd1bf4882edf11d50fedc6036205c38ee",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-009.log",
+      "size": 898,
+      "sha256": "195565dccce80f8429d80b1776a7fb4ab5cb2e4f8385c36738921746fe681463",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-010.log",
+      "size": 874,
+      "sha256": "656cbf5e22fa8a7b5d514f620bb74b7fdb76b431d7c6d87edc1edd5a2061facf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-011.log",
+      "size": 892,
+      "sha256": "15ebb1820332fb5d440f121cc190b180ebf5031f18f528dddea131fc2bb6a183",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-012.log",
+      "size": 858,
+      "sha256": "ee24e1343aecbac46622053521c3cdb8420a598ef4133ebc68c6ec9d8fee6ca4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-013.log",
+      "size": 894,
+      "sha256": "302a5a9a96a8257a8f98d5b2bc7a8502ce7f44b46ca61c6d42c2b680a0e2cc8c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-014.log",
+      "size": 869,
+      "sha256": "9255a40378a65f095069f349682fcf7e8645486739901bfa269d0c88385e572d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-015.log",
+      "size": 882,
+      "sha256": "3b5e4bd6e72846c64af4d1013c0bd3e05c3ec90942cc12e5b989c00e47133137",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-016.log",
+      "size": 870,
+      "sha256": "354f240350d1964c99f36006a459d972674216cc92a4bd0a609738a239e91aa9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-017.log",
+      "size": 849,
+      "sha256": "99c74aedff4b9672df14effac46f6c77515a9a94d44ff4477daa8399c56253eb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-018.log",
+      "size": 821,
+      "sha256": "fcb84b6b00d4983789278c86a62b06c7b067b8effc7b3fd71364ff91b4a32478",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-019.log",
+      "size": 815,
+      "sha256": "cb7c34fc3459f5dfac1aa1f07cf604558b820928ef5d4db33871f9ce52ddb376",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-020.log",
+      "size": 855,
+      "sha256": "7f97f13f9950f4304c8ff4467761ec85e7f66b38bade6140194f8c56ddb4adab",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-021.log",
+      "size": 884,
+      "sha256": "4c1593d20d79004d5479e7e2078492cd43bf1880dfbec329461eb28cc5df98b8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-022.log",
+      "size": 824,
+      "sha256": "bc188928849f0544382deb41b78776a4f68c2ad01bfcfa7f900eaa490e0d1c66",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-023.log",
+      "size": 855,
+      "sha256": "510245b713d84709437b15402dc44ad62e18fb0e653d00c80de4bc5c7967dd3b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-024.log",
+      "size": 867,
+      "sha256": "d4d726935be3016f75f5c4981f4762474cf8541349f3e97c6fa8dde631aa05f2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-025.log",
+      "size": 849,
+      "sha256": "c61dd865efa7a54ff0ed040dedc5cc4b3912641f310f163810fad88033704a21",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-026.log",
+      "size": 855,
+      "sha256": "dd8b248e78db4176f4db2fded698c59ce4fb7b0b8d9b1c542c707d306fd395bd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-027.log",
+      "size": 855,
+      "sha256": "5305e05e7ca4f85dda5e070414849d4d09312f2b6aa7ca4f9d5d3dcf79e1e729",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-028.log",
+      "size": 857,
+      "sha256": "b879595597ac8e227fd5db67df603a7ac6ce722fb38650859afe867927ec326c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-029.log",
+      "size": 857,
+      "sha256": "9ad35a0c6e1bd7b816f04ef89db85d769c5b933737c885277668ee061658abad",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-030.log",
+      "size": 769,
+      "sha256": "03a1572b13e58c0f2ee1f8d8628392f6e1e8804bdd374a8c2765112e42de2ca9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-031.log",
+      "size": 818,
+      "sha256": "867a9f8fe393ba502ee3c83643ffc0deac021e9bf10ca67ed7b46b114c6d6f5f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-032.log",
+      "size": 778,
+      "sha256": "4475836c3f2c9c7109781ba6a8c753d0ffa371d4b2b3efe24cdaa49ee8dc14b6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-033.log",
+      "size": 828,
+      "sha256": "d8bf44b596a95cf501d90f486bbf6fad1613ec228f63bfb85d3f504f19e2250b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-034.log",
+      "size": 822,
+      "sha256": "70abbe01e8863f4eae6814d89a564780626c6cd4f5688d4978cb5b7e0da628b4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-035.log",
+      "size": 815,
+      "sha256": "68ef17f4d17d7be9615558c237f64510c8de28c748d0c4e2ae4dda9972b5f528",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-036.log",
+      "size": 869,
+      "sha256": "2db69e6772c2b87842be07e8be3e1988637968f504d3e0a98d27e02da5652d1d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-037.log",
+      "size": 821,
+      "sha256": "c7ea7e962d790d6b4783b6742b2333c6e3b72b13d8fa97ddd48230670c1e17cc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-038.log",
+      "size": 857,
+      "sha256": "68fb7ee1f143e34b0ca4078f2f1d8fdbb04598bbce4baf215db412288844b3c1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-039.log",
+      "size": 865,
+      "sha256": "39fa7a77d4101607860e98324ece2ae46a160db113bfe90fb372dacf2f503e0d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-040.log",
+      "size": 834,
+      "sha256": "58b8d08c5271946bf3fc753e8cc9a4b8a69489802547d9e37cb4ebe97b57fb30",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-041.log",
+      "size": 826,
+      "sha256": "3af74bd08ae618dc1e71e3b3bb4ac8b7934fff18e699b367cc78460d0f8a0cba",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-042.log",
+      "size": 815,
+      "sha256": "38327ed356be2064c48d0733910d0db14832db75b857f6c32b0503f80eaf3d68",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-043.log",
+      "size": 833,
+      "sha256": "739aa3b70f59b1ac6b38f8c415201ae5ca71620fa8d430a3898dcad67fdcf8ce",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-044.log",
+      "size": 837,
+      "sha256": "eaf938b38e9f08eb45db985b45a6ee1cb78221b748d851b50fea99ede22ddf4e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-045.log",
+      "size": 821,
+      "sha256": "6dc3e000b3430d5d12adf824fc787058c2f4a73c0abaab5be1b6ad38523ab85d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-046.log",
+      "size": 822,
+      "sha256": "fde217a0e095fc36174701e24be2dc63f34c5ebc4dcc00cb144887c16b9ac47c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-047.log",
+      "size": 810,
+      "sha256": "eefe768d6f3095cf562537bd0d2d1c8535a177aa341ebdecc9d1d427b67bc5d4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-048.log",
+      "size": 802,
+      "sha256": "d73ae8e88433931497cc6a571c3a8b8bcf4299fa3cd1178224e0fc8205cde238",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-049.log",
+      "size": 816,
+      "sha256": "319db6baae72d667e8026c4e59d0a23580fa6ffe1417b0f4ce712860b5792be6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-050.log",
+      "size": 810,
+      "sha256": "7ebd02f23e2edc0a10d6d24835ece5f62f3e2e61874170822f85afcf41282dbe",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-051.log",
+      "size": 838,
+      "sha256": "c0249c57ee5be1f00921ed808022b944e2f136d65c2acb6f303ca3f2da9ded1a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-case-matrix.json",
+      "size": 7683,
+      "sha256": "362d3b382e631f3324e63dead461dbfbbe1dbda0735ad7f48bfa0630a1e27a47",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-chat-operations.log",
+      "size": 59438,
+      "sha256": "37370c701d44f286ebc0500c716c1238e965344b07955eefa86b44e03c006e17",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-live-reopen.log",
+      "size": 774,
+      "sha256": "5c9b9d6ee031adc2564f88c2124ffd7071b7d4f042103f9baad6a8e82a27f764",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-live-stop.json",
+      "size": 76,
+      "sha256": "fc61cb8b537f54d3bba8dc05cbff4c09cedb8dfc1268fc617dbeb700550739a9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-live-writer.log",
+      "size": 447,
+      "sha256": "9af3040c886a60f6d9517759b06383f0c84b69be299448edd673f302ac90d2cc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-final-receipt.json",
+      "size": 7551,
+      "sha256": "3244e4303e88eeaa643db81935acf8ef84b9b1d184fd41992114cde7b02b576f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-first-timeout-038.log",
+      "size": 399,
+      "sha256": "7d30e33cc3ba0f83c77bc33ea84408e5639f1cb6d99ed1cfcba19a3cb2400220",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s313-tablet-first-timeout.json",
+      "size": 5549,
+      "sha256": "73aedda82113e082e8331e373673f2fc8c8ead963548caa3ca48bd2753cc62fb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

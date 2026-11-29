@@ -159,6 +159,8 @@ private fun appendUserPart(part: JsonValue, blocks: MutableList<AnthropicBlock>,
         }
 
         "image_url" -> anthropicImageBlock(part, imageSource)?.let(blocks::add)
+
+        "image" -> if (part is JsonValue.Object && part["source"] is JsonValue.Object) blocks.add(LinkedHashMap(part.asMap())) else Unit
     }
 }
 
