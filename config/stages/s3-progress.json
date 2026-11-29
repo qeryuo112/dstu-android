@@ -754,6 +754,77 @@
         "evidenceIndex": "docs/evidence/logs-index-s3-11-v2232a-20261130.json",
         "archiveSha256": "7755efd8f93b5931627b2040044775b5eb70e81fd261fdd6cba8d60393461f0a"
       }
+    },
+    {
+      "id": "S3.12",
+      "card": "S3.12/implementation",
+      "status": "accepted",
+      "acceptedAt": "2026-11-30T04:03:07+08:00",
+      "dependsOn": [
+        "S3.01",
+        "S3.11",
+        "S2.G"
+      ],
+      "sourceCommit": "fa0aabedea93d7e725581fd87d96d5a7ac025278",
+      "testedSourceCommit": "fa0aabedea93d7e725581fd87d96d5a7ac025278",
+      "testedSourceTree": "84dafb3128164f8625f53ee4192db60febfa7790",
+      "review": "docs/handoff-s3.md",
+      "testLimitations": "docs/test-limitations.md",
+      "evidenceIndex": "docs/evidence/logs-index-s3-12-v2232a-20261130.json",
+      "archiveSha256": "fbca3aa48dc24400a66a50fd31f3f7e921d3130d7502dc43c62db54638bd4dea",
+      "verification": {
+        "scope": "local-host-and-isolated-physical-device-application-loopback",
+        "qualityGate": "passed",
+        "repositoryTestsPassed": 105,
+        "affectedJvmTestsPassed": 816,
+        "affectedJvmTestsSkipped": 3,
+        "frozenInputsVerified": 286,
+        "frozenContextOracleCases": 4,
+        "frozenSystemPrompt": "byte-identical",
+        "formalApplicationWiring": "passed",
+        "appReleaseKotlin": "compiled",
+        "identicalInstalledApks": true,
+        "identicalCaseMatrixSha256": "98d83f564c5db2c11d3deb7ddcfe6b3232572f33daec48f9e3654e75ab51f2bc",
+        "identicalPassedMethods": true,
+        "physicalDeviceTestsPassed": 70,
+        "physicalDeviceRestartMethodsPassed": 2,
+        "liveVendorsTested": false
+      },
+      "tabletVerification": {
+        "status": "passed",
+        "verifiedAt": "2026-11-30T01:59:47+08:00",
+        "model": "iPA2475",
+        "api": 36,
+        "abi": "arm64-v8a",
+        "applicationId": "com.deepstudent.app.s2device",
+        "apkSetSha256": "650b82059fe443e1a2173d7e11395cdb91936f26941ba7890c265639e488c2c9",
+        "caseMatrixSha256": "98d83f564c5db2c11d3deb7ddcfe6b3232572f33daec48f9e3654e75ab51f2bc",
+        "testsPassed": 35,
+        "standalonePhasesPassed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "phoneReplaySha256": "4583cb388f574bb0129d9e2329faa5e4fcc20a7497172134570a549e7c97b382",
+        "evidenceIndex": "docs/evidence/logs-index-s3-12-ipa2475-20261130.json",
+        "archiveSha256": "98d55fd02b06b31954d91e8fde0229ec67e55ba853e93aa312e3a356461e934f"
+      },
+      "phoneVerification": {
+        "status": "passed",
+        "verifiedAt": "2026-11-30T04:02:41+08:00",
+        "model": "V2232A",
+        "api": 36,
+        "abi": "arm64-v8a",
+        "adbUid": 2000,
+        "applicationId": "com.deepstudent.app.s2device",
+        "apkSetSha256": "650b82059fe443e1a2173d7e11395cdb91936f26941ba7890c265639e488c2c9",
+        "caseMatrixSha256": "98d83f564c5db2c11d3deb7ddcfe6b3232572f33daec48f9e3654e75ab51f2bc",
+        "testsPassed": 35,
+        "failed": 0,
+        "skipped": 0,
+        "standalonePhasesPassed": 1,
+        "restart": "force-stop-and-reopen-as-interrupted-without-success-fact",
+        "evidenceIndex": "docs/evidence/logs-index-s3-12-v2232a-20261130.json",
+        "archiveSha256": "fbca3aa48dc24400a66a50fd31f3f7e921d3130d7502dc43c62db54638bd4dea"
+      }
     }
   ],
   "dualDeviceSignoff": {
@@ -776,8 +847,8 @@
     "tabletEvidenceIndex": "docs/evidence/logs-index-s3-01-03-ipa2475-20261126.json",
     "phoneEvidenceIndex": "docs/evidence/logs-index-s3-01-03-v2232a-20261126.json"
   },
-  "next": "S3.12",
-  "nextName": "实现上下文编译",
+  "next": "S3.13",
+  "nextName": "接入附件与多模态",
   "providerDualDeviceSignoff": {
     "status": "accepted",
     "acceptedAt": "2026-11-28T20:15:10+08:00",
@@ -810,7 +881,7 @@
   },
   "tabletSignoffs": {
     "status": "in-progress",
-    "next": "S3.12",
+    "next": "S3.13",
     "units": [
       {
         "unit": "S3.11",
@@ -851,6 +922,54 @@
           "failed": 0,
           "skipped": 0,
           "phoneReplaySha256": "9972ed8580657db4af3fccb7a1c61e9509a92b2dd0890275095121c291fdd9d0"
+        },
+        "phoneVerification": {
+          "status": "passed",
+          "model": "V2232A"
+        }
+      },
+      {
+        "unit": "S3.12",
+        "card": "S3.12/implementation",
+        "scope": "tablet-only",
+        "status": "accepted",
+        "acceptedAt": "2026-11-30T02:01:04+08:00",
+        "dependsOn": [
+          "S3.01",
+          "S3.11",
+          "S2.G"
+        ],
+        "sourceCommit": "fa0aabedea93d7e725581fd87d96d5a7ac025278",
+        "testedSourceTree": "84dafb3128164f8625f53ee4192db60febfa7790",
+        "buildHeadBaseline": "303f12d7f4a8630cf5950b53bd7a8d2ba2b7f96a",
+        "review": "docs/handoff-s3.md",
+        "evidenceIndex": "docs/evidence/logs-index-s3-12-ipa2475-20261130.json",
+        "archiveSha256": "98d55fd02b06b31954d91e8fde0229ec67e55ba853e93aa312e3a356461e934f",
+        "verification": {
+          "qualityGate": "passed",
+          "repositoryTestsPassed": 105,
+          "affectedJvmTestsPassed": 816,
+          "affectedJvmTestsSkipped": 3,
+          "frozenInputsVerified": 286,
+          "frozenContextOracleCases": 4,
+          "frozenSystemPrompt": "byte-identical",
+          "formalApplicationWiring": "passed",
+          "appReleaseKotlin": "compiled"
+        },
+        "tabletVerification": {
+          "status": "passed",
+          "verifiedAt": "2026-11-30T01:59:47+08:00",
+          "model": "iPA2475",
+          "api": 36,
+          "abi": "arm64-v8a",
+          "applicationId": "com.deepstudent.app.s2device",
+          "apkSetSha256": "650b82059fe443e1a2173d7e11395cdb91936f26941ba7890c265639e488c2c9",
+          "caseMatrixSha256": "98d83f564c5db2c11d3deb7ddcfe6b3232572f33daec48f9e3654e75ab51f2bc",
+          "testsPassed": 35,
+          "standalonePhasesPassed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "phoneReplaySha256": "4583cb388f574bb0129d9e2329faa5e4fcc20a7497172134570a549e7c97b382"
         },
         "phoneVerification": {
           "status": "passed",

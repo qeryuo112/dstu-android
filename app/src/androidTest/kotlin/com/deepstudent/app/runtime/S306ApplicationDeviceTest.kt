@@ -96,7 +96,12 @@ class S306ApplicationDeviceTest {
                 assertEquals("base64", (source["type"] as? JsonValue.Text)?.value)
                 assertEquals("image/png", (source["media_type"] as? JsonValue.Text)?.value)
                 assertEquals("AQID", (source["data"] as? JsonValue.Text)?.value)
-                assertTrue(firstParts.any { wireType(it) == "text" && wireField(it, "text") == "first prompt" })
+                assertTrue(
+                    firstParts.any {
+                        wireType(it) == "text" &&
+                            "<user_query>\nfirst prompt\n</user_query>" in wireField(it, "text").orEmpty()
+                    },
+                )
 
                 val storedFirst = checkNotNull(repository.load(sessionId))
                 assertEquals(2, storedFirst.messages.size)

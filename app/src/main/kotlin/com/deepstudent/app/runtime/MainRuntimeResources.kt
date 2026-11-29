@@ -106,7 +106,12 @@ internal class MainRuntimeResources private constructor(
             try {
                 val openedScript = MainScriptResources.open(parent)
                 script = openedScript
-                val openedProviders = MainProviderRuntime.create(storage.network, storage.chatRepository, credentials)
+                val openedProviders = MainProviderRuntime.create(
+                    storage.network,
+                    storage.chatRepository,
+                    storage.chatContextHistory,
+                    credentials,
+                )
                 providers = openedProviders
                 val chat = MainChatRuntime.create(storage, openedProviders)
                 val composition = MainRuntimeComposition.create(

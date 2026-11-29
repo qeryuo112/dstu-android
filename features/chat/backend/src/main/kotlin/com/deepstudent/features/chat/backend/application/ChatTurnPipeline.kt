@@ -121,20 +121,33 @@ class ChatTurnPipeline(
     private suspend fun consume(context: RuntimeTaskContext, turn: ActiveTurn, event: ChatTurnEvent) {
         currentCoroutineContext().ensureActive()
         check(!turn.completed) { "event after chat completion" }
-        if (event is ChatTurnEvent.Usage) {
-            turn.usage = event.usage
-            return
+        when (event) {
+            is ChatTurnEvent.Usage -> {
+                turn.usage = event.usage
+                return
+            }
+
+            is ChatTurnEvent.CompiledInputEstimate -> {
+                turn.compiledInput = event.tokens
+                return
+            }
+
+            else -> Unit
         }
         val changed = turn.reduce(checkNotNull(event.toAssistantStreamEvent()))
         if (event == ChatTurnEvent.Completed) turn.completed = true
-        if (changed && (event is ChatTurnEvent.Text || event is ChatTurnEvent.Reasoning)) {
-            val updatedAt = maxOf(turn.startedAt, clock.now())
-            val firstChunk = turn.firstChunk ?: updatedAt.also { turn.firstChunk = it }
-            val blocks = turn.visibleBlocks()
-            writes.append(turn.request, blocks, firstChunk, updatedAt)
-            turn.blocks = blocks
-            publish(context, turn, ChatTurnPhase.RUNNING)
-        }
+        if (changed && event.writesVisibleBlock()) appendVisibleBlocks(context, turn)
+    }
+
+    private fun ChatTurnEvent.writesVisibleBlock(): Boolean = this is ChatTurnEvent.Text || this is ChatTurnEvent.Reasoning
+
+    private suspend fun appendVisibleBlocks(context: RuntimeTaskContext, turn: ActiveTurn) {
+        val updatedAt = maxOf(turn.startedAt, clock.now())
+        val firstChunk = turn.firstChunk ?: updatedAt.also { turn.firstChunk = it }
+        val blocks = turn.visibleBlocks()
+        writes.append(turn.request, blocks, firstChunk, updatedAt)
+        turn.blocks = blocks
+        publish(context, turn, ChatTurnPhase.RUNNING)
     }
 
     private suspend fun settleStopped(context: RuntimeTaskContext, turn: ActiveTurn) {
@@ -162,7 +175,7 @@ class ChatTurnPipeline(
             usageNormalizer.resolve(
                 metadata,
                 reported,
-                { ChatUsageHeuristics.estimateTurn(turn.request, turn.blocks) },
+                { ChatUsageHeuristics.estimateTurn(turn.request, turn.blocks, turn.compiledInput) },
                 turn.request.taskId,
             ).usage
         } catch (rejected: IllegalStateException) {
@@ -196,6 +209,7 @@ class ChatTurnPipeline(
         var blocks: List<ChatTurnBlock> = emptyList()
         var firstChunk: Instant? = null
         var usage: ChatTurnUsage? = null
+        var compiledInput: Long? = null
         var completed = false
 
         fun reduce(event: AssistantStreamEvent): Boolean {

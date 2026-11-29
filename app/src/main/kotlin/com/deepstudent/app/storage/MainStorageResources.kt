@@ -9,6 +9,7 @@ import com.deepstudent.core.common.time.SystemWallClock
 import com.deepstudent.features.chat.api.ChatRepository
 import com.deepstudent.features.chat.api.ChatUsageDailyReader
 import com.deepstudent.features.chat.backend.application.ChatRunBudgetPolicy
+import com.deepstudent.features.chat.data.SqlChatContextHistoryReader
 import com.deepstudent.features.chat.data.SqlChatRepository
 import com.deepstudent.features.chat.data.SqlChatUsageDailyReader
 import com.deepstudent.features.notes.api.Notes
@@ -49,6 +50,7 @@ internal class MainStorageResources private constructor(
         budgetPolicy = ChatRunBudgetPolicy,
     )
     val chatRepository: ChatRepository get() = chatStorage
+    val chatContextHistory = SqlChatContextHistoryReader(::chatDatabase)
     internal val chatTurns get() = chatStorage.turns
     private val chatUsageReader = SqlChatUsageDailyReader(::chatUsageDatabase, AndroidOperationLogger)
     val chatUsageDays: ChatUsageDailyReader get() = chatUsageReader

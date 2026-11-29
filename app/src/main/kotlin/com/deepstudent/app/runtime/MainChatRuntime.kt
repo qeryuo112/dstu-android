@@ -35,6 +35,7 @@ internal class MainChatRuntime private constructor(
                 providers.config,
                 providers.access.credentials,
                 providers.access.adapters,
+                providers.context,
             )
             return MainChatRuntime(
                 store,

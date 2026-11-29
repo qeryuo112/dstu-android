@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const lock = JSON.parse(readFileSync(resolve(root, 'config/source-lock.json'), 'utf8')).repositories.find(it => it.id === 'desktop');
+const desktop = resolve(root, '..', lock.path);
+const git = (...args) => execFileSync('git', ['-C', desktop, ...args], { encoding: 'utf8' }).trim();
+assert.deepEqual(git('rev-parse', 'HEAD', 'HEAD^{tree}').split('\n'), [lock.commit, lock.tree]);
+const file = 'host/plugins/chat-pipeline/src/prompt-builder.ts';
+git('diff', '--exit-code', 'HEAD', '--', file);
+const { PromptBuilder, DEFAULT_RENDERER_CAPABILITIES } = await import(pathToFileURL(resolve(desktop, file)));
+const capabilities = Object.fromEntries(Object.keys(DEFAULT_RENDERER_CAPABILITIES).map(field => [field, false]));
+const fixed = new PromptBuilder().withRendererCapabilities(capabilities).build();
+const path = resolve(root, 'features/chat/backend/src/main/resources/chat/s312-stable-system.txt');
+if (process.argv.includes('--write')) writeFileSync(path, fixed, { flag: 'wx' });
+else assert.equal(readFileSync(path, 'utf8'), fixed);
+console.log(JSON.stringify({ event: 's312.prompt.verified', desktop: lock.commit, bytes: Buffer.byteLength(fixed) }));
