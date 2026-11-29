@@ -21,6 +21,7 @@ internal class MainProviderRuntime private constructor(
     val access: ProviderCallAccess,
     val conversations: MainProviderConversations,
     val context: MainCompiledChatContext,
+    val modelPolicy: MainChatModelPolicy,
     private val codexService: CodexOAuthService,
     val playground: ModelPlaygroundPorts?,
 ) : AutoCloseable {
@@ -45,14 +46,18 @@ internal class MainProviderRuntime private constructor(
             val config = ProviderConfigResolver(allowLoopback = BuildConfig.DEBUG)
             val access = ProviderCallAccess(mainProviderCredentials(credentials), adapters)
             val context = MainCompiledChatContext(contextHistory, ContextCompiler(logger = AndroidOperationLogger))
+            val policy = MainChatModelPolicy(
+                com.deepstudent.services.providers.backend.FrozenModelCapabilityDirectory(),
+                com.deepstudent.services.providers.backend.TiktokenTokenizer(),
+            )
             val attachments = MainChatAttachments(storage, MainDeepSeekFiles(network, access.credentials))
-            val chat = MainProviderConversations(conversations, config, access, context, attachments)
+            val chat = MainProviderConversations(conversations, config, access, context, attachments, policy)
             val playground = if (BuildConfig.DEBUG) {
                 MainModelPlayground(chat, vendorModelListPort(network, AndroidOperationLogger), access.credentials, allowLoopback = true)
             } else {
                 null
             }
-            return MainProviderRuntime(config, access, chat, context, auth, playground)
+            return MainProviderRuntime(config, access, chat, context, policy, auth, playground)
         }
     }
 }

@@ -73,7 +73,13 @@ internal class MainModelPlayground(
     override suspend fun stream(target: ModelPlaygroundTarget, prompt: String, sessionId: String, emit: suspend (String) -> Unit) {
         if (prompt.isBlank() || prompt.length > 32_768) throw ModelPlaygroundFailure("invalid-prompt")
         val selection = target.toSelection(discovery = false)
-        val turn = MainProviderTurn(selection, "sess_playground_$sessionId", ProviderMessage(ProviderRole.USER, prompt))
+        val turn =
+            MainProviderTurn(
+                selection,
+                "sess_playground_$sessionId",
+                ProviderMessage(ProviderRole.USER, prompt),
+                confirmation = target.confirmation,
+            )
         val result = conversations.call(
             turn,
             events = ProviderEventSink { event ->

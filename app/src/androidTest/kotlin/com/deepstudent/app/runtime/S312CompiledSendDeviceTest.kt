@@ -146,7 +146,13 @@ class S312CompiledSendDeviceTest {
             ModelProfile("s312-local-model", vendor.id, "fixture-model"),
             explicitProtocol = ProviderProtocol.OPENAI_CHAT_COMPLETIONS,
         )
-        return MainProviderTurn(selection, session, ProviderMessage(ProviderRole.USER, query), context = context)
+        return MainProviderTurn(
+            selection,
+            session,
+            ProviderMessage(ProviderRole.USER, query),
+            context = context,
+            confirmation = fixtureModel(selection),
+        )
     }
 
     private companion object {

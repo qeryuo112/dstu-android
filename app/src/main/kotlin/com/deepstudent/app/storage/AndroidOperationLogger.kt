@@ -11,6 +11,7 @@ internal object AndroidOperationLogger : Logger {
     private val allowed = setOf(
         "owner", "stage", "status", "state", "phase", "outcome", "durationMillis", "duration_ms", "elapsedMs",
         "generation", "change", "result", "purpose", "category", "reason", "capMs", "remainingMs", "database",
+        "text_count_source", "estimated_tokens",
     )
 
     private val databaseNames = setOf("vfs", "chat_v2", "mistakes", "llm_usage")

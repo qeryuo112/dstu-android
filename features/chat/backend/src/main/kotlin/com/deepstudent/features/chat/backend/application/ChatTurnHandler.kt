@@ -2,6 +2,7 @@ package com.deepstudent.features.chat.backend.application
 
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.features.chat.api.ChatAttachmentOptionsPayload
+import com.deepstudent.features.chat.api.ChatModelConfirmationPayload
 import com.deepstudent.features.chat.api.ChatRunBudgetPayload
 import com.deepstudent.features.chat.api.ChatTurnContract
 import com.deepstudent.services.runtime.api.RuntimeTaskContext
@@ -24,6 +25,7 @@ class ChatTurnHandler(private val pipeline: ChatTurnPipeline) : RuntimeTaskHandl
                     request.credentialReference?.let { put("credentialReference", it) }
                     request.budget?.let { put("budget", ChatRunBudgetPayload.encode(it)) }
                     request.attachments?.let { put("attachments", ChatAttachmentOptionsPayload.encode(it)) }
+                    request.options.confirmation?.let { put("modelConfirmation", ChatModelConfirmationPayload.encode(it)) }
                 }.build(),
         )
     }

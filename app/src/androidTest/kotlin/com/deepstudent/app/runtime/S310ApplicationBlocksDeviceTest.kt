@@ -57,7 +57,12 @@ class S310ApplicationBlocksDeviceTest {
             peer.enqueue(sse(chatFrames()))
             val runtime = app.runtime()
             val task = runtime.chatStreams.start(
-                ChatStreamRequest(peer.url("/v1/chat/completions").toString(), "synthetic prompt", model = "fixture-chat"),
+                ChatStreamRequest(
+                    peer.url("/v1/chat/completions").toString(),
+                    "synthetic prompt",
+                    model = "fixture-chat",
+                    confirmation = fixtureModel(peer.url("/v1/chat/completions").toString(), "fixture-chat"),
+                ),
             )
             val settled = withTimeout(15_000) { runtime.chatStreams.observe(task).first { it.phase != ChatStreamPhase.Running } }
             assertEquals(ChatStreamPhase.Completed, settled.phase)
@@ -187,7 +192,12 @@ class S310ApplicationBlocksDeviceTest {
             VendorProtocolDefaults(protocol = protocol, supportsOpenaiResponses = protocol == RESPONSES),
         )
         val selection = ProviderSelection(vendor, ModelProfile("s310-profile-$provider", vendorId, model), explicitProtocol = protocol)
-        return MainProviderTurn(selection, session, ProviderMessage(ProviderRole.USER, "synthetic prompt"))
+        return MainProviderTurn(
+            selection,
+            session,
+            ProviderMessage(ProviderRole.USER, "synthetic prompt"),
+            confirmation = fixtureModel(selection),
+        )
     }
 
     private suspend fun storedBlocks(session: String): List<ChatBlock> {

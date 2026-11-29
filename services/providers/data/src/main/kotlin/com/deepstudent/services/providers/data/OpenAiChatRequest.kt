@@ -13,9 +13,12 @@ object OpenAiChatRequest {
      * Legacy S3.03 shape retained for bespoke direct/custom calls. Provider-aware
      * requests use [body] with a resolved profile instead.
      */
-    fun body(model: String, messages: List<ProviderMessage>): JsonValue.Object = body(model, messages, includeUsage = true)
-
-    fun body(model: String, messages: List<ProviderMessage>, includeUsage: Boolean): JsonValue.Object {
+    fun body(
+        model: String,
+        messages: List<ProviderMessage>,
+        includeUsage: Boolean = true,
+        maxOutputTokens: Int? = null,
+    ): JsonValue.Object {
         require(model.isNotBlank())
         require(messages.isNotEmpty())
         val builder = JsonValue.Object.Builder()
@@ -25,6 +28,7 @@ object OpenAiChatRequest {
         if (includeUsage) {
             builder.put("stream_options", JsonValue.obj("include_usage" to JsonValue.bool(true)))
         }
+        maxOutputTokens?.let { builder.put("max_tokens", it) }
         return builder.build()
     }
 

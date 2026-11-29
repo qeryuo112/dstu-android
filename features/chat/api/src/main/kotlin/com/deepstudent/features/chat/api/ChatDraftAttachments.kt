@@ -88,7 +88,12 @@ data class ChatDraft(
     val attachments: List<DraftAttachmentReference> = emptyList(),
     val images: Boolean = false,
     val audio: Boolean = false,
+    val confirmation: ChatModelConfirmation? = null,
 ) {
+    fun currentConfirmation(): ChatModelConfirmation? = confirmation?.takeIf {
+        it.appliesTo(endpoint, model.trim()) && it.images == images && it.audio == audio
+    }
+
     override fun toString(): String = "ChatDraft(attachments=${attachments.size})"
 }
 

@@ -53,6 +53,7 @@ fun ChatStreamPanel(
     Column(modifier.fillMaxSize().padding(12.dp)) {
         val editable = canEdit(running, editor, attachments)
         ChatEndpointFields(editor, editable)
+        ChatModelConfirmationControls(editor, editable)
         attachments?.let { ChatAttachmentControls(it, editor, running) }
         Text(
             snapshot?.text.orEmpty(),

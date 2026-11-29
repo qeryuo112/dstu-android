@@ -11,7 +11,12 @@ data class CompilerInputs(
     val history: ContextHistory = ContextHistory(),
     val budget: ContextBudget = ContextBudget(),
     val correlationId: CorrelationId? = null,
+    val attachedImages: Int = 0,
 ) {
+    init {
+        require(attachedImages >= 0)
+    }
+
     internal fun freeze(): CompilerInputs = copy(
         prompt = prompt.copy(contextRefs = contextCopy(prompt.contextRefs)),
         history = history.copy(replay = history.replay.freeze(), tools = contextCopy(history.tools)),

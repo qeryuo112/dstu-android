@@ -21,7 +21,10 @@ import com.deepstudent.features.chat.backend.context.ContextToolDefinition
 import com.deepstudent.features.chat.backend.context.ContextTurn
 import com.deepstudent.features.chat.backend.context.FrozenPrompt
 import com.deepstudent.features.chat.backend.context.InjectedContext
+import com.deepstudent.services.providers.api.ProviderMediaKind
+import com.deepstudent.services.providers.api.ProviderMediaTurn
 import com.deepstudent.services.providers.api.ProviderMessage
+import com.deepstudent.services.providers.api.ProviderNativeMessage
 import com.deepstudent.services.providers.api.ProviderRole
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -41,6 +44,8 @@ internal class MainCompiledChatContext(private val history: ChatContextHistoryRe
         turn: MainProviderTurn,
         turnId: String,
         current: ContextTurn = ContextTurn(turn.sessionId, turn.user.text, "", ""),
+        model: MainChatModel? = null,
+        media: ProviderMediaTurn? = null,
     ): MainCompiledTurn = withContext(Dispatchers.Default) {
         val captured = history.capture(turn.sessionId)
         val now = Instant.now()
@@ -54,10 +59,12 @@ internal class MainCompiledChatContext(private val history: ChatContextHistoryRe
                     ContextToolDefinition(it.name, JsonValue.parseObject(it.inputSchemaJson))
                 },
             ),
-            budget = turn.context.budget,
+            budget = model?.applyTo(turn.context.budget) ?: turn.context.budget,
             correlationId = CorrelationId.parse(turnId),
+            attachedImages = media?.parts.orEmpty().count { it.kind == ProviderMediaKind.IMAGE },
         )
-        MainCompiledTurn(captured?.turn?.conversation, compiler.compile(snapshot, input))
+        val requestCompiler = model?.let { compiler.using(it.counter) } ?: compiler
+        MainCompiledTurn(captured?.turn?.conversation, requestCompiler.compile(snapshot, input))
     }
 
     private fun frozenPrompt(turn: MainProviderTurn, now: Instant) = FrozenPrompt(
@@ -86,7 +93,7 @@ internal class MainCompiledTurn(val existing: ChatConversation?, private val con
     val fits: Boolean get() = context.outcome != ContextCompilerCompileOutcome.ContextWindowExceeded
     val estimatedInputTokens: Long get() = context.diagnostics.estimatedTokens
 
-    fun messages(media: com.deepstudent.services.providers.api.ProviderMediaTurn? = null): List<ProviderMessage> = buildList {
+    fun messages(media: ProviderMediaTurn? = null): List<ProviderMessage> = buildList {
         context.stableSystem?.let { add(ProviderMessage(ProviderRole.SYSTEM, it)) }
         val projection = MainCompiledProviderProjection(existing)
         context.history.mapTo(this, projection::message)
@@ -95,8 +102,7 @@ internal class MainCompiledTurn(val existing: ChatConversation?, private val con
             user
         } else {
             user.copy(
-                nativeContent =
-                (user.nativeContent ?: com.deepstudent.services.providers.api.ProviderNativeMessage()).copy(media = media),
+                nativeContent = (user.nativeContent ?: ProviderNativeMessage()).copy(media = media),
             )
         }
         add(prepared)

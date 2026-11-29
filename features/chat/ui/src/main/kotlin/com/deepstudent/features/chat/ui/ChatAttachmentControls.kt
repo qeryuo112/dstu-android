@@ -32,7 +32,7 @@ internal class ChatDraftEditor {
         private set
 
     fun change(value: ChatDraft) {
-        this.value = value
+        this.value = value.copy(confirmation = value.currentConfirmation())
         dirty = true
     }
 

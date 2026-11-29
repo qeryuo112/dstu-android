@@ -15,6 +15,7 @@ data class ModelPlaygroundTarget(
     val authMode: String? = null,
     val credentialReference: String? = null,
     val headers: Map<String, String> = emptyMap(),
+    val confirmation: ChatModelConfirmation? = null,
 ) {
     init {
         require(provider.length <= 64) { "invalid playground provider" }

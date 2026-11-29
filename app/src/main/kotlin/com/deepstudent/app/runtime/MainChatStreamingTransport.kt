@@ -49,6 +49,7 @@ internal class MainChatStreamingTransport(
     private val adapters: ProviderAdapterLocator,
     private val context: MainCompiledChatContext,
     private val attachments: MainChatAttachments? = null,
+    private val modelPolicy: MainChatModelPolicy? = null,
 ) : ChatTurnTransport {
     override suspend fun collect(request: ChatTurnRequest, sink: ChatTurnEventSink) {
         val model = request.model
@@ -56,7 +57,9 @@ internal class MainChatStreamingTransport(
             collectLegacy(request, sink)
             return
         }
-        val selection = select(request, model)
+        val selected = select(request, model)
+        val confirmed = modelPolicy?.requireModel(selected, request.options.confirmation, request.attachments)
+        val selection = confirmed?.selection ?: selected
         val prepared = prepareAttachments(request, selection)
         val ids = ChatTurnIds.of(request.taskId, request.generation)
         val turn = MainProviderTurn(
@@ -69,6 +72,8 @@ internal class MainChatStreamingTransport(
             turn,
             request.taskId.value,
             ContextTurn(request.sessionId, request.prompt, ids.userId, ids.assistantId),
+            confirmed,
+            prepared?.media,
         )
         if (!compiled.fits) throw ProviderException(ProviderFailure(ProviderFailureCode.CONTEXT_WINDOW_EXCEEDED))
         prepared?.let { sink.emit(ChatTurnEvent.PreparedAttachments(it.records)) }
@@ -80,6 +85,14 @@ internal class MainChatStreamingTransport(
             access = ProviderCallAccess(credentials, adapters),
             events = directTurnEvents(model, sink),
         )
+        finishDirectTurn(result, model, sink)
+    }
+
+    private suspend fun finishDirectTurn(
+        result: ProviderResult<com.deepstudent.services.providers.api.ProviderStreamResult>,
+        model: String,
+        sink: ChatTurnEventSink,
+    ) {
         when (result) {
             is ProviderResult.Success -> {
                 result.value.usage?.let { sink.emit(ChatTurnEvent.Usage(it.forModel(model))) }

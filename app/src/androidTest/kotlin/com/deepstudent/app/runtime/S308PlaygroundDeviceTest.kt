@@ -135,6 +135,8 @@ class S308PlaygroundDeviceTest {
             compose.onNodeWithTag(OPTION_TAG).assertTextContains(MODEL_ID, substring = true)
             compose.onNodeWithTag("model-playground-model").assertTextContains(MODEL_ID, substring = true)
 
+            compose.onNodeWithTag("model-playground-window").performScrollTo().performTextInput("32768")
+            compose.onNodeWithTag("model-playground-confirm").performScrollTo().performClick()
             compose.onNodeWithTag("model-playground-prompt").performTextInput(PROMPT)
             compose.onNodeWithTag("model-playground-send").performClick()
             compose.waitUntil(WAIT_MS) {
