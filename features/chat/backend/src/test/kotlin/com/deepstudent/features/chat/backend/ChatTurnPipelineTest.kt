@@ -2,6 +2,8 @@ package com.deepstudent.features.chat.backend
 
 import com.deepstudent.core.common.id.TaskId
 import com.deepstudent.core.common.json.JsonValue
+import com.deepstudent.core.common.logging.LogRecord
+import com.deepstudent.core.common.logging.Logger
 import com.deepstudent.features.chat.api.ChatTurnBlock
 import com.deepstudent.features.chat.api.ChatTurnBlockKind
 import com.deepstudent.features.chat.api.ChatTurnContract
@@ -15,10 +17,12 @@ import com.deepstudent.features.chat.api.ChatTurnTransport
 import com.deepstudent.features.chat.api.ChatTurnUsage
 import com.deepstudent.features.chat.api.ChatTurnUsageMetadata
 import com.deepstudent.features.chat.api.ChatTurnWritePort
+import com.deepstudent.features.chat.api.ChatUsageSource
 import com.deepstudent.features.chat.backend.application.ChatTurnHandler
 import com.deepstudent.features.chat.backend.application.ChatTurnPipeline
 import com.deepstudent.features.chat.backend.application.ChatTurnRecoveryHandler
 import com.deepstudent.features.chat.backend.application.ChatTurnTranscript
+import com.deepstudent.features.chat.backend.application.ChatTurnUsageAccountingPolicy
 import com.deepstudent.services.runtime.api.RecoveryDecision
 import com.deepstudent.services.runtime.api.RuntimeExecution
 import com.deepstudent.services.runtime.api.RuntimeOwnership
@@ -32,6 +36,7 @@ import com.deepstudent.services.runtime.api.TaskTimes
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.IOException
@@ -191,6 +196,114 @@ class ChatTurnPipelineTest {
         assertEquals(usage, writes.usage)
     }
 
+    @Test fun completedTurnWithoutReportEstimatesFromThePolicyIdentity() = runTest {
+        val writes = RecordingWrites()
+        val pipeline = ChatTurnPipeline(
+            contentTurn("第一段", ChatTurnEvent.Completed),
+            writes,
+            accounting = identityPolicy(),
+        )
+        pipeline.execute(Context(), payload())
+        val usage = requireNotNull(writes.usage)
+        assertEquals(ChatUsageSource.HEURISTIC, usage.accounting.source)
+        assertEquals(7L, usage.promptTokens)
+        assertEquals(3L, usage.completionTokens)
+        assertEquals(10L, usage.totalTokens)
+    }
+
+    @Test fun completedTurnWithoutIdentityStaysOutOfTheProviderLedger() = runTest {
+        val writes = RecordingWrites()
+        val pipeline = ChatTurnPipeline(contentTurn("第一段", ChatTurnEvent.Completed), writes)
+        pipeline.execute(Context(), payload())
+        assertNull(writes.usage)
+    }
+
+    @Test fun userCancellationWithSavedContentAccountsHeuristicUsage() = runTest {
+        val writes = RecordingWrites()
+        val pipeline = ChatTurnPipeline(
+            ChatTurnTransport { _, sink ->
+                sink.emit(ChatTurnEvent.Text("第一段"))
+                sink.emit(ChatTurnEvent.Reasoning("思考"))
+                throw CancellationException("stop")
+            },
+            writes,
+            accounting = identityPolicy(),
+        )
+        val failure = runCatching { pipeline.execute(Context(cancelRequested = true), payload()) }.exceptionOrNull()
+        assertTrue(failure is CancellationException)
+        val usage = requireNotNull(writes.cancelledUsage)
+        assertEquals(ChatUsageSource.HEURISTIC, usage.accounting.source)
+        assertEquals(7L, usage.promptTokens)
+        assertEquals(5L, usage.completionTokens)
+        assertEquals(12L, usage.totalTokens)
+    }
+
+    @Test fun cancellationWithoutContentOrUsageStaysOutOfTheLedger() = runTest {
+        val writes = RecordingWrites()
+        val pipeline = ChatTurnPipeline(
+            ChatTurnTransport { _, _ -> throw CancellationException("stop") },
+            writes,
+            accounting = identityPolicy(),
+        )
+        runCatching { pipeline.execute(Context(cancelRequested = true), payload()) }
+        assertNull(writes.cancelledUsage)
+    }
+
+    @Test fun transportFailureWithoutOutputOrUsageStaysOutOfTheLedger() = runTest {
+        val writes = RecordingWrites()
+        val pipeline = ChatTurnPipeline(
+            ChatTurnTransport { _, _ -> throw IOException("rejected") },
+            writes,
+            accounting = identityPolicy(),
+        )
+        runCatching { pipeline.execute(Context(), payload()) }
+        assertNull(writes.failedUsage)
+    }
+
+    @Test fun transportFailureAfterContentAccountsHeuristicUsage() = runTest {
+        val writes = RecordingWrites()
+        val pipeline = ChatTurnPipeline(
+            ChatTurnTransport { _, sink ->
+                sink.emit(ChatTurnEvent.Text("第一段"))
+                throw IOException("broken")
+            },
+            writes,
+            accounting = identityPolicy(),
+        )
+        runCatching { pipeline.execute(Context(), payload()) }
+        val usage = requireNotNull(writes.failedUsage)
+        assertEquals(ChatUsageSource.HEURISTIC, usage.accounting.source)
+        assertEquals(10L, usage.totalTokens)
+    }
+
+    @Test fun overflowingReportedUsageKeepsTheCompletedTurnWithoutLedgerRow() = runTest {
+        val writes = RecordingWrites()
+        val logs = mutableListOf<LogRecord>()
+        val pipeline = ChatTurnPipeline(
+            ChatTurnTransport { _, sink ->
+                sink.emit(
+                    ChatTurnEvent.Usage(
+                        ChatTurnUsage(ChatTurnUsageMetadata("p", "m", "c", "a"), promptTokens = Long.MAX_VALUE, completionTokens = 1),
+                    ),
+                )
+                sink.emit(ChatTurnEvent.Text("saved"))
+                sink.emit(ChatTurnEvent.Completed)
+            },
+            writes,
+            logger = object : Logger {
+                override fun log(record: LogRecord) {
+                    logs += record
+                }
+            },
+        )
+        pipeline.execute(Context(), payload())
+        assertEquals("complete:saved", writes.events.last())
+        assertNull(writes.usage)
+        val diagnostic = logs.single { it.event == "chat.turn.usage_rejected" }
+        assertEquals(taskId, diagnostic.taskId)
+        assertEquals(setOf("owner", "stage", "outcome"), diagnostic.fields.keys().toSet())
+    }
+
     @Test fun committedReplyDoesNotBecomeFailedWhenTerminalCheckpointFails() = runTest {
         val writes = RecordingWrites()
         val pipeline = ChatTurnPipeline(
@@ -213,6 +326,15 @@ class ChatTurnPipelineTest {
         assertEquals(RecoveryDecision.Interrupted, decision)
         assertEquals(7L, recovery.generation)
         assertEquals("partial", handler.loadInFlight(taskId, 7)?.text)
+    }
+
+    private fun contentTurn(text: String, vararg terminal: ChatTurnEvent) = ChatTurnTransport { _, sink ->
+        sink.emit(ChatTurnEvent.Text(text))
+        for (event in terminal) sink.emit(event)
+    }
+
+    private fun identityPolicy() = ChatTurnUsageAccountingPolicy {
+        ChatTurnUsageMetadata("custom", "fixture-chat", "chat.direct.model", "openai_chat_completions")
     }
 
     private fun snapshot(state: RuntimeState, cancel: Boolean = false) = RuntimeSnapshot(
@@ -250,6 +372,8 @@ class ChatTurnPipelineTest {
     private class RecordingWrites : ChatTurnWritePort {
         val events = mutableListOf<String>()
         var usage: ChatTurnUsage? = null
+        var cancelledUsage: ChatTurnUsage? = null
+        var failedUsage: ChatTurnUsage? = null
         var committed: List<ChatTurnBlock> = emptyList()
         override suspend fun begin(request: ChatTurnRequest, startedAt: Instant) {
             events += "begin"
@@ -265,6 +389,7 @@ class ChatTurnPipelineTest {
                 "complete:${blocks.content()}"
         }
         override suspend fun fail(request: ChatTurnRequest, blocks: List<ChatTurnBlock>, usage: ChatTurnUsage?, endedAt: Instant) {
+            failedUsage = usage
             events += "fail:${blocks.content()}"
         }
         private fun List<ChatTurnBlock>.content() = joinToString("") {
@@ -275,6 +400,7 @@ class ChatTurnPipelineTest {
             events += "interrupt"
         }
         override suspend fun cancel(request: ChatTurnRequest, blocks: List<ChatTurnBlock>, usage: ChatTurnUsage?, endedAt: Instant) {
+            cancelledUsage = usage
             events +=
                 "cancel:${blocks.content()}"
         }

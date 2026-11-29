@@ -1,5 +1,6 @@
 package com.deepstudent.features.chat.backend.application
 
+import com.deepstudent.core.common.error.DstuException
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.core.common.logging.LogLevel
 import com.deepstudent.core.common.logging.LogRecord
@@ -15,6 +16,7 @@ import com.deepstudent.features.chat.api.ChatTurnPayloadDecoder
 import com.deepstudent.features.chat.api.ChatTurnRequest
 import com.deepstudent.features.chat.api.ChatTurnTransport
 import com.deepstudent.features.chat.api.ChatTurnUsage
+import com.deepstudent.features.chat.api.ChatTurnUsageMetadata
 import com.deepstudent.features.chat.api.ChatTurnWritePort
 import com.deepstudent.services.runtime.api.RuntimeTaskContext
 import com.deepstudent.services.runtime.api.RuntimeTaskHandler
@@ -54,21 +56,32 @@ fun interface ChatTurnObserver {
 }
 
 /**
+ * App-injected identity for turns whose provider did not report usage. Returning null keeps the
+ * turn out of the provider ledger (legacy no-model SSE).
+ */
+fun interface ChatTurnUsageAccountingPolicy {
+    fun identityFor(request: ChatTurnRequest): ChatTurnUsageMetadata?
+}
+
+/**
  * Durable single-turn orchestration. Chat rows are committed before the runtime checkpoint that
  * points at them, so a crash between the two leaves recoverable shared text.
  */
 class ChatTurnPipeline(
     private val transport: ChatTurnTransport,
     private val writes: ChatTurnWritePort,
+    private val accounting: ChatTurnUsageAccountingPolicy = ChatTurnUsageAccountingPolicy { null },
     private val observer: ChatTurnObserver = ChatTurnObserver { },
     private val logger: Logger = NoopLogger,
     private val clock: WallClock = SystemWallClock,
 ) : RuntimeTaskHandler {
+    private val usageNormalizer = ChatUsageNormalizer(logger)
+
     override suspend fun execute(context: RuntimeTaskContext, payload: JsonValue) {
         val request = ChatTurnPayloadDecoder.decode(payload, context.taskId, context.generation)
         val turn = ActiveTurn(request, ChatTurnIds.of(request.taskId, request.generation), clock.now(), logger)
+        beginTurn(turn)
         try {
-            writes.begin(request, turn.startedAt)
             publish(context, turn, ChatTurnPhase.RUNNING)
             transport.collect(request, ChatTurnEventSink { event -> consume(context, turn, event) })
             currentCoroutineContext().ensureActive()
@@ -81,7 +94,7 @@ class ChatTurnPipeline(
             throw interrupted
         } catch (failure: Exception) {
             withContext(NonCancellable) {
-                writes.fail(request, turn.blocks, turn.usage, clock.now())
+                writes.fail(request, turn.blocks, account(turn, terminalContentRequired = true), clock.now())
                 publishTerminal(context, turn, ChatTurnPhase.FAILED)
             }
             throw failure
@@ -89,9 +102,20 @@ class ChatTurnPipeline(
 
         // Once finalization starts, the committed fact wins a concurrent cancel or checkpoint failure.
         withContext(NonCancellable) {
-            writes.complete(request, turn.blocks, turn.usage, clock.now())
+            writes.complete(request, turn.blocks, account(turn, terminalContentRequired = false), clock.now())
             publishTerminal(context, turn, ChatTurnPhase.COMPLETED)
         }
+    }
+
+    private suspend fun beginTurn(turn: ActiveTurn) {
+        val started = System.nanoTime()
+        try {
+            writes.begin(turn.request, turn.startedAt)
+        } catch (denied: DstuException) {
+            if (turn.request.budget != null) logger.budgetResult(turn.request.taskId, started, denied)
+            throw denied
+        }
+        if (turn.request.budget != null) logger.budgetResult(turn.request.taskId, started)
     }
 
     private suspend fun consume(context: RuntimeTaskContext, turn: ActiveTurn, event: ChatTurnEvent) {
@@ -116,13 +140,43 @@ class ChatTurnPipeline(
     private suspend fun settleStopped(context: RuntimeTaskContext, turn: ActiveTurn) {
         val endedAt = maxOf(turn.startedAt, clock.now())
         val phase = if (context.cancelRequested) {
-            writes.cancel(turn.request, turn.blocks, turn.usage, endedAt)
+            writes.cancel(turn.request, turn.blocks, account(turn, terminalContentRequired = true), endedAt)
             ChatTurnPhase.CANCELLED
         } else {
             writes.interrupt(turn.request, endedAt)
             ChatTurnPhase.INTERRUPTED
         }
         publishTerminal(context, turn, phase)
+    }
+
+    /**
+     * Terminal accounting: normalize the reported usage, or estimate from the frozen heuristic when
+     * the policy supplies an identity. A rejected normalization (overflow, mismatch) never reaches
+     * the shared ledger and is recorded as a fixed redacted diagnostic instead.
+     */
+    private fun account(turn: ActiveTurn, terminalContentRequired: Boolean): ChatTurnUsage? {
+        val reported = turn.usage
+        if (terminalContentRequired && reported == null && turn.blocks.isEmpty()) return null
+        return try {
+            val metadata = accounting.identityFor(turn.request) ?: reported?.metadata ?: return null
+            usageNormalizer.resolve(
+                metadata,
+                reported,
+                { ChatUsageHeuristics.estimateTurn(turn.request, turn.blocks) },
+                turn.request.taskId,
+            ).usage
+        } catch (rejected: IllegalStateException) {
+            logUsageRejected(turn.request)
+            null
+        }
+    }
+
+    private fun logUsageRejected(request: ChatTurnRequest) {
+        try {
+            val fields = JsonValue.Object.Builder()
+                .put("owner", "features/chat/backend").put("stage", "normalize").put("outcome", "rejected").build()
+            logger.log(LogRecord(LogLevel.WARN, "chat.turn.usage_rejected", taskId = request.taskId, fields = fields))
+        } catch (_: Exception) { }
     }
 
     private suspend fun publish(context: RuntimeTaskContext, turn: ActiveTurn, phase: ChatTurnPhase) {

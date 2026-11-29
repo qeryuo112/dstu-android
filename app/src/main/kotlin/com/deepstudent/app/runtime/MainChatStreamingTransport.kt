@@ -94,7 +94,7 @@ internal class MainChatStreamingTransport(
     }
 
     private fun ProviderUsage.forModel(model: String) = ChatTurnUsage(
-        metadata = ChatTurnUsageMetadata(PROVIDER_ID, model, DIRECT_CHAT_PROFILE, ProviderProtocol.OPENAI_CHAT_COMPLETIONS.wireName),
+        metadata = directChatUsageMetadata(model),
         promptTokens = inputTokens,
         completionTokens = outputTokens,
         totalTokens = totalTokens,
@@ -102,11 +102,22 @@ internal class MainChatStreamingTransport(
         cachedTokens = cachedInputTokens,
         cacheWriteTokens = cacheWriteInputTokens,
     )
-
-    private companion object {
-        const val PROVIDER_ID = "custom"
-    }
 }
+
+/**
+ * Reuses the direct profile routing for rows without provider-reported usage; a null model keeps
+ * legacy no-model SSE turns out of the provider ledger.
+ */
+internal fun directChatUsageIdentity(model: String?): ChatTurnUsageMetadata? = model?.let(::directChatUsageMetadata)
+
+private fun directChatUsageMetadata(model: String) = ChatTurnUsageMetadata(
+    PROVIDER_ID,
+    model,
+    DIRECT_CHAT_PROFILE,
+    ProviderProtocol.OPENAI_CHAT_COMPLETIONS.wireName,
+)
+
+private const val PROVIDER_ID = "custom"
 
 internal fun mainProviderCredentials(store: suspend () -> CredentialStore?) = ProviderCredentialStore { ref ->
     if (!ref.key.startsWith("provider.chat.")) return@ProviderCredentialStore missingChatCredential()

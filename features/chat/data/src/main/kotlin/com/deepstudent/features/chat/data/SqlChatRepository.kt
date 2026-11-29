@@ -7,6 +7,7 @@ import com.deepstudent.core.common.logging.LogRecord
 import com.deepstudent.core.common.logging.Logger
 import com.deepstudent.core.common.logging.NoopLogger
 import com.deepstudent.core.common.time.ClockChecks
+import com.deepstudent.features.chat.api.ChatBudgetPolicy
 import com.deepstudent.features.chat.api.ChatConversation
 import com.deepstudent.features.chat.api.ChatRepository
 import com.deepstudent.platform.database.SqlDatabase
@@ -20,11 +21,15 @@ import java.util.UUID
 import kotlin.coroutines.CoroutineContext
 
 /** Borrows the main storage owner's migrated chat database lease. */
-class SqlChatRepository(private val database: () -> SqlDatabase, private val logger: Logger = NoopLogger) : ChatRepository {
+class SqlChatRepository(
+    private val database: () -> SqlDatabase,
+    private val logger: Logger = NoopLogger,
+    private val budgetPolicy: ChatBudgetPolicy? = null,
+) : ChatRepository {
     constructor(database: SqlDatabase, logger: Logger = NoopLogger) : this({ database }, logger)
 
     /** Incremental writes and terminal facts use the same lease as conversation reads. */
-    val turns: SqlChatTurnStore by lazy { SqlChatTurnStore(database, logger = logger) }
+    val turns: SqlChatTurnStore by lazy { SqlChatTurnStore(database, logger = logger, budgetPolicy = budgetPolicy) }
 
     override suspend fun load(sessionId: String): ChatConversation? = operation("load") {
         database().readSnapshot { readChat(sessionId) }

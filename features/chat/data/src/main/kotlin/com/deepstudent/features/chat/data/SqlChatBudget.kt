@@ -1,0 +1,142 @@
+package com.deepstudent.features.chat.data
+
+import com.deepstudent.core.common.error.DstuError
+import com.deepstudent.core.common.error.DstuException
+import com.deepstudent.core.common.id.TaskId
+import com.deepstudent.core.common.json.JsonValue
+import com.deepstudent.features.chat.api.ChatBudgetConsumption
+import com.deepstudent.features.chat.api.ChatBudgetPolicy
+import com.deepstudent.features.chat.api.ChatBudgetSnapshot
+import com.deepstudent.features.chat.api.ChatRunBudget
+import com.deepstudent.features.chat.api.ChatRunBudgetPayload
+import com.deepstudent.features.chat.api.ChatTreeUsage
+import com.deepstudent.features.chat.api.ChatTurnUsage
+import com.deepstudent.features.chat.api.putUnsigned
+import com.deepstudent.features.chat.api.readUnsigned
+import com.deepstudent.platform.database.SqlDatabase
+import com.deepstudent.platform.database.SqlOperations
+import com.deepstudent.platform.database.SqlReadOperations
+import com.deepstudent.platform.database.SqlValue
+import java.time.Instant
+
+internal class SqlChatBudget(private val policy: ChatBudgetPolicy) {
+    fun initialize(db: SqlDatabase) {
+        db.execute(
+            """CREATE TABLE IF NOT EXISTS __android_chat_budget(
+                root_id TEXT PRIMARY KEY NOT NULL, limits_json TEXT NOT NULL, rounds INTEGER NOT NULL,
+                cost_micros_usd INTEGER NOT NULL, cost_unknown INTEGER NOT NULL CHECK (cost_unknown IN (0,1)),
+                active_task TEXT, active_generation INTEGER, active_pricing TEXT,
+                UNIQUE(active_task, active_generation))""",
+        )
+    }
+
+    fun reserve(db: SqlOperations, limits: ChatRunBudget, attempt: ChatBudgetAttempt, at: Instant) {
+        val root = limits.rootId
+        val stored = db.readLocal(root)
+        if (stored?.active == attempt) return
+        if (stored?.active != null) throw DstuException(DstuError.conflict("CHAT_BUDGET_IN_USE", "chat budget already has an active call"))
+        val snapshot = db.readSnapshot(root, stored?.limits ?: limits, stored?.spent, at)
+        val requestedPricing = snapshot.limits.copy(pricing = limits.pricing)
+        val admitted = policy.reserve(snapshot.copy(limits = requestedPricing), at)
+        db.writeBudget(admitted.copy(limits = snapshot.limits), attempt, limits, at)
+    }
+
+    fun settle(db: SqlOperations, attempt: ChatBudgetAttempt, usage: ChatTurnUsage?, at: Instant): Double? {
+        val root = db.query(
+            "SELECT root_id FROM __android_chat_budget WHERE active_task=? AND active_generation=?",
+            attempt.args(),
+        ) { it.text(0) }.singleOrNull() ?: return null
+        val stored = checkNotNull(db.readLocal(root))
+        val snapshot = db.readSnapshot(root, stored.limits, stored.spent, at)
+        val settled = policy.settle(snapshot, usage, stored.activePricing?.pricing, at)
+        db.writeBudget(settled.snapshot, null, null, at)
+        return settled.estimatedCostUsd
+    }
+
+    private fun SqlReadOperations.readLocal(root: String) = query(
+        """SELECT limits_json,rounds,cost_micros_usd,cost_unknown,active_task,active_generation,active_pricing
+           FROM __android_chat_budget WHERE root_id=?""",
+        listOf(text(root)),
+    ) { row ->
+        LocalBudget(
+            ChatRunBudgetPayload.decode(JsonValue.parseObject(row.text(0))),
+            ChatBudgetConsumption(row.long(1), row.long(2), row.long(3) != 0L),
+            if (row.isNull(4)) null else ChatBudgetAttempt(TaskId.parse(row.text(4)), row.long(5)),
+            if (row.isNull(6)) null else ChatRunBudgetPayload.decode(JsonValue.parseObject(row.text(6))),
+        )
+    }.singleOrNull()
+
+    private fun SqlReadOperations.readSnapshot(
+        root: String,
+        limits: ChatRunBudget,
+        local: ChatBudgetConsumption?,
+        at: Instant,
+    ): ChatBudgetSnapshot {
+        val bytes = query(
+            "SELECT limits_json,usage_json FROM budget_snapshots WHERE root_id=?",
+            listOf(text(root)),
+        ) { row -> Pair(row.text(0), row.text(1)) }.singleOrNull()
+        if (bytes == null) {
+            check(local == null) { "chat budget snapshot missing" }
+            return ChatBudgetSnapshot(limits, ChatTreeUsage(createdAtUnix = at.epochSecond), ChatBudgetConsumption())
+        }
+        val frozenLimits = ChatRunBudgetPayload.decodeTreeLimits(JsonValue.parseObject(bytes.first))
+        val tree = decodeTreeUsage(JsonValue.parseObject(bytes.second))
+        val spent = local ?: ChatBudgetConsumption(unknownCost = tree.tokensIn != 0uL || tree.tokensOut != 0uL)
+        return ChatBudgetSnapshot(limits.copy(treeLimits = frozenLimits), tree, spent)
+    }
+
+    private fun SqlOperations.writeBudget(snapshot: ChatBudgetSnapshot, active: ChatBudgetAttempt?, pricing: ChatRunBudget?, at: Instant) {
+        val limits = snapshot.limits
+        val spent = snapshot.spent
+        execute(
+            """INSERT INTO budget_snapshots(root_id,limits_json,usage_json,updated_at) VALUES(?,?,?,?)
+               ON CONFLICT(root_id) DO UPDATE SET usage_json=excluded.usage_json,updated_at=excluded.updated_at""",
+            listOf(
+                text(limits.rootId),
+                json(ChatRunBudgetPayload.encodeTreeLimits(limits.treeLimits)),
+                json(encodeTreeUsage(snapshot.tree)),
+                text(at.toString()),
+            ),
+        )
+        execute(
+            """INSERT INTO __android_chat_budget VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(root_id) DO UPDATE SET
+               rounds=excluded.rounds,cost_micros_usd=excluded.cost_micros_usd,cost_unknown=excluded.cost_unknown,
+               active_task=excluded.active_task,active_generation=excluded.active_generation,active_pricing=excluded.active_pricing""",
+            listOf(
+                text(limits.rootId),
+                json(ChatRunBudgetPayload.encode(limits)),
+                integer(spent.rounds),
+                integer(spent.costMicrosUsd),
+                integer(if (spent.unknownCost) 1 else 0),
+                text(active?.taskId?.value),
+                integer(active?.generation),
+                json(pricing?.let(ChatRunBudgetPayload::encode)),
+            ),
+        )
+    }
+
+    private data class LocalBudget(
+        val limits: ChatRunBudget,
+        val spent: ChatBudgetConsumption,
+        val active: ChatBudgetAttempt?,
+        val activePricing: ChatRunBudget?,
+    )
+}
+
+internal data class ChatBudgetAttempt(val taskId: TaskId, val generation: Long) {
+    fun args(): List<SqlValue> = listOf(text(taskId.value), integer(generation))
+}
+
+private fun encodeTreeUsage(usage: ChatTreeUsage) = JsonValue.Object.Builder()
+    .putUnsigned("toolCalls", usage.toolCalls).putUnsigned("tokensIn", usage.tokensIn)
+    .putUnsigned("tokensOut", usage.tokensOut).putUnsigned("wallClockSecs", usage.wallClockSecs)
+    .put("createdAtUnix", usage.createdAtUnix).build()
+
+private fun decodeTreeUsage(value: JsonValue.Object) = ChatTreeUsage(
+    value.readUnsigned("toolCalls"),
+    value.readUnsigned("tokensIn"),
+    value.readUnsigned("tokensOut"),
+    value.readUnsigned("wallClockSecs"),
+    com.deepstudent.core.common.json.JsonFields.integer(value, "createdAtUnix"),
+)

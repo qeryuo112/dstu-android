@@ -1,6 +1,7 @@
 package com.deepstudent.features.chat.backend.application
 
 import com.deepstudent.core.common.json.JsonValue
+import com.deepstudent.features.chat.api.ChatRunBudgetPayload
 import com.deepstudent.features.chat.api.ChatTurnContract
 import com.deepstudent.services.runtime.api.RuntimeTaskContext
 import com.deepstudent.services.runtime.api.RuntimeTaskHandler
@@ -20,6 +21,7 @@ class ChatTurnHandler(private val pipeline: ChatTurnPipeline) : RuntimeTaskHandl
                 .apply {
                     request.model?.let { put("model", it) }
                     request.credentialReference?.let { put("credentialReference", it) }
+                    request.budget?.let { put("budget", ChatRunBudgetPayload.encode(it)) }
                 }.build(),
         )
     }
