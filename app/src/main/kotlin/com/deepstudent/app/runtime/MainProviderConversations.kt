@@ -52,7 +52,10 @@ internal class MainProviderConversations(
     ): ProviderResult<ProviderStreamResult> = writes[(turn.sessionId.hashCode() and Int.MAX_VALUE) % writes.size].withLock {
         if (cancellation.isCancelled()) return@withLock ProviderResult.Cancelled
         val existing = repository.load(turn.sessionId)
-        val capture = MainProviderReplyHistory()
+        val history = MainProviderReplyHistory()
+        val messageId = "msg_${UUID.randomUUID()}"
+        val capture = MainAssistantBlockCapture(messageId, 1L)
+        val observed = blockObserver(capture, events)
         val result = config.call(
             turn.selection,
             providerMessages(existing) + turn.user,
@@ -60,23 +63,34 @@ internal class MainProviderConversations(
             turn.sessionId,
             cancellation,
             access,
-            ProviderEventSink { event -> capture.consume(event, events) },
+            ProviderEventSink { event -> history.consume(event, observed) },
         )
         if (result !is ProviderResult.Success) return@withLock result
         if (cancellation.isCancelled()) return@withLock ProviderResult.Cancelled
-        if (result.value.stopReason == ProviderStopReason.STOP) {
-            repository.save(completedConversation(turn, existing, result.value, capture.metadata(result.value.nativeHistory)))
+        val terminal = ProviderStreamEvent.Completed(result.value.stopReason, result.value.usage)
+        // A terminal tool declaration is still reported, but never persisted as a completed round.
+        if (terminal.stopReason == ProviderStopReason.STOP) {
+            capture.accept(terminal)
+            val metadata = history.metadata(result.value.nativeHistory)
+            repository.save(completedConversation(turn, existing, messageId, capture.completedBlocks(), metadata))
         }
-        // A terminal tool declaration alone is not a completed conversation round; never persist an orphan call.
-        events.emit(ProviderStreamEvent.Completed(result.value.stopReason, result.value.usage))
+        events.emit(terminal)
         result
     }
 }
 
+/** The capture observes the visible stream; usage frames carry no blocks and are ignored by it. */
+private fun blockObserver(capture: MainAssistantBlockCapture, visible: ProviderEventSink) = ProviderEventSink { event ->
+    capture.accept(event)
+    visible.emit(event)
+}
+
+/** One save writes the user row and the assistant's ordered content/thinking blocks; ids stay consistent. */
 private fun completedConversation(
     turn: MainProviderTurn,
     existing: ChatConversation?,
-    reply: ProviderStreamResult,
+    messageId: String,
+    blocks: List<ChatBlock>,
     metadata: JsonValue.Object?,
 ): ChatConversation {
     val now = Instant.now()
@@ -86,8 +100,16 @@ private fun completedConversation(
     val timestamp = maxOf(now.toEpochMilli(), previousTimestamp + 1)
     val attachments = turn.user.nativeContent?.imageDataUrls.orEmpty()
     val user = conversationMessage(session.id, ProviderRole.USER, turn.user.text, timestamp, userPayload(attachments))
-    val assistant = conversationMessage(session.id, ProviderRole.ASSISTANT, reply.text, timestamp + 1, MessagePayload(metadata = metadata))
-    return ChatConversation(session, listOf(user.first, assistant.first), listOf(user.second, assistant.second))
+    // No block is invented for an empty assistant reply; blockIds mirror the block rows exactly.
+    val assistant = ChatMessage(
+        messageId,
+        session.id,
+        ProviderRole.ASSISTANT.wireName,
+        blocks.map(ChatBlock::id),
+        timestamp + 1,
+        payload = MessagePayload(metadata = metadata),
+    )
+    return ChatConversation(session, listOf(user.first, assistant), listOf(user.second) + blocks)
 }
 
 private fun userPayload(images: List<String>): MessagePayload {

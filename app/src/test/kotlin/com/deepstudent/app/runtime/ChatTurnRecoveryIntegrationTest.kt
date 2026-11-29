@@ -5,7 +5,10 @@ import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.core.common.logging.NoopLogger
 import com.deepstudent.core.common.time.MonotonicClock
 import com.deepstudent.core.common.time.WallClock
+import com.deepstudent.features.chat.api.ChatTurnBlock
+import com.deepstudent.features.chat.api.ChatTurnBlockKind
 import com.deepstudent.features.chat.api.ChatTurnContract
+import com.deepstudent.features.chat.api.ChatTurnIds
 import com.deepstudent.features.chat.api.ChatTurnRequest
 import com.deepstudent.features.chat.backend.application.ChatTurnRecoveryHandler
 import com.deepstudent.features.chat.data.SqlChatTurnStore
@@ -63,7 +66,8 @@ class ChatTurnRecoveryIntegrationTest {
             val store = SqlChatTurnStore(chat)
             val request = ChatTurnRequest(taskId, 1, ChatTurnContract.sessionId(taskId), "https://example.test/v1", "prompt")
             store.begin(request, start)
-            store.append(request, "durable text", start.plusSeconds(1), start.plusSeconds(1))
+            val block = ChatTurnBlock(ChatTurnIds.of(taskId, 1).blockId, ChatTurnBlockKind.CONTENT, "durable text")
+            store.append(request, listOf(block), start.plusSeconds(1), start.plusSeconds(1))
             // Crash after shared partial commit; no runtime checkpoint exists.
         }
         DatabaseFactory.openLocal(runtimeFile).use { runtime ->

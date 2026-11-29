@@ -10,6 +10,7 @@ import com.deepstudent.features.chat.backend.application.ChatTurnRecoveryHandler
 import com.deepstudent.features.chat.data.NetworkChatStream
 import com.deepstudent.features.chat.data.SqlChatTurnStore
 import com.deepstudent.features.chat.data.SqlChatTurnUsageReconciler
+import com.deepstudent.services.providers.data.ProviderReplayTransport
 import com.deepstudent.services.runtime.api.BusinessCompletion
 import com.deepstudent.services.runtime.api.BusinessCompletionSource
 import com.deepstudent.services.runtime.api.RecoveryHandler
@@ -29,7 +30,7 @@ internal class MainChatRuntime private constructor(
             val store = storage.chatTurns
             val usage = SqlChatTurnUsageReconciler(storage::chatDatabase, storage::chatUsageDatabase, logger = AndroidOperationLogger)
             val transport = MainChatStreamingTransport(
-                NetworkChatStream(storage.network, allowLoopback = BuildConfig.DEBUG),
+                NetworkChatStream(ProviderReplayTransport(storage.network, AndroidOperationLogger), allowLoopback = BuildConfig.DEBUG),
                 providers.config,
                 providers.access.credentials,
                 providers.access.adapters,

@@ -1,0 +1,152 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-11-29T15:56:14.233Z",
+  "source": {
+    "repository": ".dstu-s310-sjfSYg",
+    "ref": "351fa8dec8dc20d0ec2dedb7eb4820de42cbea71",
+    "revision": "351fa8dec8dc20d0ec2dedb7eb4820de42cbea71",
+    "selection": "worktree",
+    "entryCount": 14,
+    "trackedCount": 0,
+    "presentCount": 14,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-10-v2232a-20261129/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-10-v2232a-20261129/evidence.tar.gz",
+    "size": 116582,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "3b2184a39545913b08cc7c7822acc7bd79cde2b4309ab150d76912b578d586e6"
+    },
+    "manifest": {
+      "relativeLocation": "s3-10-v2232a-20261129/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-10-v2232a-20261129/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "142293de79c76ef4cdf42140d3ebee06774c1a39ddb51b316d959768ed413bf7"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s310-phone-apk-set.sha256",
+      "size": 172,
+      "sha256": "ef4906c637af1b051017911e6f67a375253442c0f8423468f1f5b379f5830520",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s310-phone-candidate.json",
+      "size": 899,
+      "sha256": "e17ea41ff68ba922c7a697c39a56478b28b6465f7df566a9aeeb25136625bbb4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s310-phone-case-matrix.json",
+      "size": 2111,
+      "sha256": "ac3a45a3c9974e3555824953ef59523dfd54212591f069b172ea39727c3b402c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s310-phone-dual-device-crosscheck.json",
+      "size": 1787,
+      "sha256": "0c966aa7feb2d92913b7caf6a9af571c40703b429326e3d72ff95fbc4a395249",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s310-phone-reopen-receipt.json",
+      "size": 1716,
+      "sha256": "9c633caabcbd1c87f007b335f5e43b7b8d479cd59bef5df78f146f2259497827",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s310-phone-reopen-s309-force-stop.json",
+      "size": 184,
+      "sha256": "3ddcf772110bf40673a3538406686fa844fffb2b72a082bab0efcee6e418f599",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s310-phone-reopen-s309-reopen.log",
+      "size": 774,
+      "sha256": "45c5c4b2b94efb552833d5f1e62d4927d281cd4f0b30968cb79bc116480d83f4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s310-phone-reopen-s309-restart-events.log",
+      "size": 199,
+      "sha256": "c21529f8c27532ee05f7b52f4603e995d8dcba11c58ae55e2e4da2ccf0931ae3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s310-phone-reopen-s309-writer.log",
+      "size": 447,
+      "sha256": "9af3040c886a60f6d9517759b06383f0c84b69be299448edd673f302ac90d2cc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s310-phone-replay-durable-turn-regression.log",
+      "size": 3483,
+      "sha256": "f7589bd804d12f67cf95efd962a209159122a78cbcfe9e754b0e40e7bf62ccff",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s310-phone-replay-formal-provider-regression.log",
+      "size": 3888,
+      "sha256": "957d632fad77e863290d88bdc837ecf35fb055a020e061b1641da46c03af187d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s310-phone-replay-receipt.json",
+      "size": 4227,
+      "sha256": "f46bcdcfbcdc9b2bc7215d75763114c3f3b882833482329cc9b1807433283f28",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s310-phone-replay-S310-formal-blocks.log",
+      "size": 5120,
+      "sha256": "842ca342a95d78a886b258734a780e08811b84ef6df3feded6eb8f0547cad7b2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s310-phone-source-inputs.sha256",
+      "size": 332794,
+      "sha256": "97f54b1db4a7153413c313c561dd8fa2401ade15e3259c26024eaa682ac5a95a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

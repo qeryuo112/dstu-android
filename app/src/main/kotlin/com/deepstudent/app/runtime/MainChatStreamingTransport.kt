@@ -75,16 +75,11 @@ internal class MainChatStreamingTransport(
 
     private fun directTurnEvents(model: String, sink: ChatTurnEventSink) = ProviderEventSink { event ->
         when (event) {
-            is ProviderStreamEvent.TextDelta -> sink.emit(ChatTurnEvent.Text(event.text))
-
             is ProviderStreamEvent.UsageReported -> sink.emit(ChatTurnEvent.Usage(event.usage.forModel(model)))
 
-            // This S3.03 text task doesn't reduce additional blocks or dispatch tools.
-            is ProviderStreamEvent.ReasoningDelta,
-            is ProviderStreamEvent.ToolCallDelta,
-            is ProviderStreamEvent.ResponsesMetadata,
-            is ProviderStreamEvent.Completed,
-            -> Unit
+            // Only normalized text, thinking and tool frames reach the turn sink; private metadata
+            // and the provider's own completion are not turn events.
+            else -> event.toChatBlockEvent()?.let { sink.emit(it) }
         }
     }
 

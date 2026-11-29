@@ -70,6 +70,20 @@ sealed interface ChatTurnEvent {
         override fun toString(): String = "ChatTurnEvent.Text(redacted)"
     }
 
+    data class Reasoning(val delta: String) : ChatTurnEvent {
+        override fun toString(): String = "ChatTurnEvent.Reasoning(redacted)"
+    }
+
+    data class ToolDelta(
+        val index: Int,
+        val toolCallId: String? = null,
+        val name: String? = null,
+        val argumentsFragment: String? = null,
+        val argumentsComplete: Boolean = false,
+    ) : ChatTurnEvent {
+        override fun toString(): String = "ChatTurnEvent.ToolDelta(index=$index,args=redacted)"
+    }
+
     data class Usage(val usage: ChatTurnUsage) : ChatTurnEvent {
         override fun toString(): String = "ChatTurnEvent.Usage(redacted)"
     }
@@ -130,13 +144,22 @@ data class ChatTurnIds(val userId: String, val assistantId: String, val blockId:
 /** Actual committed assistant content, not a runtime checkpoint projection. */
 data class ChatTurnInFlight(val text: String, val blockStatus: String, val blockError: String? = null)
 
+enum class ChatTurnBlockKind { CONTENT, THINKING }
+
+/** Durable visible block. An upstream tool declaration is not an execution row. */
+data class ChatTurnBlock(val id: String, val kind: ChatTurnBlockKind, val text: String) {
+    override fun toString(): String = "ChatTurnBlock(kind=$kind,text=redacted)"
+}
+
 /** Narrow persistence boundary used by the backend pipeline and recovery handler. */
 interface ChatTurnWritePort {
     suspend fun begin(request: ChatTurnRequest, startedAt: Instant)
-    suspend fun append(request: ChatTurnRequest, text: String, firstChunkAt: Instant?, updatedAt: Instant)
-    suspend fun complete(request: ChatTurnRequest, text: String, usage: ChatTurnUsage?, endedAt: Instant)
-    suspend fun fail(request: ChatTurnRequest, text: String, usage: ChatTurnUsage?, endedAt: Instant)
-    suspend fun cancel(request: ChatTurnRequest, text: String, usage: ChatTurnUsage?, endedAt: Instant)
+
+    /** Blocks are in first-appearance order; only the final block may have changed. */
+    suspend fun append(request: ChatTurnRequest, blocks: List<ChatTurnBlock>, firstChunkAt: Instant?, updatedAt: Instant)
+    suspend fun complete(request: ChatTurnRequest, blocks: List<ChatTurnBlock>, usage: ChatTurnUsage?, endedAt: Instant)
+    suspend fun fail(request: ChatTurnRequest, blocks: List<ChatTurnBlock>, usage: ChatTurnUsage?, endedAt: Instant)
+    suspend fun cancel(request: ChatTurnRequest, blocks: List<ChatTurnBlock>, usage: ChatTurnUsage?, endedAt: Instant)
     suspend fun interrupt(request: ChatTurnRequest, endedAt: Instant)
 }
 

@@ -7,6 +7,7 @@ import com.deepstudent.core.common.logging.Logger
 import com.deepstudent.core.common.logging.NoopLogger
 import com.deepstudent.core.common.time.SystemWallClock
 import com.deepstudent.core.common.time.WallClock
+import com.deepstudent.features.chat.api.ChatTurnBlock
 import com.deepstudent.features.chat.api.ChatTurnEvent
 import com.deepstudent.features.chat.api.ChatTurnEventSink
 import com.deepstudent.features.chat.api.ChatTurnIds
@@ -65,7 +66,7 @@ class ChatTurnPipeline(
 ) : RuntimeTaskHandler {
     override suspend fun execute(context: RuntimeTaskContext, payload: JsonValue) {
         val request = ChatTurnPayloadDecoder.decode(payload, context.taskId, context.generation)
-        val turn = ActiveTurn(request, ChatTurnIds.of(request.taskId, request.generation), clock.now())
+        val turn = ActiveTurn(request, ChatTurnIds.of(request.taskId, request.generation), clock.now(), logger)
         try {
             writes.begin(request, turn.startedAt)
             publish(context, turn, ChatTurnPhase.RUNNING)
@@ -80,7 +81,7 @@ class ChatTurnPipeline(
             throw interrupted
         } catch (failure: Exception) {
             withContext(NonCancellable) {
-                writes.fail(request, turn.text, turn.usage, clock.now())
+                writes.fail(request, turn.blocks, turn.usage, clock.now())
                 publishTerminal(context, turn, ChatTurnPhase.FAILED)
             }
             throw failure
@@ -88,7 +89,7 @@ class ChatTurnPipeline(
 
         // Once finalization starts, the committed fact wins a concurrent cancel or checkpoint failure.
         withContext(NonCancellable) {
-            writes.complete(request, turn.text, turn.usage, clock.now())
+            writes.complete(request, turn.blocks, turn.usage, clock.now())
             publishTerminal(context, turn, ChatTurnPhase.COMPLETED)
         }
     }
@@ -96,26 +97,26 @@ class ChatTurnPipeline(
     private suspend fun consume(context: RuntimeTaskContext, turn: ActiveTurn, event: ChatTurnEvent) {
         currentCoroutineContext().ensureActive()
         check(!turn.completed) { "event after chat completion" }
-        when (event) {
-            is ChatTurnEvent.Text -> {
-                require(turn.text.length + event.delta.length <= MAX_TEXT_LENGTH) { "chat text budget exceeded" }
-                val updatedAt = maxOf(turn.startedAt, clock.now())
-                val firstChunk = turn.firstChunk ?: updatedAt.also { turn.firstChunk = it }
-                turn.text += event.delta
-                writes.append(turn.request, turn.text, firstChunk, updatedAt)
-                publish(context, turn, ChatTurnPhase.RUNNING)
-            }
-
-            is ChatTurnEvent.Usage -> turn.usage = event.usage
-
-            ChatTurnEvent.Completed -> turn.completed = true
+        if (event is ChatTurnEvent.Usage) {
+            turn.usage = event.usage
+            return
+        }
+        val changed = turn.reduce(checkNotNull(event.toAssistantStreamEvent()))
+        if (event == ChatTurnEvent.Completed) turn.completed = true
+        if (changed && (event is ChatTurnEvent.Text || event is ChatTurnEvent.Reasoning)) {
+            val updatedAt = maxOf(turn.startedAt, clock.now())
+            val firstChunk = turn.firstChunk ?: updatedAt.also { turn.firstChunk = it }
+            val blocks = turn.visibleBlocks()
+            writes.append(turn.request, blocks, firstChunk, updatedAt)
+            turn.blocks = blocks
+            publish(context, turn, ChatTurnPhase.RUNNING)
         }
     }
 
     private suspend fun settleStopped(context: RuntimeTaskContext, turn: ActiveTurn) {
         val endedAt = maxOf(turn.startedAt, clock.now())
         val phase = if (context.cancelRequested) {
-            writes.cancel(turn.request, turn.text, turn.usage, endedAt)
+            writes.cancel(turn.request, turn.blocks, turn.usage, endedAt)
             ChatTurnPhase.CANCELLED
         } else {
             writes.interrupt(turn.request, endedAt)
@@ -125,7 +126,7 @@ class ChatTurnPipeline(
     }
 
     private suspend fun publish(context: RuntimeTaskContext, turn: ActiveTurn, phase: ChatTurnPhase) {
-        val transcript = transcript(turn.request, turn.ids, turn.text, phase)
+        val transcript = transcript(turn.request, turn.ids, turn.blocks.replyText(), phase)
         context.checkpoint(transcript.checkpoint)
         runCatching { observer.publish(transcript) }
     }
@@ -135,11 +136,22 @@ class ChatTurnPipeline(
         log(turn.request, phase.name.lowercase(), turn.startedAt)
     }
 
-    private class ActiveTurn(val request: ChatTurnRequest, val ids: ChatTurnIds, val startedAt: Instant) {
-        var text = ""
+    private class ActiveTurn(val request: ChatTurnRequest, val ids: ChatTurnIds, val startedAt: Instant, logger: Logger) {
+        private val reducer = AssistantBlockReducer(ids.assistantId, request.generation, logger = logger)
+        private var sequence = 0L
+        var blocks: List<ChatTurnBlock> = emptyList()
         var firstChunk: Instant? = null
         var usage: ChatTurnUsage? = null
         var completed = false
+
+        fun reduce(event: AssistantStreamEvent): Boolean {
+            val result = reducer.accept(sequence, event)
+            check(result is AssistantAcceptance.Applied) { "assistant stream rejected a local event" }
+            sequence++
+            return result.changed
+        }
+
+        fun visibleBlocks() = reducer.snapshot().visibleBlocks(ids.blockId)
     }
 
     private fun transcript(request: ChatTurnRequest, ids: ChatTurnIds, text: String, phase: ChatTurnPhase) = ChatTurnTranscript(
@@ -167,9 +179,5 @@ class ChatTurnPipeline(
                 ),
             )
         } catch (_: Exception) { }
-    }
-
-    private companion object {
-        const val MAX_TEXT_LENGTH = 262_144
     }
 }

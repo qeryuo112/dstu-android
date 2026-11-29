@@ -1,6 +1,8 @@
 package com.deepstudent.features.chat.data
 
 import com.deepstudent.core.common.id.TaskId
+import com.deepstudent.features.chat.api.ChatTurnBlock
+import com.deepstudent.features.chat.api.ChatTurnBlockKind
 import com.deepstudent.features.chat.api.ChatTurnContract
 import com.deepstudent.features.chat.api.ChatTurnIds
 import com.deepstudent.features.chat.api.ChatTurnRequest
@@ -44,20 +46,24 @@ class SqlChatTurnStoreTest {
         return ChatTurnRequest(id, generation, ChatTurnContract.sessionId(id), "https://example.test/v1", "问中文👩‍💻")
     }
 
+    /** Mechanical single-block shape of the old text-only port calls. */
+    private fun contentBlocks(request: ChatTurnRequest, text: String): List<ChatTurnBlock> =
+        listOf(ChatTurnBlock(ChatTurnIds.of(request.taskId, request.generation).blockId, ChatTurnBlockKind.CONTENT, text))
+
     @Test fun beginAppendAndCompletePersistStableRowsAndTerminalFact() = runBlocking {
         openChat().use { db ->
             val store = SqlChatTurnStore(db)
             val request = request()
             val ids = ChatTurnIds.of(request.taskId, 1)
             store.begin(request, start)
-            store.append(request, "partial 中文", start.plusMillis(100), start.plusMillis(100))
+            store.append(request, contentBlocks(request, "partial 中文"), start.plusMillis(100), start.plusMillis(100))
             assertEquals("running", db.scalar("SELECT status FROM chat_v2_blocks WHERE id='${ids.blockId}'"))
             assertEquals("partial 中文", db.scalar("SELECT content FROM chat_v2_blocks WHERE id='${ids.blockId}'"))
             assertEquals(
                 start.toString().removeSuffix("Z") + "+00:00",
                 db.scalar("SELECT created_at FROM chat_v2_sessions WHERE id='${request.sessionId}'"),
             )
-            store.complete(request, "final 中文👩‍💻", null, start.plusSeconds(1))
+            store.complete(request, contentBlocks(request, "final 中文👩‍💻"), null, start.plusSeconds(1))
             assertEquals("success", db.scalar("SELECT status FROM chat_v2_blocks WHERE id='${ids.blockId}'"))
             assertEquals("final 中文👩‍💻", db.scalar("SELECT content FROM chat_v2_blocks WHERE id='${ids.blockId}'"))
             assertEquals("success", db.scalar("SELECT state FROM __android_chat_turn_facts WHERE task_id='task_s303'"))
@@ -84,8 +90,8 @@ class SqlChatTurnStoreTest {
             val request = request()
             val ids = ChatTurnIds.of(request.taskId, 1)
             store.begin(request, start)
-            store.append(request, "kept partial", start.plusMillis(50), start.plusMillis(50))
-            store.cancel(request, "kept partial", null, start.plusSeconds(1))
+            store.append(request, contentBlocks(request, "kept partial"), start.plusMillis(50), start.plusMillis(50))
+            store.cancel(request, contentBlocks(request, "kept partial"), null, start.plusSeconds(1))
             assertEquals("error", db.scalar("SELECT status FROM chat_v2_blocks WHERE id='${ids.blockId}'"))
             assertEquals("kept partial", db.scalar("SELECT content FROM chat_v2_blocks WHERE id='${ids.blockId}'"))
             assertEquals("cancelled", db.scalar("SELECT state FROM __android_chat_turn_facts WHERE task_id='task_s303'"))
@@ -99,14 +105,14 @@ class SqlChatTurnStoreTest {
             val request = request(task = "task_rollback")
             val ids = ChatTurnIds.of(request.taskId, 1)
             store.begin(request, start)
-            store.append(request, "before", start.plusMillis(10), start.plusMillis(10))
+            store.append(request, contentBlocks(request, "before"), start.plusMillis(10), start.plusMillis(10))
             db.execute("CREATE TRIGGER fail_turn_fact BEFORE INSERT ON __android_chat_turn_facts BEGIN SELECT RAISE(ABORT,'fixture'); END")
             assertThrows(Exception::class.java) {
-                runBlocking { store.complete(request, "after", null, start.plusSeconds(1)) }
+                runBlocking { store.complete(request, contentBlocks(request, "after"), null, start.plusSeconds(1)) }
             }
             assertEquals("before", db.scalar("SELECT content FROM chat_v2_blocks WHERE id='${ids.blockId}'"))
             assertEquals("running", db.scalar("SELECT status FROM chat_v2_blocks WHERE id='${ids.blockId}'"))
-            assertEquals(0L, db.scalar("SELECT count(*) FROM __android_chat_turn_facts").toLong())
+            assertEquals(0L, db.scalarLong("SELECT count(*) FROM __android_chat_turn_facts").toLong())
         }
     }
 
@@ -115,7 +121,7 @@ class SqlChatTurnStoreTest {
         openChat().use { db ->
             val store = SqlChatTurnStore(db)
             store.begin(request, start)
-            store.append(request, "durable partial", start.plusMillis(40), start.plusMillis(40))
+            store.append(request, contentBlocks(request, "durable partial"), start.plusMillis(40), start.plusMillis(40))
             // Simulate death here: no runtime checkpoint exists at all.
         }
         openChat().use { db ->
@@ -138,14 +144,61 @@ class SqlChatTurnStoreTest {
         }
     }
 
+    @Test fun multiBlockTurnKeepsOrderedBlocksAndSettlesPersistedRowsOnly() = runBlocking {
+        val request = request(task = "task_blocks", generation = 3)
+        val ids = ChatTurnIds.of(request.taskId, 3)
+        val thinking = ChatTurnBlock(ids.blockId, ChatTurnBlockKind.THINKING, "思考👩‍💻")
+        val content = ChatTurnBlock("blk_gen3_content", ChatTurnBlockKind.CONTENT, "正文👩‍💻")
+        openChat().use { db ->
+            val store = SqlChatTurnStore(db)
+            store.begin(request, start)
+            store.append(request, listOf(thinking), start.plusMillis(10), start.plusMillis(10))
+            store.append(request, listOf(thinking, content), start.plusMillis(10), start.plusMillis(20))
+            val ordered = db.query(
+                "SELECT id,block_type,content FROM chat_v2_blocks WHERE message_id='${ids.assistantId}' ORDER BY block_index",
+            ) { Triple(it.text(0), it.text(1), it.text(2)) }
+            assertEquals(listOf(ids.blockId, content.id), ordered.map { it.first })
+            assertEquals(listOf("thinking", "content"), ordered.map { it.second })
+            assertEquals(listOf("思考👩‍💻", "正文👩‍💻"), ordered.map { it.third })
+            assertEquals(
+                """["${ids.blockId}","${content.id}"]""",
+                db.scalar("SELECT block_ids_json FROM chat_v2_messages WHERE id='${ids.assistantId}'"),
+            )
+            val changeLog = db.scalarLong("SELECT count(*) FROM __change_log")
+            store.append(request, listOf(thinking, content), start.plusMillis(10), start.plusMillis(20))
+            assertEquals(changeLog, db.scalarLong("SELECT count(*) FROM __change_log"))
+        }
+        openChat().use { db ->
+            val store = SqlChatTurnStore(db)
+            val partial = store.loadInFlight(request.taskId, 3, request.sessionId)!!
+            assertEquals("正文👩‍💻", partial.text)
+            assertEquals("running", partial.blockStatus)
+            assertNull(partial.blockError)
+            assertNull(store.find(request.taskId, 3))
+            assertEquals(RuntimeState.INTERRUPTED, store.settleInterrupted(request.taskId, 3, request.sessionId, start.plusSeconds(2)))
+            val rows = db.query(
+                "SELECT id,status,content,error FROM chat_v2_blocks WHERE message_id='${ids.assistantId}' ORDER BY block_index",
+            ) { listOf(it.text(0), it.text(1), it.text(2), it.text(3)) }
+            assertEquals(listOf(ids.blockId, content.id), rows.map { it[0] })
+            assertEquals(listOf("error", "error"), rows.map { it[1] })
+            assertEquals(listOf("思考👩‍💻", "正文👩‍💻"), rows.map { it[2] })
+            assertEquals(listOf("chat turn interrupted", "chat turn interrupted"), rows.map { it[3] })
+            assertNull(store.find(request.taskId, 3))
+            assertEquals(0L, db.scalarLong("SELECT count(*) FROM __android_chat_turn_facts").toLong())
+            val settled = db.scalarLong("SELECT count(*) FROM __change_log")
+            assertNull(store.settleInterrupted(request.taskId, 3, request.sessionId, start.plusSeconds(3)))
+            assertEquals(settled, db.scalarLong("SELECT count(*) FROM __change_log"))
+        }
+    }
+
     @Test fun duplicateFinalAndConsumerAcksAreIdempotentAndIndependent() = runBlocking {
         openChat().use { db ->
             val store = SqlChatTurnStore(db)
             val request = request(task = "task_ack")
             store.begin(request, start)
-            store.complete(request, "answer", null, start.plusSeconds(1))
-            store.complete(request, "answer", null, start.plusSeconds(1))
-            assertEquals(1L, db.scalar("SELECT count(*) FROM __android_chat_turn_facts").toLong())
+            store.complete(request, contentBlocks(request, "answer"), null, start.plusSeconds(1))
+            store.complete(request, contentBlocks(request, "answer"), null, start.plusSeconds(1))
+            assertEquals(1L, db.scalarLong("SELECT count(*) FROM __android_chat_turn_facts").toLong())
             assertEquals(1, store.pending("runtime.recovery", 10).size)
             assertEquals(1, store.pending("usage", 10).size)
             store.acknowledge("runtime.recovery", store.find(request.taskId, 1)!!.factId)
@@ -171,7 +224,7 @@ class SqlChatTurnStoreTest {
                 reasoningTokens = 3,
                 cachedTokens = 2,
             )
-            store.complete(request, "answer", usage, start.plusSeconds(1))
+            store.complete(request, contentBlocks(request, "answer"), usage, start.plusSeconds(1))
             openUsage().use { usageDb ->
                 val reconciler = SqlChatTurnUsageReconciler({ db }, {
                     usageOpened++
@@ -216,7 +269,7 @@ class SqlChatTurnStoreTest {
             store.begin(request, start)
             store.complete(
                 request,
-                "answer",
+                contentBlocks(request, "answer"),
                 ChatTurnUsage(
                     ChatTurnUsageMetadata("p", "m", "c", "a"),
                     promptTokens = 11,
@@ -244,7 +297,7 @@ class SqlChatTurnStoreTest {
             store.begin(request, start)
             store.complete(
                 request,
-                "answer",
+                contentBlocks(request, "answer"),
                 ChatTurnUsage(
                     ChatTurnUsageMetadata("p", "m", "c", "a"),
                     promptTokens = 1,
@@ -271,7 +324,7 @@ class SqlChatTurnStoreTest {
             val store = SqlChatTurnStore(db)
             val request = request(task = "task_no_usage")
             store.begin(request, start)
-            store.complete(request, "answer", null, start.plusSeconds(1))
+            store.complete(request, contentBlocks(request, "answer"), null, start.plusSeconds(1))
             openUsage().use { usageDb ->
                 val reconciler = SqlChatTurnUsageReconciler({ db }, { usageDb })
                 assertFalse(reconciler.reconcile(request.taskId, 1))
