@@ -17,6 +17,7 @@ import com.deepstudent.features.chat.api.ChatTurnUsage
 import com.deepstudent.features.chat.api.ChatTurnWritePort
 import com.deepstudent.services.runtime.api.RuntimeTaskContext
 import com.deepstudent.services.runtime.api.RuntimeTaskHandler
+import com.deepstudent.services.runtime.api.RuntimeTaskInterruptedException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
@@ -69,11 +70,14 @@ class ChatTurnPipeline(
             writes.begin(request, turn.startedAt)
             publish(context, turn, ChatTurnPhase.RUNNING)
             transport.collect(request, ChatTurnEventSink { event -> consume(context, turn, event) })
-            check(turn.completed) { "chat transport ended without completion" }
             currentCoroutineContext().ensureActive()
+            if (!turn.completed) throw RuntimeTaskInterruptedException()
         } catch (cancelled: CancellationException) {
-            withContext(NonCancellable) { settleCancellation(context, turn) }
+            withContext(NonCancellable) { settleStopped(context, turn) }
             throw cancelled
+        } catch (interrupted: RuntimeTaskInterruptedException) {
+            withContext(NonCancellable) { settleStopped(context, turn) }
+            throw interrupted
         } catch (failure: Exception) {
             withContext(NonCancellable) {
                 writes.fail(request, turn.text, turn.usage, clock.now())
@@ -108,7 +112,7 @@ class ChatTurnPipeline(
         }
     }
 
-    private suspend fun settleCancellation(context: RuntimeTaskContext, turn: ActiveTurn) {
+    private suspend fun settleStopped(context: RuntimeTaskContext, turn: ActiveTurn) {
         val endedAt = maxOf(turn.startedAt, clock.now())
         val phase = if (context.cancelRequested) {
             writes.cancel(turn.request, turn.text, turn.usage, endedAt)

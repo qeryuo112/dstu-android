@@ -49,19 +49,57 @@ internal suspend fun readHttpBody(response: Response, limits: HttpLimits): ByteA
     }
 }
 
-internal suspend fun readSseBody(response: Response, limits: SseLimits, onEvent: suspend (SseEvent) -> Unit): SseEnd {
+/**
+ * Reads one SSE body byte by byte so a completed frame is delivered before any later byte in
+ * the same read is examined. A decoder error therefore never discards frames already handed to
+ * [onEvent], and a protocol stop marker ends the call without parsing the rest of the buffer.
+ *
+ * A connection failure raised by the response-body read itself ends the call as
+ * [SseEnd.TRUNCATED]: the peer broke an already accepted successful response, which is an
+ * interrupted body rather than a clean EOF or a pre-connect network failure. A local transport
+ * shutdown ([closedLocally]) is not a peer interruption and keeps [NetworkError.CONNECTION].
+ * Errors raised by [onEvent] are not caught here, so a sink or storage failure can never be
+ * reclassified.
+ */
+internal suspend fun readSseBody(
+    response: Response,
+    limits: SseLimits,
+    closedLocally: () -> Boolean = { false },
+    onEvent: suspend (SseEvent) -> Unit,
+): SseEnd {
     val decoder = SseDecoder(limits)
     val input = response.body?.byteStream() ?: return decoder.finish()
     val buffer = ByteArray(8192)
     while (true) {
-        val count = input.readCancellable(buffer)
+        val count = readSseBytes(input, buffer, closedLocally) ?: return SseEnd.TRUNCATED
         if (count == -1) return decoder.finish()
-        for (event in decoder.accept(buffer, length = count)) {
-            currentCoroutineContext().ensureActive()
-            onEvent(event)
-            if (limits.stopAfterEvent?.invoke(event) == true) return SseEnd.COMPLETE
-        }
+        if (deliverSseBytes(decoder, buffer, count, limits, onEvent)) return SseEnd.COMPLETE
     }
+}
+
+/** A peer disconnect during the body read returns null; every other failure keeps its own code. */
+private suspend fun readSseBytes(input: InputStream, buffer: ByteArray, closedLocally: () -> Boolean): Int? = try {
+    input.readCancellable(buffer)
+} catch (failure: NetworkException) {
+    currentCoroutineContext().ensureActive()
+    if (failure.error == NetworkError.CONNECTION && !closedLocally()) null else throw failure
+}
+
+/** Delivers each completed frame immediately; returns true when the protocol stop marker arrived. */
+private suspend fun deliverSseBytes(
+    decoder: SseDecoder,
+    buffer: ByteArray,
+    count: Int,
+    limits: SseLimits,
+    onEvent: suspend (SseEvent) -> Unit,
+): Boolean {
+    for (index in 0 until count) {
+        val event = decoder.consumeByte(buffer[index].toInt() and 0xff) ?: continue
+        currentCoroutineContext().ensureActive()
+        onEvent(event)
+        if (limits.stopAfterEvent?.invoke(event) == true) return true
+    }
+    return false
 }
 
 private suspend fun InputStream.readCancellable(buffer: ByteArray): Int = withContext(Dispatchers.IO) {

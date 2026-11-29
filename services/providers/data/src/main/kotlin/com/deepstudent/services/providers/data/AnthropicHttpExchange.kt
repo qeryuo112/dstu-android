@@ -1,7 +1,6 @@
 package com.deepstudent.services.providers.data
 
 import com.deepstudent.core.common.json.JsonValue
-import com.deepstudent.platform.network.NetworkError
 import com.deepstudent.platform.network.NetworkException
 import com.deepstudent.platform.network.NetworkHeader
 import com.deepstudent.platform.network.NetworkRequest
@@ -39,32 +38,12 @@ internal class AnthropicHttpExchange(private val network: NetworkTransport) {
             }
         } catch (failure: NetworkException) {
             currentCoroutineContext().ensureActive()
-            throw anthropicFailure(failure.toProviderCode(status))
+            throw anthropicFailure(failure.providerSseFailureCode())
         }
         if (end != SseEnd.REJECTED_HTTP_STATUS) {
             return AnthropicExchange.Streamed(decoder.finish(end), decoder.replayThinkingBlocks())
         }
         return AnthropicExchange.Rejected(status ?: 0)
-    }
-
-    private fun NetworkException.toProviderCode(status: Int?): ProviderFailureCode = when (error) {
-        NetworkError.PROXY_AUTHENTICATION -> ProviderFailureCode.PROXY_AUTHENTICATION
-
-        NetworkError.CONNECTION -> if (status != null &&
-            status in 200..299
-        ) {
-            ProviderFailureCode.STREAM_TRUNCATED
-        } else {
-            ProviderFailureCode.NETWORK
-        }
-
-        NetworkError.RESPONSE_TOO_LARGE,
-        NetworkError.SSE_INVALID_CONTENT_TYPE,
-        NetworkError.SSE_TOO_LARGE,
-        NetworkError.SSE_INVALID_UTF8,
-        -> ProviderFailureCode.PROVIDER_ERROR
-
-        else -> ProviderFailureCode.NETWORK
     }
 }
 

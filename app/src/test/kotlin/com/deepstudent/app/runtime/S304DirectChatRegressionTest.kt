@@ -8,13 +8,13 @@ import com.deepstudent.features.chat.api.ChatTurnContract
 import com.deepstudent.features.chat.api.ChatTurnEvent
 import com.deepstudent.features.chat.api.ChatTurnRequest
 import com.deepstudent.platform.network.OkHttpNetworkTransport
-import com.deepstudent.services.providers.api.ProviderException
-import com.deepstudent.services.providers.api.ProviderFailureCode
 import com.deepstudent.services.providers.backend.ProviderConfigResolver
+import com.deepstudent.services.runtime.api.RuntimeTaskInterruptedException
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class S304DirectChatRegressionTest {
@@ -37,11 +37,21 @@ class S304DirectChatRegressionTest {
     }
 
     @Test
+    fun directTurnClosesAnOpenPeerAtDone() = runBlocking {
+        ProviderReplayPeer(ProviderReplayReply.sse(listOf(FINISH, "[DONE]"), keepOpen = true)).use { peer ->
+            val events = mutableListOf<ChatTurnEvent>()
+            assertNull(directTurn(peer, events))
+            assertEquals(listOf(ChatTurnEvent.Text("part"), ChatTurnEvent.Completed), events)
+            assertTrue(peer.disconnected())
+        }
+    }
+
+    @Test
     fun directTurnDoesNotTreatMissingDoneAsCompletion() = runBlocking {
         ProviderReplayPeer(ProviderReplayReply.sse(listOf(FINISH))).use { peer ->
             val events = mutableListOf<ChatTurnEvent>()
-            val failure = directTurn(peer, events) as ProviderException
-            assertEquals(ProviderFailureCode.STREAM_TRUNCATED, failure.failure.code)
+            val failure = directTurn(peer, events) as RuntimeTaskInterruptedException
+            assertNull(failure.cause)
             assertEquals(listOf(ChatTurnEvent.Text("part")), events)
         }
     }

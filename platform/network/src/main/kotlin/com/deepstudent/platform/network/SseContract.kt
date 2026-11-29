@@ -21,7 +21,13 @@ class SseRejectionBody(val statusCode: Int, val limits: HttpLimits, val onBody: 
     }
 }
 
-class SseEvent(val data: String, val type: String, val lastEventId: String) {
+/**
+ * [lastEventId] is the inherited SSE cursor after this frame.
+ * [explicitEventId] is the id carried by this frame itself: null when the frame had no id
+ * field, "" when the frame reset the cursor with an empty `id`, otherwise the raw value.
+ * Only [explicitEventId] identifies this frame; an inherited cursor is not frame identity.
+ */
+class SseEvent(val data: String, val type: String, val lastEventId: String, val explicitEventId: String? = null) {
     override fun toString(): String = "SseEvent(redacted)"
 }
 

@@ -68,7 +68,7 @@ internal class OkHttpTransportEngine(private val log: NetworkLog) : NetworkTrans
             if (mediaType?.type != "text" || mediaType.subtype != "event-stream") {
                 throw NetworkException(NetworkError.SSE_INVALID_CONTENT_TYPE)
             }
-            readSseBody(response, limits, onEvent)
+            readSseBody(response, limits, closedLocally = calls::isClosed, onEvent = onEvent)
         }
     }
 

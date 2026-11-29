@@ -22,6 +22,7 @@ import com.deepstudent.services.runtime.api.RuntimeOwnership
 import com.deepstudent.services.runtime.api.RuntimeSnapshot
 import com.deepstudent.services.runtime.api.RuntimeState
 import com.deepstudent.services.runtime.api.RuntimeTaskContext
+import com.deepstudent.services.runtime.api.RuntimeTaskInterruptedException
 import com.deepstudent.services.runtime.api.TaskCursor
 import com.deepstudent.services.runtime.api.TaskSubmission
 import com.deepstudent.services.runtime.api.TaskTimes
@@ -68,14 +69,28 @@ class ChatTurnPipelineTest {
         assertTrue(transcript.any { it.text == "中文👩‍💻" })
     }
 
-    @Test fun transportWithoutCompletedIsFailedAndPartialRetained() = runTest {
+    @Test fun transportWithoutCompletedIsInterruptedAndPartialRetained() = runTest {
         val writes = RecordingWrites()
+        val checkpoints = mutableListOf<JsonValue>()
         val pipeline = ChatTurnPipeline(ChatTurnTransport { _, sink -> sink.emit(ChatTurnEvent.Text("partial")) }, writes)
-        val failure = runCatching { pipeline.execute(Context(), payload()) }.exceptionOrNull()
-        assertTrue(failure is IllegalStateException)
-        assertEquals("append:partial", writes.events[1])
-        assertEquals("fail:partial", writes.events[2])
-        assertEquals(0, writes.events.count { it.startsWith("complete") })
+        val failure = runCatching { pipeline.execute(Context(checkpoints), payload()) }.exceptionOrNull()
+        assertTrue(failure is RuntimeTaskInterruptedException)
+        assertEquals(listOf("begin", "append:partial", "interrupt"), writes.events)
+        assertEquals("interrupted", checkpoints.last().obj("phase"))
+    }
+
+    @Test fun userCancellationWinsAnUpstreamInterruption() = runTest {
+        val writes = RecordingWrites()
+        val pipeline = ChatTurnPipeline(
+            ChatTurnTransport { _, sink ->
+                sink.emit(ChatTurnEvent.Text("partial"))
+                throw RuntimeTaskInterruptedException()
+            },
+            writes,
+        )
+        val failure = runCatching { pipeline.execute(Context(cancelRequested = true), payload()) }.exceptionOrNull()
+        assertTrue(failure is RuntimeTaskInterruptedException)
+        assertEquals(listOf("begin", "append:partial", "cancel:partial"), writes.events)
     }
 
     @Test fun transportFailurePersistsFailedTerminalWithSafePartial() = runTest {

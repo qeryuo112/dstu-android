@@ -289,6 +289,7 @@
         "S3.03",
         "S3.04"
       ],
+      "sourceCommit": "349595e83b0e3a01c4cbcc8ed616e596e1d7ee69",
       "testedSourceBaseline": "0a367cde96a54baae24af9ae40d04113289d2aa0",
       "testedInputsSha256": "cc2ed44ae38ae6be7c0193b66ff2d5a7d6279387888af7665926c7cf3e5ee5a6",
       "review": "docs/handoff-s3.md",
@@ -354,6 +355,7 @@
         "S3.04",
         "S3.05"
       ],
+      "sourceCommit": "27b8e3c960ee543612f0dee9c2d15d94c0ee7a26",
       "testedSourceBaseline": "0a367cde96a54baae24af9ae40d04113289d2aa0",
       "testedInputsSha256": "cc2ed44ae38ae6be7c0193b66ff2d5a7d6279387888af7665926c7cf3e5ee5a6",
       "review": "docs/handoff-s3.md",
@@ -420,6 +422,7 @@
         "S3.05",
         "S3.06"
       ],
+      "sourceCommit": "2df3a8ff4a8ccf29dff5bf30b3c2334473720063",
       "testedSourceBaseline": "0a367cde96a54baae24af9ae40d04113289d2aa0",
       "testedInputsSha256": "cc2ed44ae38ae6be7c0193b66ff2d5a7d6279387888af7665926c7cf3e5ee5a6",
       "review": "docs/handoff-s3.md",
@@ -488,6 +491,7 @@
         "S3.06",
         "S3.07"
       ],
+      "sourceCommit": "4eac16ec6f15f64dc29648dc201572f208af6473",
       "testedSourceBaseline": "0a367cde96a54baae24af9ae40d04113289d2aa0",
       "testedInputsSha256": "cc2ed44ae38ae6be7c0193b66ff2d5a7d6279387888af7665926c7cf3e5ee5a6",
       "review": "docs/handoff-s3.md",
@@ -546,6 +550,73 @@
         "evidenceIndex": "docs/evidence/logs-index-s3-04-08-dual-device-20261128.json",
         "archiveSha256": "daeee86f99dce1c2e8b784e8af0bb9616f96dac11e20426151eb34df47f5394f"
       }
+    },
+    {
+      "id": "S3.09",
+      "card": "S3.09/implementation",
+      "status": "accepted",
+      "acceptedAt": "2026-11-29T22:27:09+08:00",
+      "dependsOn": [
+        "S1.07",
+        "S3.03",
+        "S3.08",
+        "S2.G"
+      ],
+      "sourceCommit": "6eccd94eae87cdf43d7e2d254bce43f47fb7c08a",
+      "testedSourceBaseline": "0a367cde96a54baae24af9ae40d04113289d2aa0",
+      "testedInputsSha256": "03aa176eb8053ffb5e9544b7c26575b377709baef9cdb14eafb087a84f46a668",
+      "review": "docs/handoff-s3.md",
+      "testLimitations": "docs/test-limitations.md",
+      "evidenceIndex": "docs/evidence/logs-index-s3-09-signoff-20261129.json",
+      "archiveSha256": "777e359e43c02508f94a5de6a3ebe29d91ed06dd1aee70037266c10504d8fd3f",
+      "verification": {
+        "scope": "local-host-and-isolated-physical-device-application-loopback",
+        "formalApplicationWiring": "passed",
+        "sourceProjection": "23 changed files match the device-tested inputs; unrelated isolated candidates excluded",
+        "qualityGate": "passed",
+        "repositoryTestsPassed": 105,
+        "frozenInputsVerified": 286,
+        "frozenProviderOraclesVerified": 5,
+        "affectedJvmTestsPassed": 897,
+        "affectedJvmTestsSkipped": 3,
+        "appReleaseKotlin": "compiled",
+        "appAndChatInstrumentationSources": "compiled",
+        "liveVendorsTested": false
+      },
+      "tabletVerification": {
+        "status": "passed",
+        "verifiedAt": "2026-11-29T18:02:42+08:00",
+        "model": "iPA2475",
+        "api": 36,
+        "abi": "arm64-v8a",
+        "applicationId": "com.deepstudent.app.s2device",
+        "apkSetSha256": "80979c6b958bae3998b1eb642fa66aec683bc534a41d0aca0120f8624bb14ea1",
+        "caseMatrixSha256": "9f2f333a1806e0f98c54c76b07add57d6a14fa41eb0a66a9428932640f0bec9f",
+        "testsPassed": 23,
+        "skipped": 0,
+        "standalonePhasesPassed": 1,
+        "restart": "force-stop-and-reopen-as-interrupted",
+        "originalArchiveSha256": "66a00417d653e98f2ff840b270994934202f2fde723ec477096bd2051c6fe514",
+        "evidenceIndex": "docs/evidence/logs-index-s3-09-signoff-20261129.json",
+        "archiveSha256": "777e359e43c02508f94a5de6a3ebe29d91ed06dd1aee70037266c10504d8fd3f"
+      },
+      "phoneVerification": {
+        "status": "passed",
+        "verifiedAt": "2026-11-29T18:15:56+08:00",
+        "model": "V2232A",
+        "api": 36,
+        "abi": "arm64-v8a",
+        "applicationId": "com.deepstudent.app.s2device",
+        "apkSetSha256": "80979c6b958bae3998b1eb642fa66aec683bc534a41d0aca0120f8624bb14ea1",
+        "caseMatrixSha256": "9f2f333a1806e0f98c54c76b07add57d6a14fa41eb0a66a9428932640f0bec9f",
+        "testsPassed": 23,
+        "skipped": 0,
+        "standalonePhasesPassed": 1,
+        "restart": "force-stop-and-reopen-as-interrupted",
+        "originalArchiveSha256": "685d514dd31398c97510476690aa675b70a7b92e846af7edd9190cff74cc00dd",
+        "evidenceIndex": "docs/evidence/logs-index-s3-09-signoff-20261129.json",
+        "archiveSha256": "777e359e43c02508f94a5de6a3ebe29d91ed06dd1aee70037266c10504d8fd3f"
+      }
     }
   ],
   "dualDeviceSignoff": {
@@ -568,8 +639,8 @@
     "tabletEvidenceIndex": "docs/evidence/logs-index-s3-01-03-ipa2475-20261126.json",
     "phoneEvidenceIndex": "docs/evidence/logs-index-s3-01-03-v2232a-20261126.json"
   },
-  "next": "S3.09",
-  "nextName": "硬化SSE与流边界",
+  "next": "S3.10",
+  "nextName": "硬化块增量与事件顺序",
   "providerDualDeviceSignoff": {
     "status": "accepted",
     "acceptedAt": "2026-11-28T20:15:10+08:00",

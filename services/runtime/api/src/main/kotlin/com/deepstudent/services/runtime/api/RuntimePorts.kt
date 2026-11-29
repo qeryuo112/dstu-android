@@ -50,6 +50,9 @@ interface RuntimeTaskContext {
     suspend fun renewLease()
 }
 
+/** Execution could not continue after preserving durable progress; it was not cancelled by the user. */
+class RuntimeTaskInterruptedException : IllegalStateException("task execution interrupted")
+
 /** Implementations must finish all side effects before returning and honor cancellation/fencing. */
 fun interface RuntimeTaskHandler {
     suspend fun execute(context: RuntimeTaskContext, payload: JsonValue)

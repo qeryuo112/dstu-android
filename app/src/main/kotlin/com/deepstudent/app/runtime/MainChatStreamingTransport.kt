@@ -34,6 +34,7 @@ import com.deepstudent.services.providers.api.VendorConfig
 import com.deepstudent.services.providers.api.VendorConnection
 import com.deepstudent.services.providers.api.VendorIdentity
 import com.deepstudent.services.providers.api.VendorProtocolDefaults
+import com.deepstudent.services.runtime.api.RuntimeTaskInterruptedException
 import kotlinx.coroutines.CancellationException
 
 internal class MainChatStreamingTransport(
@@ -63,7 +64,10 @@ internal class MainChatStreamingTransport(
                 sink.emit(ChatTurnEvent.Completed)
             }
 
-            is ProviderResult.Failure -> throw ProviderException(result.failure)
+            is ProviderResult.Failure -> {
+                if (result.failure.code == ProviderFailureCode.STREAM_TRUNCATED) throw RuntimeTaskInterruptedException()
+                throw ProviderException(result.failure)
+            }
 
             ProviderResult.Cancelled -> throw CancellationException("provider call cancelled")
         }

@@ -13,6 +13,7 @@ import com.deepstudent.core.common.time.WallClock
 import com.deepstudent.services.runtime.api.RuntimeSnapshot
 import com.deepstudent.services.runtime.api.RuntimeState
 import com.deepstudent.services.runtime.api.RuntimeTaskContext
+import com.deepstudent.services.runtime.api.RuntimeTaskInterruptedException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -139,6 +140,8 @@ class TaskSupervisor(
             terminal = RuntimeState.COMPLETED
         } catch (failure: CancellationException) {
             terminal = if (slot.yieldRequested) null else RuntimeState.INTERRUPTED
+        } catch (_: RuntimeTaskInterruptedException) {
+            terminal = RuntimeState.INTERRUPTED
         } catch (failure: Exception) {
             terminal = RuntimeState.FAILED
             error = DstuError.internal("TASK_FAILED", "task execution failed")

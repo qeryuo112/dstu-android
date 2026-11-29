@@ -1,9 +1,10 @@
 {
   "formatVersion": 1,
   "testedSourceBaseline": "0a367cde96a54baae24af9ae40d04113289d2aa0",
-  "testedInputsSha256": "cc2ed44ae38ae6be7c0193b66ff2d5a7d6279387888af7665926c7cf3e5ee5a6",
-  "acceptedThrough": "S3.08",
+  "testedInputsSha256": "03aa176eb8053ffb5e9544b7c26575b377709baef9cdb14eafb087a84f46a668",
+  "acceptedThrough": "S3.09",
   "formatBaseline": "2f8242c4798fc4335e8896c46b0638d27a73a5c7",
   "excludesPrivateHistory": true,
-  "excludesRawEvidence": true
+  "excludesRawEvidence": true,
+  "sourceCommit": "4be71f6dc22bc11fa37500706cc1e71be69521c4"
 }

@@ -1,7 +1,6 @@
 package com.deepstudent.services.providers.data
 
 import com.deepstudent.platform.network.HttpLimits
-import com.deepstudent.platform.network.NetworkError
 import com.deepstudent.platform.network.NetworkException
 import com.deepstudent.platform.network.NetworkHeader
 import com.deepstudent.platform.network.NetworkRequest
@@ -49,28 +48,10 @@ internal class ResponsesHttpExchange(private val network: NetworkTransport, priv
             }
         } catch (failure: NetworkException) {
             currentCoroutineContext().ensureActive()
-            throw frameFailure ?: responsesFailure(failure.toProviderCode(status))
+            throw frameFailure ?: responsesFailure(failure.providerSseFailureCode())
         }
         if (end != SseEnd.REJECTED_HTTP_STATUS) return ResponsesExchange.Streamed(decoder.finish(end))
         return ResponsesExchange.Rejected(if (quotaRejected) 429 else status ?: 0)
-    }
-
-    private fun NetworkException.toProviderCode(status: Int?): ProviderFailureCode = when (error) {
-        NetworkError.PROXY_AUTHENTICATION -> ProviderFailureCode.PROXY_AUTHENTICATION
-
-        NetworkError.CONNECTION -> if (status != null && status in 200..299) {
-            ProviderFailureCode.STREAM_TRUNCATED
-        } else {
-            ProviderFailureCode.NETWORK
-        }
-
-        NetworkError.RESPONSE_TOO_LARGE,
-        NetworkError.SSE_INVALID_CONTENT_TYPE,
-        NetworkError.SSE_TOO_LARGE,
-        NetworkError.SSE_INVALID_UTF8,
-        -> ProviderFailureCode.PROVIDER_ERROR
-
-        else -> ProviderFailureCode.NETWORK
     }
 
     private fun isCodexQuota(body: ByteArray): Boolean {
