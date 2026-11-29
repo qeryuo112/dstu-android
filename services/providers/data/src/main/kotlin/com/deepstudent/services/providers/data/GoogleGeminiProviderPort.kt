@@ -6,7 +6,6 @@ import com.deepstudent.core.common.logging.LogLevel
 import com.deepstudent.core.common.logging.LogRecord
 import com.deepstudent.core.common.logging.Logger
 import com.deepstudent.core.common.logging.NoopLogger
-import com.deepstudent.platform.network.NetworkError
 import com.deepstudent.platform.network.NetworkException
 import com.deepstudent.platform.network.NetworkHeader
 import com.deepstudent.platform.network.NetworkRequest
@@ -328,19 +327,7 @@ internal class GoogleGeminiProviderPort(
 
         private fun networkFailure(networkFailure: NetworkException): ProviderException {
             trace.reason(networkFailure.error.name.lowercase())
-            return when (networkFailure.error) {
-                NetworkError.PROXY_AUTHENTICATION -> failure(ProviderFailureCode.PROXY_AUTHENTICATION)
-
-                NetworkError.CONNECTION -> failure(
-                    if (httpStatus in 200..299) ProviderFailureCode.STREAM_TRUNCATED else ProviderFailureCode.NETWORK,
-                )
-
-                NetworkError.SSE_TOO_LARGE, NetworkError.SSE_INVALID_UTF8, NetworkError.SSE_INVALID_CONTENT_TYPE,
-                NetworkError.RESPONSE_TOO_LARGE,
-                -> failure(ProviderFailureCode.PROVIDER_ERROR)
-
-                else -> failure(ProviderFailureCode.NETWORK)
-            }
+            return failure(networkFailure.providerSseFailureCode())
         }
 
         private fun truncated() = failure(ProviderFailureCode.STREAM_TRUNCATED)

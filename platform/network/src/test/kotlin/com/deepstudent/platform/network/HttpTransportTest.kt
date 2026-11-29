@@ -1,6 +1,5 @@
 package com.deepstudent.platform.network
 
-import java.util.Collections
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -12,16 +11,23 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.Collections
 
 class HttpTransportTest {
     @Test
     fun actualHttpRoundTripPreservesBytesHeadersAndNonSuccessStatus() = runBlocking {
         MockWebServer().use { server ->
-            server.enqueue(MockResponse().setResponseCode(409).addHeader("X-Repeat", "a")
-                .addHeader("X-Repeat", "b").setBody(Buffer().write(byteArrayOf(0, -1, 42))))
+            server.enqueue(
+                MockResponse().setResponseCode(409).addHeader("X-Repeat", "a")
+                    .addHeader("X-Repeat", "b").setBody(Buffer().write(byteArrayOf(0, -1, 42))),
+            )
             OkHttpNetworkTransport().use { transport ->
-                val request = NetworkRequest(server.url("/objects?q=1").toString(), "PUT",
-                    listOf(NetworkHeader("X-Request", "value")), byteArrayOf(4, 0, -1))
+                val request = NetworkRequest(
+                    server.url("/objects?q=1").toString(),
+                    "PUT",
+                    listOf(NetworkHeader("X-Request", "value")),
+                    byteArrayOf(4, 0, -1),
+                )
                 val response = transport.execute(request)
                 assertEquals(409, response.head.statusCode)
                 assertArrayEquals(byteArrayOf(0, -1, 42), response.body)
@@ -54,13 +60,18 @@ class HttpTransportTest {
     fun actualSseResponseReplaysRecordingAndReportsTruncation() = runBlocking {
         val bytes = recordingBytes()
         MockWebServer().use { server ->
-            server.enqueue(MockResponse().setHeader("Content-Type", "text/event-stream; charset=utf-8")
-                .setChunkedBody(Buffer().write(bytes), 1))
+            server.enqueue(
+                MockResponse().setHeader("Content-Type", "text/event-stream; charset=utf-8")
+                    .setChunkedBody(Buffer().write(bytes), 1),
+            )
             val events = mutableListOf<SseEvent>()
             var status = 0
             OkHttpNetworkTransport().use { transport ->
-                val end = transport.streamSse(NetworkRequest(server.url("/").toString()),
-                    onResponse = { status = it.statusCode }, onEvent = { events.add(it) })
+                val end = transport.streamSse(
+                    NetworkRequest(server.url("/").toString()),
+                    onResponse = { status = it.statusCode },
+                    onEvent = { events.add(it) },
+                )
                 assertEquals(200, status)
                 assertEquals(SseEnd.TRUNCATED, end)
             }
@@ -77,8 +88,11 @@ class HttpTransportTest {
             server.enqueue(MockResponse().setHeader("Content-Type", "application/json").setBody("private"))
             OkHttpNetworkTransport().use { transport ->
                 var status = 0
-                val rejected = transport.streamSse(NetworkRequest(server.url("/").toString()),
-                    onResponse = { status = it.statusCode }, onEvent = { error("unexpected event") })
+                val rejected = transport.streamSse(
+                    NetworkRequest(server.url("/").toString()),
+                    onResponse = { status = it.statusCode },
+                    onEvent = { error("unexpected event") },
+                )
                 assertEquals(401, status)
                 assertEquals(SseEnd.REJECTED_HTTP_STATUS, rejected)
                 assertNetworkError(NetworkError.SSE_INVALID_CONTENT_TYPE) {
@@ -101,26 +115,33 @@ class HttpTransportTest {
     }
 
     @Test
-    fun brokenSseTransportIsFailureNotCleanEof() = runBlocking {
+    fun brokenSseTransportIsTruncatedNotCleanEof() = runBlocking {
         MockWebServer().use { server ->
-            server.enqueue(MockResponse().setHeader("Content-Type", "text/event-stream")
-                .setBody("data: x\n\ndata: unfinished")
-                .setSocketPolicy(SocketPolicy.DISCONNECT_DURING_RESPONSE_BODY))
+            server.enqueue(
+                MockResponse().setHeader("Content-Type", "text/event-stream")
+                    .setBody("data: x\n\ndata: unfinished")
+                    .setSocketPolicy(SocketPolicy.DISCONNECT_DURING_RESPONSE_BODY),
+            )
+            val events = mutableListOf<SseEvent>()
             OkHttpNetworkTransport().use { transport ->
-                assertNetworkError(NetworkError.CONNECTION) {
-                    transport.streamSse(NetworkRequest(server.url("/").toString()), onEvent = {})
-                }
+                val end = transport.streamSse(NetworkRequest(server.url("/").toString()), onEvent = { events += it })
+                assertEquals(SseEnd.TRUNCATED, end)
             }
+            assertEquals(listOf("x"), events.map { it.data })
         }
     }
 
     @Test
     fun streamedFramesEnforceBudgetAndRejectInvalidUtf8() = runBlocking {
         MockWebServer().use { server ->
-            server.enqueue(MockResponse().setHeader("Content-Type", "text/event-stream")
-                .setChunkedBody("data: oversized\n\n", 1))
-            server.enqueue(MockResponse().setHeader("Content-Type", "text/event-stream")
-                .setChunkedBody(Buffer().write(byteArrayOf(0xc3.toByte(), 0x28, 10, 10)), 1))
+            server.enqueue(
+                MockResponse().setHeader("Content-Type", "text/event-stream")
+                    .setChunkedBody("data: oversized\n\n", 1),
+            )
+            server.enqueue(
+                MockResponse().setHeader("Content-Type", "text/event-stream")
+                    .setChunkedBody(Buffer().write(byteArrayOf(0xc3.toByte(), 0x28, 10, 10)), 1),
+            )
             OkHttpNetworkTransport().use { transport ->
                 val request = NetworkRequest(server.url("/").toString())
                 assertNetworkError(NetworkError.SSE_TOO_LARGE) {
@@ -138,8 +159,12 @@ class HttpTransportTest {
         val secret = "S1-07-secret-sentinel"
         val logs = Collections.synchronizedList(mutableListOf<NetworkLogEvent>())
         OkHttpNetworkTransport(NetworkLog { logs.add(it) }).use { transport ->
-            val request = NetworkRequest("http://$secret:pass@127.0.0.1/$secret?$secret", "GET",
-                listOf(NetworkHeader("Authorization", secret)), secret.toByteArray())
+            val request = NetworkRequest(
+                "http://$secret:pass@127.0.0.1/$secret?$secret",
+                "GET",
+                listOf(NetworkHeader("Authorization", secret)),
+                secret.toByteArray(),
+            )
             var failure: NetworkException? = null
             try {
                 transport.execute(request)
@@ -148,8 +173,10 @@ class HttpTransportTest {
             }
             assertEquals(NetworkError.INVALID_REQUEST, failure!!.error)
             assertNull(failure.cause)
-            assertFalse(listOf(request.toString(), request.headers.toString(), failure.toString(), logs.toString())
-                .any { secret in it })
+            assertFalse(
+                listOf(request.toString(), request.headers.toString(), failure.toString(), logs.toString())
+                    .any { secret in it },
+            )
             assertTrue(logs.map { it.phase }.containsAll(listOf(NetworkPhase.STARTED, NetworkPhase.FAILED)))
         }
     }
@@ -160,8 +187,10 @@ class HttpTransportTest {
         val logs = mutableListOf<NetworkLogEvent>()
         MockWebServer().use { server ->
             server.enqueue(MockResponse().setHeader("Content-Type", "text/event-stream").setBody("data: $secret\n\n"))
-            val request = NetworkRequest(server.url("/$secret?token=$secret").toString(),
-                headers = listOf(NetworkHeader("Authorization", secret)))
+            val request = NetworkRequest(
+                server.url("/$secret?token=$secret").toString(),
+                headers = listOf(NetworkHeader("Authorization", secret)),
+            )
             OkHttpNetworkTransport(NetworkLog { logs.add(it) }).use { transport ->
                 try {
                     transport.streamSse(request, onEvent = { error(secret) })
@@ -183,8 +212,10 @@ class HttpTransportTest {
         MockWebServer().use { destination ->
             MockWebServer().use { origin ->
                 origin.enqueue(MockResponse().setResponseCode(302).addHeader("Location", destination.url("/")))
-                val request = NetworkRequest(origin.url("/").toString(),
-                    headers = listOf(NetworkHeader("Authorization", "private")))
+                val request = NetworkRequest(
+                    origin.url("/").toString(),
+                    headers = listOf(NetworkHeader("Authorization", "private")),
+                )
                 OkHttpNetworkTransport().use { transport -> assertEquals(302, transport.execute(request).head.statusCode) }
                 assertEquals(0, destination.requestCount)
             }

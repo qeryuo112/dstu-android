@@ -19,6 +19,10 @@ internal class ActiveCalls {
         active.remove(call)
     }
 
+    /** A closed transport is a local shutdown, not a peer interruption. */
+    @Synchronized
+    fun isClosed(): Boolean = closed
+
     fun close(): Boolean {
         val pending = synchronized(this) {
             if (closed) return false

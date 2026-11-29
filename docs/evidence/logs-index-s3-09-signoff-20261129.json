@@ -1,0 +1,264 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-11-29T14:27:09.514Z",
+  "source": {
+    "repository": ".dstu-s3-signoff-rcM77g",
+    "ref": "HEAD",
+    "revision": "6eccd94eae87cdf43d7e2d254bce43f47fb7c08a",
+    "selection": "worktree",
+    "entryCount": 28,
+    "trackedCount": 0,
+    "presentCount": 28,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-09-signoff-20261129/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-09-signoff-20261129/evidence.tar.gz",
+    "size": 62512,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "777e359e43c02508f94a5de6a3ebe29d91ed06dd1aee70037266c10504d8fd3f"
+    },
+    "manifest": {
+      "relativeLocation": "s3-09-signoff-20261129/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-09-signoff-20261129/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "229e2ee1451a30e88886d988db00e87866a8c22e75aa048063ba4e715e34f46a"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s309-signoff-05-verification-retry.log",
+      "size": 100871,
+      "sha256": "153c0553cd4c6179af585eb892c7b11828cbaf6de194f916b4cee23614b101c2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-06-verification.log",
+      "size": 83356,
+      "sha256": "46530c83cae2b7087d4bb51594bbee83b171515041c4fa1c0efd305d0c6d2244",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-07-verification-retry.log",
+      "size": 83443,
+      "sha256": "9a594a4617c22c0e702442fecf0430d1a63b12347beef33a3063554dbde2f9b3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-08-verification.log",
+      "size": 83798,
+      "sha256": "53cc4f322c9fd43ebccb659e408f241d22dd085b0fab4c4d7903d184b508cc62",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-09-jvm.json",
+      "size": 964,
+      "sha256": "207c8d8c7116f6762fd4e3d0aa59daaf3155f72ef25190d5a11677afba16dd37",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-09-verification.log",
+      "size": 132403,
+      "sha256": "6fa57eb414b0ee46224c0cef3003eb935e13bbd7821aeebef53c1731bb7f9f15",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-apk-sha256sums.txt",
+      "size": 172,
+      "sha256": "80979c6b958bae3998b1eb642fa66aec683bc534a41d0aca0120f8624bb14ea1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-frozen.log",
+      "size": 8134,
+      "sha256": "1e85ecd5bb76ac92c4c716be081076f7d522247c32b28b5291a86ea88c0c3672",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-phone-restart-events.log",
+      "size": 199,
+      "sha256": "b189cdaa587bc48b5b5b5f3d9d201c8ca064bd2cfc02f989a539d6c7a4012070",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-phone-restart-force-stop.json",
+      "size": 184,
+      "sha256": "3fa8be34f3c36f4a263ddc79fc8bdd57893875ea647f88e6e14f9a36b93436b9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-phone-restart-reopen.log",
+      "size": 774,
+      "sha256": "7e00d0a127a711ebafd6daf957a8a32365d032a387615fcc32ef3431769effd9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-phone-restart-writer.log",
+      "size": 447,
+      "sha256": "9af3040c886a60f6d9517759b06383f0c84b69be299448edd673f302ac90d2cc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-phone-S3.09-S303TurnDeviceTest.log",
+      "size": 3483,
+      "sha256": "aaa99ff01c1bc4fb9fed1ccecc295c3bfbf4898fe2eed7d0de4121281ae55345",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-phone-S3.09-S309SseBoundaryTest.log",
+      "size": 8309,
+      "sha256": "9e73130eacc163712800815dcbc4393a3746e943febccfc3bc1cfb1906334f96",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-phone-S3.09-S309StreamBoundaryAndroidTest.log",
+      "size": 3002,
+      "sha256": "fc7709b32a69c281964499f01dfb1ad62a9a424907225e812594f39831a4a8d1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-phone-S3.09-S309TurnSupervisorIntegrationTest.log",
+      "size": 1515,
+      "sha256": "d517e0955ad752d46b3954809b4a28fbb59b994542c1a55484f0bf1253906248",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-repository-tests.log",
+      "size": 8071,
+      "sha256": "05f66360e96897fd1db4f0b5b9e363e5a602b3593d1a1a59968f3017a0935db1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-s309-case-matrix.json",
+      "size": 2507,
+      "sha256": "e0709adce06126ca7a11a001b14048e81a08c32bf7c007436145dde12bd799a9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-s309-source-files.sha256",
+      "size": 3675,
+      "sha256": "79d027c13b85f52e73857cfd0d779c1e66b7c64f52fce0df2ddae1a2a4b164e8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-source-and-device-crosscheck.json",
+      "size": 1723,
+      "sha256": "ce17cbd63f2dd02334b01cc328a44c78d9ef8da4d44366cb75419838eb6737f3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-tablet-restart-events.log",
+      "size": 199,
+      "sha256": "fcd4e9a90808f4fc3746c7c0e54ba37df0f7c6e49cec5ba7b787fd8b5f50d9f0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-tablet-restart-force-stop.json",
+      "size": 184,
+      "sha256": "8c9d8b6b92aac745a945df1b3275d16664130c4da868f838c6bb035547e0476e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-tablet-restart-reopen.log",
+      "size": 774,
+      "sha256": "f753ac032f035a162364d42932e4326ad41a159f5a9f9b1ce6d07038e7fa76a0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-tablet-restart-writer.log",
+      "size": 447,
+      "sha256": "9af3040c886a60f6d9517759b06383f0c84b69be299448edd673f302ac90d2cc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-tablet-S3.09-S303TurnDeviceTest.log",
+      "size": 3483,
+      "sha256": "632d99e9b28c3d3d3f363f79e46b1f687cf18f581476be624b99f6e996c36d01",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-tablet-S3.09-S309SseBoundaryTest.log",
+      "size": 8309,
+      "sha256": "6bffbb24ef22c0c9ce9288b0ef0ceffa5fbd319bfbf8be5fd35fb761b6795836",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-tablet-S3.09-S309StreamBoundaryAndroidTest.log",
+      "size": 3002,
+      "sha256": "a3a2c9cdf6321e58d4a3658630cf4e8e9fa4fd938de57d7862a8f5a7d96ebfbf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-signoff-tablet-S3.09-S309TurnSupervisorIntegrationTest.log",
+      "size": 1515,
+      "sha256": "e69b496cb86f5de615388c064e01940477f0551226ebaec0e1570e216b807479",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

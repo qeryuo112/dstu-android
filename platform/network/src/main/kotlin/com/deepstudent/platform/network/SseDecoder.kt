@@ -5,12 +5,19 @@ import java.nio.ByteBuffer
 import java.nio.charset.CharacterCodingException
 import java.nio.charset.CodingErrorAction
 
-/** Incremental framing only; no HTTP, retry policy, or provider semantics. */
+/**
+ * Incremental framing only; no HTTP, retry policy, or provider semantics.
+ *
+ * Bytes are consumed one at a time by [consumeByte] so every completed frame is delivered
+ * before any later byte in the same read is examined. A frame that is still open when the
+ * peer ends is discarded and reported through [finish] as truncated.
+ */
 class SseDecoder(private val limits: SseLimits = SseLimits()) {
     private val line = ByteArrayOutputStream()
     private val data = StringBuilder()
     private var eventType = ""
     private var lastEventId = ""
+    private var explicitEventId: String? = null
     private var eventBytes = 0
     private var dataSeen = false
     private var dirty = false
@@ -43,6 +50,21 @@ class SseDecoder(private val limits: SseLimits = SseLimits()) {
         return if (dirty || line.size() != 0) SseEnd.TRUNCATED else SseEnd.COMPLETE
     }
 
+    /**
+     * Consumes one byte and returns the frame it completed, if any. The HTTP reader calls this
+     * only while the response body stays readable; a failure closes the decoder exactly like
+     * [accept] so later calls report [NetworkError.DECODER_CLOSED] instead of resuming.
+     */
+    internal fun consumeByte(value: Int): SseEvent? {
+        checkOpen()
+        return try {
+            consume(value)
+        } catch (failure: NetworkException) {
+            closed = true
+            throw failure
+        }
+    }
+
     private fun consume(value: Int): SseEvent? {
         if (skipLf) {
             skipLf = false
@@ -53,7 +75,9 @@ class SseDecoder(private val limits: SseLimits = SseLimits()) {
                 skipLf = true
                 endLine()
             }
+
             LF -> endLine()
+
             else -> {
                 countByte()
                 if (line.size() >= limits.maxLineBytes) throw NetworkException(NetworkError.SSE_TOO_LARGE)
@@ -99,20 +123,31 @@ class SseDecoder(private val limits: SseLimits = SseLimits()) {
                 dataSeen = true
                 data.append(value).append('\n')
             }
+
             "event" -> eventType = value
-            "id" -> if ('\u0000' !in value) lastEventId = value
+
+            "id" -> if ('\u0000' !in value) {
+                explicitEventId = value
+                lastEventId = value
+            }
         }
     }
 
     private fun dispatch(): SseEvent? {
         val result = if (dataSeen) {
-            SseEvent(data.substring(0, data.length - 1), eventType.ifEmpty { "message" }, lastEventId)
+            SseEvent(
+                data.substring(0, data.length - 1),
+                eventType.ifEmpty { "message" },
+                lastEventId,
+                explicitEventId,
+            )
         } else {
             null
         }
         data.setLength(0)
         dataSeen = false
         eventType = ""
+        explicitEventId = null
         dirty = false
         eventBytes = 0
         return result

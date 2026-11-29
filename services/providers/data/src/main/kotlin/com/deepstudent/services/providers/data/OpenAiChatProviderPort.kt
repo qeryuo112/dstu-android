@@ -76,13 +76,7 @@ internal class OpenAiChatProviderPort(
         try {
             val end = network.streamSse(
                 openAiRequest(request),
-                limits = if (legacyDirectRequest) {
-                    SseLimits()
-                } else {
-                    SseLimits(
-                        stopAfterEvent = { event -> event.data.trim() == OpenAiChatDecoder.DONE },
-                    )
-                },
+                limits = SseLimits(stopAfterEvent = { event -> event.data.trim() == OpenAiChatDecoder.DONE }),
                 onResponse = state::applyResponse,
                 onEvent = { event -> state.accept(event.data, cancellation) },
             )

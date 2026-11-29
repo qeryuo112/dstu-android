@@ -71,10 +71,11 @@ class S303TurnDeviceTest {
         withPeer(interrupted) { peer ->
             val task = start(runtime, peer)
             val snapshot = withTimeout(10_000) { runtime.chatStreams.observe(task).first { it.phase != ChatStreamPhase.Running } }
-            assertEquals(ChatStreamPhase.Failed, snapshot.phase)
+            assertEquals(ChatStreamPhase.Interrupted, snapshot.phase)
             assertEquals("第一段", snapshot.text)
             assertEquals("第一段", assistant(task).details.content)
             assertEquals("error", assistant(task).status)
+            assertNull(checkNotNull(runtime.controller.snapshot(task)).execution.businessFactId)
             assertTrue(usage(task).isEmpty())
         }
     }
