@@ -40,6 +40,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.deepstudent.features.chat.api.ChatModelConfirmation
 import com.deepstudent.features.chat.api.ModelPlaygroundFailure
 import com.deepstudent.features.chat.api.ModelPlaygroundPorts
 import com.deepstudent.features.chat.api.ModelPlaygroundTarget
@@ -204,6 +205,30 @@ private fun PlaygroundModelSection(state: PlaygroundState, actions: PlaygroundAc
         singleLine = true,
         enabled = !state.streaming && !state.fetching,
     )
+    PlaygroundModelConfirmation(state)
+}
+
+@Suppress("ktlint:standard:function-naming")
+@Composable
+private fun PlaygroundModelConfirmation(state: PlaygroundState) {
+    var window by remember(state.provider, state.endpoint, state.model) { mutableStateOf("") }
+    LaunchedEffect(state.provider, state.endpoint, state.model) { state.confirmation = null }
+    OutlinedTextField(
+        window,
+        { window = it.filter(Char::isDigit).take(7) },
+        Modifier.fillMaxWidth().testTag("model-playground-window"),
+        label = { Text("上下文窗口（未知模型需确认）") },
+        singleLine = true,
+        enabled = !state.streaming,
+    )
+    val setting = window.toIntOrNull()?.let { size ->
+        runCatching { ChatModelConfirmation(state.endpoint.trim(), state.model.trim(), size) }.getOrNull()
+    }
+    OutlinedButton(
+        { state.confirmation = setting },
+        enabled = setting != null && !state.streaming,
+        modifier = Modifier.testTag("model-playground-confirm"),
+    ) { Text("确认模型窗口") }
 }
 
 @Suppress("ktlint:standard:function-naming") // Compose entry points use PascalCase.
@@ -294,6 +319,7 @@ private class PlaygroundState {
     /** Header values may be secrets, so this text is deliberately excluded from saved state. */
     var headers by mutableStateOf("")
     var models by mutableStateOf<List<String>>(emptyList())
+    var confirmation by mutableStateOf<ChatModelConfirmation?>(null)
     var output by mutableStateOf("")
     var failure by mutableStateOf<String?>(null)
     var cancelled by mutableStateOf(false)
@@ -403,6 +429,7 @@ private fun buildTarget(state: PlaygroundState): Result<ModelPlaygroundTarget> =
         authMode = state.authMode.trim().takeIf { it.isNotEmpty() },
         credentialReference = state.credentialReference.trim().takeIf { it.isNotEmpty() },
         headers = parseHeaders(state.headers),
+        confirmation = state.confirmation,
     )
 }
 

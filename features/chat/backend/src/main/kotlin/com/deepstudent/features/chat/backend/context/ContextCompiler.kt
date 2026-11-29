@@ -9,6 +9,7 @@ import com.deepstudent.core.common.logging.NoopLogger
 import com.deepstudent.features.chat.api.ChatBlock
 import com.deepstudent.features.chat.api.ChatConversation
 import com.deepstudent.features.chat.api.TurnSnapshot
+import com.deepstudent.services.providers.api.TokenCountSource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -26,7 +27,10 @@ class ContextCompiler(
 ) {
     fun interface Counters {
         suspend fun tokens(text: String): Int
+        fun source(): TokenCountSource? = null
     }
+
+    fun using(counter: Counters): ContextCompiler = ContextCompiler(counter, logger)
 
     suspend fun compile(snapshot: TurnSnapshot, inputs: CompilerInputs): CompiledContext {
         val started = System.nanoTime()
@@ -222,7 +226,7 @@ class ContextCompiler(
     }
 
     private suspend fun estimateTokens(scan: ImageScan, inputs: CompilerInputs): Long {
-        var total = scan.selectedCount.toLong() * TOKENS_PER_IMAGE
+        var total = (scan.selectedCount.toLong() + inputs.attachedImages) * TOKENS_PER_IMAGE
         for (row in scan.rows + scan.current) total += countRow(row)
         inputs.prompt.stableSystem?.let { total += count(it) }
         for (tool in inputs.history.tools) total += count(tool.name) + count(tool.schema.literal())
@@ -254,8 +258,9 @@ class ContextCompiler(
             .put("duration_ms", (System.nanoTime() - started) / 1_000_000)
         diagnostics?.let {
             fields.put("history_rows", it.historyRows).put("images", it.imageSlotsSelected)
-                .put("microcompacted", it.microcompactedOutputs)
+                .put("microcompacted", it.microcompactedOutputs).put("estimated_tokens", it.estimatedTokens)
         }
+        counters.source()?.let { fields.put("text_count_source", it.wireName) }
         runCatching { logger.log(LogRecord(LogLevel.INFO, "chat.context.compile", correlationId = correlationId, fields = fields.build())) }
     }
 

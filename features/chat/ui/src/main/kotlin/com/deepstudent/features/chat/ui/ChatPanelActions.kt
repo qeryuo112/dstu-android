@@ -24,7 +24,12 @@ internal class ChatPanelActions(private val streams: ChatStreams, private val on
             } else {
                 submitting = true
                 val task = drafts?.submit(draft) ?: streams.start(
-                    ChatStreamRequest(draft.endpoint, draft.prompt, draft.model.trim().takeIf { it.isNotEmpty() }),
+                    ChatStreamRequest(
+                        draft.endpoint,
+                        draft.prompt,
+                        draft.model.trim().takeIf { it.isNotEmpty() },
+                        confirmation = draft.currentConfirmation(),
+                    ),
                 )
                 onTask(task)
             }

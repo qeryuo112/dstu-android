@@ -4,8 +4,7 @@ package com.deepstudent.features.chat.backend.context
  * Frozen desktop token_budget.rs::estimate_tokens — heuristic token estimation
  * with f32 accumulation, then round and max(1). `Math.fround` semantics are
  * reproduced with Float arithmetic so counts match the Rust heuristic path
- * bit for bit. S3.12 ships this only as the default counter of the narrow
- * suspend counting port; a real tokenizer adapter stays a later unit.
+ * bit for bit. This is the fallback when the request has no declared BPE vocabulary.
  */
 object TokenEstimate {
 

@@ -94,6 +94,7 @@ class S308RelayBoundaryDeviceTest {
                 model = MODEL_ID,
                 authMode = AUTH_NONE,
                 headers = mapOf(CLIENT_HEADER to CLIENT_TAG),
+                confirmation = fixtureModel("http://$LOOPBACK:${peer.port}/v1", MODEL_ID),
             )
 
             val call = async(Dispatchers.Default) {

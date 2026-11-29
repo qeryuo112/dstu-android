@@ -120,7 +120,14 @@ class S311UsageLedgerDeviceTest {
 
     private suspend fun start(peer: MockWebServer): TaskId {
         val runtime = app.runtime()
-        return runtime.chatStreams.start(ChatStreamRequest(peer.url("/v1/chat/completions").toString(), "本机请求", model = "fixture-chat"))
+        return runtime.chatStreams.start(
+            ChatStreamRequest(
+                peer.url("/v1/chat/completions").toString(),
+                "本机请求",
+                model = "fixture-chat",
+                confirmation = fixtureModel(peer.url("/v1/chat/completions").toString(), "fixture-chat"),
+            ),
+        )
     }
 
     private suspend fun usageRows(task: TaskId): List<List<String>> = chatUsageDatabase().query(

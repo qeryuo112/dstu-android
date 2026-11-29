@@ -6,6 +6,7 @@ import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.features.chat.api.ChatAttachmentOptions
 import com.deepstudent.features.chat.api.ChatAttachmentOptionsPayload
 import com.deepstudent.features.chat.api.ChatDraft
+import com.deepstudent.features.chat.api.ChatModelConfirmationPayload
 import com.deepstudent.features.chat.api.ChatPanelDrafts
 import com.deepstudent.features.chat.api.ChatStreamRequest
 import com.deepstudent.features.chat.api.ChatStreams
@@ -42,7 +43,9 @@ internal class WorkspaceChatDrafts(
         write(draft)
         val model = draft.model.trim().takeIf(String::isNotEmpty)
         val attachments = if (draft.attachments.isEmpty()) null else ChatAttachmentOptions(draft.attachments, draft.images, draft.audio)
-        streams.start(ChatStreamRequest(draft.endpoint, draft.prompt, model, attachments = attachments))
+        streams.start(
+            ChatStreamRequest(draft.endpoint, draft.prompt, model, attachments = attachments, confirmation = draft.currentConfirmation()),
+        )
     }
 
     private suspend fun read(): ChatDraft {
@@ -57,17 +60,17 @@ internal class WorkspaceChatDrafts(
             options.references,
             options.images,
             options.audio,
+            JsonFields.optionalObject(value, "modelConfirmation")?.let(ChatModelConfirmationPayload::decode),
         )
     }
 
     private suspend fun write(value: ChatDraft) {
         require(value.endpoint.length <= 2048 && value.prompt.length <= 32_768 && value.model.length <= 512) { "chat draft too large" }
         val options = ChatAttachmentOptions(value.attachments, value.images, value.audio)
-        val bytes = JsonValue.Object.Builder().put("version", 1).put("endpoint", value.endpoint).put("prompt", value.prompt)
-            .put(
-                "model",
-                value.model,
-            ).put("attachments", ChatAttachmentOptionsPayload.encode(options)).build().literal().encodeToByteArray()
+        val builder = JsonValue.Object.Builder().put("version", 1).put("endpoint", value.endpoint).put("prompt", value.prompt)
+            .put("model", value.model).put("attachments", ChatAttachmentOptionsPayload.encode(options))
+        value.confirmation?.let { builder.put("modelConfirmation", ChatModelConfirmationPayload.encode(it)) }
+        val bytes = builder.build().literal().encodeToByteArray()
         workspace.updateDraft(panel, bytes)
     }
 }

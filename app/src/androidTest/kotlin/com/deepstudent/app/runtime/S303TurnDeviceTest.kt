@@ -199,8 +199,9 @@ class S303TurnDeviceTest {
     private suspend fun start(runtime: MainRuntimeResources, peer: MockWebServer): TaskId =
         start(runtime, peer.url("/v1/chat/completions").toString())
 
-    private suspend fun start(runtime: MainRuntimeResources, endpoint: String): TaskId =
-        runtime.chatStreams.start(ChatStreamRequest(endpoint, "本机请求", model = "fixture-chat"))
+    private suspend fun start(runtime: MainRuntimeResources, endpoint: String): TaskId = runtime.chatStreams.start(
+        ChatStreamRequest(endpoint, "本机请求", model = "fixture-chat", confirmation = fixtureModel(endpoint, "fixture-chat")),
+    )
 
     private suspend fun waitForReply(task: TaskId) = withTimeout(10_000) {
         while (app.storage().chatRepository.load(session(task))?.blocks?.none { it.details.content == "第一段" } != false) {

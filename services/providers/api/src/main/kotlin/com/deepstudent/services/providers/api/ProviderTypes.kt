@@ -160,6 +160,7 @@ enum class ProviderFailureCode(val fixedMessage: String) {
     UNSUPPORTED_MODEL_ROUTE("model is not supported by this route"),
     INVALID_MODEL_PARAMETERS("model parameters are invalid"),
     CONTEXT_WINDOW_EXCEEDED("compiled context exceeds the model budget"),
+    MODEL_CONFIRMATION_REQUIRED("confirm the model capabilities and context window before sending"),
     ATTACHMENT_UNSUPPORTED("the selected model or protocol does not support this attachment"),
     DISABLED("provider configuration is disabled"),
     PROTOCOL_ADAPTER_UNAVAILABLE("protocol adapter is unavailable"),

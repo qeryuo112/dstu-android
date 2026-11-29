@@ -128,7 +128,12 @@ internal class OpenAiChatProviderPort(
     }
 
     private fun requestBody(request: ProviderAdapterRequest): JsonValue.Object = when {
-        legacyDirectRequest -> OpenAiChatRequest.body(resolved.profile.model, request.messages)
+        legacyDirectRequest -> OpenAiChatRequest.body(
+            resolved.profile.model,
+            request.messages,
+            maxOutputTokens = resolved.runtime.contextWindow?.let { resolved.runtime.parameters.maxOutputTokens },
+        )
+
         else -> OpenAiChatRequestPlanner.plan(request).body
     }
 

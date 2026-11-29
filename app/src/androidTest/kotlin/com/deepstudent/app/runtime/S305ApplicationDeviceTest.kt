@@ -113,7 +113,7 @@ class S305ApplicationDeviceTest {
         prompt: String,
     ): ProviderStreamResult {
         val result = runtime.providers.conversations.call(
-            MainProviderTurn(selection, sessionId, ProviderMessage(ProviderRole.USER, prompt)),
+            MainProviderTurn(selection, sessionId, ProviderMessage(ProviderRole.USER, prompt), confirmation = fixtureModel(selection)),
         )
         return when (result) {
             is ProviderResult.Success -> result.value

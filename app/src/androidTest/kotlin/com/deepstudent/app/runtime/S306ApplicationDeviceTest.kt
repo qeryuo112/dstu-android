@@ -75,6 +75,7 @@ class S306ApplicationDeviceTest {
                         "first prompt",
                         nativeContent = ProviderNativeMessage(imageDataUrls = listOf(IMAGE_DATA_URL)),
                     ),
+                    confirmation = fixtureModel(sameTarget, images = true),
                 )
                 val first = call(runtime, firstTurn)
                 assertEquals(ProviderStopReason.STOP, first.stopReason)
@@ -125,7 +126,16 @@ class S306ApplicationDeviceTest {
                 assertEquals(REDACTED_DATA, wireField(items[1], "data"))
 
                 // Round two: the same model replays the signature and the redacted block verbatim.
-                val second = call(runtime, MainProviderTurn(sameTarget, sessionId, ProviderMessage(ProviderRole.USER, "second prompt")))
+                val second =
+                    call(
+                        runtime,
+                        MainProviderTurn(
+                            sameTarget,
+                            sessionId,
+                            ProviderMessage(ProviderRole.USER, "second prompt"),
+                            confirmation = fixtureModel(sameTarget, images = true),
+                        ),
+                    )
                 assertEquals(ProviderStopReason.STOP, second.stopReason)
                 assertEquals("second reply", second.text)
 
@@ -150,7 +160,16 @@ class S306ApplicationDeviceTest {
 
                 // Round three: a different Claude target keeps the visible thinking text but drops signature and redacted state.
                 val otherTarget = loopbackSelection(peer, OTHER_MODEL)
-                val third = call(runtime, MainProviderTurn(otherTarget, sessionId, ProviderMessage(ProviderRole.USER, "third prompt")))
+                val third =
+                    call(
+                        runtime,
+                        MainProviderTurn(
+                            otherTarget,
+                            sessionId,
+                            ProviderMessage(ProviderRole.USER, "third prompt"),
+                            confirmation = fixtureModel(otherTarget, images = true),
+                        ),
+                    )
                 assertEquals(ProviderStopReason.STOP, third.stopReason)
                 assertEquals("third reply", third.text)
 

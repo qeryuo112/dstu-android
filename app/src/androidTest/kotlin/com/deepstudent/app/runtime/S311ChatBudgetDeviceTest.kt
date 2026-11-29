@@ -122,7 +122,13 @@ class S311ChatBudgetDeviceTest {
     }
 
     private suspend fun start(peer: MockWebServer, budget: ChatRunBudget): TaskId = app.runtime().chatStreams.start(
-        ChatStreamRequest(peer.url("/v1/chat/completions").toString(), "预算测试", model = "fixture-budget", budget = budget),
+        ChatStreamRequest(
+            peer.url("/v1/chat/completions").toString(),
+            "预算测试",
+            model = "fixture-budget",
+            budget = budget,
+            confirmation = fixtureModel(peer.url("/v1/chat/completions").toString(), "fixture-budget"),
+        ),
     )
 
     private suspend fun observe(task: TaskId) = withTimeout(15_000) {

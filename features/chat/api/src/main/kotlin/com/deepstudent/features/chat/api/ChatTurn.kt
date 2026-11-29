@@ -35,7 +35,11 @@ data class ChatTurnRequest(
     override fun toString(): String = "ChatTurnRequest(redacted)"
 }
 
-data class ChatTurnOptions(val budget: ChatRunBudget? = null, val attachments: ChatAttachmentOptions? = null)
+data class ChatTurnOptions(
+    val budget: ChatRunBudget? = null,
+    val attachments: ChatAttachmentOptions? = null,
+    val confirmation: ChatModelConfirmation? = null,
+)
 
 /** Provider-reported identity. None of these fields is persisted as credentials. */
 data class ChatTurnUsageMetadata(val provider: String, val model: String, val configId: String, val adapter: String) {
@@ -147,6 +151,7 @@ object ChatTurnPayloadDecoder {
             options = ChatTurnOptions(
                 budget = JsonFields.optionalObject(values, "budget")?.let(ChatRunBudgetPayload::decode),
                 attachments = JsonFields.optionalObject(values, "attachments")?.let(ChatAttachmentOptionsPayload::decode),
+                confirmation = JsonFields.optionalObject(values, "modelConfirmation")?.let(ChatModelConfirmationPayload::decode),
             ),
         )
     }

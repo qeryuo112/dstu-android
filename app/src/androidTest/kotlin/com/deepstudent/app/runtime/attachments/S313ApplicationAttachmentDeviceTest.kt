@@ -3,6 +3,7 @@ package com.deepstudent.app.runtime.attachments
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.deepstudent.app.DstuApplication
+import com.deepstudent.app.runtime.fixtureModel
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.features.chat.api.ChatStreamPhase
 import com.deepstudent.features.chat.api.ChatTurnContract
@@ -59,7 +60,13 @@ class S313ApplicationAttachmentDeviceTest {
             }
             val savedDraft = drafts.load()
             assertEquals(media.size, savedDraft.attachments.size)
-            val task = drafts.submit(savedDraft.copy(images = true, audio = true))
+            val task = drafts.submit(
+                savedDraft.copy(
+                    images = true,
+                    audio = true,
+                    confirmation = fixtureModel(savedDraft.endpoint, savedDraft.model, images = true, audio = true),
+                ),
+            )
             assertEquals(ChatStreamPhase.Completed, terminal(task))
             val request = checkNotNull(peer.takeRequest(5, TimeUnit.SECONDS))
             val wire = JsonValue.parseObject(request.body.readUtf8())
@@ -98,7 +105,9 @@ class S313ApplicationAttachmentDeviceTest {
             drafts.save(draft)
             val malformed = "not an image".encodeToByteArray()
             drafts.attach(StreamAttachmentRequest("bad.png", "image/png", malformed.size.toLong()), malformed.inputStream())
-            val held = drafts.load()
+            val stored = drafts.load()
+            val held = stored.copy(confirmation = fixtureModel(stored.endpoint, stored.model, images = stored.images, audio = stored.audio))
+            drafts.save(held)
             val task = drafts.submit(held)
             assertEquals(ChatStreamPhase.Failed, terminal(task))
             assertEquals(0, peer.requestCount)
@@ -115,7 +124,9 @@ class S313ApplicationAttachmentDeviceTest {
             val drafts = app.workspace().chatDrafts(panel)
             drafts.save(com.deepstudent.features.chat.api.ChatDraft(peer.url("/v1/chat/completions").toString(), "取消保留", "fixture-chat"))
             val data = "source remains after cancellation".encodeToByteArray()
-            val held = drafts.attach(StreamAttachmentRequest("cancel.txt", "text/plain", data.size.toLong()), data.inputStream())
+            val stored = drafts.attach(StreamAttachmentRequest("cancel.txt", "text/plain", data.size.toLong()), data.inputStream())
+            val held = stored.copy(confirmation = fixtureModel(stored.endpoint, stored.model, images = stored.images, audio = stored.audio))
+            drafts.save(held)
             val task = drafts.submit(held)
             assertNotNull(peer.takeRequest(10, TimeUnit.SECONDS))
             app.runtime().chatStreams.cancel(task)
@@ -133,7 +144,9 @@ class S313ApplicationAttachmentDeviceTest {
             drafts.save(com.deepstudent.features.chat.api.ChatDraft(peer.url("/v1/chat/completions").toString(), "超限保留", "fixture-chat"))
             val size = 20 * 1024 * 1024 + 1
             val input = ByteArray(size) { 'a'.code.toByte() }
-            val held = drafts.attach(StreamAttachmentRequest("oversize.txt", "text/plain", size.toLong()), input.inputStream())
+            val stored = drafts.attach(StreamAttachmentRequest("oversize.txt", "text/plain", size.toLong()), input.inputStream())
+            val held = stored.copy(confirmation = fixtureModel(stored.endpoint, stored.model, images = stored.images, audio = stored.audio))
+            drafts.save(held)
             val task = drafts.submit(held)
             assertEquals(ChatStreamPhase.Failed, terminal(task))
             assertEquals(0, peer.requestCount)

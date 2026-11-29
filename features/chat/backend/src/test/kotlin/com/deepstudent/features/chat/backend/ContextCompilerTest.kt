@@ -153,6 +153,17 @@ class ContextCompilerTest {
     }
 
     @Test
+    fun imagesPreparedOutsideThePromptStillConsumeTheInputBudget() = runTest {
+        val compiler = ContextCompiler(counters = { 0 })
+        val input = defaults().copy(budget = ContextBudget(tokenBudget = 8_191), attachedImages = 1)
+        val over = compiler.compile(snapshot(), input)
+        assertEquals(8_192L, over.diagnostics.estimatedTokens)
+        assertEquals(ContextCompilerCompileOutcome.ContextWindowExceeded, over.outcome)
+        val atLimit = compiler.compile(snapshot(), input.copy(budget = ContextBudget(tokenBudget = 8_192)))
+        assertEquals(ContextCompilerCompileOutcome.Ok, atLimit.outcome)
+    }
+
+    @Test
     fun cancellationWhileCountingPublishesNoResultAndDiagnosticsHaveNoText() = runTest {
         val entered = CompletableDeferred<Unit>()
         val records = mutableListOf<LogRecord>()

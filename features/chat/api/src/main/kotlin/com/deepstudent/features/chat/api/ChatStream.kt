@@ -10,6 +10,7 @@ data class ChatStreamRequest(
     val credentialReference: String? = null,
     val budget: ChatRunBudget? = null,
     val attachments: ChatAttachmentOptions? = null,
+    val confirmation: ChatModelConfirmation? = null,
 ) {
     init {
         require(endpoint.length <= 2048 && endpoint.isNotBlank())

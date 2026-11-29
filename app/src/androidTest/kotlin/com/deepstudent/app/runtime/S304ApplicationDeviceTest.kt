@@ -50,7 +50,7 @@ class S304ApplicationDeviceTest {
             val selection = loopbackSelection(peer)
 
             val result = runtime.providers.conversations.call(
-                MainProviderTurn(selection, sessionId, ProviderMessage(ProviderRole.USER, PROMPT)),
+                MainProviderTurn(selection, sessionId, ProviderMessage(ProviderRole.USER, PROMPT), confirmation = fixtureModel(selection)),
             )
             val reply = when (result) {
                 is ProviderResult.Success -> result.value

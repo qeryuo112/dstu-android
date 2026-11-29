@@ -35,6 +35,7 @@ internal class MainProviderTurn(
     val tools: List<ProviderTool> = emptyList(),
     val context: MainTurnContext = MainTurnContext(),
     val attachments: com.deepstudent.features.chat.api.ChatAttachmentOptions? = null,
+    val confirmation: com.deepstudent.features.chat.api.ChatModelConfirmation? = null,
 ) {
     init {
         require(sessionId.isNotBlank() && user.role == ProviderRole.USER)
@@ -48,6 +49,7 @@ internal class MainProviderConversations(
     private val access: ProviderCallAccess,
     private val context: MainCompiledChatContext,
     private val attachments: MainChatAttachments? = null,
+    private val modelPolicy: MainChatModelPolicy? = null,
 ) {
     private val writes = Array(16) { Mutex() }
 
@@ -57,17 +59,32 @@ internal class MainProviderConversations(
         events: ProviderEventSink = ProviderEventSink {},
     ): ProviderResult<ProviderStreamResult> = writes[(turn.sessionId.hashCode() and Int.MAX_VALUE) % writes.size].withLock {
         if (cancellation.isCancelled()) return@withLock ProviderResult.Cancelled
-        val messageId = "msg_${UUID.randomUUID()}"
-        val prepared = when (val preparation = tryPrepareAttachments(turn, messageId)) {
-            is ProviderResult.Success -> preparation.value
-            is ProviderResult.Failure -> return@withLock preparation
+        val model = when (val result = resolveModel(turn)) {
+            is ProviderResult.Success -> result.value
+            is ProviderResult.Failure -> return@withLock result
             ProviderResult.Cancelled -> return@withLock ProviderResult.Cancelled
         }
-        val composed = prepared?.let { turn.withAttachmentContext(it) } ?: turn
-        val compiled = context.compile(composed, messageId)
-        if (cancellation.isCancelled()) return@withLock ProviderResult.Cancelled
-        if (!compiled.fits) return@withLock ProviderResult.Failure(ProviderFailure(ProviderFailureCode.CONTEXT_WINDOW_EXCEEDED))
-        streamCompiled(turn, messageId, compiled, prepared, cancellation, events)
+        executeTurn(turn, model, cancellation, events)
+    }
+
+    private suspend fun executeTurn(
+        turn: MainProviderTurn,
+        model: MainChatModel?,
+        cancellation: ProviderCancellation,
+        events: ProviderEventSink,
+    ): ProviderResult<ProviderStreamResult> {
+        val messageId = "msg_${UUID.randomUUID()}"
+        val selected = turn.withSelection(model?.selection ?: turn.selection)
+        val prepared = when (val preparation = tryPrepareAttachments(selected, messageId)) {
+            is ProviderResult.Success -> preparation.value
+            is ProviderResult.Failure -> return preparation
+            ProviderResult.Cancelled -> return ProviderResult.Cancelled
+        }
+        val composed = prepared?.let { selected.withAttachmentContext(it) } ?: selected
+        val compiled = context.compile(composed, messageId, model = model, media = prepared?.media)
+        if (cancellation.isCancelled()) return ProviderResult.Cancelled
+        if (!compiled.fits) return ProviderResult.Failure(ProviderFailure(ProviderFailureCode.CONTEXT_WINDOW_EXCEEDED))
+        return streamCompiled(selected, messageId, compiled, prepared, cancellation, events)
     }
 
     private suspend fun streamCompiled(
@@ -130,6 +147,19 @@ internal class MainProviderConversations(
         return checkNotNull(attachments).prepare(options, target, com.deepstudent.core.common.id.TaskId.parse(messageId))
     }
 
+    private fun resolveModel(turn: MainProviderTurn): ProviderResult<MainChatModel?> =
+        modelPolicy?.resolve(turn.selection, turn.confirmation, turn.attachments) ?: ProviderResult.Success(null)
+
+    private fun MainProviderTurn.withSelection(value: ProviderSelection): MainProviderTurn = MainProviderTurn(
+        value,
+        sessionId,
+        user,
+        tools,
+        context,
+        attachments,
+        confirmation,
+    )
+
     private fun MainProviderTurn.withAttachmentContext(prepared: PreparedChatAttachments): MainProviderTurn = MainProviderTurn(
         selection,
         sessionId,
@@ -137,6 +167,7 @@ internal class MainProviderConversations(
         tools,
         context.copy(references = context.references + prepared.text),
         attachments,
+        confirmation,
     )
 }
 

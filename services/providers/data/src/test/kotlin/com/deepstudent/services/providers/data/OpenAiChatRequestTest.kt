@@ -31,6 +31,14 @@ class OpenAiChatRequestTest {
     }
 
     @Test
+    fun `direct chat sends the configured output maximum without changing legacy bodies`() {
+        val messages = listOf(ProviderMessage(ProviderRole.USER, "fixture"))
+        assertTrue(!OpenAiChatRequest.body("model", messages).containsKey("max_tokens"))
+        val capped = OpenAiChatRequest.body("model", messages, maxOutputTokens = 512)
+        assertEquals(512L, (capped["max_tokens"] as JsonValue.Number).asLongOrNull())
+    }
+
+    @Test
     fun `rejects empty model and emits tool role wire fields`() {
         runCatching { OpenAiChatRequest.body("", listOf(ProviderMessage(ProviderRole.USER, "x"))) }
             .onSuccess { error("accepted empty model") }

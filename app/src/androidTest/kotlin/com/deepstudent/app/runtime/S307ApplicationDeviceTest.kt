@@ -63,6 +63,7 @@ class S307ApplicationDeviceTest {
                             FIRST_PROMPT,
                             nativeContent = ProviderNativeMessage(imageDataUrls = listOf(IMAGE_DATA_URL)),
                         ),
+                        confirmation = fixtureModel(loopbackSelection(peer, provider, MODEL), images = true),
                     ),
                 )
                 assertEquals(ProviderStopReason.STOP, first.stopReason)
@@ -109,6 +110,7 @@ class S307ApplicationDeviceTest {
                         loopbackSelection(peer, provider, OTHER_MODEL),
                         sessionId,
                         ProviderMessage(ProviderRole.USER, SECOND_PROMPT),
+                        confirmation = fixtureModel(loopbackSelection(peer, provider, OTHER_MODEL), images = true),
                     ),
                 )
                 assertEquals(ProviderStopReason.STOP, second.stopReason)
