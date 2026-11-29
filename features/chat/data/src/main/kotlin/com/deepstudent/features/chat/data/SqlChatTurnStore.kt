@@ -11,6 +11,7 @@ import com.deepstudent.features.chat.api.BlockTiming
 import com.deepstudent.features.chat.api.ChatBlock
 import com.deepstudent.features.chat.api.ChatMessage
 import com.deepstudent.features.chat.api.ChatSession
+import com.deepstudent.features.chat.api.ChatTurnBlock
 import com.deepstudent.features.chat.api.ChatTurnIds
 import com.deepstudent.features.chat.api.ChatTurnInFlight
 import com.deepstudent.features.chat.api.ChatTurnRecoveryPort
@@ -86,39 +87,44 @@ class SqlChatTurnStore(
         }
     }
 
-    override suspend fun append(request: ChatTurnRequest, text: String, firstChunkAt: Instant?, updatedAt: Instant) =
+    override suspend fun append(request: ChatTurnRequest, blocks: List<ChatTurnBlock>, firstChunkAt: Instant?, updatedAt: Instant) =
         operation("append") { context ->
             database().transaction {
                 context.ensureActive()
-                val ids = ChatTurnIds.of(request.taskId, request.generation)
-                val existingStart = query("SELECT started_at FROM chat_v2_blocks WHERE id=?", listOf(text(ids.blockId))) {
-                    if (it.isNull(0)) null else it.long(0)
-                }.singleOrNull()
-                putBlock(
-                    ChatBlock(
-                        ids.blockId,
-                        ids.assistantId,
-                        "content",
-                        "running",
-                        0,
-                        details = BlockDetails(content = text),
-                        timing = BlockTiming(
-                            startedAt = existingStart ?: updatedAt.toEpochMilli(),
-                            firstChunkAt = firstChunkAt?.toEpochMilli(),
-                        ),
-                    ),
-                    request.sessionId,
-                )
+                // A terminal fact is authoritative: a late append never rewrites settled rows.
+                if (readChatTurnFact(this, request.taskId, request.generation) == null) {
+                    appendBlocks(request, blocks, firstChunkAt, updatedAt)
+                }
                 context.ensureActive()
             }
         }
 
-    override suspend fun complete(request: ChatTurnRequest, text: String, usage: ChatTurnUsage?, endedAt: Instant) =
-        finish(request, text, usage, endedAt, "success")
-    override suspend fun fail(request: ChatTurnRequest, text: String, usage: ChatTurnUsage?, endedAt: Instant) =
-        finish(request, text, usage, endedAt, "error")
-    override suspend fun cancel(request: ChatTurnRequest, text: String, usage: ChatTurnUsage?, endedAt: Instant) =
-        finish(request, text, usage, endedAt, "cancelled")
+    /**
+     * Contract: [blocks] is in first-appearance order and only its final block may have changed,
+     * so only that row and the message id list are touched.
+     */
+    private fun SqlOperations.appendBlocks(
+        request: ChatTurnRequest,
+        blocks: List<ChatTurnBlock>,
+        firstChunkAt: Instant?,
+        updatedAt: Instant,
+    ) {
+        if (blocks.isEmpty()) return
+        val ids = ChatTurnIds.of(request.taskId, request.generation)
+        val index = blocks.lastIndex
+        val at = updatedAt.toEpochMilli()
+        putRunningTurnBlock(ids, request.sessionId, blocks[index], index, firstChunkAt?.toEpochMilli(), at)
+        putMessage(
+            ChatMessage(ids.assistantId, request.sessionId, "assistant", turnBlockIds(ids, blocks), messageTimestamp(ids.assistantId, at)),
+        )
+    }
+
+    override suspend fun complete(request: ChatTurnRequest, blocks: List<ChatTurnBlock>, usage: ChatTurnUsage?, endedAt: Instant) =
+        finish(request, blocks, usage, endedAt, "success")
+    override suspend fun fail(request: ChatTurnRequest, blocks: List<ChatTurnBlock>, usage: ChatTurnUsage?, endedAt: Instant) =
+        finish(request, blocks, usage, endedAt, "error")
+    override suspend fun cancel(request: ChatTurnRequest, blocks: List<ChatTurnBlock>, usage: ChatTurnUsage?, endedAt: Instant) =
+        finish(request, blocks, usage, endedAt, "cancelled")
 
     override suspend fun interrupt(request: ChatTurnRequest, endedAt: Instant) {
         settleInterrupted(request.taskId, request.generation, request.sessionId, endedAt)
@@ -133,33 +139,17 @@ class SqlChatTurnStore(
         }
 
     /**
-     * Settles only the committed block. A terminal fact is authoritative when present; a block
-     * alone is not a business fact. Returns null when nothing durable exists.
+     * Settles every still-running block of this generation's assistant message. A terminal fact is
+     * authoritative when present; blocks alone are not a business fact. Returns null when nothing
+     * durable was left running, so a repeated interrupt is a no-op.
      */
     override suspend fun settleInterrupted(taskId: TaskId, generation: Long, sessionId: String, at: Instant): RuntimeState? =
         operation("settle_interrupted") { context ->
             database().transaction {
                 context.ensureActive()
                 readChatTurnFact(this, taskId, generation)?.let { return@transaction it.completion.state }
-                val existing = readInFlight(database(), taskId, generation, sessionId) ?: return@transaction null
-                if (existing.blockStatus !in setOf("pending", "running")) return@transaction null
-                val ids = ChatTurnIds.of(taskId, generation)
-                putBlock(
-                    ChatBlock(
-                        ids.blockId,
-                        ids.assistantId,
-                        "content",
-                        "error",
-                        0,
-                        details = BlockDetails(content = existing.text, error = INTERRUPTED_ERROR),
-                        timing = BlockTiming(
-                            startedAt = blockStartedAt(ids.blockId) ?: at.toEpochMilli(),
-                            endedAt = at.toEpochMilli(),
-                            firstChunkAt = blockFirstChunkAt(ids.blockId),
-                        ),
-                    ),
-                    sessionId,
-                )
+                val settled = settleRunningTurnBlocks(ChatTurnIds.of(taskId, generation).assistantId, sessionId, at, INTERRUPTED_ERROR)
+                if (settled == 0) return@transaction null
                 context.ensureActive()
                 RuntimeState.INTERRUPTED
             }
@@ -183,16 +173,30 @@ class SqlChatTurnStore(
         }
     }
 
-    private suspend fun finish(request: ChatTurnRequest, text: String, usage: ChatTurnUsage?, endedAt: Instant, businessStatus: String) =
-        operation("finish_$businessStatus") { context ->
-            database().transaction {
-                context.ensureActive()
-                if (existingFactConflicts(request, businessStatus)) return@transaction
-                putTerminalRows(request, text, endedAt, businessStatus)
-                putTerminalFact(request, usage, endedAt, businessStatus)
-                context.ensureActive()
+    private suspend fun finish(
+        request: ChatTurnRequest,
+        blocks: List<ChatTurnBlock>,
+        usage: ChatTurnUsage?,
+        endedAt: Instant,
+        businessStatus: String,
+    ) = operation("finish_$businessStatus") { context ->
+        database().transaction {
+            context.ensureActive()
+            if (existingFactConflicts(request, businessStatus)) return@transaction
+            putTerminalSessionAndUserRows(request, endedAt)
+            if (businessStatus == "success") {
+                // The final projection is authoritative and already durable in its rows.
+                putTerminalBlocks(request, blocks, endedAt)
+            } else {
+                // Failure and cancellation settle the rows the backend already committed: a
+                // caller projection that lags the stream must never overwrite newer text.
+                val ids = ChatTurnIds.of(request.taskId, request.generation)
+                settleRunningTurnBlocks(ids.assistantId, request.sessionId, endedAt, errorFor(businessStatus))
             }
+            putTerminalFact(request, usage, endedAt, businessStatus)
+            context.ensureActive()
         }
+    }
 
     private fun SqlOperations.existingFactConflicts(request: ChatTurnRequest, businessStatus: String): Boolean {
         val existing = readChatTurnFact(this, request.taskId, request.generation) ?: return false
@@ -200,7 +204,7 @@ class SqlChatTurnStore(
         return true
     }
 
-    private fun SqlOperations.putTerminalRows(request: ChatTurnRequest, text: String, endedAt: Instant, businessStatus: String) {
+    private fun SqlOperations.putTerminalSessionAndUserRows(request: ChatTurnRequest, endedAt: Instant) {
         val ids = ChatTurnIds.of(request.taskId, request.generation)
         val at = endedAt.toEpochMilli()
         val startedAt = sessionCreatedAt(request.sessionId) ?: endedAt
@@ -217,24 +221,21 @@ class SqlChatTurnStore(
             ),
             request.sessionId,
         )
-        putMessage(ChatMessage(ids.assistantId, request.sessionId, "assistant", listOf(ids.blockId), messageTimestamp(ids.assistantId, at)))
-        val blockStatus = if (businessStatus == "success") "success" else "error"
-        putBlock(
-            ChatBlock(
-                ids.blockId,
-                ids.assistantId,
-                "content",
-                blockStatus,
-                0,
-                details = BlockDetails(content = text, error = if (blockStatus == "error") errorFor(businessStatus) else null),
-                timing = BlockTiming(
-                    startedAt = blockStartedAt(ids.blockId) ?: at,
-                    endedAt = at,
-                    firstChunkAt = blockFirstChunkAt(ids.blockId),
-                ),
-            ),
-            request.sessionId,
+    }
+
+    private fun SqlOperations.putTerminalBlocks(request: ChatTurnRequest, blocks: List<ChatTurnBlock>, endedAt: Instant) {
+        val ids = ChatTurnIds.of(request.taskId, request.generation)
+        val at = endedAt.toEpochMilli()
+        putMessage(
+            ChatMessage(ids.assistantId, request.sessionId, "assistant", turnBlockIds(ids, blocks), messageTimestamp(ids.assistantId, at)),
         )
+        if (blocks.isEmpty()) {
+            settleEmptyTurnAnchor(ids, request.sessionId, "success", null, at)
+            return
+        }
+        blocks.forEachIndexed { index, block ->
+            putTerminalTurnBlock(ids, request.sessionId, block, index, "success", null, at)
+        }
     }
 
     private fun SqlOperations.putTerminalFact(request: ChatTurnRequest, usage: ChatTurnUsage?, endedAt: Instant, businessStatus: String) {
@@ -261,42 +262,18 @@ class SqlChatTurnStore(
             it.long(0)
         }.singleOrNull() ?: fallback
 
-    private fun SqlOperations.blockStartedAt(blockId: String): Long? =
-        query("SELECT started_at FROM chat_v2_blocks WHERE id=?", listOf(text(blockId))) {
-            if (it.isNull(0)) null else it.long(0)
-        }.singleOrNull()
-
-    private fun SqlOperations.blockFirstChunkAt(blockId: String): Long? =
-        query("SELECT first_chunk_at FROM chat_v2_blocks WHERE id=?", listOf(text(blockId))) {
-            if (it.isNull(0)) null else it.long(0)
-        }.singleOrNull()
-
-    private fun readInFlight(db: SqlDatabase, taskId: TaskId, generation: Long?, sessionId: String): ChatTurnInFlight? {
-        val blockId = if (generation == null) {
-            db.query(
-                "SELECT block_id FROM __android_chat_turn_facts WHERE task_id=? AND session_id=? ORDER BY generation DESC LIMIT 1",
-                listOf(text(taskId.value), text(sessionId)),
-            ) { it.text(0) }.singleOrNull()
-                ?: newestBlockId(db, sessionId)
-        } else {
-            ChatTurnIds.of(taskId, generation).blockId
-        }
-        return db.query(
-            """SELECT b.content,b.status,b.error FROM chat_v2_blocks b
-            JOIN chat_v2_messages m ON m.id=b.message_id
-            WHERE m.session_id=? AND b.id=? LIMIT 1
-            """.trimIndent(),
-            listOf(text(sessionId), text(blockId)),
-        ) { row ->
-            ChatTurnInFlight(if (row.isNull(0)) "" else row.text(0), row.text(1), if (row.isNull(2)) null else row.text(2))
-        }.singleOrNull()
+    /**
+     * Text comes only from this generation's ordered content blocks, so thinking never pollutes
+     * the replay text; the whole turn state is the anchor row's status.
+     */
+    private fun readInFlight(db: SqlDatabase, taskId: TaskId, generation: Long, sessionId: String): ChatTurnInFlight? {
+        val ids = ChatTurnIds.of(taskId, generation)
+        val rows = readTurnBlockRows(db, ids.assistantId, sessionId)
+        if (rows.isEmpty()) return null
+        val anchor = rows.first()
+        val text = rows.filter { it.type == "content" }.joinToString(separator = "") { it.content ?: "" }
+        return ChatTurnInFlight(text, anchor.status, anchor.error)
     }
-
-    private fun newestBlockId(db: SqlDatabase, sessionId: String): String? = db.query(
-        "SELECT b.id FROM chat_v2_blocks b JOIN chat_v2_messages m ON m.id=b.message_id " +
-            "WHERE m.session_id=? AND b.block_type='content' AND m.role='assistant' ORDER BY m.timestamp DESC,b.block_index ASC LIMIT 1",
-        listOf(text(sessionId)),
-    ) { it.text(0) }.singleOrNull()
 
     private suspend fun <T> operation(stage: String, body: suspend (kotlin.coroutines.CoroutineContext) -> T): T =
         withContext(Dispatchers.IO) {

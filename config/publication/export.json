@@ -1,10 +1,10 @@
 {
   "formatVersion": 1,
-  "testedSourceBaseline": "0a367cde96a54baae24af9ae40d04113289d2aa0",
-  "testedInputsSha256": "03aa176eb8053ffb5e9544b7c26575b377709baef9cdb14eafb087a84f46a668",
-  "acceptedThrough": "S3.09",
+  "testedInputsSha256": "97f54b1db4a7153413c313c561dd8fa2401ade15e3259c26024eaa682ac5a95a",
+  "acceptedThrough": "S3.10",
   "formatBaseline": "2f8242c4798fc4335e8896c46b0638d27a73a5c7",
   "excludesPrivateHistory": true,
   "excludesRawEvidence": true,
-  "sourceCommit": "4be71f6dc22bc11fa37500706cc1e71be69521c4"
+  "sourceCommit": "07976b0ea98a494528f36f2dc8ee90207a87d1a9",
+  "testedSourceCommit": "351fa8dec8dc20d0ec2dedb7eb4820de42cbea71"
 }

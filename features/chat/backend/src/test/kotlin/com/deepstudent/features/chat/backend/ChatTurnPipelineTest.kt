@@ -2,9 +2,12 @@ package com.deepstudent.features.chat.backend
 
 import com.deepstudent.core.common.id.TaskId
 import com.deepstudent.core.common.json.JsonValue
+import com.deepstudent.features.chat.api.ChatTurnBlock
+import com.deepstudent.features.chat.api.ChatTurnBlockKind
 import com.deepstudent.features.chat.api.ChatTurnContract
 import com.deepstudent.features.chat.api.ChatTurnEvent
 import com.deepstudent.features.chat.api.ChatTurnEventSink
+import com.deepstudent.features.chat.api.ChatTurnIds
 import com.deepstudent.features.chat.api.ChatTurnInFlight
 import com.deepstudent.features.chat.api.ChatTurnRecoveryPort
 import com.deepstudent.features.chat.api.ChatTurnRequest
@@ -67,6 +70,38 @@ class ChatTurnPipelineTest {
         assertEquals("completed", checkpoints.last().obj("phase"))
         assertEquals("secret-ref" !in transcript.last().toString(), true)
         assertTrue(transcript.any { it.text == "中文👩‍💻" })
+    }
+
+    @Test fun orderedThinkingAndRepeatedTextPersistWithoutToolRows() = runTest {
+        val writes = RecordingWrites()
+        val checkpoints = mutableListOf<JsonValue>()
+        val pipeline = ChatTurnPipeline(
+            ChatTurnTransport { _, sink ->
+                sink.emit(ChatTurnEvent.Reasoning("think"))
+                sink.emit(ChatTurnEvent.Text("ab"))
+                sink.emit(ChatTurnEvent.Text("ab"))
+                sink.emit(ChatTurnEvent.ToolDelta(0, "call_one", "example", "{\"x\":", argumentsComplete = false))
+                sink.emit(ChatTurnEvent.ToolDelta(0, argumentsFragment = "1}"))
+                sink.emit(ChatTurnEvent.Reasoning("again"))
+                sink.emit(ChatTurnEvent.Text("end"))
+                sink.emit(ChatTurnEvent.Completed)
+            },
+            writes,
+        )
+        pipeline.execute(Context(checkpoints), payload())
+        assertEquals(listOf("think", "abab", "again", "end"), writes.committed.map { it.text })
+        assertEquals(
+            listOf(
+                ChatTurnBlockKind.THINKING,
+                ChatTurnBlockKind.CONTENT,
+                ChatTurnBlockKind.THINKING,
+                ChatTurnBlockKind.CONTENT,
+            ),
+            writes.committed.map { it.kind },
+        )
+        assertEquals(ChatTurnIds.of(taskId, 1).blockId, writes.committed.first().id)
+        assertEquals(4, writes.committed.map { it.id }.distinct().size)
+        assertEquals("ababend", checkpoints.last().obj("text"))
     }
 
     @Test fun transportWithoutCompletedIsInterruptedAndPartialRetained() = runTest {
@@ -215,27 +250,33 @@ class ChatTurnPipelineTest {
     private class RecordingWrites : ChatTurnWritePort {
         val events = mutableListOf<String>()
         var usage: ChatTurnUsage? = null
+        var committed: List<ChatTurnBlock> = emptyList()
         override suspend fun begin(request: ChatTurnRequest, startedAt: Instant) {
             events += "begin"
         }
-        override suspend fun append(request: ChatTurnRequest, text: String, firstChunkAt: Instant?, updatedAt: Instant) {
+        override suspend fun append(request: ChatTurnRequest, blocks: List<ChatTurnBlock>, firstChunkAt: Instant?, updatedAt: Instant) {
             events +=
-                "append:$text"
+                "append:${blocks.content()}"
         }
-        override suspend fun complete(request: ChatTurnRequest, text: String, usage: ChatTurnUsage?, endedAt: Instant) {
+        override suspend fun complete(request: ChatTurnRequest, blocks: List<ChatTurnBlock>, usage: ChatTurnUsage?, endedAt: Instant) {
             this.usage = usage
+            committed = blocks
             events +=
-                "complete:$text"
+                "complete:${blocks.content()}"
         }
-        override suspend fun fail(request: ChatTurnRequest, text: String, usage: ChatTurnUsage?, endedAt: Instant) {
-            events += "fail:$text"
+        override suspend fun fail(request: ChatTurnRequest, blocks: List<ChatTurnBlock>, usage: ChatTurnUsage?, endedAt: Instant) {
+            events += "fail:${blocks.content()}"
         }
+        private fun List<ChatTurnBlock>.content() = joinToString("") {
+            if (it.kind == ChatTurnBlockKind.CONTENT) it.text else ""
+        }
+
         override suspend fun interrupt(request: ChatTurnRequest, endedAt: Instant) {
             events += "interrupt"
         }
-        override suspend fun cancel(request: ChatTurnRequest, text: String, usage: ChatTurnUsage?, endedAt: Instant) {
+        override suspend fun cancel(request: ChatTurnRequest, blocks: List<ChatTurnBlock>, usage: ChatTurnUsage?, endedAt: Instant) {
             events +=
-                "cancel:$text"
+                "cancel:${blocks.content()}"
         }
     }
 

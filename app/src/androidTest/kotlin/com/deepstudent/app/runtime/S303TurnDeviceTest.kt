@@ -123,9 +123,12 @@ class S303TurnDeviceTest {
     @Test fun liveTurnIsKilledAfterDurablePartialReply(): Unit = runBlocking {
         assumeTrue(InstrumentationRegistry.getArguments().getString("s303Phase") == "kill")
         val runtime = app.runtime()
-        OpenSseTurnPeer(FIRST).use { peer ->
+        OpenSseTurnPeer(RESTART_THINKING + FIRST).use { peer ->
             val task = start(runtime, peer.url)
             waitForReply(task)
+            val blocks = assistantBlocks(task)
+            assertEquals(listOf("thinking", "content"), blocks.map { it.type })
+            assertTrue(blocks.all { it.status == "running" })
             assertEquals(RuntimeState.RUNNING, runtime.controller.snapshot(task)?.state)
             restartMarker.writeText("${Process.myPid()}\n${task.value}\n")
             delay(45_000)
@@ -145,9 +148,9 @@ class S303TurnDeviceTest {
         val observed = withTimeout(10_000) { runtime.chatStreams.observe(task).first() }
         assertEquals(ChatStreamPhase.Interrupted, observed.phase)
         assertEquals("第一段", observed.text)
-        val block = assistant(task)
-        assertEquals("第一段", block.details.content)
-        assertEquals("error", block.status)
+        val blocks = assistantBlocks(task)
+        assertEquals(listOf("thinking" to "恢复前思考", "content" to "第一段"), blocks.map { it.type to it.details.content })
+        assertTrue(blocks.all { it.status == "error" })
         assertTrue(restartMarker.delete())
     }
 
@@ -163,9 +166,11 @@ class S303TurnDeviceTest {
         }
     }
 
-    private suspend fun assistant(task: TaskId) = checkNotNull(app.storage().chatRepository.load(session(task))).let { chat ->
-        val id = chat.messages.single { it.role == "assistant" }.blockIds.single()
-        chat.blocks.single { it.id == id }
+    private suspend fun assistant(task: TaskId) = assistantBlocks(task).single()
+
+    private suspend fun assistantBlocks(task: TaskId) = checkNotNull(app.storage().chatRepository.load(session(task))).let { chat ->
+        val ids = chat.messages.single { it.role == "assistant" }.blockIds
+        ids.map { id -> chat.blocks.single { it.id == id } }
     }
 
     private suspend fun usage(task: TaskId): List<List<Long>> = app.storage().chatUsageDatabase().query(
@@ -186,6 +191,7 @@ class S303TurnDeviceTest {
     private fun response(body: String) = MockResponse().setHeader("Content-Type", "text/event-stream").setBody(body)
 
     companion object {
+        private const val RESTART_THINKING = "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\"恢复前思考\"}}]}\n\n"
         private const val FIRST = "data: {\"choices\":[{\"delta\":{\"content\":\"第一段\"}}]}\n\n"
         private const val SECOND = "data: {\"choices\":[{\"delta\":{\"content\":\"👩‍💻\"}}]}\n\n"
         private const val USAGE = "data: {\"choices\":[],\"usage\":{\"prompt_tokens\":11,\"completion_tokens\":4," +

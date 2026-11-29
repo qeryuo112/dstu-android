@@ -16,6 +16,7 @@ import com.deepstudent.services.providers.data.GeminiThoughtSignatureSink
 import com.deepstudent.services.providers.data.GoogleGeminiProviderFactory
 import com.deepstudent.services.providers.data.OpenAiChatProviderFactory
 import com.deepstudent.services.providers.data.OpenAiResponsesProviderFactory
+import com.deepstudent.services.providers.data.ProviderReplayTransport
 import com.deepstudent.services.providers.data.S308AdapterLocator
 
 /** Application composition; resolution and credential access remain separate. */
@@ -27,8 +28,11 @@ internal fun mainProviderAdapters(
     geminiObserver: GeminiThoughtSignatureSink? = null,
     relayVersion: String = BuildConfig.VERSION_NAME,
 ): ProviderAdapterLocator {
-    val native = nativeProviderAdapters(network, logger, allowLoopback, codexAuth, geminiObserver, relayVersion)
-    val relay = S308AdapterLocator(network, logger = logger, allowLoopback = allowLoopback, version = relayVersion)
+    // One SSE replay wrapper serves native adapters and the S308 relay; execute and close stay in
+    // the delegated transport, and each provider response owns its replay ledger.
+    val replay = ProviderReplayTransport(network, logger)
+    val native = nativeProviderAdapters(replay, logger, allowLoopback, codexAuth, geminiObserver, relayVersion)
+    val relay = S308AdapterLocator(replay, logger = logger, allowLoopback = allowLoopback, version = relayVersion)
     return ProviderAdapterLocator { config -> native.find(config) ?: relay.find(config) }
 }
 
