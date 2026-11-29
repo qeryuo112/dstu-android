@@ -307,7 +307,7 @@ class DstuApplication :
                 execution = { execution() },
                 sync = { sync() },
                 playground = resources.providers.playground,
-                documents = com.deepstudent.app.storage.documents.WorkspaceDocumentPrivacy(this@DstuApplication, storage().workspaceFiles),
+                files = com.deepstudent.app.workspace.WorkspaceFilePorts.create(this@DstuApplication, storage()),
                 runtime = WorkspaceRuntimeTools(
                     noteImport = noteImport,
                     backgroundPower = terminalResidency,

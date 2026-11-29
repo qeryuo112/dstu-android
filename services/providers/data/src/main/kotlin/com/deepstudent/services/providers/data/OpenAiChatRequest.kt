@@ -3,6 +3,7 @@ package com.deepstudent.services.providers.data
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.services.providers.api.ProviderAdapterRequest
 import com.deepstudent.services.providers.api.ProviderMessage
+import com.deepstudent.services.providers.api.ProviderProtocol
 import com.deepstudent.services.providers.api.ProviderRole
 import java.net.URI
 
@@ -68,7 +69,7 @@ object OpenAiChatRequest {
         messages.map { message ->
             val body = LinkedHashMap<String, JsonValue>()
             body["role"] = JsonValue.text(role(message.role))
-            body["content"] = JsonValue.text(message.text)
+            body["content"] = messageContent(message)
             message.toolCallsJson?.let { raw ->
                 body["tool_calls"] = runCatching { JsonValue.parse(raw) }.getOrElse { JsonValue.array(emptyList()) }
             }
@@ -93,6 +94,9 @@ object OpenAiChatRequest {
             JsonValue.Object.from(body)
         },
     )
+
+    private fun messageContent(message: ProviderMessage): JsonValue =
+        ProviderMediaPartEncoder.preparedContent(ProviderProtocol.OPENAI_CHAT_COMPLETIONS, message) ?: JsonValue.text(message.text)
 
     private fun passback(profile: OpenAiChatProviderProfile, state: RequestState): Passback = when {
         profile == OpenAiChatProviderProfile.MINIMAX -> Passback.REASONING_DETAILS

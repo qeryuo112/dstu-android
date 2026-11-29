@@ -86,10 +86,19 @@ internal class MainCompiledTurn(val existing: ChatConversation?, private val con
     val fits: Boolean get() = context.outcome != ContextCompilerCompileOutcome.ContextWindowExceeded
     val estimatedInputTokens: Long get() = context.diagnostics.estimatedTokens
 
-    fun messages(): List<ProviderMessage> = buildList {
+    fun messages(media: com.deepstudent.services.providers.api.ProviderMediaTurn? = null): List<ProviderMessage> = buildList {
         context.stableSystem?.let { add(ProviderMessage(ProviderRole.SYSTEM, it)) }
         val projection = MainCompiledProviderProjection(existing)
         context.history.mapTo(this, projection::message)
-        add(projection.message(context.currentUserMessage))
+        val user = projection.message(context.currentUserMessage)
+        val prepared = if (media == null) {
+            user
+        } else {
+            user.copy(
+                nativeContent =
+                (user.nativeContent ?: com.deepstudent.services.providers.api.ProviderNativeMessage()).copy(media = media),
+            )
+        }
+        add(prepared)
     }
 }

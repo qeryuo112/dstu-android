@@ -18,7 +18,7 @@ fun ChatTurnEvent.toAssistantStreamEvent(): AssistantStreamEvent? = when (this) 
         complete = argumentsComplete,
     )
 
-    is ChatTurnEvent.Usage, is ChatTurnEvent.CompiledInputEstimate -> null
+    is ChatTurnEvent.Usage, is ChatTurnEvent.CompiledInputEstimate, is ChatTurnEvent.PreparedAttachments -> null
 
     ChatTurnEvent.Completed -> AssistantStreamEvent.Completed
 }

@@ -132,6 +132,11 @@ class ChatTurnPipeline(
                 return
             }
 
+            is ChatTurnEvent.PreparedAttachments -> {
+                writes.attachPrepared(turn.request, event.records)
+                return
+            }
+
             else -> Unit
         }
         val changed = turn.reduce(checkNotNull(event.toAssistantStreamEvent()))

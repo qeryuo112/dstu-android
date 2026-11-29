@@ -34,6 +34,7 @@ internal class MainProviderTurn(
     val user: ProviderMessage,
     val tools: List<ProviderTool> = emptyList(),
     val context: MainTurnContext = MainTurnContext(),
+    val attachments: com.deepstudent.features.chat.api.ChatAttachmentOptions? = null,
 ) {
     init {
         require(sessionId.isNotBlank() && user.role == ProviderRole.USER)
@@ -46,6 +47,7 @@ internal class MainProviderConversations(
     private val config: ProviderConfigService,
     private val access: ProviderCallAccess,
     private val context: MainCompiledChatContext,
+    private val attachments: MainChatAttachments? = null,
 ) {
     private val writes = Array(16) { Mutex() }
 
@@ -56,33 +58,86 @@ internal class MainProviderConversations(
     ): ProviderResult<ProviderStreamResult> = writes[(turn.sessionId.hashCode() and Int.MAX_VALUE) % writes.size].withLock {
         if (cancellation.isCancelled()) return@withLock ProviderResult.Cancelled
         val messageId = "msg_${UUID.randomUUID()}"
-        val compiled = context.compile(turn, messageId)
+        val prepared = when (val preparation = tryPrepareAttachments(turn, messageId)) {
+            is ProviderResult.Success -> preparation.value
+            is ProviderResult.Failure -> return@withLock preparation
+            ProviderResult.Cancelled -> return@withLock ProviderResult.Cancelled
+        }
+        val composed = prepared?.let { turn.withAttachmentContext(it) } ?: turn
+        val compiled = context.compile(composed, messageId)
         if (cancellation.isCancelled()) return@withLock ProviderResult.Cancelled
         if (!compiled.fits) return@withLock ProviderResult.Failure(ProviderFailure(ProviderFailureCode.CONTEXT_WINDOW_EXCEEDED))
+        streamCompiled(turn, messageId, compiled, prepared, cancellation, events)
+    }
+
+    private suspend fun streamCompiled(
+        turn: MainProviderTurn,
+        messageId: String,
+        compiled: MainCompiledTurn,
+        prepared: PreparedChatAttachments?,
+        cancellation: ProviderCancellation,
+        events: ProviderEventSink,
+    ): ProviderResult<ProviderStreamResult> {
         val history = MainProviderReplyHistory()
         val capture = MainAssistantBlockCapture(messageId, 1L)
         val observed = blockObserver(capture, events)
         val result = config.call(
             turn.selection,
-            compiled.messages(),
+            compiled.messages(prepared?.media),
             turn.tools,
             turn.sessionId,
             cancellation,
             access,
             ProviderEventSink { event -> history.consume(event, observed) },
         )
-        if (result !is ProviderResult.Success) return@withLock result
-        if (cancellation.isCancelled()) return@withLock ProviderResult.Cancelled
+        if (result !is ProviderResult.Success) return result
+        if (cancellation.isCancelled()) return ProviderResult.Cancelled
         val terminal = ProviderStreamEvent.Completed(result.value.stopReason, result.value.usage)
         // A terminal tool declaration is still reported, but never persisted as a completed round.
         if (terminal.stopReason == ProviderStopReason.STOP) {
             capture.accept(terminal)
             val metadata = history.metadata(result.value.nativeHistory)
-            repository.save(completedConversation(turn, compiled.existing, messageId, capture.completedBlocks(), metadata))
+            val saved = completedConversation(turn, compiled.existing, messageId, capture.completedBlocks(), metadata)
+            saveCompleted(saved, prepared)
         }
         events.emit(terminal)
-        result
+        return result
     }
+
+    private suspend fun saveCompleted(conversation: ChatConversation, prepared: PreparedChatAttachments?) {
+        if (prepared == null) {
+            repository.save(conversation)
+        } else {
+            repository.saveWithAttachments(conversation, conversation.messages.first().id, prepared.records)
+        }
+    }
+
+    private suspend fun tryPrepareAttachments(turn: MainProviderTurn, messageId: String): ProviderResult<PreparedChatAttachments?> = try {
+        ProviderResult.Success(prepareAttachments(turn, messageId))
+    } catch (failure: com.deepstudent.services.providers.api.ProviderException) {
+        ProviderResult.Failure(failure.failure)
+    } catch (_: com.deepstudent.core.common.error.DstuException) {
+        ProviderResult.Failure(ProviderFailure(ProviderFailureCode.ATTACHMENT_UNSUPPORTED))
+    }
+
+    private suspend fun prepareAttachments(turn: MainProviderTurn, messageId: String): PreparedChatAttachments? {
+        val options = turn.attachments?.takeIf { it.references.isNotEmpty() } ?: return null
+        val target = when (val resolved = config.resolve(turn.selection)) {
+            is ProviderResult.Success -> resolved.value
+            is ProviderResult.Failure -> throw com.deepstudent.services.providers.api.ProviderException(resolved.failure)
+            ProviderResult.Cancelled -> throw kotlinx.coroutines.CancellationException("attachment route selection cancelled")
+        }
+        return checkNotNull(attachments).prepare(options, target, com.deepstudent.core.common.id.TaskId.parse(messageId))
+    }
+
+    private fun MainProviderTurn.withAttachmentContext(prepared: PreparedChatAttachments): MainProviderTurn = MainProviderTurn(
+        selection,
+        sessionId,
+        user,
+        tools,
+        context.copy(references = context.references + prepared.text),
+        attachments,
+    )
 }
 
 /** The capture observes the visible stream; usage frames carry no blocks and are ignored by it. */

@@ -2,6 +2,7 @@ package com.deepstudent.services.providers.data
 
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.services.providers.api.ProviderMessage
+import com.deepstudent.services.providers.api.ProviderProtocol
 
 /**
  * JSON readers with the frozen Rust-Option presence semantics
@@ -76,7 +77,10 @@ internal object ResponsesRequestItems {
     }
 
     /** Desktop message content is a string or typed parts, never both. */
-    private fun chatContent(message: ProviderMessage): JsonValue? = when {
+    private fun chatContent(message: ProviderMessage): JsonValue? =
+        ProviderMediaPartEncoder.preparedContent(ProviderProtocol.OPENAI_RESPONSES, message) ?: ordinaryContent(message)
+
+    private fun ordinaryContent(message: ProviderMessage): JsonValue? = when {
         message.text.isNotEmpty() -> JsonValue.text(message.text)
         else -> message.responses?.contentPartsJson?.let(::parsedArray)?.let(JsonValue::array)
     }

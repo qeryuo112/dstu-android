@@ -282,6 +282,9 @@ private fun sidecarReplay(index: Int, sidecar: AnthropicRequestSidecar?): Anthro
 private class AnthropicReplayBlocks(val blocks: List<JsonValue>, val scope: String)
 
 private fun userContent(index: Int, text: String, sidecar: AnthropicRequestSidecar?, message: ProviderMessage): JsonValue? {
+    ProviderMediaPartEncoder.preparedContent(com.deepstudent.services.providers.api.ProviderProtocol.ANTHROPIC_MESSAGES, message)?.let {
+        return it
+    }
     val nativeUrls = message.nativeContent?.imageDataUrls.orEmpty()
     val urls = nativeUrls.takeIf { it.isNotEmpty() } ?: sidecar?.imageUrls?.get(index).orEmpty()
     if (urls.isEmpty()) return text.takeIf { it.isNotEmpty() }?.let(JsonValue::text)
