@@ -2,8 +2,10 @@ package com.deepstudent.app.runtime
 
 import com.deepstudent.app.BuildConfig
 import com.deepstudent.app.storage.AndroidOperationLogger
+import com.deepstudent.features.chat.api.ChatContextHistoryReader
 import com.deepstudent.features.chat.api.ChatRepository
 import com.deepstudent.features.chat.api.ModelPlaygroundPorts
+import com.deepstudent.features.chat.backend.context.ContextCompiler
 import com.deepstudent.platform.network.NetworkTransport
 import com.deepstudent.platform.security.CredentialStore
 import com.deepstudent.services.providers.api.ProviderCallAccess
@@ -18,6 +20,7 @@ internal class MainProviderRuntime private constructor(
     val config: ProviderConfigService,
     val access: ProviderCallAccess,
     val conversations: MainProviderConversations,
+    val context: MainCompiledChatContext,
     private val codexService: CodexOAuthService,
     val playground: ModelPlaygroundPorts?,
 ) : AutoCloseable {
@@ -33,19 +36,21 @@ internal class MainProviderRuntime private constructor(
         fun create(
             network: NetworkTransport,
             conversations: ChatRepository,
+            contextHistory: ChatContextHistoryReader,
             credentials: suspend () -> CredentialStore?,
         ): MainProviderRuntime {
             val auth = CodexOAuthService(network, MainCodexSessionVault(credentials), logger = AndroidOperationLogger)
             val adapters = mainProviderAdapters(network, AndroidOperationLogger, BuildConfig.DEBUG, auth)
             val config = ProviderConfigResolver(allowLoopback = BuildConfig.DEBUG)
             val access = ProviderCallAccess(mainProviderCredentials(credentials), adapters)
-            val chat = MainProviderConversations(conversations, config, access)
+            val context = MainCompiledChatContext(contextHistory, ContextCompiler(logger = AndroidOperationLogger))
+            val chat = MainProviderConversations(conversations, config, access, context)
             val playground = if (BuildConfig.DEBUG) {
                 MainModelPlayground(chat, vendorModelListPort(network, AndroidOperationLogger), access.credentials, allowLoopback = true)
             } else {
                 null
             }
-            return MainProviderRuntime(config, access, chat, auth, playground)
+            return MainProviderRuntime(config, access, chat, context, auth, playground)
         }
     }
 }

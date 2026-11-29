@@ -7,6 +7,7 @@ import com.deepstudent.features.chat.api.ChatStreamTransport
 import com.deepstudent.features.chat.api.ChatTurnContract
 import com.deepstudent.features.chat.api.ChatTurnEvent
 import com.deepstudent.features.chat.api.ChatTurnRequest
+import com.deepstudent.features.chat.backend.context.ContextCompiler
 import com.deepstudent.platform.network.OkHttpNetworkTransport
 import com.deepstudent.services.providers.backend.ProviderConfigResolver
 import com.deepstudent.services.runtime.api.RuntimeTaskInterruptedException
@@ -25,13 +26,17 @@ class S304DirectChatRegressionTest {
             val events = mutableListOf<ChatTurnEvent>()
             val failure = directTurn(peer, events)
             assertNull(failure)
-            assertEquals(listOf(ChatTurnEvent.Text("part"), ChatTurnEvent.Completed), events)
-            val expected = """
-                {"model":"direct-test","messages":[{"role":"user","content":"legacy prompt"}],
-                 "stream":true,"stream_options":{"include_usage":true}}
-            """.trimIndent()
+            assertTrue((events.first() as ChatTurnEvent.CompiledInputEstimate).tokens > 0)
+            assertEquals(listOf(ChatTurnEvent.Text("part"), ChatTurnEvent.Completed), events.drop(1))
             val captured = peer.captured()
-            assertEquals(JsonValue.parseObject(expected), JsonValue.parseObject(captured.body))
+            val wire = JsonValue.parseObject(captured.body)
+            assertEquals(setOf("model", "messages", "stream", "stream_options"), wire.keys().toSet())
+            assertEquals(JsonValue.text("direct-test"), wire["model"])
+            assertEquals(JsonValue.bool(true), wire["stream"])
+            assertEquals(JsonValue.obj("include_usage" to JsonValue.bool(true)), wire["stream_options"])
+            val messages = (wire["messages"] as JsonValue.Array).values.map { it as JsonValue.Object }
+            assertEquals(listOf(JsonValue.text("system"), JsonValue.text("user")), messages.map { it["role"] })
+            assertTrue((messages.last()["content"] as JsonValue.Text).value.startsWith("<user_query>\nlegacy prompt\n</user_query>"))
             assertNull(captured.headers["authorization"])
         }
     }
@@ -41,7 +46,8 @@ class S304DirectChatRegressionTest {
         ProviderReplayPeer(ProviderReplayReply.sse(listOf(FINISH, "[DONE]"), keepOpen = true)).use { peer ->
             val events = mutableListOf<ChatTurnEvent>()
             assertNull(directTurn(peer, events))
-            assertEquals(listOf(ChatTurnEvent.Text("part"), ChatTurnEvent.Completed), events)
+            assertTrue((events.first() as ChatTurnEvent.CompiledInputEstimate).tokens > 0)
+            assertEquals(listOf(ChatTurnEvent.Text("part"), ChatTurnEvent.Completed), events.drop(1))
             assertTrue(peer.disconnected())
         }
     }
@@ -52,7 +58,8 @@ class S304DirectChatRegressionTest {
             val events = mutableListOf<ChatTurnEvent>()
             val failure = directTurn(peer, events) as RuntimeTaskInterruptedException
             assertNull(failure.cause)
-            assertEquals(listOf(ChatTurnEvent.Text("part")), events)
+            assertTrue((events.first() as ChatTurnEvent.CompiledInputEstimate).tokens > 0)
+            assertEquals(listOf(ChatTurnEvent.Text("part")), events.drop(1))
         }
     }
 
@@ -65,6 +72,7 @@ class S304DirectChatRegressionTest {
                 providers = ProviderConfigResolver(),
                 credentials = { error("no credential was configured") },
                 adapters = mainProviderAdapters(network, NoopLogger, allowLoopback = false),
+                context = MainCompiledChatContext({ null }, ContextCompiler()),
             )
             runCatching { transport.collect(request) { events += it } }.exceptionOrNull()
         }

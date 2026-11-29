@@ -7,7 +7,9 @@ import com.deepstudent.features.chat.api.ChatTurnContract
 import com.deepstudent.features.chat.api.ChatTurnRequest
 import com.deepstudent.features.chat.backend.application.ChatTurnHandler
 import com.deepstudent.features.chat.backend.application.ChatTurnPipeline
+import com.deepstudent.features.chat.backend.context.ContextCompiler
 import com.deepstudent.features.chat.data.NetworkChatStream
+import com.deepstudent.features.chat.data.SqlChatContextHistoryReader
 import com.deepstudent.features.chat.data.SqlChatTurnStore
 import com.deepstudent.platform.database.DatabaseFactory
 import com.deepstudent.platform.database.MigrationSource
@@ -88,6 +90,7 @@ class S309TurnSupervisorIntegrationTest {
                 ProviderConfigResolver(),
                 { error("no credential was configured") },
                 mainProviderAdapters(network, NoopLogger, allowLoopback = false),
+                MainCompiledChatContext(SqlChatContextHistoryReader { chat }, ContextCompiler()),
             )
             DatabaseFactory.openLocal(runtimeFile).use { runtime ->
                 val ledger = SqlTaskLedger(runtime)

@@ -80,7 +80,7 @@ class S307ApplicationDeviceTest {
 
                 val firstBody = JsonValue.parseObject(firstRequest.body.readUtf8())
                 val firstUserParts = wireParts(wireContents(firstBody).single { wireRole(it) == "user" })
-                assertTrue(firstUserParts.any { wireField(it, "text") == FIRST_PROMPT })
+                assertTrue(firstUserParts.any { "<user_query>\n$FIRST_PROMPT\n</user_query>" in wireField(it, "text").orEmpty() })
                 val inlineImage = checkNotNull(firstUserParts.single { it["inlineData"] != null }["inlineData"] as? JsonValue.Object)
                 assertEquals("image/png", wireField(inlineImage, "mimeType"))
                 assertEquals("AQID", wireField(inlineImage, "data"))
@@ -128,7 +128,7 @@ class S307ApplicationDeviceTest {
                 assertFalse("signature field crossed targets", secondRaw.contains("thought_signature"))
                 assertFalse("signature part crossed targets", secondRaw.contains("thoughtSignature"))
                 val secondTexts = secondParts.mapNotNull { wireField(it, "text") }
-                assertTrue(secondTexts.contains(SECOND_PROMPT))
+                assertTrue(secondTexts.any { "<user_query>\n$SECOND_PROMPT\n</user_query>" in it })
                 assertTrue(secondTexts.contains(REPLY))
                 assertTrue("signature must not become prompt text", secondTexts.none { it.contains(SIGNATURE) })
                 val replayedImage = checkNotNull(secondParts.single { it["inlineData"] != null }["inlineData"] as? JsonValue.Object)

@@ -96,6 +96,12 @@ sealed interface ChatTurnEvent {
         override fun toString(): String = "ChatTurnEvent.ToolDelta(index=$index,args=redacted)"
     }
 
+    data class CompiledInputEstimate(val tokens: Long) : ChatTurnEvent {
+        init {
+            require(tokens >= 0)
+        }
+    }
+
     data class Usage(val usage: ChatTurnUsage) : ChatTurnEvent {
         override fun toString(): String = "ChatTurnEvent.Usage(redacted)"
     }

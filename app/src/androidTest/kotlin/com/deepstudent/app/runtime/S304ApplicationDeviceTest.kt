@@ -24,6 +24,7 @@ import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.net.InetAddress
@@ -67,10 +68,13 @@ class S304ApplicationDeviceTest {
             val body = JsonValue.parseObject(request.body.readUtf8())
             assertEquals(JsonValue.text(MODEL), body["model"])
             val messages = checkNotNull(body["messages"] as? JsonValue.Array).values
-            assertEquals(1, messages.size)
-            val user = messages.single() as JsonValue.Object
-            assertEquals(JsonValue.text("user"), user["role"])
-            assertEquals(JsonValue.text(PROMPT), user["content"])
+            assertEquals(listOf(JsonValue.text("system"), JsonValue.text("user")), messages.map { (it as JsonValue.Object)["role"] })
+            val system = (messages.first() as JsonValue.Object)["content"] as JsonValue.Text
+            assertTrue(system.value.startsWith("<latex_rules") && "<system_instructions>" in system.value)
+            val user = messages.last() as JsonValue.Object
+            val content = (user["content"] as JsonValue.Text).value
+            assertTrue(content.startsWith("<user_query>\n$PROMPT\n</user_query>"))
+            assertTrue("platform: android" in content)
 
             val stored = checkNotNull(repository.load(sessionId))
             assertEquals(2, stored.messages.size)

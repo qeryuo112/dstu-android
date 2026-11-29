@@ -50,7 +50,10 @@ class S303TurnDeviceTest {
             val body = JsonValue.parseObject(recorded.body.readUtf8())
             assertEquals(JsonValue.text("fixture-chat"), body["model"])
             val messages = checkNotNull(body["messages"] as? JsonValue.Array)
-            assertEquals(JsonValue.text("本机请求"), (messages.values.single() as JsonValue.Object)["content"])
+            assertEquals(2, messages.values.size)
+            val bodyText = ((messages.values.last() as JsonValue.Object)["content"] as JsonValue.Text).value
+            assertTrue(bodyText.startsWith("<user_query>\n本机请求\n</user_query>"))
+            assertTrue("platform: android" in bodyText)
             val snapshot = withTimeout(10_000) { runtime.chatStreams.observe(task).first { it.phase != ChatStreamPhase.Running } }
             assertEquals(ChatStreamPhase.Completed, snapshot.phase)
             assertEquals("第一段👩‍💻", snapshot.text)
@@ -97,7 +100,17 @@ class S303TurnDeviceTest {
             val task = start(runtime, peer)
             val snapshot = withTimeout(10_000) { runtime.chatStreams.observe(task).first { it.phase != ChatStreamPhase.Running } }
             assertEquals(ChatStreamPhase.Completed, snapshot.phase)
-            assertEquals(listOf(listOf("heuristic", "success", "9", "3", "12")), usageWithSource(task))
+            val wire = JsonValue.parseObject(checkNotNull(peer.takeRequest(5, TimeUnit.SECONDS)).body.readUtf8())
+            val messages = checkNotNull(wire["messages"] as? JsonValue.Array)
+            val measuredInput = messages.values.sumOf { value ->
+                val content = (value as JsonValue.Object)["content"] as JsonValue.Text
+                com.deepstudent.features.chat.backend.context.TokenEstimate.estimateTokens(content.value).toLong()
+            }
+            assertTrue(measuredInput > 9)
+            assertEquals(
+                listOf(listOf("heuristic", "success", measuredInput.toString(), "3", (measuredInput + 3).toString())),
+                usageWithSource(task),
+            )
         }
     }
 
@@ -126,7 +139,10 @@ class S303TurnDeviceTest {
             assertTrue(peer.awaitDisconnect())
             assertEquals("第一段", assistant(task).details.content)
             assertNotEquals("success", assistant(task).status)
-            assertEquals(listOf(listOf("heuristic", "cancelled", "9", "3", "12")), usageWithSource(task))
+            val usage = usageWithSource(task).single()
+            val input = usage[2].toLong()
+            assertTrue(input > 9)
+            assertEquals(listOf("heuristic", "cancelled", input.toString(), "3", (input + 3).toString()), usage)
         }
     }
 

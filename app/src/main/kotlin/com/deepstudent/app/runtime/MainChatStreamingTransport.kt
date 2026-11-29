@@ -4,10 +4,12 @@ import com.deepstudent.features.chat.api.ChatStreamRequest
 import com.deepstudent.features.chat.api.ChatStreamTransport
 import com.deepstudent.features.chat.api.ChatTurnEvent
 import com.deepstudent.features.chat.api.ChatTurnEventSink
+import com.deepstudent.features.chat.api.ChatTurnIds
 import com.deepstudent.features.chat.api.ChatTurnRequest
 import com.deepstudent.features.chat.api.ChatTurnTransport
 import com.deepstudent.features.chat.api.ChatTurnUsage
 import com.deepstudent.features.chat.api.ChatTurnUsageMetadata
+import com.deepstudent.features.chat.backend.context.ContextTurn
 import com.deepstudent.platform.security.CredentialKey
 import com.deepstudent.platform.security.CredentialStore
 import com.deepstudent.platform.security.CredentialStoreException
@@ -42,6 +44,7 @@ internal class MainChatStreamingTransport(
     private val providers: ProviderConfigService,
     private val credentials: ProviderCredentialStore,
     private val adapters: ProviderAdapterLocator,
+    private val context: MainCompiledChatContext,
 ) : ChatTurnTransport {
     override suspend fun collect(request: ChatTurnRequest, sink: ChatTurnEventSink) {
         val model = request.model
@@ -51,9 +54,18 @@ internal class MainChatStreamingTransport(
             return
         }
         val selection = select(request, model)
+        val ids = ChatTurnIds.of(request.taskId, request.generation)
+        val turn = MainProviderTurn(selection, request.sessionId, ProviderMessage(ProviderRole.USER, request.prompt))
+        val compiled = context.compile(
+            turn,
+            request.taskId.value,
+            ContextTurn(request.sessionId, request.prompt, ids.userId, ids.assistantId),
+        )
+        if (!compiled.fits) throw ProviderException(ProviderFailure(ProviderFailureCode.CONTEXT_WINDOW_EXCEEDED))
+        sink.emit(ChatTurnEvent.CompiledInputEstimate(compiled.estimatedInputTokens))
         val result = providers.call(
             selection = selection,
-            messages = listOf(ProviderMessage(ProviderRole.USER, request.prompt)),
+            messages = compiled.messages(),
             sessionId = request.sessionId,
             access = ProviderCallAccess(credentials, adapters),
             events = directTurnEvents(model, sink),

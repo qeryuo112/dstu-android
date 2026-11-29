@@ -2,8 +2,11 @@ package com.deepstudent.app.runtime
 
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.core.common.logging.NoopLogger
+import com.deepstudent.features.chat.api.ChatContextHistory
 import com.deepstudent.features.chat.api.ChatConversation
 import com.deepstudent.features.chat.api.ChatRepository
+import com.deepstudent.features.chat.api.TurnSnapshot
+import com.deepstudent.features.chat.backend.context.ContextCompiler
 import com.deepstudent.platform.network.OkHttpNetworkTransport
 import com.deepstudent.services.providers.api.ProviderCallAccess
 import com.deepstudent.services.providers.api.ProviderCredential
@@ -60,7 +63,9 @@ class S305ProviderConversationTest {
             ProviderCredentialStore { ProviderResult.Success(ProviderCredential.takeOwnership(S305ReplayFixture.token.toByteArray())) },
             mainProviderAdapters(network, NoopLogger, allowLoopback = false),
         )
-        MainProviderConversations(repo, ProviderConfigResolver(), access).call(turn, events = ProviderEventSink { events += it })
+        val context =
+            MainCompiledChatContext({ id -> repo.load(id)?.let { ChatContextHistory(TurnSnapshot.freeze(it), null) } }, ContextCompiler())
+        MainProviderConversations(repo, ProviderConfigResolver(), access, context).call(turn, events = ProviderEventSink { events += it })
     }
 
     private fun user(text: String) = ProviderMessage(ProviderRole.USER, text)

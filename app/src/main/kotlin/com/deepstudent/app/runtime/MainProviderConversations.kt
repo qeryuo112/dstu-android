@@ -12,6 +12,8 @@ import com.deepstudent.services.providers.api.ProviderCallAccess
 import com.deepstudent.services.providers.api.ProviderCancellation
 import com.deepstudent.services.providers.api.ProviderConfigService
 import com.deepstudent.services.providers.api.ProviderEventSink
+import com.deepstudent.services.providers.api.ProviderFailure
+import com.deepstudent.services.providers.api.ProviderFailureCode
 import com.deepstudent.services.providers.api.ProviderMessage
 import com.deepstudent.services.providers.api.ProviderResult
 import com.deepstudent.services.providers.api.ProviderRole
@@ -31,6 +33,7 @@ internal class MainProviderTurn(
     val sessionId: String,
     val user: ProviderMessage,
     val tools: List<ProviderTool> = emptyList(),
+    val context: MainTurnContext = MainTurnContext(),
 ) {
     init {
         require(sessionId.isNotBlank() && user.role == ProviderRole.USER)
@@ -42,6 +45,7 @@ internal class MainProviderConversations(
     private val repository: ChatRepository,
     private val config: ProviderConfigService,
     private val access: ProviderCallAccess,
+    private val context: MainCompiledChatContext,
 ) {
     private val writes = Array(16) { Mutex() }
 
@@ -51,14 +55,16 @@ internal class MainProviderConversations(
         events: ProviderEventSink = ProviderEventSink {},
     ): ProviderResult<ProviderStreamResult> = writes[(turn.sessionId.hashCode() and Int.MAX_VALUE) % writes.size].withLock {
         if (cancellation.isCancelled()) return@withLock ProviderResult.Cancelled
-        val existing = repository.load(turn.sessionId)
-        val history = MainProviderReplyHistory()
         val messageId = "msg_${UUID.randomUUID()}"
+        val compiled = context.compile(turn, messageId)
+        if (cancellation.isCancelled()) return@withLock ProviderResult.Cancelled
+        if (!compiled.fits) return@withLock ProviderResult.Failure(ProviderFailure(ProviderFailureCode.CONTEXT_WINDOW_EXCEEDED))
+        val history = MainProviderReplyHistory()
         val capture = MainAssistantBlockCapture(messageId, 1L)
         val observed = blockObserver(capture, events)
         val result = config.call(
             turn.selection,
-            providerMessages(existing) + turn.user,
+            compiled.messages(),
             turn.tools,
             turn.sessionId,
             cancellation,
@@ -72,7 +78,7 @@ internal class MainProviderConversations(
         if (terminal.stopReason == ProviderStopReason.STOP) {
             capture.accept(terminal)
             val metadata = history.metadata(result.value.nativeHistory)
-            repository.save(completedConversation(turn, existing, messageId, capture.completedBlocks(), metadata))
+            repository.save(completedConversation(turn, compiled.existing, messageId, capture.completedBlocks(), metadata))
         }
         events.emit(terminal)
         result

@@ -15,11 +15,11 @@ internal object ChatUsageHeuristics {
      * Desktop `get_or_estimate_usage` for the single-user-message turn: `user: $prompt\n` plus the
      * per-message framing tokens, and the visible body and thinking each estimated then summed.
      */
-    fun estimateTurn(request: ChatTurnRequest, blocks: List<ChatTurnBlock>): ChatUsageEstimate {
+    fun estimateTurn(request: ChatTurnRequest, blocks: List<ChatTurnBlock>, compiledInput: Long? = null): ChatUsageEstimate {
         val visible = blocks.filter { it.kind == ChatTurnBlockKind.CONTENT }.joinToString("") { it.text }
         val thinking = blocks.filter { it.kind == ChatTurnBlockKind.THINKING }.joinToString("") { it.text }
         return ChatUsageEstimate(
-            promptTokens = estimateTokens("user: ${request.prompt}\n") + FRAMING_TOKENS_PER_MESSAGE,
+            promptTokens = compiledInput ?: (estimateTokens("user: ${request.prompt}\n") + FRAMING_TOKENS_PER_MESSAGE),
             completionTokens = estimateTokens(visible) + estimateTokens(thinking),
         )
     }
