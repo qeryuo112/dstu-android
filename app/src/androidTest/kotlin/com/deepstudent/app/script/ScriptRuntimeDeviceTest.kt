@@ -5,15 +5,16 @@ import com.deepstudent.app.runtime.MainRuntimeResources
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.services.runtime.api.RuntimeCancelResult
 import com.deepstudent.services.runtime.api.RuntimeState
+import com.deepstudent.services.runtime.api.RuntimeTaskGeneration
 import com.deepstudent.services.script.api.ScriptFailureKind
 import com.deepstudent.services.script.backend.ScriptTerminalState
-import java.io.File
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.File
 
 @RunWith(AndroidJUnit4::class)
 class ScriptRuntimeDeviceTest {
@@ -24,6 +25,8 @@ class ScriptRuntimeDeviceTest {
             var runtime = fixture.open()
             assertIsolatedDatabases(fixture)
             val handle = runtime.controller.submit(scriptSubmission(TWO_TOOLS))
+            val first = approveScriptTool(runtime, handle.taskId)
+            approveScriptTool(runtime, handle.taskId, after = first)
             val completed = awaitTerminal(runtime, handle.taskId)
             assertEquals(RuntimeState.COMPLETED, completed.state)
 
@@ -77,6 +80,8 @@ class ScriptRuntimeDeviceTest {
             assertTrue(receipt.trace.isEmpty())
             assertEquals(receipt.factId, failed.execution.businessFactId)
             assertEquals(1, terminalEventCount(runtime, handle.taskId))
+            val task = RuntimeTaskGeneration(handle.taskId, failed.ownership.generation)
+            assertTrue(runtime.ledger.approvals(task, null, 10).isEmpty())
         } finally {
             fixture.close()
         }
@@ -88,6 +93,7 @@ class ScriptRuntimeDeviceTest {
         try {
             val runtime = fixture.open()
             val handle = runtime.controller.submit(scriptSubmission(OVER_BUDGET, maxCalls = 1))
+            approveScriptTool(runtime, handle.taskId)
             val failed = awaitTerminal(runtime, handle.taskId)
             assertEquals(RuntimeState.FAILED, failed.state)
 
@@ -111,9 +117,12 @@ class ScriptRuntimeDeviceTest {
         try {
             var runtime = fixture.open()
             val cancelledTask = runtime.controller.submit(scriptSubmission(CANCELLABLE, maxCalls = 5))
+            approveScriptTool(runtime, cancelledTask.taskId)
             awaitRunningCheckpoint(runtime, cancelledTask.taskId)
             val sibling = runtime.controller.submit(scriptSubmission(TWO_TOOLS))
             assertTrue(runtime.controller.cancel(cancelledTask.taskId) is RuntimeCancelResult.Requested)
+            val first = approveScriptTool(runtime, sibling.taskId)
+            approveScriptTool(runtime, sibling.taskId, after = first)
 
             val cancelled = awaitTerminal(runtime, cancelledTask.taskId)
             val completed = awaitTerminal(runtime, sibling.taskId)
@@ -136,10 +145,14 @@ class ScriptRuntimeDeviceTest {
 
             fixture.closeRuntime()
             runtime = fixture.open()
-            assertEquals(RuntimeState.CANCELLED,
-                checkNotNull(runtime.controller.snapshot(cancelledTask.taskId)).state)
-            assertEquals(RuntimeState.COMPLETED,
-                checkNotNull(runtime.controller.snapshot(sibling.taskId)).state)
+            assertEquals(
+                RuntimeState.CANCELLED,
+                checkNotNull(runtime.controller.snapshot(cancelledTask.taskId)).state,
+            )
+            assertEquals(
+                RuntimeState.COMPLETED,
+                checkNotNull(runtime.controller.snapshot(sibling.taskId)).state,
+            )
             assertEquals(
                 cancelledReceipt,
                 runtime.script.receipts.findReceipt(cancelledTask.taskId, cancelled.ownership.generation),
@@ -159,8 +172,7 @@ class ScriptRuntimeDeviceTest {
         assertTrue(fixture.root.canonicalPath.startsWith(fixture.app.cacheDir.canonicalPath))
     }
 
-    private fun textField(value: JsonValue?, key: String): String =
-        (((value as JsonValue.Object)[key]) as JsonValue.Text).value
+    private fun textField(value: JsonValue?, key: String): String = (((value as JsonValue.Object)[key]) as JsonValue.Text).value
 
     private fun numberField(value: JsonValue?, key: String): Long =
         (((value as JsonValue.Object)[key]) as JsonValue.Number).asLongOrNull()!!

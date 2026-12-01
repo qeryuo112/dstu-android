@@ -6,13 +6,18 @@ import com.deepstudent.app.runtime.MainRuntimeResources
 import com.deepstudent.app.runtime.script.MainScriptResources
 import com.deepstudent.core.common.id.TaskId
 import com.deepstudent.core.common.json.JsonValue
+import com.deepstudent.services.runtime.api.CapabilityAddress
+import com.deepstudent.services.runtime.api.CapabilityTicket
 import com.deepstudent.services.runtime.api.RuntimeSnapshot
 import com.deepstudent.services.runtime.api.RuntimeState
 import com.deepstudent.services.runtime.api.TaskSubmission
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.withTimeout
+import org.junit.Assert.assertTrue
 import java.io.File
 import java.util.UUID
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.withTimeout
 
 internal class ScriptRuntimeFixture(
     val app: DstuApplication = InstrumentationRegistry.getInstrumentation()
@@ -42,11 +47,7 @@ internal class ScriptRuntimeFixture(
     }
 }
 
-internal fun scriptSubmission(
-    source: String,
-    maxCalls: Int = 50,
-    dedupeKey: String? = null,
-): TaskSubmission = TaskSubmission(
+internal fun scriptSubmission(source: String, maxCalls: Int = 50, dedupeKey: String? = null): TaskSubmission = TaskSubmission(
     MainScriptResources.KIND,
     JsonValue.obj(
         "script" to JsonValue.text(source),
@@ -55,10 +56,22 @@ internal fun scriptSubmission(
     dedupeKey = dedupeKey,
 )
 
-internal suspend fun awaitTerminal(
+internal suspend fun awaitToolTicket(runtime: MainRuntimeResources, taskId: TaskId, after: CapabilityAddress? = null): CapabilityTicket =
+    withTimeout(TEST_TIMEOUT_MILLIS) {
+        runtime.capabilities.pending().mapNotNull { tickets ->
+            tickets.singleOrNull { it.address.task.taskId == taskId && it.address != after }
+        }.first()
+    }
+
+internal suspend fun approveScriptTool(
     runtime: MainRuntimeResources,
     taskId: TaskId,
-): RuntimeSnapshot = withTimeout(TEST_TIMEOUT_MILLIS) {
+    after: CapabilityAddress? = null,
+): CapabilityAddress = awaitToolTicket(runtime, taskId, after).address.also { address ->
+    assertTrue("script tool ticket must be pending for $taskId", runtime.capabilities.decide(address, allow = true))
+}
+
+internal suspend fun awaitTerminal(runtime: MainRuntimeResources, taskId: TaskId): RuntimeSnapshot = withTimeout(TEST_TIMEOUT_MILLIS) {
     var snapshot = checkNotNull(runtime.controller.snapshot(taskId))
     while (!snapshot.state.terminal) {
         delay(POLL_MILLIS)
@@ -67,17 +80,15 @@ internal suspend fun awaitTerminal(
     snapshot
 }
 
-internal suspend fun awaitRunningCheckpoint(
-    runtime: MainRuntimeResources,
-    taskId: TaskId,
-): RuntimeSnapshot = withTimeout(TEST_TIMEOUT_MILLIS) {
-    var snapshot = checkNotNull(runtime.controller.snapshot(taskId))
-    while (snapshot.state != RuntimeState.RUNNING || snapshot.checkpointStage() != "running") {
-        delay(POLL_MILLIS)
-        snapshot = checkNotNull(runtime.controller.snapshot(taskId))
+internal suspend fun awaitRunningCheckpoint(runtime: MainRuntimeResources, taskId: TaskId): RuntimeSnapshot =
+    withTimeout(TEST_TIMEOUT_MILLIS) {
+        var snapshot = checkNotNull(runtime.controller.snapshot(taskId))
+        while (snapshot.state != RuntimeState.RUNNING || snapshot.checkpointStage() != "running") {
+            delay(POLL_MILLIS)
+            snapshot = checkNotNull(runtime.controller.snapshot(taskId))
+        }
+        snapshot
     }
-    snapshot
-}
 
 internal suspend fun terminalEventCount(runtime: MainRuntimeResources, taskId: TaskId): Int =
     runtime.controller.events(taskId).count { it.state.terminal }
