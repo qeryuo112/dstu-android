@@ -1,0 +1,256 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-01T08:11:07.318Z",
+  "source": {
+    "repository": ".dstu-signoff-s315-18",
+    "ref": "22918cbad536e6d3f9da10ef8afe84517f8fc574",
+    "revision": "22918cbad536e6d3f9da10ef8afe84517f8fc574",
+    "selection": "worktree",
+    "entryCount": 27,
+    "trackedCount": 0,
+    "presentCount": 27,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-15-v2232a-20261201/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-15-v2232a-20261201/evidence.tar.gz",
+    "size": 145271,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "1336474bed8d1695bde159bb9c6e0b1cdcc6f36ef8d0d4955a7601c41020fba6"
+    },
+    "manifest": {
+      "relativeLocation": "s3-15-v2232a-20261201/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-15-v2232a-20261201/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "3548f0e21732cacc58e1c8e2785e73ddb8906ad38569be74fb20822d7651e925"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s3-15-v2232a-20261201-001.log",
+      "size": 799,
+      "sha256": "fa66575ab385917eac89453ed9cb06dc0ef52fbdf84a8fb9d77581c9d0d2d925",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-002.log",
+      "size": 840,
+      "sha256": "d8a96219b01e23d1b8216cfae888d946a03a73d08cb0f19724db06a94db20529",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-003.log",
+      "size": 785,
+      "sha256": "70cb516771cf49e8025cc532f6f3c9336518891792ec779e0a0851839dc340b3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-004.log",
+      "size": 803,
+      "sha256": "d236ec9f282b490699c9d32255c5982640ea4fd8fc146a5221f690477d66412a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-005.log",
+      "size": 818,
+      "sha256": "6f97b5b0f831a571dd5b4ff0676491f369afb3abbe614451e16cb4d5350e120b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-006.log",
+      "size": 770,
+      "sha256": "77b2f7d1a3ea64edd7b7eb7a5ab2c8e1383dc8114af4a8a14bbe06e6958b395d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-007.log",
+      "size": 855,
+      "sha256": "3c518e0e982ca50712448d29c970500b1fa0fd70896e8a44ba72746eb93a6100",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-008.log",
+      "size": 837,
+      "sha256": "2957912b04f28649bd139cc42f94ecb449ff48f675d9d6f47d015a2b9937e6e2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-009.log",
+      "size": 884,
+      "sha256": "c3c840b46787f50c6d0446b0e5f5a65dfc5d189e8d12a0a50200dfbe043273bd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-010.log",
+      "size": 824,
+      "sha256": "0191ebbd223acdbbc83e37a14b1ee73f3fbaeebd54a544983a7744802f79c026",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-011.log",
+      "size": 897,
+      "sha256": "f7524f7c7119bd97aeaad0a066a2c59f2000e9eaecb5238d6f6215d7022f70ba",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-012.log",
+      "size": 829,
+      "sha256": "b490c01fd0f5040591eda23d2372279be4bd5e38238f1bb4f825614217d22818",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-013.log",
+      "size": 807,
+      "sha256": "4232c2ee81001744589a04a1fff99ab20a56800f546cc7437d043063a03a4044",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-apks.sha256",
+      "size": 172,
+      "sha256": "802d1ad2aca27d6e5bf0c3fe0d0263143fa314424953a439b52453600baa5a66",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-audit-replay.mjs",
+      "size": 5785,
+      "sha256": "fba06fc58a072c1cba801a28655971ae821f2c70834a5dfe03db662a72e8c93e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-audit.json",
+      "size": 5717,
+      "sha256": "770246f994b0e80a4877f4d8b923a19d1e3383c7bae343dd5eff23921affa4b4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-case-matrix.json",
+      "size": 2811,
+      "sha256": "c4d737ab0afd3e488f90d6f16e0020c1a5cb5957d0cafb61b409208cd997b13b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-device-state.log",
+      "size": 1469,
+      "sha256": "6f37110f7f1e5bcbc02aeccbad09d1c053d34442077a0318389441cc4dbe9440",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-pair.json",
+      "size": 280,
+      "sha256": "ce9de048cc3e1c9f736e66c8004b325f88f0a1c20d641c151c2b24087e1549b7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-receipt.json",
+      "size": 3012,
+      "sha256": "65a1cccb3094c9515039150fdff10c4569ba09ca2942937534320bced09fad65",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-replay-contents.sha256",
+      "size": 1203,
+      "sha256": "0ca41430d5e1cd2179fdfebe05b1d969003d194cdcdf30e732fac448012c280a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-repository-test.log",
+      "size": 19481,
+      "sha256": "7b6335a152d6aa60d641cd84b9682ea3fedf861e5294893e74e10788cdd05f22",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-repository-verify.log",
+      "size": 8612,
+      "sha256": "5e7bb64d903f88464bb135df1d41e0f58e846cd43b1954b2c54fd7ea7443fa73",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-restart-reader.log",
+      "size": 850,
+      "sha256": "4103613b077ce3ce9304be87baaa16cae4a1b1a0d217ddd964986e1f02bfebf7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-restart-stop.json",
+      "size": 311,
+      "sha256": "8694152261381a4da6363b32978ac6a05e5287cb4cef35c91623e05d708831d7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-restart-writer.log",
+      "size": 452,
+      "sha256": "3b67fb9ef25468787c9e8f7593a02156f92ac80f340de306a7239824024ccee6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-20261201-source-inputs.json",
+      "size": 592629,
+      "sha256": "32b80955e9f33bbd0467c59ee0565d9a32713c58fd3f66b0510e26ddcacf5657",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

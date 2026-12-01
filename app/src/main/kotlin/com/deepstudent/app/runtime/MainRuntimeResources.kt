@@ -9,6 +9,7 @@ import com.deepstudent.app.storage.MainStorageResources
 import com.deepstudent.core.common.id.TaskId
 import com.deepstudent.core.common.time.SystemWallClock
 import com.deepstudent.features.chat.api.ChatTurnContract
+import com.deepstudent.features.chat.backend.application.ChatGenerationTask
 import com.deepstudent.features.chat.backend.application.ChatStreamHandler
 import com.deepstudent.features.chat.backend.application.RuntimeChatStreams
 import com.deepstudent.features.chat.data.NetworkChatStream
@@ -39,6 +40,7 @@ internal class MainRuntimeResources private constructor(
     private val database: SqlDatabase,
     val script: MainScriptResources,
     val chat: MainChatRuntime,
+    val conversation: MainChatConversationRuntime,
     val providers: MainProviderRuntime,
     private val composition: MainRuntimeComposition,
     private val processLock: RuntimeProcessLock,
@@ -115,6 +117,7 @@ internal class MainRuntimeResources private constructor(
                 )
                 providers = openedProviders
                 val chat = MainChatRuntime.create(storage, openedProviders)
+                val conversation = MainChatConversationRuntime.create(storage, openedProviders, chat.completion)
                 val composition = MainRuntimeComposition.create(
                     database,
                     processLock.ownerId,
@@ -122,8 +125,9 @@ internal class MainRuntimeResources private constructor(
                     openedScript,
                     shellRouter,
                     chat,
+                    conversation,
                 )
-                return MainRuntimeResources(database, openedScript, chat, openedProviders, composition, processLock)
+                return MainRuntimeResources(database, openedScript, chat, conversation, openedProviders, composition, processLock)
             } catch (failure: Exception) {
                 var cleanupFailure: Throwable? = failure
                 cleanupFailure = closeResource(providers, cleanupFailure)
@@ -153,6 +157,7 @@ private class MainRuntimeComposition(
             script: MainScriptResources,
             shellRouter: ShellRouter,
             chat: MainChatRuntime,
+            conversation: MainChatConversationRuntime,
         ): MainRuntimeComposition {
             val ledger = SqlTaskLedger(database, AndroidOperationLogger)
             val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -160,7 +165,7 @@ private class MainRuntimeComposition(
                 val capabilities = CapabilityBroker(ledger, ledger, storage.capabilityEpochs, SystemWallClock)
                 val shell = MainShellTasks(shellRouter, capabilities)
                 val source = NotesCompletionSource(storage.noteTasks, storage.noteCancellations)
-                val registry = runtimeRegistry(storage, script, shell, source, chat)
+                val registry = runtimeRegistry(storage, script, shell, source, chat, conversation)
                 val leases = LeaseManager(
                     ledger,
                     SystemWallClock,
@@ -197,6 +202,7 @@ private fun runtimeRegistry(
     shell: MainShellTasks,
     source: NotesCompletionSource,
     chat: MainChatRuntime,
+    conversation: MainChatConversationRuntime,
 ): HandlerRegistry {
     val createNote = NoteCreationHandler(storage.noteTasks)
     return HandlerRegistry(
@@ -210,6 +216,7 @@ private fun runtimeRegistry(
             ),
             RuntimeChatStreams.KIND to ChatStreamHandler(NetworkChatStream(storage.network), storage.chatRepository),
             ChatTurnContract.KIND to chat.handler,
+            ChatGenerationTask.KIND to conversation.handler,
             MainScriptResources.KIND to script.handler,
             MainShellTasks.KIND to shell.handler,
         ),
@@ -219,6 +226,7 @@ private fun runtimeRegistry(
             MainRuntimeResources.NOTE_IMPORT to source,
             MainScriptResources.KIND to script.completionSource,
             ChatTurnContract.KIND to chat.completion,
+            ChatGenerationTask.KIND to conversation.completion,
         ),
         resumableKinds = setOf(MainRuntimeResources.SCHEDULED_NOTE_CREATE),
     )

@@ -11,22 +11,31 @@ import com.deepstudent.features.chat.backend.attachment.DeepSeekUploadTarget
 import com.deepstudent.services.providers.api.ResolvedProviderConfig
 import com.deepstudent.services.resources.api.Attachments
 
+internal class PendingChatUploads(val sourceIds: Set<String>, val send: suspend () -> List<String>)
+
 internal class MainChatUploadPlan(private val resources: Attachments, private val files: MainDeepSeekFiles) {
-    suspend fun upload(
+    suspend fun prepare(
         options: ChatAttachmentOptions,
         resolved: ResolvedProviderConfig,
         reader: BoundedAttachmentReader,
-    ): Map<String, String> {
+    ): PendingChatUploads? {
         val target =
             DeepSeekUploadTarget(resolved.baseUrl, resolved.profile.model, resolved.protocol, resolved.profile.id, options.filesEnabled)
-        if (!DeepSeekFilesGate.enabled(target.baseUrl, target.model, target.protocol, target.filesEnabled)) return emptyMap()
+        if (!DeepSeekFilesGate.enabled(target.baseUrl, target.model, target.protocol, target.filesEnabled)) return null
         val refs = options.references.mapNotNull { uploadable(it) }
-        if (refs.isEmpty()) return emptyMap()
-        val result = files.uploader(reader, resolved).uploadAll(DeepSeekDocumentUploader.Plan(target, refs))
+        if (refs.isEmpty()) return null
+        val plan = DeepSeekDocumentUploader.Plan(target, refs)
+        return PendingChatUploads(refs.mapTo(hashSetOf(), ChatAttachmentRef::durableId)) {
+            upload(files.uploader(reader, resolved), plan)
+        }
+    }
+
+    private suspend fun upload(uploader: DeepSeekDocumentUploader, plan: DeepSeekDocumentUploader.Plan): List<String> {
+        val result = uploader.uploadAll(plan)
         return when (result) {
             is DeepSeekDocumentUploader.UploadBatch.Completed -> {
                 if (result.skipped.isNotEmpty()) chatAttachmentFailure(DeepSeekFilesGate.CODE_UNSUPPORTED_NAME)
-                result.providerFileIds
+                result.providerFileIds.values.toList()
             }
 
             is DeepSeekDocumentUploader.UploadBatch.Failed -> chatAttachmentFailure(result.code)

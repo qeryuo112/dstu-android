@@ -55,13 +55,17 @@ internal class MainChatRuntime private constructor(
 }
 
 /** Runtime acknowledges a terminal fact after any reported usage is safely projected. */
-private class UsageReconciledChatCompletion(private val facts: BusinessCompletionSource, private val usage: SqlChatTurnUsageReconciler) :
+internal class UsageReconciledChatCompletion(private val facts: BusinessCompletionSource, private val usage: SqlChatTurnUsageReconciler) :
     BusinessCompletionSource {
-    override suspend fun find(taskId: TaskId, generation: Long): BusinessCompletion? =
-        facts.find(taskId, generation)?.also { usage.reconcile(taskId, generation) }
+    override suspend fun find(taskId: TaskId, generation: Long): BusinessCompletion? {
+        usage.reconcileVariants(taskId, generation)
+        return facts.find(taskId, generation)?.also { usage.reconcile(taskId, generation) }
+    }
 
-    override suspend fun pending(consumerId: String, limit: Int): List<BusinessCompletion> =
-        facts.pending(consumerId, limit).onEach { usage.reconcile(it.taskId, it.generation) }
+    override suspend fun pending(consumerId: String, limit: Int): List<BusinessCompletion> {
+        usage.reconcileVariants(limit = limit)
+        return facts.pending(consumerId, limit).onEach { usage.reconcile(it.taskId, it.generation) }
+    }
 
     override suspend fun acknowledge(consumerId: String, factId: String) = facts.acknowledge(consumerId, factId)
 }
