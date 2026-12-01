@@ -3,6 +3,7 @@ package com.deepstudent.app.runtime
 import com.deepstudent.app.execution.MainShellTasks
 import com.deepstudent.app.execution.ShellRouter
 import com.deepstudent.app.runtime.script.MainScriptResources
+import com.deepstudent.app.runtime.tools.S316BuiltinToolCatalog
 import com.deepstudent.app.storage.AndroidDatabaseLog
 import com.deepstudent.app.storage.AndroidOperationLogger
 import com.deepstudent.app.storage.MainStorageResources
@@ -25,6 +26,8 @@ import com.deepstudent.services.runtime.backend.RuntimeController
 import com.deepstudent.services.runtime.backend.TaskIdSource
 import com.deepstudent.services.runtime.backend.TaskSupervisor
 import com.deepstudent.services.runtime.data.SqlTaskLedger
+import com.deepstudent.services.tools.api.ToolCatalog
+import com.deepstudent.services.tools.backend.ToolRegistry
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -45,6 +48,7 @@ internal class MainRuntimeResources private constructor(
     private val composition: MainRuntimeComposition,
     private val processLock: RuntimeProcessLock,
 ) : AutoCloseable {
+    val toolCatalog: ToolCatalog get() = composition.toolCatalog
     val scope: CoroutineScope get() = composition.scope
     val ledger: SqlTaskLedger get() = composition.ledger
     val supervisor: TaskSupervisor get() = composition.supervisor
@@ -149,6 +153,9 @@ private class MainRuntimeComposition(
     val capabilities: CapabilityBroker,
     val shell: com.deepstudent.services.execution.api.ShellConsole,
 ) {
+    private val toolRegistry: ToolRegistry = S316BuiltinToolCatalog.registry()
+    val toolCatalog: ToolCatalog = object : ToolCatalog by toolRegistry {}
+
     companion object {
         fun create(
             database: SqlDatabase,

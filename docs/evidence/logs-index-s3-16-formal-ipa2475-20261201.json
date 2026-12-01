@@ -1,0 +1,88 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-01T09:01:24.684Z",
+  "source": {
+    "repository": "archive-input-ipa2475",
+    "ref": "c2a5c5676816beb014d0cc0d51bd1094f6092d93",
+    "revision": "c2a5c5676816beb014d0cc0d51bd1094f6092d93",
+    "selection": "worktree",
+    "entryCount": 6,
+    "trackedCount": 0,
+    "presentCount": 6,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-16-formal-ipa2475-20261201/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-16-formal-ipa2475-20261201/evidence.tar.gz",
+    "size": 1332,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "be1967e76d0788a6688c915e9236516a704df6f666adde69b0c0f5eafd89043f"
+    },
+    "manifest": {
+      "relativeLocation": "s3-16-formal-ipa2475-20261201/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-16-formal-ipa2475-20261201/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "c4c118dec387709c2b66f750bcb2c615356a6fe1979cd02d35332e541596d1ca"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s3-16-formal-ipa2475-20261201-001.log",
+      "size": 857,
+      "sha256": "5ee18623ec95af18e1a1e6338c1ea0825e603fd2eaaf0d42ffae2249c479a523",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-16-formal-ipa2475-20261201-002.log",
+      "size": 852,
+      "sha256": "7d050d285b22c45cafbde0e4c0df789889dfa32e294c816f19a5bf0e53251d9b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-16-formal-ipa2475-20261201-003.log",
+      "size": 856,
+      "sha256": "5cb6946a880a0f33f2a69733ffca44f0dc69cf054e2fa32f608d5f4e2c31aa4d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-16-formal-ipa2475-20261201-case-matrix.json",
+      "size": 650,
+      "sha256": "7d912902440957a5b26df3e460be8bd1fcf59c9a446054aa44798835d08f7187",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-16-formal-ipa2475-20261201-receipt.json",
+      "size": 1552,
+      "sha256": "3ebfa111d614244a353c6a9b9f7f503f947ca2260e700c763bb75c85ac57409e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-16-formal-ipa2475-20261201-tablet-run.log",
+      "size": 1552,
+      "sha256": "3ebfa111d614244a353c6a9b9f7f503f947ca2260e700c763bb75c85ac57409e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}
