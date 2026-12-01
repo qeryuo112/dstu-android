@@ -1,0 +1,70 @@
+package com.deepstudent.app.runtime
+
+import com.deepstudent.app.DstuApplication
+import com.deepstudent.app.storage.AndroidOperationLogger
+import com.deepstudent.app.storage.MainStorageResources
+import com.deepstudent.core.common.logging.Logger
+import com.deepstudent.core.common.time.SystemWallClock
+import com.deepstudent.features.chat.api.ChatConversationPorts
+import com.deepstudent.features.chat.backend.application.ChatGenerationTransport
+import com.deepstudent.features.chat.backend.application.ChatRunBudgetPolicy
+import com.deepstudent.features.chat.backend.application.RuntimeChatGeneration
+import com.deepstudent.features.chat.data.SqlChatConversationMutations
+import com.deepstudent.features.chat.data.SqlChatGenerationStore
+import com.deepstudent.features.chat.data.SqlChatTurnStore
+import com.deepstudent.features.chat.data.SqlChatTurnUsageReconciler
+import com.deepstudent.platform.database.SqlDatabase
+import com.deepstudent.services.runtime.api.BusinessCompletionSource
+import com.deepstudent.services.runtime.api.RecoveryDecision
+import com.deepstudent.services.runtime.api.RecoveryHandler
+import com.deepstudent.services.runtime.backend.RuntimeController
+
+internal suspend fun DstuApplication.chatConversation(): ChatConversationPorts = runtime().let {
+    it.conversation.ports(it.controller)
+}
+
+internal class MainChatConversationRuntime private constructor(
+    private val mutations: SqlChatConversationMutations,
+    val handler: RuntimeChatGeneration,
+    val completion: BusinessCompletionSource,
+    val recovery: RecoveryHandler,
+) {
+    fun ports(controller: RuntimeController): ChatConversationPorts =
+        ChatConversationPorts(mutations, handler.operations(controller, controller, controller, controller))
+
+    companion object {
+        fun create(
+            storage: MainStorageResources,
+            provider: MainProviderRuntime,
+            completion: BusinessCompletionSource,
+        ): MainChatConversationRuntime {
+            val attachments = MainChatAttachments(storage, MainDeepSeekFiles(storage.network, provider.access.credentials))
+            val replay = MainGenerationAttachmentReplay(storage.attachments, attachments)
+            val transport = MainChatGenerationTransport(provider.config, provider.access, provider.context, provider.modelPolicy, replay)
+            return create(storage::chatDatabase, storage::chatUsageDatabase, transport, AndroidOperationLogger, completion)
+        }
+
+        fun create(
+            chat: () -> SqlDatabase,
+            usage: () -> SqlDatabase,
+            transport: ChatGenerationTransport,
+            logger: Logger,
+            completion: BusinessCompletionSource = UsageReconciledChatCompletion(
+                SqlChatTurnStore(chat, logger = logger),
+                SqlChatTurnUsageReconciler(chat, usage, logger = logger),
+            ),
+        ): MainChatConversationRuntime {
+            val store = SqlChatGenerationStore(chat, ChatRunBudgetPolicy)
+            val recovery = RecoveryHandler { task ->
+                store.interrupt(task.taskId, task.ownership.generation, SystemWallClock.now())
+                RecoveryDecision.Interrupted
+            }
+            return MainChatConversationRuntime(
+                SqlChatConversationMutations(chat, logger),
+                RuntimeChatGeneration(store, transport, logger),
+                completion,
+                recovery,
+            )
+        }
+    }
+}

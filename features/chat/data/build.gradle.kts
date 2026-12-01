@@ -5,6 +5,7 @@ android {
 }
 dependencies {
     implementation(project(":features:chat:api"))
+    implementation(project(":features:chat:backend"))
     api(project(":platform:database"))
     implementation(project(":platform:network"))
     implementation(libs.kotlinx.coroutines.core)

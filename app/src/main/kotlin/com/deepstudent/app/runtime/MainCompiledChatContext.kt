@@ -3,6 +3,7 @@ package com.deepstudent.app.runtime
 import com.deepstudent.core.common.id.CorrelationId
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.features.chat.api.ActiveChatCompaction
+import com.deepstudent.features.chat.api.ChatContextHistory
 import com.deepstudent.features.chat.api.ChatContextHistoryReader
 import com.deepstudent.features.chat.api.ChatConversation
 import com.deepstudent.features.chat.api.ChatSession
@@ -46,8 +47,16 @@ internal class MainCompiledChatContext(private val history: ChatContextHistoryRe
         current: ContextTurn = ContextTurn(turn.sessionId, turn.user.text, "", ""),
         model: MainChatModel? = null,
         media: ProviderMediaTurn? = null,
+    ): MainCompiledTurn = compileCaptured(turn, turnId, current, model, media, history.capture(turn.sessionId))
+
+    suspend fun compileCaptured(
+        turn: MainProviderTurn,
+        turnId: String,
+        current: ContextTurn,
+        model: MainChatModel?,
+        media: ProviderMediaTurn?,
+        captured: ChatContextHistory?,
     ): MainCompiledTurn = withContext(Dispatchers.Default) {
-        val captured = history.capture(turn.sessionId)
         val now = Instant.now()
         val snapshot = captured?.turn ?: emptyChat(turn.sessionId, now)
         val input = CompilerInputs(

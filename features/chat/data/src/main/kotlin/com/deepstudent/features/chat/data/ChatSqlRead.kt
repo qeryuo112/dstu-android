@@ -28,11 +28,17 @@ private val SESSION_SQL = """SELECT id,mode,created_at,updated_at,title,persist_
     description,summary_hash,group_id,title_locked,workspace_id,device_id,local_version,deleted_at,
     tags_hash,last_compaction_id FROM chat_v2_sessions WHERE id=?
 """.trimIndent()
-private val MESSAGE_SQL = """SELECT id,session_id,role,block_ids_json,timestamp,persistent_stable_id,
-    parent_id,supersedes,meta_json,attachments_json,active_variant_id,variants_json,shared_context_json,
-    device_id,local_version,updated_at,deleted_at FROM chat_v2_messages
-    WHERE session_id=? ORDER BY timestamp ASC,rowid ASC
-""".trimIndent()
+private const val MESSAGE_COLUMNS = "id,session_id,role,block_ids_json,timestamp,persistent_stable_id," +
+    "parent_id,supersedes,meta_json,attachments_json,active_variant_id,variants_json,shared_context_json," +
+    "device_id,local_version,updated_at,deleted_at"
+
+private const val MESSAGE_SQL = "SELECT $MESSAGE_COLUMNS FROM chat_v2_messages WHERE session_id=? ORDER BY timestamp ASC,rowid ASC"
+
+internal fun SqlReadOperations.readChatMessage(id: String, sessionId: String): ChatMessage? = query(
+    "SELECT $MESSAGE_COLUMNS FROM chat_v2_messages WHERE id=? AND session_id=? AND deleted_at IS NULL",
+    listOf(text(id), text(sessionId)),
+    ::messageRow,
+).singleOrNull()
 
 // This is the frozen desktop full-session query, including SQLite's NULL-first and tie behavior.
 private val BLOCK_SQL = """SELECT b.id,b.message_id,b.block_type,b.status,b.block_index,b.content,
@@ -42,6 +48,12 @@ private val BLOCK_SQL = """SELECT b.id,b.message_id,b.block_type,b.status,b.bloc
     INNER JOIN chat_v2_messages m ON b.message_id=m.id WHERE m.session_id=?
     ORDER BY m.timestamp ASC,COALESCE(b.first_chunk_at,b.started_at) ASC,b.block_index ASC
 """.trimIndent()
+
+internal fun SqlReadOperations.readChatMessageBlocks(messageId: String, sessionId: String): List<ChatBlock> = query(
+    BLOCK_SQL.replace("WHERE m.session_id=?", "WHERE m.session_id=? AND m.id=? AND b.deleted_at IS NULL"),
+    listOf(text(sessionId), text(messageId)),
+    ::blockRow,
+)
 
 private fun sessionRow(row: SqlRow): ChatSession = ChatSession(
     id = row.text(0),

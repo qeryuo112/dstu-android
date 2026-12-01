@@ -343,7 +343,7 @@ private fun factId(request: ChatTurnRequest): String =
     "chat_turn:${UUID.nameUUIDFromBytes("${request.taskId.value}:${request.generation}:fact".encodeToByteArray())}"
 private fun receipt(request: ChatTurnRequest): String =
     UUID.nameUUIDFromBytes("${request.taskId.value}:${request.generation}:receipt".encodeToByteArray()).toString()
-private fun databaseTimestamp(time: Instant): String = time.toString().removeSuffix("Z") + "+00:00"
+internal fun databaseTimestamp(time: Instant): String = time.toString().removeSuffix("Z") + "+00:00"
 
 private fun ChatTurnRequest.budgetAttempt() = ChatBudgetAttempt(taskId, generation)
 

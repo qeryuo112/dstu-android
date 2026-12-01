@@ -22,6 +22,22 @@ internal fun SqlOperations.putPreparedChatAttachments(messageId: String, records
     )
 }
 
+internal fun SqlOperations.applyGenerationAttachments(
+    plan: com.deepstudent.features.chat.backend.application.ChatGenerationPlan,
+    records: List<ChatAttachmentRecord>,
+) {
+    val user = plan.user.id
+    if (plan.request.intent is com.deepstudent.features.chat.api.ChatGenerationIntent.Edit && plan.request.attachments != null) {
+        val retained = records.mapTo(hashSetOf()) { it.id }
+        val existing = query("SELECT id FROM chat_v2_attachments WHERE message_id=?", listOf(text(user))) { it.text(0) }
+        for (id in existing.filterNot(retained::contains)) {
+            execute("DELETE FROM chat_v2_attachments WHERE id=? AND message_id=?", listOf(text(id), text(user)))
+        }
+        execute("UPDATE chat_v2_messages SET attachments_json=NULL WHERE id=? AND attachments_json IS NOT NULL", listOf(text(user)))
+    }
+    putPreparedChatAttachments(user, records, plan.attempt.startedAt.toString())
+}
+
 private fun SqlOperations.putAttachmentRow(messageId: String, record: ChatAttachmentRecord, at: String) {
     val existing = query("SELECT message_id,storage_path FROM chat_v2_attachments WHERE id=?", listOf(text(record.id))) {
         it.text(0) to it.text(1)

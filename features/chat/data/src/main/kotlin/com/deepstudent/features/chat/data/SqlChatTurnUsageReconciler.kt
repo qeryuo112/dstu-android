@@ -57,6 +57,23 @@ class SqlChatTurnUsageReconciler(
         true
     }
 
+    suspend fun reconcileVariants(taskId: TaskId? = null, generation: Long? = null, limit: Int = 100): Int =
+        operation("reconcile_variants", taskId) { active ->
+            require(limit in 1..1000 && (taskId == null) == (generation == null)) { "invalid variant usage query" }
+            val db = chatDatabase()
+            val rows = db.readSnapshot { pendingVariantUsage(taskId, generation, limit) }
+            if (rows.isEmpty()) return@operation 0
+            usageDatabase().transaction {
+                for (row in rows) execute(USAGE_INSERT, usageInsertArgs(row, ":${row.identity.variantId}"))
+                active.ensureActive()
+            }
+            db.transaction {
+                rows.forEach { acknowledgeVariantUsage(it.identity) }
+                active.ensureActive()
+            }
+            rows.size
+        }
+
     private suspend fun <T> operation(stage: String, taskId: TaskId? = null, body: suspend (kotlin.coroutines.CoroutineContext) -> T): T =
         withContext(Dispatchers.IO) {
             val started = System.nanoTime()
@@ -95,8 +112,12 @@ private fun ChatTurnUsageCounts.canWriteSharedUsage(): Boolean = promptTokens !=
 
 private fun Long?.toSql(): SqlValue = this?.let(SqlValue::Integer) ?: SqlValue.Null
 
-private fun usageInsertArgs(row: ChatTurnUsageRow): List<SqlValue> = listOf(
-    text("usage_${java.util.UUID.nameUUIDFromBytes("${row.identity.taskId.value}:${row.identity.generation}:usage".encodeToByteArray())}"),
+private fun usageInsertArgs(row: ChatTurnUsageRow, suffix: String = ""): List<SqlValue> = listOf(
+    text(
+        "usage_${java.util.UUID.nameUUIDFromBytes(
+            "${row.identity.taskId.value}:${row.identity.generation}:usage$suffix".encodeToByteArray(),
+        )}",
+    ),
     text(
         row.outcome.createdAt,
     ),

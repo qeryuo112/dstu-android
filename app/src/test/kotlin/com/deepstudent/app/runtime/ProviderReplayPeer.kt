@@ -25,11 +25,10 @@ import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 
 /** Rewrite only the transport destination. A changed provider URL fails before opening any socket. */
-internal class ProviderReplayNetwork(
-    private val expectedUrl: String,
-    private val peer: ProviderReplayPeer,
-    private val delegate: NetworkTransport,
-) : NetworkTransport {
+internal class ProviderReplayNetwork(private val peers: Map<String, ProviderReplayPeer>, private val delegate: NetworkTransport) :
+    NetworkTransport {
+    constructor(expectedUrl: String, peer: ProviderReplayPeer, delegate: NetworkTransport) : this(mapOf(expectedUrl to peer), delegate)
+
     private val count = AtomicInteger()
     val requests: Int get() = count.get()
 
@@ -43,7 +42,7 @@ internal class ProviderReplayNetwork(
     ): SseEnd = delegate.streamSse(toLoopback(request), limits, onResponse, onEvent)
 
     private fun toLoopback(request: NetworkRequest): NetworkRequest {
-        check(expectedUrl == request.url) { "provider URL differs from the frozen route" }
+        val peer = checkNotNull(peers[request.url]) { "provider URL differs from the frozen route" }
         count.incrementAndGet()
         return NetworkRequest(peer.origin + URI(request.url).rawPath, request.method, request.headers, request.body)
     }

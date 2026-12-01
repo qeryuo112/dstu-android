@@ -13,7 +13,7 @@ import com.deepstudent.services.providers.api.ProviderRole
 /** Read completed tool pairs from desktop-compatible rows; declarations alone never become results. */
 internal fun storedToolHistory(message: ChatMessage, blocks: List<ChatBlock>): List<ProviderMessage> {
     if (message.role != ProviderRole.ASSISTANT.wireName) return emptyList()
-    val meta = message.payload.metadata as? JsonValue.Object
+    val meta = message.replayMetadata()
     val results = (meta?.get("toolResults") as? JsonValue.Array)?.values.orEmpty().filterIsInstance<JsonValue.Object>()
     val seen = mutableSetOf<String>()
     return blocks.flatMap { block ->

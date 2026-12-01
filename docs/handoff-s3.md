@@ -249,3 +249,27 @@
 - [平板索引](evidence/logs-index-s3-14-ipa2475-20261130.json)与[手机索引](evidence/logs-index-s3-14-v2232a-20261130.json)均重新核验，手机归档 71 项。逐项匹配两机的 APK 安装读回、用例名称和终态；实现提交 `508592fdcf391a127121e390c1b0a87d35969312`，受测源码 `2c275b0ebcc001ddce06844dea9a51bc8e818efa`，实际候选与摘要见 [阶段回执](../config/stages/s3-progress.json)。仅操作隔离包，验后卸载；正式应用、数据与 ADB reverse 保持不变。
 - 按同一候选已通过的主机门禁和本轮手机证据正式签收 S3.14，下一单元 `S3.15`；S3.G 仍未签收。
 - 公开源码随附 [tiktoken MIT 许可](licenses/tiktoken-MIT.txt)，逐字节取自锁定 npm 版本对应的 [上游标签](https://github.com/dqbd/tiktoken/blob/55725574fa6021eaa770cb0cc7d3f025afd82528/LICENSE)；只增加文档，不改两机受测的 APK 或词表。
+
+
+## 2026-11-30T12:55:32+08:00 — S3.15 开工
+
+- 现行 `S3.15/implementation` 无单列历史场景；`S3.10`、串行前置 `S3.14`、`S2.G` 均已签收。从 `5c07f4a3a0507b290f229766b13f1f6f49f7ee1f` 建 `integrate/s3-15` 独立工作树。本轮写入聊天 API/backend/data、App 运行时接线、相关本机测试与交接；不改变共享迁移、同步 wire，不运行安卓实机，不合并或推送。
+- 主线程核对来源锁的两处 HEAD/tree。冻结桌面 `host/plugins/chat/src/{session-branch,variant-actions,variant-retry,retry-actions,variant-context}.ts`、`repository/{messages,compactions,session-state}.ts` 与 `host/plugins/chat-pipeline/src/{variant-run,variant-run-persist,history-loader,history-replay}.ts` 定义稳定助手/变体身份、独立取消、active 指针与重试替换。`tests/{branch,variants,retry-commands,b12-cancel-preparation}.test.ts` 覆盖复制编号、只读/错误场景、保留前缀和取消窗口。分支保全旧会话并复制到截点（含）；编辑原用户消息后删除尾部，普通重试重用助手 ID，变体重试只换目标变体块。Operit `ChatHistoryManager.kt::createBranch/deleteMessageVariant`、`MessageProcessingDelegate.kt::regenerateAiMessageVariant/cancelMessageInternal` 说明 Room 按聊天/时间和索引管理变体、取消以回合为边界；只借鉴生命周期隔离，不替换桌面 ID、块和摘要合同。
+- 实现用现有 `chat_v2` 与冻结 JSON，SQLite 负责同事务复核读取版本和落盘，聊天用例负责写入意图；任务账本负责幂等和运行所有权，独立变体复用 S3.10 有序块、现有供应商路由及上下文。S3.15 交付操作端口，完整聊天页面归 S3.27。计划以冻结桌面测试、真实文件型 SQLite 事务/重开、应用任务与回环模型调用验证；不将本机检查写成双机签收。
+
+
+## 2026-11-30T14:56:47+08:00 — S3.15 实现与本机验证（待真机）
+
+- `ChatConversationPorts` 由 App 运行时提供历史快照、分支、变体切换/删除，以及发送、编辑、整轮/单个/批量变体重试和取消；完整聊天页面仍归 S3.27。聊天用例决定 `active_variant_id` 和回卷策略，SQLite 在写事务内复核快照版本；分支复制到指定消息（含），重映射消息、块、变体和关联附件行 ID，保留源会话、回放列及可用的活跃摘要边界，不复制会话草稿或本机执行任务。附件行共享已存资源路径，不重复制作资产字节。编辑保留用户消息 ID 并截断后续，整轮重试复用助手 ID，变体重试仅重置目标变体和其过期回放数据；兄弟变体、未识别的元数据及不应回卷的后续消息保留。
+- `chat.conversation_turn` 由已有应用任务账本管理。每个变体有独立取消域和持久终态，重用 S3.10 块顺序、正式供应商解析与上下文编译。一次改写的消息和附件关联同事务提交；供应商上传在版本校验与变体启动后进行。以会话和请求键实现幂等，账本只记录标识与指纹；同键重提读回原任务，不重复发请求、回卷或入账。中断不自动重发，不捏造成功回执。变体状态保存在原 `variants_json`，本机运行关联和用量队列用 `__android_*` 表；共享 schema 与同步 wire 未变。
+- 最终候选的离线 `qualityGate`、`:app:assembleDebug`、`:app:assembleDebugAndroidTest`、`:app:compileReleaseKotlin` 和相关 12 模块 JVM 通过：**996 通过、0 失败、3 项既有桌面备份夹具未配置跳过**。仓库检查、105 项仓库测试、286 个冻结输入、五套协议和词表目录对拍通过；冻结桌面直接运行 61 项通过。JVM 用真实迁移的 SQLite 文件和本机 HTTP 回环验证独立取消且对端断开、回卷与事务回滚、摘要及引用复制、过期版本拒绝、重开后重提零发包、变体用量不重复写、聊天取消不影响其他任务类型。debug APK 的签名、ABI 和 16 KiB 对齐通过静态校验；构建仪器测试包不等于运行仪器用例。
+- [本机证据索引](evidence/logs-index-s3-15-local-20261130.json) 14 项已复验，归档 SHA-256 `ce716519e3ef167967a8b85781e562bc20f36644719f93ff1e60143591be8b7d`；APK 原字节另在该归档目录 `apks/`。索引中的 `5c07f4a` 是基线，不是实现提交；本机受测工作树由归档内 47 份源码、测试及构建配置的变更输入清单固定，清单 SHA-256 `5ac60ddba7deaaae40d1ad9642e05d517a35ccfaacae83e1b7e0ffc75d3b32df`。改动保留在 `integrate/s3-15`，未提交、合并或推送。未连接安卓设备；[S3 回执](../config/stages/s3-progress.json)仍指向 S3.15，未写正式签收，覆盖边界见[测试局限](test-limitations.md)。
+
+
+
+## 2026-12-01T16:12:46+08:00 — S3.15 双机正式签收
+
+- V2232A（Android 16/API 36、ARM64、ADB UID `2000`）原字节复跑 iPA2475 的两份隔离 APK。两机各通过 **13 个常规方法、1 个新进程读回方法，0 失败、0 跳过**。四个专项通过正式 `DstuApplication.chatConversation()`、Android SQLite 和设备内 HTTPS，核对独立变体取消、同键不重发或重复入账、分支 ID 与父链、编辑回卷、选择/删除 OCC 和单/批变体重试。按冻结桌面 `e6b2657:host/plugins/chat-pipeline/src/history-loader.ts:208–232`、`variant-run-single.ts:153–178`，变体重试保留其他会话轮次，排除目标助手及历史里的原用户，再把原提问作为当前用户发一次；不做整轮回卷。
+- 强停前 Android SQLite 已见首块且任务仍 `RUNNING`；不同 PID 重开读到 `INTERRUPTED`、部分内容仍在、无成功事实、同键重提零请求。故意强停的写入端不计通过。手机首次安装读回通过但仪器超时，见[首次尝试](evidence/logs-index-s3-15-v2232a-first-attempt-20261201.json)。同包复验直接读到隔离进程 `frozen=1`，启动隔离 `MainActivity` 后同一 PID 的值恢复为 `0`，首项通过；没有修改系统冻结设置、Root、Shizuku 或系统证书。复跑结束只卸载本次两个隔离包，正式应用包状态和 ADB reverse 不变。
+- [本机索引](evidence/logs-index-s3-15-local-20261130.json) 的 47 个实测变更输入逐字节对应实现提交 `22918cbad536e6d3f9da10ef8afe84517f8fc574`。同一实现树和 11 件隔离测试输入固定在 2,528 件构建输入清单中。逐项核对两机的 APK 安装读回、矩阵和原始仪器终态；[平板索引](evidence/logs-index-s3-15-ipa2475-20261201.json) 31 项，[手机索引](evidence/logs-index-s3-15-v2232a-20261201.json) 27 项。复跑包与测试源码补片沿用平板封存件；TLS 信任只针对隔离构建中的 `127.0.0.1` 合成证书。
+- 正式签收登记在 `signoff/s3-15-18` 的 [S3 回执](../config/stages/s3-progress.json)，下一单元 `S3.16`；S3.G 仍未签收。未合入 `main`，未推送或发布。

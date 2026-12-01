@@ -43,31 +43,40 @@ internal class MainChatAttachments(private val storage: MainStorageResources, fi
     private val prepare = PrepareChatAttachments(reader, ::pdfText)
 
     suspend fun prepare(options: ChatAttachmentOptions, target: ResolvedProviderConfig, taskId: TaskId): PreparedChatAttachments =
-        withContext(Dispatchers.IO) {
-            val started = System.nanoTime()
-            try {
-                val model = target.runtime.capabilities
-                val uploaded = uploads.upload(options, target, reader)
-                val local = options.references.filterNot { it.attachmentId in uploaded }
-                val parts = when (val result = prepare.prepare(local, model, INLINE_LIMIT)) {
-                    is AttachmentPreparation.Ready -> local.map { it.attachmentId }.zip(result.parts).toMap()
-                    is AttachmentPreparation.Rejected -> chatAttachmentFailure(result.code)
-                }
-                val records = options.references.map { materialize(it, parts[it.attachmentId], taskId) }
-                val text = parts.values.filterIsInstance<PreparedAttachmentPart.Text>().map(::contextText)
-                val media = parts.values.filterIsInstance<PreparedAttachmentPart.Media>().map { it.part }
-                val wire = ProviderMediaTurn(media, capabilities = model, uploadedDocuments = uploaded.values.toList())
-                    .takeIf { media.isNotEmpty() || uploaded.isNotEmpty() }
-                trace(taskId, "ready", started)
-                PreparedChatAttachments(text, wire, records)
-            } catch (cancellation: CancellationException) {
-                trace(taskId, "cancelled", started)
-                throw cancellation
-            } catch (failure: Exception) {
-                trace(taskId, "rejected", started)
-                throw failure
+        stage(options, target, taskId, persistAssets = true).let { PreparedChatAttachments(it.text, it.sendMedia(), it.records) }
+
+    suspend fun stage(
+        options: ChatAttachmentOptions,
+        target: ResolvedProviderConfig,
+        taskId: TaskId,
+        persistAssets: Boolean,
+    ): StagedChatAttachments = withContext(Dispatchers.IO) {
+        val started = System.nanoTime()
+        try {
+            val model = target.runtime.capabilities
+            val upload = uploads.prepare(options, target, reader)
+            val local = options.references.filterNot { it.attachmentId in upload?.sourceIds.orEmpty() }
+            val parts = when (val result = prepare.prepare(local, model, INLINE_LIMIT)) {
+                is AttachmentPreparation.Ready -> local.map { it.attachmentId }.zip(result.parts).toMap()
+                is AttachmentPreparation.Rejected -> chatAttachmentFailure(result.code)
             }
+            val records = if (persistAssets) options.references.map { materialize(it, parts[it.attachmentId], taskId) } else emptyList()
+            val text = parts.values.filterIsInstance<PreparedAttachmentPart.Text>().map(::contextText)
+            val media = parts.values.filterIsInstance<PreparedAttachmentPart.Media>().map { it.part }
+            val wire = ProviderMediaTurn(media, capabilities = model).takeIf { media.isNotEmpty() }
+            trace(taskId, "ready", started)
+            StagedChatAttachments(text, wire, records) {
+                val documents = upload?.send?.invoke().orEmpty()
+                if (documents.isEmpty()) wire else ProviderMediaTurn(media, capabilities = model, uploadedDocuments = documents)
+            }
+        } catch (cancellation: CancellationException) {
+            trace(taskId, "cancelled", started)
+            throw cancellation
+        } catch (failure: Exception) {
+            trace(taskId, "rejected", started)
+            throw failure
         }
+    }
 
     private fun contextText(part: PreparedAttachmentPart.Text) =
         InjectedContext.FormattedBlock.Text("<attachment_text>\n${InjectedContext.escapeXmlContent(part.value)}\n</attachment_text>")
@@ -121,4 +130,11 @@ internal class PreparedChatAttachments(
     val text: List<InjectedContext.FormattedBlock.Text>,
     val media: ProviderMediaTurn?,
     val records: List<ChatAttachmentRecord>,
+)
+
+internal class StagedChatAttachments(
+    val text: List<InjectedContext.FormattedBlock.Text>,
+    val inlineMedia: ProviderMediaTurn?,
+    val records: List<ChatAttachmentRecord>,
+    val sendMedia: suspend () -> ProviderMediaTurn?,
 )

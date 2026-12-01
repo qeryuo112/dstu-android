@@ -29,8 +29,10 @@ internal data class ChatTurnFact(
     )
 }
 
-internal fun SqlOperations.putFact(fact: ChatTurnFact) {
-    val ids = com.deepstudent.features.chat.api.ChatTurnIds.of(fact.taskId, fact.generation)
+internal fun SqlOperations.putFact(
+    fact: ChatTurnFact,
+    ids: com.deepstudent.features.chat.api.ChatTurnIds = com.deepstudent.features.chat.api.ChatTurnIds.of(fact.taskId, fact.generation),
+) {
     execute(
         """INSERT INTO __android_chat_turn_facts(
         fact_id,task_id,generation,state,session_id,assistant_id,block_id,receipt,committed_at

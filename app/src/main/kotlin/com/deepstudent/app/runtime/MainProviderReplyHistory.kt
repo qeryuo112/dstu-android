@@ -49,10 +49,16 @@ internal class MainProviderReplyHistory {
 }
 
 internal fun storedAssistantReplay(message: ChatMessage, text: String, thinking: String? = null): ProviderMessage {
-    val meta = message.payload.metadata as? JsonValue.Object
+    val meta = message.replayMetadata()
     val responses = readResponses(meta)
     val native = readNative(meta)?.let { ProviderNativeMessage(state = it) }
     return ProviderMessage(ProviderRole.ASSISTANT, text, reasoningContent = thinking, responses = responses, nativeContent = native)
+}
+
+internal fun ChatMessage.replayMetadata(): JsonValue.Object? {
+    val variants = variantItems().orEmpty()
+    if (variants.isEmpty()) return payload.metadata as? JsonValue.Object
+    return variants.firstOrNull { it.id == links.activeVariantId }?.metadata as? JsonValue.Object
 }
 
 private fun nativeMetadata(native: ProviderNativeHistory): JsonValue.Object? {

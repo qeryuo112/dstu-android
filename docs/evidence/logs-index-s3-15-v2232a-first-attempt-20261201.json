@@ -1,0 +1,64 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-01T08:08:17.477Z",
+  "source": {
+    "repository": ".dstu-signoff-s315-18",
+    "ref": "22918cb",
+    "revision": "22918cbad536e6d3f9da10ef8afe84517f8fc574",
+    "selection": "worktree",
+    "entryCount": 3,
+    "trackedCount": 0,
+    "presentCount": 3,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-15-v2232a-first-attempt-20261201/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-15-v2232a-first-attempt-20261201/evidence.tar.gz",
+    "size": 1133,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "a32918d94eb28269d94b6981b63e87d5a640619031c56d8b08c424209328521f"
+    },
+    "manifest": {
+      "relativeLocation": "s3-15-v2232a-first-attempt-20261201/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-15-v2232a-first-attempt-20261201/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "50971bce2406ea416b407da90980b223efa81646fe8d31bbec5645d2a3423e42"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s3-15-v2232a-attempt1-001.log",
+      "size": 383,
+      "sha256": "4b5dafeeb0afc2d004b3aff3ef90fa7a64ef0e7f478bf0971e5ae1e573291abe",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-attempt1-receipt.json",
+      "size": 1168,
+      "sha256": "5066ab68bca0db2f0cd15faea2c1e395fe1b275f3c0e551d41bca86fad4fd577",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-15-v2232a-attempt1-runner.log",
+      "size": 1087,
+      "sha256": "67c1bf2a4d345237e720ef25085c87568cdfacd22f9bca4ad091f0dacb310eaf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}
