@@ -51,18 +51,24 @@ object ProviderRawConfigDecoder : ProviderConfigDecoder {
     }
 
     override fun decodeSelection(raw: ProviderRawConfig): ProviderResult<ProviderSelection> =
+        decodeSelection(raw, allowUnauthenticatedTestLoopback = false)
+
+    fun decodeSelection(raw: ProviderRawConfig, allowUnauthenticatedTestLoopback: Boolean): ProviderResult<ProviderSelection> =
         RawProviderJson.decode(raw).flatMap { (vendor, profile) ->
-            decodeSelection(vendor, profile)
+            decodeSelection(vendor, profile, allowUnauthenticatedTestLoopback)
         }
 
-    fun decodeVendor(raw: RawVendorConfig): ProviderResult<RawVendorConfig> {
+    fun decodeVendor(raw: RawVendorConfig): ProviderResult<RawVendorConfig> = decodeVendor(raw, allowUnauthenticatedTestLoopback = false)
+
+    private fun decodeVendor(raw: RawVendorConfig, allowUnauthenticatedTestLoopback: Boolean): ProviderResult<RawVendorConfig> {
         validateVendorIdentity(raw.identity)?.let { return it }
         val provider = raw.identity.providerType.trim().lowercase(Locale.ROOT)
         if (ProviderRegistry.find(provider) == null) return fail(ProviderFailureCode.UNKNOWN_PROVIDER)
         validateVendorEnums(raw)?.let { return it }
         validateCredential(raw.credentialKey)?.let { return it }
         val headers = validateHeadersJson(raw.headersJson) ?: return fail(ProviderFailureCode.INVALID_HEADERS)
-        val endpoint = validateEndpoint(raw.baseUrl) ?: return fail(ProviderFailureCode.INVALID_ENDPOINT)
+        val endpoint =
+            validateVendorEndpoint(raw, headers, allowUnauthenticatedTestLoopback) ?: return fail(ProviderFailureCode.INVALID_ENDPOINT)
         return ProviderResult.Success(
             raw.copy(
                 identity = raw.identity.copy(providerType = provider),
@@ -94,9 +100,15 @@ object ProviderRawConfigDecoder : ProviderConfigDecoder {
 
     /** Builds selection only after both raw parts passed the typed preflight. */
     fun decodeSelection(rawVendor: RawVendorConfig, rawProfile: RawModelProfile): ProviderResult<ProviderSelection> =
-        decodeVendor(rawVendor).flatMap { vendor ->
-            decodeProfile(rawProfile).flatMap { profile -> buildSelection(vendor, profile) }
-        }
+        decodeSelection(rawVendor, rawProfile, allowUnauthenticatedTestLoopback = false)
+
+    private fun decodeSelection(
+        rawVendor: RawVendorConfig,
+        rawProfile: RawModelProfile,
+        allowUnauthenticatedTestLoopback: Boolean,
+    ): ProviderResult<ProviderSelection> = decodeVendor(rawVendor, allowUnauthenticatedTestLoopback).flatMap { vendor ->
+        decodeProfile(rawProfile).flatMap { profile -> buildSelection(vendor, profile) }
+    }
 
     private fun buildSelection(vendor: RawVendorConfig, profile: RawModelProfile): ProviderResult<ProviderSelection> {
         if (vendor.identity.id != profile.identity.vendorId) return fail(ProviderFailureCode.INVALID_CONFIGURATION)
@@ -268,6 +280,13 @@ object ProviderRawConfigDecoder : ProviderConfigDecoder {
     private fun decodeTypedExtraBody(value: String): Map<String, String> =
         JsonValue.parseObject(value).asMap().mapValues { (_, item) -> item.literal() }
 
+    private fun validateVendorEndpoint(raw: RawVendorConfig, headers: String, allowUnauthenticatedTestLoopback: Boolean): String? {
+        validateEndpoint(raw.baseUrl)?.let { return it }
+        if (!allowUnauthenticatedTestLoopback || raw.authMode != AuthMode.NONE.wireName || raw.credentialKey != null) return null
+        if (!JsonValue.parseObject(headers).isEmpty()) return null
+        return EndpointValidator.testLoopback(raw.baseUrl)
+    }
+
     private fun validateEndpoint(value: String): String? = try {
         EndpointValidator.validate(value)
     } catch (_: Exception) {
@@ -328,6 +347,8 @@ private object ExtraBodyDecoder {
 }
 
 private object EndpointValidator {
+    private val TEST_LOOPBACK_ORIGIN = Regex("""http://127\.0\.0\.1:[1-9][0-9]{0,4}""")
+
     fun validate(value: String): String {
         val uri = java.net.URI(value.trim())
         if (uri.scheme != "https" || uri.host == null || uri.rawUserInfo != null ||
@@ -336,6 +357,11 @@ private object EndpointValidator {
             throw IllegalArgumentException("invalid endpoint")
         }
         return value.trim()
+    }
+
+    fun testLoopback(value: String): String? {
+        val endpoint = (validateProviderEndpoint(value, allowLoopback = true) as? ProviderResult.Success)?.value ?: return null
+        return endpoint.full.takeIf { it == value && endpoint.path.isNotEmpty() && TEST_LOOPBACK_ORIGIN.matches(endpoint.origin) }
     }
 }
 

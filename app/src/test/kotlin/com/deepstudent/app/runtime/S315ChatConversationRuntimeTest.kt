@@ -1,5 +1,11 @@
 package com.deepstudent.app.runtime
 
+import com.deepstudent.app.runtime.tools.MainProviderToolRound
+import com.deepstudent.app.runtime.tools.MainRuntimeTools
+import com.deepstudent.app.runtime.tools.S318LoopFrames
+import com.deepstudent.app.runtime.tools.S318ProviderToolLoop
+import com.deepstudent.app.runtime.tools.S318RejectingArtifacts
+import com.deepstudent.app.runtime.tools.expectedAdvertisedTools
 import com.deepstudent.core.common.id.TaskId
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.core.common.logging.NoopLogger
@@ -22,12 +28,15 @@ import com.deepstudent.services.providers.api.ProviderCallAccess
 import com.deepstudent.services.providers.backend.FrozenModelCapabilityDirectory
 import com.deepstudent.services.providers.backend.ProviderConfigResolver
 import com.deepstudent.services.providers.backend.TiktokenTokenizer
+import com.deepstudent.services.runtime.api.CapabilityAddress
 import com.deepstudent.services.runtime.api.RuntimeState
+import com.deepstudent.services.runtime.backend.CapabilityBroker
 import com.deepstudent.services.runtime.backend.HandlerRegistry
 import com.deepstudent.services.runtime.backend.LeaseManager
 import com.deepstudent.services.runtime.backend.RuntimeController
 import com.deepstudent.services.runtime.backend.TaskIdSource
 import com.deepstudent.services.runtime.backend.TaskSupervisor
+import com.deepstudent.services.runtime.data.SqlCapabilityEpochStore
 import com.deepstudent.services.runtime.data.SqlTaskLedger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -36,6 +45,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
@@ -113,6 +124,112 @@ class S315ChatConversationRuntimeTest {
             assertTrue(persisted.blocks.any { it.details.content == "partial-a" })
             assertTrue(persisted.blocks.any { it.details.content == "full-b" })
         }
+    }
+
+    @Test fun toolCapableChatUsesRealApprovalAndContinuesWithOrderedResults() = runBlocking {
+        val route = "s318-add"
+        ProviderReplayPeer(ProviderReplayReply.sse(withUsage(S318LoopFrames.toolCalls(), 6, 2))).use { first ->
+            ProviderReplayPeer(ProviderReplayReply.sse(withUsage(S318LoopFrames.stop(), 10, 3))).use { second ->
+                val url = endpoint(route)
+                val peers = ConcurrentHashMap(mapOf(url to first))
+                withRuntime(peers, toolApprovals = true) { runtime, chat, usage ->
+                    val request = ChatGenerationRequest(
+                        "approved-add",
+                        session,
+                        null,
+                        ChatGenerationIntent.Send("Add these pairs"),
+                        listOf(model(route, "cfg_s318_add", tools = true)),
+                    )
+                    val task = runtime.ports.generation.submit(request).taskId
+                    val body = first.captured().requestBody()
+                    assertEquals(
+                        "the first request must advertise only the frozen add object schema",
+                        expectedAdvertisedTools(),
+                        body["tools"],
+                    )
+                    peers[url] = second
+
+                    val broker = checkNotNull(runtime.broker)
+                    val ticketA = runtime.toolTicket(task)
+                    assertWaitingForTool(runtime, chat, ticketA.address)
+                    assertTrue(broker.decide(ticketA.address, allow = true))
+                    val ticketB = runtime.toolTicket(task, after = ticketA.address)
+                    assertWaitingForTool(runtime, chat, ticketB.address)
+                    assertNotEquals(ticketA.address.id, ticketB.address.id)
+                    assertNotEquals(ticketA.binding.fingerprint, ticketB.binding.fingerprint)
+                    assertEquals(ticketA.address.task, ticketB.address.task)
+                    assertTrue(broker.decide(ticketB.address, allow = true))
+
+                    assertOrderedContinuation(body, second.captured().requestBody())
+                    assertEquals(RuntimeState.COMPLETED, runtime.await(task))
+                    assertEquals(2, runtime.network.requests)
+                    assertStoredToolRound(chat)
+                    assertEquals(
+                        listOf(listOf(16L, 5L, 21L, "api", "success")),
+                        usage.query(
+                            "SELECT prompt_tokens,completion_tokens,total_tokens,token_source,status FROM llm_usage_logs WHERE run_id=?",
+                            listOf(com.deepstudent.platform.database.SqlValue.Text(task.value)),
+                        ) { row -> listOf(row.long(0), row.long(1), row.long(2), row.text(3), row.text(4)) },
+                    )
+                }
+            }
+        }
+    }
+
+    private fun withUsage(frames: List<String>, input: Int, output: Int): List<String> = frames.dropLast(1) + listOf(
+        """{"choices":[],"usage":{"prompt_tokens":$input,"completion_tokens":$output,"total_tokens":${input + output}}}""",
+        frames.last(),
+    )
+
+    private fun ProviderReplayCapture.requestBody(): JsonValue.Object {
+        assertEquals("POST", method)
+        assertEquals("/v1/chat/completions", path)
+        assertFalse(headers.containsKey("authorization"))
+        assertFalse(headers.containsKey("x-api-key"))
+        return JsonValue.parseObject(body)
+    }
+
+    private fun JsonValue.Object.messages(): List<JsonValue.Object> = (this["messages"] as JsonValue.Array).values.map {
+        it as JsonValue.Object
+    }
+
+    private fun assertOrderedContinuation(first: JsonValue.Object, next: JsonValue.Object) {
+        assertEquals(first["tools"], next["tools"])
+        val prefix = first.messages()
+        val messages = next.messages()
+        assertEquals(prefix, messages.take(prefix.size))
+        val tail = messages.drop(prefix.size)
+        assertEquals(listOf("assistant", "tool", "tool").map(JsonValue::text), tail.map { it["role"] })
+        val (assistant, left, right) = tail
+        assertEquals(JsonValue.text("adding"), assistant["content"])
+        val declarations = (assistant["tool_calls"] as JsonValue.Array).values.map { it as JsonValue.Object }
+        assertEquals(listOf("call-A", "call-B").map(JsonValue::text), declarations.map { it["id"] })
+        assertEquals(listOf("call-A", "call-B").map(JsonValue::text), listOf(left["tool_call_id"], right["tool_call_id"]))
+        assertEquals(listOf("{\"sum\":3}", "{\"sum\":11}").map(JsonValue::text), listOf(left["content"], right["content"]))
+    }
+
+    private suspend fun assertWaitingForTool(runtime: RunningChat, chat: SqlDatabase, address: CapabilityAddress) {
+        val snapshot = checkNotNull(runtime.controller.snapshot(address.task.taskId))
+        assertEquals(RuntimeState.WAITING_APPROVAL, snapshot.state)
+        assertEquals(snapshot.ownership.generation, address.task.generation)
+        assertEquals("no continuation may start before approval", 1, runtime.network.requests)
+        assertEquals(0L, chat.query("SELECT COUNT(*) FROM chat_v2_blocks WHERE block_type='mcp_tool'") { it.long(0) }.single())
+    }
+
+    private suspend fun assertStoredToolRound(chat: SqlDatabase) {
+        val stored = checkNotNull(SqlChatRepository(chat).load(session))
+        val assistant = stored.messages.last()
+        val blocks = stored.blocks.filter { it.messageId == assistant.id }
+        assertEquals(blocks.map { it.id }, assistant.blockIds)
+        assertEquals(listOf("content", "mcp_tool", "mcp_tool", "content"), blocks.map { it.type })
+        assertEquals(listOf("adding", "done"), blocks.mapNotNull { it.details.content })
+        val tools = blocks.filter { it.type == "mcp_tool" }
+        assertEquals(listOf("call-A", "call-B"), tools.map { it.storage.toolCallId })
+        assertEquals(listOf("builtin-script_add", "builtin-script_add"), tools.map { it.details.toolName })
+        assertEquals(listOf("{\"a\":-2,\"b\":5}", "{\"a\":7,\"b\":4}").map(JsonValue::parseObject), tools.map { it.details.toolInput })
+        assertEquals(listOf("{\"sum\":3}", "{\"sum\":11}").map(JsonValue::parseObject), tools.map { it.details.toolOutput })
+        assertEquals(listOf("success", "success"), tools.map { it.status })
+        assertTrue(tools.all { it.storage.roundText == null })
     }
 
     @Test fun editingRewindsTheSourceButNotItsBranchAndRetryKeepsTheAssistantId() = runBlocking {
@@ -272,6 +389,7 @@ class S315ChatConversationRuntimeTest {
     private suspend fun <T> withRuntime(
         peers: MutableMap<String, ProviderReplayPeer>,
         attachments: MainGenerationAttachments = MainGenerationAttachments { _, _ -> null },
+        toolApprovals: Boolean = false,
         run: suspend (RunningChat, SqlDatabase, SqlDatabase) -> T,
     ): T = open(SharedDatabase.CHAT_V2).use { chat ->
         open(SharedDatabase.LLM_USAGE).use { usage ->
@@ -282,11 +400,17 @@ class S315ChatConversationRuntimeTest {
                         ProviderCallAccess({ error("unexpected credential read") }, mainProviderAdapters(network, NoopLogger, false))
                     val context = MainCompiledChatContext(SqlChatContextHistoryReader { chat }, ContextCompiler())
                     val policy = MainChatModelPolicy(FrozenModelCapabilityDirectory(), TiktokenTokenizer())
-                    val transport = MainChatGenerationTransport(config, access, context, policy, attachments)
-                    val wiring = MainChatConversationRuntime.create({ chat }, { usage }, transport, NoopLogger)
                     val ledger = SqlTaskLedger(runtimeDb)
-                    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
                     val clock = SystemWallClock
+                    val broker = if (toolApprovals) CapabilityBroker(ledger, ledger, SqlCapabilityEpochStore(chat), clock) else null
+                    val toolRounds = broker?.let {
+                        val tools = MainRuntimeTools(it, 19_318, NoopLogger)
+                        val loop = S318ProviderToolLoop(config, access, tools.catalog, tools.dispatcher, S318RejectingArtifacts())
+                        MainProviderToolRound(loop, tools)
+                    }
+                    val transport = MainChatGenerationTransport(config, access, context, policy, attachments, toolRounds)
+                    val wiring = MainChatConversationRuntime.create({ chat }, { usage }, transport, NoopLogger)
+                    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
                     val registry =
                         HandlerRegistry(
                             mapOf(ChatGenerationTask.KIND to wiring.handler),
@@ -304,7 +428,7 @@ class S315ChatConversationRuntimeTest {
                     val controller =
                         RuntimeController(ledger, supervisor, TaskIdSource { TaskId.parse("task_${UUID.randomUUID()}") }, clock)
                     try {
-                        run(RunningChat(controller, wiring.ports(controller), peers, network, ledger), chat, usage)
+                        run(RunningChat(controller, wiring.ports(controller), peers, network, ledger, broker), chat, usage)
                     } finally {
                         scope.coroutineContext[Job]?.cancelAndJoin()
                     }
@@ -313,7 +437,7 @@ class S315ChatConversationRuntimeTest {
         }
     }
 
-    private fun model(routeId: String, config: String, retryVariantId: String? = null): ChatGenerationModel {
+    private fun model(routeId: String, config: String, retryVariantId: String? = null, tools: Boolean = false): ChatGenerationModel {
         val origin = "https://s315-$routeId.example.test"
         val name = "gpt-4o-mini"
         val route = JsonValue.parseObject(
@@ -321,7 +445,7 @@ class S315ChatConversationRuntimeTest {
           "vendor":{"id":"vendor","providerType":"custom","name":"host fixture","baseUrl":"$origin/v1","authMode":"none","protocol":"openai_chat_completions","headers":{}},
           "profile":{"id":"$config","vendorId":"vendor","model":"$name","label":"$name","adapter":"general","protocol":"openai_chat_completions",
             "parameters":{"maxOutputTokens":512,"temperature":0,"extraBody":{}},"reasoning":{},"enabled":true,"status":"active","isBuiltin":false,
-            "capabilities":{"text":true,"streaming":true,"tools":false,"images":false,"audio":false,"video":false},
+            "capabilities":{"text":true,"streaming":true,"tools":$tools,"images":false,"audio":false,"video":false},
             "features":{"reasoning":false,"embeddings":false,"imageGeneration":false,"reranking":false,"favorite":false}}}
             """.trimIndent(),
         )
@@ -340,8 +464,15 @@ class S315ChatConversationRuntimeTest {
         val peers: MutableMap<String, ProviderReplayPeer>,
         val network: ProviderReplayNetwork,
         val ledger: SqlTaskLedger,
+        val broker: CapabilityBroker?,
     ) {
         suspend fun await(id: TaskId) = eventually { controller.snapshot(id)?.state?.takeIf(RuntimeState::terminal) }
+
+        suspend fun toolTicket(id: TaskId, after: CapabilityAddress? = null) = withTimeout(10_000) {
+            checkNotNull(broker).pending().mapNotNull { tickets ->
+                tickets.singleOrNull { it.address.task.taskId == id && it.address != after }
+            }.first()
+        }
     }
 
     private companion object {

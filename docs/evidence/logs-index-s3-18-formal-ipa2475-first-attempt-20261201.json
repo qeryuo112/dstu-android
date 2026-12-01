@@ -1,0 +1,72 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-01T14:14:40.223Z",
+  "source": {
+    "repository": "archive-input-ipa2475-first-attempt",
+    "ref": "486b508aa85062811f2e57d26f6d2a976eee9c66",
+    "revision": "486b508aa85062811f2e57d26f6d2a976eee9c66",
+    "selection": "worktree",
+    "entryCount": 4,
+    "trackedCount": 0,
+    "presentCount": 4,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-18-formal-ipa2475-first-attempt-20261201/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-18-formal-ipa2475-first-attempt-20261201/evidence.tar.gz",
+    "size": 3063,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "4f80577839cdc2940a70830cc4821b08cad870bbd6db5cf24d8d48c3854bde90"
+    },
+    "manifest": {
+      "relativeLocation": "s3-18-formal-ipa2475-first-attempt-20261201/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-18-formal-ipa2475-first-attempt-20261201/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "b2e7f7dbf5ee02f9f78456982b06faf10e3ab059ddc2c6c24ed10466fc4868e2"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s3-18-formal-ipa2475-first-attempt-20261201-041.log",
+      "size": 429,
+      "sha256": "4ae12f6dcb29e0849d05313308e86b59cb4c30d7c07de34d77221ed1e0b0fff6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-18-formal-ipa2475-first-attempt-20261201-prepare-and-freeze.log",
+      "size": 3113,
+      "sha256": "9c5c2008133a22b591569f7cceaee79de6e8ddc6c98a129c58353647b0f6450c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-18-formal-ipa2475-first-attempt-20261201-receipt.json",
+      "size": 5577,
+      "sha256": "1b3b19551a9c29c1e5e0587aedb43296f9f867f8179d2c0816b48a369242759d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-18-formal-ipa2475-first-attempt-20261201-tablet-run.log",
+      "size": 1177,
+      "sha256": "56aafa579448d70ba333e7c748ba7c568f11145370aec4712c97d2eb9452f045",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

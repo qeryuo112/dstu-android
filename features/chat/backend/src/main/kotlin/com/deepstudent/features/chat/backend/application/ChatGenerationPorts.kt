@@ -1,5 +1,7 @@
 package com.deepstudent.features.chat.backend.application
 
+import com.deepstudent.core.common.error.DstuError
+import com.deepstudent.core.common.error.DstuException
 import com.deepstudent.core.common.id.TaskId
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.features.chat.api.ChatAttachmentRecord
@@ -17,12 +19,25 @@ interface ChatGenerationStore {
     suspend fun begin(plan: ChatGenerationPlan, attachments: List<ChatAttachmentRecord> = emptyList())
     suspend fun start(plan: ChatGenerationPlan, slot: ChatGenerationSlot, at: Instant)
     suspend fun append(plan: ChatGenerationPlan, slot: ChatGenerationSlot, blocks: List<ChatTurnBlock>, at: Instant)
+    suspend fun reserveContinuation(plan: ChatGenerationPlan, slot: ChatGenerationSlot, observed: ChatTurnUsage?, at: Instant): Unit =
+        missingRoundStore()
+    suspend fun reserveToolBatch(plan: ChatGenerationPlan, slot: ChatGenerationSlot, count: Int, at: Instant): Unit = missingRoundStore()
+    suspend fun publishToolBatch(
+        plan: ChatGenerationPlan,
+        slot: ChatGenerationSlot,
+        blocks: List<ChatGenerationToolBlock>,
+        at: Instant,
+    ): Unit = missingRoundStore()
     suspend fun settle(plan: ChatGenerationPlan, slot: ChatGenerationSlot, outcome: ChatVariantOutcome, at: Instant)
     suspend fun complete(plan: ChatGenerationPlan, at: Instant): RuntimeState
     suspend fun cancel(plan: ChatGenerationPlan, at: Instant)
     suspend fun cancelBeforeAdmission(taskId: TaskId, generation: Long, sessionId: String, at: Instant)
     suspend fun interrupt(taskId: TaskId, generation: Long, at: Instant)
 }
+
+private fun missingRoundStore(): Nothing = throw DstuException(
+    DstuError.internal("CHAT_GENERATION_ROUND_STORE_UNSUPPORTED", "chat generation round storage is not implemented"),
+)
 
 enum class ChatVariantPhase(val wire: String) {
     SUCCESS("success"),
@@ -34,7 +49,7 @@ enum class ChatVariantPhase(val wire: String) {
 class ChatVariantOutcome(val phase: ChatVariantPhase, val usage: ChatTurnUsage? = null, val metadata: JsonValue.Object? = null)
 
 fun interface PreparedChatGeneration {
-    suspend fun collect(sink: ChatTurnEventSink): JsonValue.Object?
+    suspend fun collect(scope: ChatGenerationRunScope, sink: ChatTurnEventSink): JsonValue.Object?
 }
 
 class ChatVariantCall(

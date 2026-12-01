@@ -122,9 +122,10 @@ internal class MainRuntimeResources private constructor(
                 )
                 providers = openedProviders
                 val chat = MainChatRuntime.create(storage, openedProviders)
-                val conversation = MainChatConversationRuntime.create(storage, openedProviders, chat.completion)
+                val authority = MainRuntimeAuthority.create(database, storage)
+                val conversation = MainChatConversationRuntime.create(storage, openedProviders, chat.completion, authority.tools)
                 val composition = MainRuntimeComposition.create(
-                    database,
+                    authority,
                     processLock.ownerId,
                     storage,
                     openedScript,
@@ -145,6 +146,16 @@ internal class MainRuntimeResources private constructor(
     }
 }
 
+private class MainRuntimeAuthority(val ledger: SqlTaskLedger, val tools: MainRuntimeTools) {
+    companion object {
+        fun create(database: SqlDatabase, storage: MainStorageResources): MainRuntimeAuthority {
+            val ledger = SqlTaskLedger(database, AndroidOperationLogger)
+            val broker = CapabilityBroker(ledger, ledger, storage.capabilityEpochs, SystemWallClock)
+            return MainRuntimeAuthority(ledger, MainRuntimeTools(broker, Process.myUid()))
+        }
+    }
+}
+
 private class MainRuntimeComposition(
     val scope: CoroutineScope,
     val ledger: SqlTaskLedger,
@@ -156,7 +167,7 @@ private class MainRuntimeComposition(
 ) {
     companion object {
         fun create(
-            database: SqlDatabase,
+            authority: MainRuntimeAuthority,
             ownerId: String,
             storage: MainStorageResources,
             script: MainScriptResources,
@@ -164,12 +175,11 @@ private class MainRuntimeComposition(
             chat: MainChatRuntime,
             conversation: MainChatConversationRuntime,
         ): MainRuntimeComposition {
-            val ledger = SqlTaskLedger(database, AndroidOperationLogger)
+            val ledger = authority.ledger
+            val tools = authority.tools
             val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
             try {
-                val capabilities = CapabilityBroker(ledger, ledger, storage.capabilityEpochs, SystemWallClock)
-                val tools = MainRuntimeTools(capabilities, Process.myUid())
-                val shell = MainShellTasks(shellRouter, capabilities)
+                val shell = MainShellTasks(shellRouter, tools.broker)
                 val source = NotesCompletionSource(storage.noteTasks, storage.noteCancellations)
                 val registry = runtimeRegistry(storage, script, shell, source, chat, conversation, tools)
                 val leases = LeaseManager(

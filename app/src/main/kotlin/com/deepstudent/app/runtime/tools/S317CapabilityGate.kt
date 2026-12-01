@@ -22,22 +22,23 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 /**
- * The only approval bridge between the tool dispatcher and the real capability broker. Each parent
- * handler builds one gate for its own turn; the private mutex serializes tool calls on the same
- * task/generation. The broker remains the sole decision maker: this class only maps a prepared
- * [ToolApproval] to broker machine values and never approves on its own.
+ * The only approval bridge between the tool dispatcher and the real capability broker. All
+ * variants of the same task generation share the lane; the broker remains the sole decision maker.
  */
-internal class S317CapabilityGate(private val broker: CapabilityBroker, private val context: RuntimeTaskContext) : ToolExecutionGate {
-    private val mutex = Mutex()
-
-    override suspend fun authorize(approval: ToolApproval, run: suspend () -> ToolDispatchResult): ToolDispatchResult = mutex.withLock {
-        requireLive()
-        val outcome = broker.execute(context, operation(approval), binding(approval), review(approval)) { run() }
-        when (outcome) {
-            is CapabilityOutcome.Performed -> outcome.result
-            is CapabilityOutcome.Blocked -> blocked(outcome.reason)
+internal class S317CapabilityGate(
+    private val broker: CapabilityBroker,
+    private val context: RuntimeTaskContext,
+    private val approvalLane: Mutex = Mutex(),
+) : ToolExecutionGate {
+    override suspend fun authorize(approval: ToolApproval, run: suspend () -> ToolDispatchResult): ToolDispatchResult =
+        approvalLane.withLock {
+            requireLive()
+            val outcome = broker.execute(context, operation(approval), binding(approval), review(approval)) { run() }
+            when (outcome) {
+                is CapabilityOutcome.Performed -> outcome.result
+                is CapabilityOutcome.Blocked -> blocked(outcome.reason)
+            }
         }
-    }
 
     /** Fenced pre-check: the current coroutine, durable cancellation, and the real lease. */
     private suspend fun requireLive() {

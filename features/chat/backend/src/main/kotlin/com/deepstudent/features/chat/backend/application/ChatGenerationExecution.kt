@@ -6,8 +6,6 @@ import com.deepstudent.core.common.logging.LogRecord
 import com.deepstudent.core.common.logging.Logger
 import com.deepstudent.core.common.time.ClockChecks
 import com.deepstudent.core.common.time.WallClock
-import com.deepstudent.features.chat.api.ChatTurnBlock
-import com.deepstudent.features.chat.api.ChatTurnEvent
 import com.deepstudent.features.chat.api.ChatTurnEventSink
 import com.deepstudent.features.chat.api.ChatTurnUsage
 import com.deepstudent.services.runtime.api.RuntimeTaskInterruptedException
@@ -47,20 +45,19 @@ internal class ChatGenerationExecution(
         return slots
     }
 
-    suspend fun run(plan: ChatGenerationPlan, item: PreparedGenerationSlot, cancelled: () -> Boolean, publish: suspend () -> Unit) {
+    suspend fun run(plan: ChatGenerationPlan, item: PreparedGenerationSlot, owner: ChatGenerationOwner) {
         val start = System.nanoTime()
         val call = item.call
         val slot = item.slot
-        val stream = VariantStream(plan, slot, logger)
         val outcome = when {
-            cancelled() -> ChatVariantOutcome(ChatVariantPhase.CANCELLED)
+            owner.cancelled() -> ChatVariantOutcome(ChatVariantPhase.CANCELLED)
             call == null -> ChatVariantOutcome(ChatVariantPhase.ERROR)
-            else -> pull(plan, slot, call, stream, cancelled, publish)
+            else -> pull(plan, slot, call, owner)
         }
         withContext(NonCancellable) {
             store.settle(plan, slot, outcome, clock.now())
             trace(plan, slot, "settle", outcome.phase.wire, start)
-            publish()
+            owner.publish()
         }
     }
 
@@ -68,48 +65,59 @@ internal class ChatGenerationExecution(
         plan: ChatGenerationPlan,
         slot: ChatGenerationSlot,
         call: ChatVariantCall,
-        stream: VariantStream,
-        cancelled: () -> Boolean,
-        publish: suspend () -> Unit,
+        owner: ChatGenerationOwner,
     ): ChatVariantOutcome {
+        val stream = VariantStream(plan, slot, logger)
+        val observed = ObservedModelUsage(normalizer, call.usage, plan.attempt.taskId)
+        val scope = ChatGenerationRunScope(owner, plan, slot, store, clock, stream, observed)
+        fun accounted(complete: Boolean) = observed.total ?: account(plan, call, stream, complete)
+
         var started = false
         return try {
             store.start(plan, slot, clock.now())
             started = true
-            publish()
-            val metadata = call.stream.collect(
-                ChatTurnEventSink { event ->
-                    currentCoroutineContext().ensureActive()
-                    if (stream.consume(event)) {
-                        store.append(plan, slot, stream.blocks, clock.now())
-                        publish()
-                    }
-                },
-            )
-            currentCoroutineContext().ensureActive()
-            if (!stream.completed) throw RuntimeTaskInterruptedException()
-            ChatVariantOutcome(ChatVariantPhase.SUCCESS, account(plan, call, stream, true), metadata)
+            owner.publish()
+            val metadata = collectVariantStream(plan, slot, call.stream, scope, stream, owner)
+            ChatVariantOutcome(ChatVariantPhase.SUCCESS, accounted(true), metadata)
         } catch (cancel: CancellationException) {
-            val phase = if (cancelled()) ChatVariantPhase.CANCELLED else ChatVariantPhase.INTERRUPTED
-            ChatVariantOutcome(phase, account(plan, call, stream, false))
+            val phase = if (owner.cancelled()) ChatVariantPhase.CANCELLED else ChatVariantPhase.INTERRUPTED
+            ChatVariantOutcome(phase, accounted(false))
         } catch (interrupted: RuntimeTaskInterruptedException) {
-            ChatVariantOutcome(ChatVariantPhase.INTERRUPTED, account(plan, call, stream, false))
+            ChatVariantOutcome(ChatVariantPhase.INTERRUPTED, accounted(false))
         } catch (failure: Exception) {
             if (!started) trace(plan, slot, "admit", "rejected", System.nanoTime())
-            ChatVariantOutcome(ChatVariantPhase.ERROR, account(plan, call, stream, false))
+            ChatVariantOutcome(ChatVariantPhase.ERROR, accounted(false))
         }
+    }
+
+    private suspend fun collectVariantStream(
+        plan: ChatGenerationPlan,
+        slot: ChatGenerationSlot,
+        prepared: PreparedChatGeneration,
+        scope: ChatGenerationRunScope,
+        stream: VariantStream,
+        owner: ChatGenerationOwner,
+    ): JsonValue.Object? {
+        val metadata = prepared.collect(
+            scope,
+            ChatTurnEventSink { event ->
+                currentCoroutineContext().ensureActive()
+                if (stream.consume(event)) {
+                    store.append(plan, slot, stream.blocks, clock.now())
+                    owner.publish()
+                }
+            },
+        )
+        currentCoroutineContext().ensureActive()
+        if (!stream.completed) throw RuntimeTaskInterruptedException()
+        return metadata
     }
 
     private fun account(plan: ChatGenerationPlan, call: ChatVariantCall, stream: VariantStream, complete: Boolean): ChatTurnUsage? {
         if (!complete && stream.usage == null && stream.blocks.isEmpty()) return null
         return runCatching {
             normalizer.resolve(call.usage, stream.usage, {
-                ChatUsageEstimate(
-                    call.inputTokens,
-                    stream.blocks.groupBy { it.kind }.values.sumOf { blocks ->
-                        ChatUsageHeuristics.estimateTokens(blocks.joinToString("") { it.text })
-                    },
-                )
+                ChatUsageEstimate(call.inputTokens, stream.outputEstimate())
             }, plan.attempt.taskId).usage
         }.getOrNull()
     }
@@ -119,26 +127,5 @@ internal class ChatGenerationExecution(
             .put("stage", stage).put("outcome", outcome)
             .put("duration_ms", ClockChecks.monotonicElapsedMillis(started, System.nanoTime()) ?: 0).build()
         runCatching { logger.log(LogRecord(LogLevel.INFO, "chat.variant.$stage", taskId = plan.attempt.taskId, fields = fields)) }
-    }
-}
-
-private class VariantStream(plan: ChatGenerationPlan, slot: ChatGenerationSlot, logger: Logger) {
-    private val attemptId = stableId(plan.attempt.taskId, plan.attempt.generation, slot.id).toString()
-    private val reducer = AssistantBlockReducer(attemptId, plan.attempt.generation, logger = logger)
-    private var sequence = 0L
-    var completed = false
-        private set
-    var usage: ChatTurnUsage? = null
-        private set
-    val blocks: List<ChatTurnBlock> get() = reducer.snapshot().visibleBlocks()
-
-    fun consume(event: ChatTurnEvent): Boolean {
-        check(!completed) { "event after variant completion" }
-        if (event is ChatTurnEvent.Usage) usage = event.usage
-        val normalized = event.toAssistantStreamEvent() ?: return false
-        val result = reducer.accept(sequence++, normalized)
-        check(result is AssistantAcceptance.Applied) { "variant stream rejected a local event" }
-        completed = event == ChatTurnEvent.Completed
-        return result.changed && (event is ChatTurnEvent.Text || event is ChatTurnEvent.Reasoning)
     }
 }

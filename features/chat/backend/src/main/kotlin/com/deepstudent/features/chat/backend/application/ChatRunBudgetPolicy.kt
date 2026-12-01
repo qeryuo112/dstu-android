@@ -28,6 +28,20 @@ object ChatRunBudgetPolicy : ChatBudgetPolicy {
         return snapshot.copy(tree = tree, spent = spent.copy(rounds = spent.rounds.saturatingPlus(1)))
     }
 
+    override fun reserveToolBatch(snapshot: ChatBudgetSnapshot, count: Int, now: Instant): ChatBudgetSnapshot {
+        require(count > 0) { "empty tool batch" }
+        val limits = snapshot.limits.treeLimits
+        val tree = snapshot.tree.withElapsed(now)
+        val requested = count.toULong()
+        val cause = when {
+            tree.wallClockSecs > limits.maxWallClockSecs -> "TIME"
+            tree.toolCalls > limits.maxToolCalls || requested > limits.maxToolCalls - tree.toolCalls -> "TOOL_CALLS"
+            else -> null
+        }
+        if (cause != null) throw DstuException(DstuError.unavailable("CHAT_BUDGET_$cause", "chat budget does not permit this tool batch"))
+        return snapshot.copy(tree = tree.copy(toolCalls = tree.toolCalls + requested))
+    }
+
     private fun costDenial(spent: ChatBudgetConsumption, limits: ChatRunBudget): String? {
         val ceiling = limits.maxCostMicrosUsd ?: return null
         return when {

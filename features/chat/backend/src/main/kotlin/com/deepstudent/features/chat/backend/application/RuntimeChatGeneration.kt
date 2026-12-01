@@ -113,11 +113,15 @@ class RuntimeChatGeneration(
                 if (!context.cancelRequested) context.checkpoint(JsonValue.integer(change.incrementAndGet()))
             }
             publish()
+            val approvalLane = Mutex()
             coroutineScope {
                 for ((item, registration) in owned) {
                     launch {
                         registration.use {
-                            it.execute { cancelled -> execution.run(plan, item, { cancelled() || context.cancelRequested }, publish) }
+                            it.execute { cancelled ->
+                                val owner = ChatGenerationOwner(context, approvalLane, { cancelled() || context.cancelRequested }, publish)
+                                execution.run(plan, item, owner)
+                            }
                         }
                     }
                 }
