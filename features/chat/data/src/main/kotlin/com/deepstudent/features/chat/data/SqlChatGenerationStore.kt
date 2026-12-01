@@ -6,12 +6,14 @@ import com.deepstudent.features.chat.api.ChatBudgetPolicy
 import com.deepstudent.features.chat.api.ChatContextHistory
 import com.deepstudent.features.chat.api.ChatTurnBlock
 import com.deepstudent.features.chat.api.ChatTurnIds
+import com.deepstudent.features.chat.api.ChatTurnUsage
 import com.deepstudent.features.chat.api.TurnSnapshot
 import com.deepstudent.features.chat.api.chatConflict
 import com.deepstudent.features.chat.backend.application.ChatGenerationPlan
 import com.deepstudent.features.chat.backend.application.ChatGenerationSlot
 import com.deepstudent.features.chat.backend.application.ChatGenerationSource
 import com.deepstudent.features.chat.backend.application.ChatGenerationStore
+import com.deepstudent.features.chat.backend.application.ChatGenerationToolBlock
 import com.deepstudent.features.chat.backend.application.ChatVariantOutcome
 import com.deepstudent.features.chat.backend.application.ChatVariantPhase
 import com.deepstudent.platform.database.SqlDatabase
@@ -75,9 +77,37 @@ class SqlChatGenerationStore(private val database: () -> SqlDatabase, budgetPoli
     }
 
     override suspend fun append(plan: ChatGenerationPlan, slot: ChatGenerationSlot, blocks: List<ChatTurnBlock>, at: Instant) = write {
-        val run = requireRunning(plan)
-        check(slotStates(run)[slot.id] == "streaming") { "variant is not streaming" }
-        persistVariantDelta(run, slot, blocks, at)
+        persistVariantDelta(requireStreaming(plan, slot), slot, blocks, at)
+    }
+
+    override suspend fun reserveContinuation(
+        plan: ChatGenerationPlan,
+        slot: ChatGenerationSlot,
+        observed: ChatTurnUsage?,
+        at: Instant,
+    ): Unit = write {
+        val run = requireStreaming(plan, slot)
+        if (slot.model.budget != null) {
+            checkNotNull(budget).reserveContinuation(this, run.budgetAttempt(slot.id), observed, at)
+        }
+    }
+
+    override suspend fun reserveToolBatch(plan: ChatGenerationPlan, slot: ChatGenerationSlot, count: Int, at: Instant): Unit = write {
+        val run = requireStreaming(plan, slot)
+        require(count > 0) { "empty tool batch" }
+        requireVariantBlockCapacity(run, slot.id, count)
+        if (slot.model.budget != null) {
+            checkNotNull(budget).reserveToolBatch(this, run.budgetAttempt(slot.id), count, at)
+        }
+    }
+
+    override suspend fun publishToolBatch(
+        plan: ChatGenerationPlan,
+        slot: ChatGenerationSlot,
+        blocks: List<ChatGenerationToolBlock>,
+        at: Instant,
+    ) = write {
+        persistGenerationToolBatch(requireStreaming(plan, slot), slot.id, blocks, at)
     }
 
     override suspend fun settle(plan: ChatGenerationPlan, slot: ChatGenerationSlot, outcome: ChatVariantOutcome, at: Instant) = write {
@@ -167,6 +197,12 @@ class SqlChatGenerationStore(private val database: () -> SqlDatabase, budgetPoli
                 it.state == "running" && it.assistantId == plan.assistantId
             },
         ) { "chat execution no longer owns this turn" }
+    }
+
+    private fun SqlOperations.requireStreaming(plan: ChatGenerationPlan, slot: ChatGenerationSlot): StoredChatGeneration {
+        val run = requireRunning(plan)
+        check(slotStates(run)[slot.id] == "streaming") { "variant is not streaming" }
+        return run
     }
 
     private suspend fun <T> write(body: SqlOperations.() -> T): T = withContext(Dispatchers.IO) {

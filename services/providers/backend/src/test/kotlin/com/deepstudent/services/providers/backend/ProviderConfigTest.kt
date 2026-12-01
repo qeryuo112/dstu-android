@@ -1,5 +1,6 @@
 package com.deepstudent.services.providers.backend
 
+import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.services.providers.api.AuthMode
 import com.deepstudent.services.providers.api.CredentialReference
 import com.deepstudent.services.providers.api.ModelAdapter
@@ -280,6 +281,96 @@ class ProviderConfigTest {
         val route = success(resolver.resolve(ProviderSelection(parsed.vendor, parsed.profile, parsed.runtime)))
         assertEquals("https://provider.example/v1/chat/completions", route.endpoint)
         assertEquals("accepted", route.headers.single().value)
+    }
+
+    @Test
+    fun isolatedPreflightAcceptsOnlyUnauthenticatedExactLoopback() {
+        val base = "http://127.0.0.1:28914/v1"
+        val selection = when (
+            val decoded = ProviderRawConfigDecoder.decodeSelection(
+                rawChatRoute(base),
+                allowUnauthenticatedTestLoopback = true,
+            )
+        ) {
+            is ProviderResult.Success -> decoded.value
+            is ProviderResult.Failure -> throw AssertionError("isolated preflight rejected: ${decoded.failure.code}")
+            ProviderResult.Cancelled -> throw AssertionError("isolated preflight cancelled")
+        }
+        assertEquals(base, selection.vendor.baseUrl)
+        assertEquals(AuthMode.NONE, selection.vendor.authMode)
+        assertEquals(null, selection.vendor.credential)
+        assertTrue(selection.vendor.headers.isEmpty())
+        assertTrue(selection.runtime.capabilities.tools)
+
+        val resolved = success(ProviderConfigResolver(allowLoopback = true).resolve(selection))
+        assertEquals("http://127.0.0.1:28914/v1/chat/completions", resolved.endpoint)
+        assertEquals(ProviderProtocol.OPENAI_CHAT_COMPLETIONS, resolved.protocol)
+        assertTrue(resolved.runtime.capabilities.tools)
+    }
+
+    @Test
+    fun normalPreflightKeepsHttpsAndIsolatedOptionCannotAdmitOtherCleartext() {
+        val loopback = "http://127.0.0.1:28914/v1"
+        val local = rawChatRoute(loopback)
+        assertEquals(ProviderFailureCode.INVALID_ENDPOINT, failure(ProviderRawConfigDecoder.decodeSelection(local)))
+        assertEquals(ProviderFailureCode.INVALID_ENDPOINT, failure(ProviderRawConfigDecoder.decode(local)))
+        assertEquals(ProviderFailureCode.INVALID_ENDPOINT, failure(ProviderRawConfigDecoder.decodeVendor(rawVendor(baseUrl = loopback))))
+
+        val https = "https://provider.example.test/v1"
+        val strict = ProviderRawConfigDecoder.decodeSelection(rawChatRoute(https))
+        assertTrue(strict is ProviderResult.Success)
+        assertEquals(https, (strict as ProviderResult.Success).value.vendor.baseUrl)
+        assertEquals(strict, ProviderRawConfigDecoder.decodeSelection(rawChatRoute(https), allowUnauthenticatedTestLoopback = true))
+
+        val badRoutes = listOf(
+            "other hostname" to rawChatRoute("http://provider.example.test:28914/v1"),
+            "localhost" to rawChatRoute("http://localhost:28914/v1"),
+            "other IPv4" to rawChatRoute("http://127.0.0.2:28914/v1"),
+            "IPv6" to rawChatRoute("http://[::1]:28914/v1"),
+            "other scheme" to rawChatRoute("ftp://127.0.0.1:28914/v1"),
+            "no explicit port" to rawChatRoute("http://127.0.0.1/v1"),
+            "zero port" to rawChatRoute("http://127.0.0.1:0/v1"),
+            "out-of-range port" to rawChatRoute("http://127.0.0.1:65536/v1"),
+            "empty path" to rawChatRoute("http://127.0.0.1:28914"),
+            "userinfo" to rawChatRoute("http://fixture@127.0.0.1:28914/v1"),
+            "query" to rawChatRoute("$loopback?q=fixture"),
+            "fragment" to rawChatRoute("$loopback#fixture"),
+            "missing auth mode" to rawChatRoute(loopback, auth = null),
+            "non-none auth" to rawChatRoute(loopback, auth = AuthMode.BEARER_API_KEY),
+            "credential reference" to rawChatRoute(loopback, credentialKey = "fixture-ref"),
+            "custom header" to rawChatRoute(loopback, headers = JsonValue.obj("x-fixture" to JsonValue.text("fixture"))),
+        )
+        for ((case, raw) in badRoutes) {
+            assertEquals(
+                case,
+                ProviderFailureCode.INVALID_ENDPOINT,
+                failure(ProviderRawConfigDecoder.decodeSelection(raw, allowUnauthenticatedTestLoopback = true)),
+            )
+        }
+    }
+
+    private fun rawChatRoute(
+        baseUrl: String,
+        auth: AuthMode? = AuthMode.NONE,
+        credentialKey: String? = null,
+        headers: JsonValue.Object = JsonValue.Object.EMPTY,
+    ): ProviderRawConfig {
+        val vendor = JsonValue.Object.Builder()
+            .put("id", "vendor").put("providerType", "custom").put("name", "formal fixture")
+            .put("baseUrl", baseUrl).put("protocol", "openai_chat_completions").put("headers", headers)
+            .putIfNotNull("authMode", auth?.wireName?.let(JsonValue::text))
+            .putIfNotNull("credentialKey", credentialKey?.let(JsonValue::text))
+            .build()
+        return ProviderRawConfig(
+            """{
+                "vendor":${vendor.literal()},
+                "profile":{"id":"cfg_s318_fixture","vendorId":"vendor","model":"gpt-4o-mini","label":"gpt-4o-mini","adapter":"general",
+                    "protocol":"openai_chat_completions","parameters":{"maxOutputTokens":512,"temperature":0,"extraBody":{}},
+                    "reasoning":{},"enabled":true,"status":"active","isBuiltin":false,
+                    "capabilities":{"text":true,"streaming":true,"tools":true,"images":false,"audio":false,"video":false},
+                    "features":{"reasoning":false,"embeddings":false,"imageGeneration":false,"reranking":false,"favorite":false}}
+               }""",
+        )
     }
 
     private fun rawVendor(

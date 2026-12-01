@@ -3,6 +3,7 @@ package com.deepstudent.app.runtime.tools
 import com.deepstudent.app.storage.AndroidOperationLogger
 import com.deepstudent.core.common.id.Digests
 import com.deepstudent.core.common.json.JsonValue
+import com.deepstudent.core.common.logging.Logger
 import com.deepstudent.features.plugins.api.LocalPluginPolicy
 import com.deepstudent.features.plugins.api.PluginOwnerId
 import com.deepstudent.services.runtime.api.RuntimeTaskContext
@@ -23,9 +24,10 @@ import com.deepstudent.services.tools.api.ToolTarget
 import com.deepstudent.services.tools.api.ToolTurnState
 import com.deepstudent.services.tools.backend.ToolDispatcher
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.sync.Mutex
 
 /** Process-owned tool assembly; only trusted App code gets the loader and dispatch ports. */
-internal class MainRuntimeTools(val broker: CapabilityBroker, appUid: Int) {
+internal class MainRuntimeTools(val broker: CapabilityBroker, appUid: Int, logger: Logger = AndroidOperationLogger) {
     private val registry = S316BuiltinToolCatalog.registry()
     private val builtins = registry.snapshot().associateBy { it.name }
     private val appBinding = ToolBinding(
@@ -38,14 +40,15 @@ internal class MainRuntimeTools(val broker: CapabilityBroker, appUid: Int) {
     private val pluginLock = Any()
     private val pluginBindings = mutableMapOf<String, PluginContribution>()
 
-    val dispatcher: ToolDispatchPort = ToolDispatcher(registry, ToolBindingResolver(::resolve), AndroidOperationLogger)
+    val dispatcher: ToolDispatchPort = ToolDispatcher(registry, ToolBindingResolver(::resolve), logger)
     val catalog: ToolCatalog = object : ToolCatalog {
         override fun lookup(name: String): ToolDescriptor? = registry.lookup(name)?.takeIf(::visible)
 
         override fun snapshot(): List<ToolDescriptor> = registry.snapshot().filter(::visible)
     }
 
-    fun chatTurn(context: RuntimeTaskContext): MainToolTurn = MainToolTurn(dispatcher, broker, context)
+    fun chatTurn(context: RuntimeTaskContext, approvalLane: Mutex = Mutex()): MainToolTurn =
+        MainToolTurn(dispatcher, broker, context, approvalLane)
 
     fun registerPlugin(owner: PluginOwnerId, policy: LocalPluginPolicy, descriptor: ToolDescriptor, handler: ToolHandler): AutoCloseable {
         require(descriptor.owner == owner.value) { "descriptor owner does not match the plugin" }
@@ -114,8 +117,8 @@ internal class MainRuntimeTools(val broker: CapabilityBroker, appUid: Int) {
 }
 
 /** One turn on its real parent task; plugin sessions share the chat session's gate and taint. */
-internal class MainToolTurn(val dispatcher: ToolDispatchPort, broker: CapabilityBroker, context: RuntimeTaskContext) {
-    private val gate = S317CapabilityGate(broker, context)
+internal class MainToolTurn(val dispatcher: ToolDispatchPort, broker: CapabilityBroker, context: RuntimeTaskContext, approvalLane: Mutex) {
+    private val gate = S317CapabilityGate(broker, context, approvalLane)
     private val turn = ToolTurnState()
     val chat: ToolSession = ToolSession(
         ToolCaller(ToolOrigin.CHAT, "chat." + Digests.sha256HexUtf8("${context.taskId.value}\u0000${context.generation}")),

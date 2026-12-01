@@ -1,6 +1,11 @@
 package com.deepstudent.app.runtime
 
+import com.deepstudent.app.BuildConfig
 import com.deepstudent.app.DstuApplication
+import com.deepstudent.app.runtime.tools.MainProviderToolRound
+import com.deepstudent.app.runtime.tools.MainRuntimeTools
+import com.deepstudent.app.runtime.tools.S318AttachmentArtifacts
+import com.deepstudent.app.runtime.tools.S318ProviderToolLoop
 import com.deepstudent.app.storage.AndroidOperationLogger
 import com.deepstudent.app.storage.MainStorageResources
 import com.deepstudent.core.common.logging.Logger
@@ -37,10 +42,27 @@ internal class MainChatConversationRuntime private constructor(
             storage: MainStorageResources,
             provider: MainProviderRuntime,
             completion: BusinessCompletionSource,
+            tools: MainRuntimeTools,
         ): MainChatConversationRuntime {
             val attachments = MainChatAttachments(storage, MainDeepSeekFiles(storage.network, provider.access.credentials))
             val replay = MainGenerationAttachmentReplay(storage.attachments, attachments)
-            val transport = MainChatGenerationTransport(provider.config, provider.access, provider.context, provider.modelPolicy, replay)
+            val loop = S318ProviderToolLoop(
+                provider.config,
+                provider.access,
+                tools.catalog,
+                tools.dispatcher,
+                S318AttachmentArtifacts(storage.attachmentStreams),
+                logger = AndroidOperationLogger,
+            )
+            val transport = MainChatGenerationTransport(
+                provider.config,
+                provider.access,
+                provider.context,
+                provider.modelPolicy,
+                replay,
+                MainProviderToolRound(loop, tools),
+                allowUnauthenticatedTestLoopback = BuildConfig.DEBUG && BuildConfig.APPLICATION_ID == "com.deepstudent.app.s2device",
+            )
             return create(storage::chatDatabase, storage::chatUsageDatabase, transport, AndroidOperationLogger, completion)
         }
 

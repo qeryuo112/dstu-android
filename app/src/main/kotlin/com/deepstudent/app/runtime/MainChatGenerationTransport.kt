@@ -1,5 +1,6 @@
 package com.deepstudent.app.runtime
 
+import com.deepstudent.app.runtime.tools.MainProviderToolRound
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.features.chat.api.ChatTurnEvent
 import com.deepstudent.features.chat.api.ChatTurnEventSink
@@ -40,10 +41,15 @@ internal class MainChatGenerationTransport(
     private val context: MainCompiledChatContext,
     private val modelPolicy: MainChatModelPolicy,
     private val attachments: MainGenerationAttachments,
+    private val toolRounds: MainProviderToolRound? = null,
+    private val allowUnauthenticatedTestLoopback: Boolean = false,
 ) : ChatGenerationTransport {
     override suspend fun prepare(plan: ChatGenerationPlan, slot: ChatGenerationSlot): ChatVariantCall {
         val model = slot.model
-        val decoded = ProviderRawConfigDecoder.decodeSelection(ProviderRawConfig(model.route.literal())).orThrow()
+        val decoded = ProviderRawConfigDecoder.decodeSelection(
+            ProviderRawConfig(model.route.literal()),
+            allowUnauthenticatedTestLoopback = allowUnauthenticatedTestLoopback,
+        ).orThrow()
         if (decoded.profile.id != model.configId ||
             decoded.profile.model != model.modelId
         ) {
@@ -56,15 +62,20 @@ internal class MainChatGenerationTransport(
             approved.selection,
             plan.request.sessionId,
             ProviderMessage(ProviderRole.USER, plan.prompt),
+            tools = toolRounds?.advertisedTools(approved).orEmpty(),
             context = MainTurnContext(references = durable?.text.orEmpty()),
         )
         val current = ContextTurn(plan.request.sessionId, plan.prompt, plan.user.id, plan.assistantId)
         val compiled = context.compileCaptured(turn, plan.attempt.taskId.value, current, approved, durable?.inlineMedia, plan.history)
         if (!compiled.fits) reject(ProviderFailureCode.CONTEXT_WINDOW_EXCEEDED)
         val usage = ChatTurnUsageMetadata(target.providerType, model.modelId, target.profile.id, target.adapterId)
-        val collect = PreparedChatGeneration { sink ->
+        val collect = PreparedChatGeneration { scope, sink ->
             val messages = compiled.messages(durable?.sendMedia())
-            stream(turn.selection, turn.sessionId, messages, usage, sink)
+            if (toolRounds != null && turn.tools.isNotEmpty()) {
+                toolRounds.collect(turn, approved, messages, compiled.estimatedInputTokens, usage, scope, sink)
+            } else {
+                stream(turn.selection, turn.sessionId, messages, usage, sink)
+            }
         }
         return ChatVariantCall(usage, collect, compiled.estimatedInputTokens, durable?.records.orEmpty())
     }

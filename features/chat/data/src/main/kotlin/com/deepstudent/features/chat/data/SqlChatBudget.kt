@@ -41,17 +41,51 @@ internal class SqlChatBudget(private val policy: ChatBudgetPolicy) {
         db.writeBudget(admitted.copy(limits = snapshot.limits), attempt, limits, at)
     }
 
+    fun reserveContinuation(db: SqlOperations, attempt: ChatBudgetAttempt, observed: ChatTurnUsage?, at: Instant) {
+        val snapshot = db.activeSnapshot(attempt, at)
+        if (observed?.promptTokens == null || observed.completionTokens == null) {
+            throw DstuException(
+                DstuError.unavailable("CHAT_BUDGET_USAGE_MISSING", "chat continuation requires input and output token counts"),
+            )
+        }
+        val projected = policy.settle(snapshot, observed, snapshot.limits.pricing, at).snapshot
+        val admitted = policy.reserve(projected, at)
+        val root = snapshot.limits.rootId
+        db.execute("UPDATE __android_chat_budget SET rounds=? WHERE root_id=?", listOf(integer(admitted.spent.rounds), text(root)))
+        db.updateTree(root, snapshot.tree.copy(wallClockSecs = admitted.tree.wallClockSecs), at)
+    }
+
+    fun reserveToolBatch(db: SqlOperations, attempt: ChatBudgetAttempt, count: Int, at: Instant) {
+        val snapshot = db.activeSnapshot(attempt, at)
+        val admitted = policy.reserveToolBatch(snapshot, count, at)
+        val tree = snapshot.tree.copy(toolCalls = admitted.tree.toolCalls, wallClockSecs = admitted.tree.wallClockSecs)
+        db.updateTree(snapshot.limits.rootId, tree, at)
+    }
+
     fun settle(db: SqlOperations, attempt: ChatBudgetAttempt, usage: ChatTurnUsage?, at: Instant): Double? {
-        val root = db.query(
-            "SELECT root_id FROM __android_chat_budget WHERE active_task=? AND active_generation=?",
-            attempt.args(),
-        ) { it.text(0) }.singleOrNull() ?: return null
+        val root = db.activeRoot(attempt) ?: return null
         val stored = checkNotNull(db.readLocal(root))
         val snapshot = db.readSnapshot(root, stored.limits, stored.spent, at)
         val settled = policy.settle(snapshot, usage, stored.activePricing?.pricing, at)
         db.writeBudget(settled.snapshot, null, null, at)
         return settled.estimatedCostUsd
     }
+
+    private fun SqlReadOperations.activeRoot(attempt: ChatBudgetAttempt): String? = query(
+        "SELECT root_id FROM __android_chat_budget WHERE active_task=? AND active_generation=?",
+        attempt.args(),
+    ) { it.text(0) }.singleOrNull()
+
+    private fun SqlReadOperations.activeSnapshot(attempt: ChatBudgetAttempt, at: Instant): ChatBudgetSnapshot {
+        val root = checkNotNull(activeRoot(attempt)) { "chat budget attempt is no longer active" }
+        val stored = checkNotNull(readLocal(root))
+        return readSnapshot(root, stored.limits.copy(pricing = stored.activePricing?.pricing), stored.spent, at)
+    }
+
+    private fun SqlOperations.updateTree(root: String, tree: ChatTreeUsage, at: Instant) = execute(
+        "UPDATE budget_snapshots SET usage_json=?,updated_at=? WHERE root_id=?",
+        listOf(json(encodeTreeUsage(tree)), text(at.toString()), text(root)),
+    )
 
     private fun SqlReadOperations.readLocal(root: String) = query(
         """SELECT limits_json,rounds,cost_micros_usd,cost_unknown,active_task,active_generation,active_pricing

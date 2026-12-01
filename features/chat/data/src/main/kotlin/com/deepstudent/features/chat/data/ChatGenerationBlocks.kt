@@ -10,10 +10,12 @@ import com.deepstudent.features.chat.api.ChatTurnBlock
 import com.deepstudent.features.chat.api.ChatTurnUsage
 import com.deepstudent.features.chat.api.ChatVariant
 import com.deepstudent.features.chat.api.chatConflict
+import com.deepstudent.features.chat.backend.application.AssistantBlockLimits
 import com.deepstudent.features.chat.backend.application.ChatGenerationSlot
 import com.deepstudent.features.chat.backend.application.ChatVariantChanges
 import com.deepstudent.features.chat.backend.application.ChatVariantOutcome
 import com.deepstudent.platform.database.SqlOperations
+import com.deepstudent.platform.database.SqlReadOperations
 import java.time.Instant
 
 internal fun SqlOperations.persistVariantDelta(
@@ -24,31 +26,60 @@ internal fun SqlOperations.persistVariantDelta(
 ) {
     val last = blocks.lastOrNull() ?: return
     val message = generationAssistant(run)
-    val ids = blocks.map(ChatTurnBlock::id)
-    val owner = slot.id.takeIf { run.variantResponse }
+    val owner = run.blockVariantId(slot.id)
+    val type = turnBlockType(last)
+    val index = visibleBlockIndex(run, slot.id, last.id, type)
     val timing = BlockTiming(
         startedAt = turnBlockStartedAt(last.id) ?: at.toEpochMilli(),
-        firstChunkAt =
-        turnBlockFirstChunkAt(last.id) ?: at.toEpochMilli(),
+        firstChunkAt = turnBlockFirstChunkAt(last.id) ?: at.toEpochMilli(),
     )
     putBlock(
-        ChatBlock(
-            last.id,
-            run.assistantId,
-            turnBlockType(last),
-            "running",
-            blocks.lastIndex.toLong(),
-            BlockDetails(content = last.text, variantId = owner),
-            timing,
-        ),
+        ChatBlock(last.id, run.assistantId, type, "running", index, BlockDetails(content = last.text, variantId = owner), timing),
         run.sessionId,
     )
-    val updated = if (run.variantResponse) {
-        message.changeVariant(slot.id) {
-            it.with("blockIds", JsonValue.array(ids.map(JsonValue::text)))
+    appendGenerationBlockReferences(message, owner, listOf(last.id))
+}
+
+internal fun StoredChatGeneration.blockVariantId(slotId: String): String? = slotId.takeIf { variantResponse }
+
+internal fun SqlReadOperations.nextGenerationBlockIndex(run: StoredChatGeneration): Long = query(
+    "SELECT MAX(block_index) FROM chat_v2_blocks WHERE message_id=?",
+    listOf(text(run.assistantId)),
+) { if (it.isNull(0)) 0L else Math.addExact(it.long(0), 1L) }.single()
+
+internal fun SqlReadOperations.requireVariantBlockCapacity(run: StoredChatGeneration, slotId: String, added: Int) {
+    val count = query(
+        "SELECT COUNT(*) FROM chat_v2_blocks WHERE message_id=? AND variant_id IS ? AND deleted_at IS NULL",
+        listOf(text(run.assistantId), text(run.blockVariantId(slotId))),
+    ) { it.long(0) }.single()
+    check(added.toLong() <= AssistantBlockLimits().maxBlocks.toLong() - count) { "chat variant block limit exceeded" }
+}
+
+private fun SqlReadOperations.visibleBlockIndex(run: StoredChatGeneration, slotId: String, blockId: String, type: String): Long {
+    val owner = run.blockVariantId(slotId)
+    val existing = query(
+        "SELECT message_id,variant_id,block_type,block_index,deleted_at FROM chat_v2_blocks WHERE id=?",
+        listOf(text(blockId)),
+    ) { row ->
+        val variant = if (row.isNull(1)) null else row.text(1)
+        check(row.text(0) == run.assistantId && variant == owner && row.text(2) == type && row.isNull(4)) {
+            "existing block does not belong to this variant's visible stream"
         }
-    } else {
+        row.long(3)
+    }.singleOrNull()
+    if (existing != null) return existing
+    requireVariantBlockCapacity(run, slotId, 1)
+    return nextGenerationBlockIndex(run)
+}
+
+internal fun SqlOperations.appendGenerationBlockReferences(message: ChatMessage, variantId: String?, ids: List<String>) {
+    val updated = if (variantId == null) {
         message
+    } else {
+        message.changeVariant(variantId) { variant ->
+            val blockIds = (ChatVariant(variant).blockIds.orEmpty() + ids).distinct()
+            variant.with("blockIds", JsonValue.array(blockIds.map(JsonValue::text)))
+        }
     }
     putMessage(updated.copy(blockIds = (message.blockIds + ids).distinct()))
 }
