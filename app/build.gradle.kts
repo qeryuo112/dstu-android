@@ -79,6 +79,8 @@ dependencies {
     implementation(project(":services:script:api"))
     implementation(project(":services:script:backend"))
     implementation(project(":services:script:data"))
+    implementation(project(":services:tools:api"))
+    implementation(project(":services:tools:backend"))
     implementation(project(":engines:proot"))
     implementation(project(":engines:terminal"))
     implementation(project(":features:environments:api"))

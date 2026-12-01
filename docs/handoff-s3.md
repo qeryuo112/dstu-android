@@ -273,3 +273,11 @@
 - 强停前 Android SQLite 已见首块且任务仍 `RUNNING`；不同 PID 重开读到 `INTERRUPTED`、部分内容仍在、无成功事实、同键重提零请求。故意强停的写入端不计通过。手机首次安装读回通过但仪器超时，见[首次尝试](evidence/logs-index-s3-15-v2232a-first-attempt-20261201.json)。同包复验直接读到隔离进程 `frozen=1`，启动隔离 `MainActivity` 后同一 PID 的值恢复为 `0`，首项通过；没有修改系统冻结设置、Root、Shizuku 或系统证书。复跑结束只卸载本次两个隔离包，正式应用包状态和 ADB reverse 不变。
 - [本机索引](evidence/logs-index-s3-15-local-20261130.json) 的 47 个实测变更输入逐字节对应实现提交 `22918cbad536e6d3f9da10ef8afe84517f8fc574`。同一实现树和 11 件隔离测试输入固定在 2,528 件构建输入清单中。逐项核对两机的 APK 安装读回、矩阵和原始仪器终态；[平板索引](evidence/logs-index-s3-15-ipa2475-20261201.json) 31 项，[手机索引](evidence/logs-index-s3-15-v2232a-20261201.json) 27 项。复跑包与测试源码补片沿用平板封存件；TLS 信任只针对隔离构建中的 `127.0.0.1` 合成证书。
 - 正式签收登记在 `signoff/s3-15-18` 的 [S3 回执](../config/stages/s3-progress.json)，下一单元 `S3.16`；S3.G 仍未签收。未合入 `main`，未推送或发布。
+
+
+## 2026-12-01T17:01:46+08:00 — S3.16 双机正式签收
+
+- 从 S3.15 签收提交 `c495a5b` 继续；`S3.12`、串行 `S3.15` 与 `S2.G` 均已签收。主线程核对冻结桌面 `e6b2657:host/kernel/agent-tool-descriptors.ts` 的描述元数据与 `host/plugins/agent-skills/src/tools/executor-registry.ts::AgentToolExecutorRegistry` 的执行器注册，及 Operit `7a39941:AIToolHandler.kt` 的登记、注销和描述生成处理。Android 将描述和执行分开，保留严格的同名拒绝；不复制覆盖注册或将历史清单列为现有能力。S0 工具映射复算 129 行、127 项、17 个明确的交付单元；后续工具仍随所属单元交付。
+- `DstuApplication.runtime()` 的运行时装配持有唯一的 `ToolRegistry`，只公开不可降型为注册表的 `ToolCatalog`；仅登记已有的 `builtin-script_add` / `builtin-script_echo`，描述不授予执行权限。缺入口的旧候选使 JVM 契约断言失败；初次接线的第八个构造参数被 Detekt 拦下，移入现有装配生命周期后，未调阈值即通过 `qualityGate`、release Kotlin、120 项仓库测试和 286 个冻结输入。受影响模块 JVM **653 通过、0 失败，3 项既有桌面备份夹具跳过**；部分 Gradle 测试任务复用缓存。[本机索引](evidence/logs-index-s3-16-formal-local-20261201.json)保留前后证据。
+- iPA2475 与 V2232A 用同一对新隔离 APK 各完成 **3 项、0 失败、0 跳过**。正式运行时验证目录身份、只读边界、策略、版本、schema 和未知项；另外两项独立验证纯 handler 的 JSON/整数边界、不合法入参/溢出和注册冲突，不记作正式分派。安装读回和矩阵逐项一致，验后清理隔离包，未更改正式 App、用户数据、ADB reverse 或系统设置。受测树对应实现 `c2a5c5676816beb014d0cc0d51bd1094f6092d93`；[平板索引](evidence/logs-index-s3-16-formal-ipa2475-20261201.json)、[手机索引](evidence/logs-index-s3-16-formal-v2232a-20261201.json)各 6 项，重放摘要见 [S3 回执](../config/stages/s3-progress.json)。
+- 下一单元 `S3.17`；S3.G 未签收。本条签收在 `signoff/s3-16-formal`，尚未合入 `main`、推送或发布。

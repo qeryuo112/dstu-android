@@ -1055,6 +1055,80 @@
         "evidenceIndex": "docs/evidence/logs-index-s3-15-v2232a-20261201.json",
         "archiveSha256": "1336474bed8d1695bde159bb9c6e0b1cdcc6f36ef8d0d4955a7601c41020fba6"
       }
+    },
+    {
+      "id": "S3.16",
+      "card": "S3.16/implementation",
+      "status": "accepted",
+      "acceptedAt": "2026-12-01T17:01:46+08:00",
+      "dependsOn": [
+        "S3.12",
+        "S3.15",
+        "S2.G"
+      ],
+      "sourceCommit": "c2a5c5676816beb014d0cc0d51bd1094f6092d93",
+      "testedSourceCommit": "c2a5c5676816beb014d0cc0d51bd1094f6092d93",
+      "testedSourceTree": "e76d1efd5c611f92dce4bc4665de44244102f3d1",
+      "testedInputsSha256": "5e1a74754cdfe30c6192aad3af5caeed776e914f1e1828068e5fec4a24944c2e",
+      "review": "docs/handoff-s3.md",
+      "testLimitations": "docs/test-limitations.md",
+      "evidenceIndex": "docs/evidence/logs-index-s3-16-formal-v2232a-20261201.json",
+      "archiveSha256": "5cae1d2131fa5baafd74f2dbace87a1dbecf53e1bf2df86cda049ce968e25ac0",
+      "verification": {
+        "scope": "local-host-and-isolated-physical-device-formal-tool-catalog",
+        "formalApplicationWiring": "passed",
+        "hostEvidenceIndex": "docs/evidence/logs-index-s3-16-formal-local-20261201.json",
+        "qualityGate": "passed",
+        "repositoryTestsPassed": 120,
+        "affectedJvmTestsPassed": 653,
+        "affectedJvmTestsSkipped": 3,
+        "frozenInputsVerified": 286,
+        "frozenToolInventoryRows": 129,
+        "frozenToolInventoryUniqueIds": 127,
+        "frozenToolInventoryDeliveryUnits": 17,
+        "activeBuiltinTools": [
+          "builtin-script_add",
+          "builtin-script_echo"
+        ],
+        "appReleaseKotlin": "compiled",
+        "identicalInstalledApks": true,
+        "identicalCaseMatrixSha256": "7d912902440957a5b26df3e460be8bd1fcf59c9a446054aa44798835d08f7187",
+        "identicalPassedMethods": true,
+        "physicalDeviceTestsPassed": 6
+      },
+      "tabletVerification": {
+        "status": "passed",
+        "verifiedAt": "2026-12-01T16:59:51+08:00",
+        "model": "iPA2475",
+        "api": 36,
+        "abi": "arm64-v8a",
+        "adbUid": 0,
+        "applicationId": "com.deepstudent.app.s2device",
+        "apkSetSha256": "64504041ace771543dff7a713a439e2bd6bb5943b6e46a371ae66897f825732c",
+        "caseMatrixSha256": "7d912902440957a5b26df3e460be8bd1fcf59c9a446054aa44798835d08f7187",
+        "testsPassed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "phoneReplaySha256": "42b27bbb6802d32eb60deae7f6ffcf885f8d7c7436bea93fc634fba2ad490ffd",
+        "evidenceIndex": "docs/evidence/logs-index-s3-16-formal-ipa2475-20261201.json",
+        "archiveSha256": "be1967e76d0788a6688c915e9236516a704df6f666adde69b0c0f5eafd89043f"
+      },
+      "phoneVerification": {
+        "status": "passed",
+        "verifiedAt": "2026-12-01T17:00:20+08:00",
+        "model": "V2232A",
+        "api": 36,
+        "abi": "arm64-v8a",
+        "adbUid": 2000,
+        "applicationId": "com.deepstudent.app.s2device",
+        "apkSetSha256": "64504041ace771543dff7a713a439e2bd6bb5943b6e46a371ae66897f825732c",
+        "caseMatrixSha256": "7d912902440957a5b26df3e460be8bd1fcf59c9a446054aa44798835d08f7187",
+        "testsPassed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "evidenceIndex": "docs/evidence/logs-index-s3-16-formal-v2232a-20261201.json",
+        "archiveSha256": "5cae1d2131fa5baafd74f2dbace87a1dbecf53e1bf2df86cda049ce968e25ac0"
+      }
     }
   ],
   "dualDeviceSignoff": {
@@ -1077,8 +1151,8 @@
     "tabletEvidenceIndex": "docs/evidence/logs-index-s3-01-03-ipa2475-20261126.json",
     "phoneEvidenceIndex": "docs/evidence/logs-index-s3-01-03-v2232a-20261126.json"
   },
-  "next": "S3.16",
-  "nextName": "建工具注册与schema目录",
+  "next": "S3.17",
+  "nextName": "接入ToolDispatcher与审批",
   "providerDualDeviceSignoff": {
     "status": "accepted",
     "acceptedAt": "2026-11-28T20:15:10+08:00",
