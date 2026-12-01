@@ -281,3 +281,17 @@
 - `DstuApplication.runtime()` 的运行时装配持有唯一的 `ToolRegistry`，只公开不可降型为注册表的 `ToolCatalog`；仅登记已有的 `builtin-script_add` / `builtin-script_echo`，描述不授予执行权限。缺入口的旧候选使 JVM 契约断言失败；初次接线的第八个构造参数被 Detekt 拦下，移入现有装配生命周期后，未调阈值即通过 `qualityGate`、release Kotlin、120 项仓库测试和 286 个冻结输入。受影响模块 JVM **653 通过、0 失败，3 项既有桌面备份夹具跳过**；部分 Gradle 测试任务复用缓存。[本机索引](evidence/logs-index-s3-16-formal-local-20261201.json)保留前后证据。
 - iPA2475 与 V2232A 用同一对新隔离 APK 各完成 **3 项、0 失败、0 跳过**。正式运行时验证目录身份、只读边界、策略、版本、schema 和未知项；另外两项独立验证纯 handler 的 JSON/整数边界、不合法入参/溢出和注册冲突，不记作正式分派。安装读回和矩阵逐项一致，验后清理隔离包，未更改正式 App、用户数据、ADB reverse 或系统设置。受测树对应实现 `c2a5c5676816beb014d0cc0d51bd1094f6092d93`；[平板索引](evidence/logs-index-s3-16-formal-ipa2475-20261201.json)、[手机索引](evidence/logs-index-s3-16-formal-v2232a-20261201.json)各 6 项，重放摘要见 [S3 回执](../config/stages/s3-progress.json)。
 - 下一单元 `S3.17`；S3.G 未签收。本条签收在 `signoff/s3-16-formal`，尚未合入 `main`、推送或发布。
+
+
+## 2026-12-01T17:16:05+08:00 — S3.17 正式接线开工
+
+- `S3.16`、`S2.26` 和 `S2.G` 均已签收，从 `0a43bdb` 建 `signoff/s3-17-formal` 独立工作树；移植已有分派/账本与预算修订 `fe73c59`、`63eacde`。主线程复核桌面 `e6b2657:host/kernel/plugin-agent-tools.ts:96–148`、`host/plugins/agent-skills/src/tools/{plugin-tool-executor,external-data-taint,connector-executor}.ts` 及 `host/plugins/chat-pipeline/src/approval-gate.ts:223–248`，保持精确活跃贡献、外部数据与高敏再批准、原序列化预览和幂等申请。Operit `7a39941:app/src/main/java/com/ai/assistance/operit/ui/permissions/ToolPermissionSystem.kt:192–260` 仅对照等待、取消与超时；唯一实际审批仍是已签收的 Broker，不复制浮层或记住批准。
+- 正式 App owner 将共用 S3.16 目录/handler、S3.17 Dispatcher 与原 SQLite Broker，为 chat 工具边界、真实 S1 QuickJS 和受信插件贡献提供统一执行入口；不改共享 schema、同步 wire、用户界面、插件加载器或接入实际外部副作用。自动模型续轮归 S3.18。验证将覆盖旧分派矩阵、正式入口与原脚本回归；双机同一新候选才可签收。
+
+
+## 2026-12-01T18:10:14+08:00 — S3.17 双机正式签收
+
+- 正式 `DstuApplication.runtime()` 的 `MainRuntimeTools` 与现有 App SQLite `CapabilityBroker` 共用同一工具登记和分派。S1 的 `script.ptc_minimal` 改经真实 QuickJS、工具参数与输出预算、APP 实测 UID、每次审批后分派；旧直调路由已移除，保留原脚本结果、账本、取消与重开。聊天工具端口和合成插件贡献以同一父任务持有门禁及同轮污点。插件登记只允许精确 owner、APP、MEDIUM/HIGH、外部来源；准备与执行前都复查信任，不能当普通聊天或脚本工具冒名调用。真实插件加载与自动模型续轮不在本条签收范围。
+- 每台 **28 项（S3.16 目录回归 3 项、S3.17 及脚本回归 25 项），0 失败、0 跳过**。正式 QuickJS 首次批准得到 `3`，第二次拒绝无输出或 `authorized`；真实 App 工具端口的合成外部结果保留数据边界，已预备的同轮 HIGH 调用获得新票，旧票不可重用，拒绝零执行。旧矩阵还验证审批过期/撤权零执行、已批准执行超时与取消收据、Connector 合成效果提交前落库、幂等不复做和未知状态不重放。Connector 共用冻结列，合成提交器只在测试源码；未接入实际外部插件或 Connector 服务。
+- `qualityGate`、release Kotlin、120 项仓库测试、286 份冻结输入通过；适用 JVM 890 通过、0 失败，3 项既有备份夹具按原条件跳过，部分模块复用 Gradle 缓存。受测真实源码 `71e2e9756568051341efac2083db5a3bbe6ea24e`；[本机](evidence/logs-index-s3-17-formal-local-20261201.json) / [平板](evidence/logs-index-s3-17-formal-ipa2475-20261201.json) / [手机](evidence/logs-index-s3-17-formal-v2232a-20261201.json)归档分别 14/31/33 项，已逐条核验。手机 ADB 曾断开；平板跑完后确认无映射，再仅重启本机 ADB 服务恢复识别，未改设备设置。两机复跑同套 APK 并通过安装字节读回，验后清理隔离包，正式应用、用户数据、ADB reverse 均不变。
+- 正式回执推进至 `S3.18`，S3.G 仍未签收；S3.17 暂留本地独立分支，未合入 `main`、推送或发布。

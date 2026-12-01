@@ -1,9 +1,10 @@
 package com.deepstudent.app.runtime
 
+import android.os.Process
 import com.deepstudent.app.execution.MainShellTasks
 import com.deepstudent.app.execution.ShellRouter
 import com.deepstudent.app.runtime.script.MainScriptResources
-import com.deepstudent.app.runtime.tools.S316BuiltinToolCatalog
+import com.deepstudent.app.runtime.tools.MainRuntimeTools
 import com.deepstudent.app.storage.AndroidDatabaseLog
 import com.deepstudent.app.storage.AndroidOperationLogger
 import com.deepstudent.app.storage.MainStorageResources
@@ -27,7 +28,6 @@ import com.deepstudent.services.runtime.backend.TaskIdSource
 import com.deepstudent.services.runtime.backend.TaskSupervisor
 import com.deepstudent.services.runtime.data.SqlTaskLedger
 import com.deepstudent.services.tools.api.ToolCatalog
-import com.deepstudent.services.tools.backend.ToolRegistry
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -48,14 +48,15 @@ internal class MainRuntimeResources private constructor(
     private val composition: MainRuntimeComposition,
     private val processLock: RuntimeProcessLock,
 ) : AutoCloseable {
-    val toolCatalog: ToolCatalog get() = composition.toolCatalog
+    val tools: MainRuntimeTools get() = composition.tools
+    val toolCatalog: ToolCatalog get() = tools.catalog
     val scope: CoroutineScope get() = composition.scope
     val ledger: SqlTaskLedger get() = composition.ledger
     val supervisor: TaskSupervisor get() = composition.supervisor
     val controller: RuntimeController get() = composition.controller
     val completionSource: NotesCompletionSource get() = composition.completionSource
     val ownerId: String get() = processLock.ownerId
-    val capabilities: CapabilityBroker get() = composition.capabilities
+    val capabilities: CapabilityBroker get() = tools.broker
     val shell get() = composition.shell
     val startup = RuntimeStartupRecovery(this)
     val chatStreams = RuntimeChatStreams(controller, controller, controller, ChatTurnContract.KIND, chat::persistedText)
@@ -150,12 +151,9 @@ private class MainRuntimeComposition(
     val supervisor: TaskSupervisor,
     val controller: RuntimeController,
     val completionSource: NotesCompletionSource,
-    val capabilities: CapabilityBroker,
+    val tools: MainRuntimeTools,
     val shell: com.deepstudent.services.execution.api.ShellConsole,
 ) {
-    private val toolRegistry: ToolRegistry = S316BuiltinToolCatalog.registry()
-    val toolCatalog: ToolCatalog = object : ToolCatalog by toolRegistry {}
-
     companion object {
         fun create(
             database: SqlDatabase,
@@ -170,9 +168,10 @@ private class MainRuntimeComposition(
             val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
             try {
                 val capabilities = CapabilityBroker(ledger, ledger, storage.capabilityEpochs, SystemWallClock)
+                val tools = MainRuntimeTools(capabilities, Process.myUid())
                 val shell = MainShellTasks(shellRouter, capabilities)
                 val source = NotesCompletionSource(storage.noteTasks, storage.noteCancellations)
-                val registry = runtimeRegistry(storage, script, shell, source, chat, conversation)
+                val registry = runtimeRegistry(storage, script, shell, source, chat, conversation, tools)
                 val leases = LeaseManager(
                     ledger,
                     SystemWallClock,
@@ -194,7 +193,7 @@ private class MainRuntimeComposition(
                     SystemWallClock,
                     resumableKinds = registry.resumableKinds,
                 )
-                return MainRuntimeComposition(scope, ledger, supervisor, controller, source, capabilities, shell.console(controller, scope))
+                return MainRuntimeComposition(scope, ledger, supervisor, controller, source, tools, shell.console(controller, scope))
             } catch (failure: Exception) {
                 scope.coroutineContext[Job]?.cancel()
                 throw failure
@@ -210,6 +209,7 @@ private fun runtimeRegistry(
     source: NotesCompletionSource,
     chat: MainChatRuntime,
     conversation: MainChatConversationRuntime,
+    tools: MainRuntimeTools,
 ): HandlerRegistry {
     val createNote = NoteCreationHandler(storage.noteTasks)
     return HandlerRegistry(
@@ -224,7 +224,7 @@ private fun runtimeRegistry(
             RuntimeChatStreams.KIND to ChatStreamHandler(NetworkChatStream(storage.network), storage.chatRepository),
             ChatTurnContract.KIND to chat.handler,
             ChatGenerationTask.KIND to conversation.handler,
-            MainScriptResources.KIND to script.handler,
+            MainScriptResources.KIND to script.handler(tools),
             MainShellTasks.KIND to shell.handler,
         ),
         mapOf(
