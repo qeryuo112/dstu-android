@@ -59,6 +59,34 @@ class ToolSchema private constructor(val json: JsonValue.Object, private val rul
     companion object {
         fun unrestricted(): ToolSchema = ToolSchema(JsonValue.Object.EMPTY) { true }
 
+        /** Lengths follow JSON Schema (Unicode code points); [acceptsText] may add pure field rules. */
+        fun requiredTextObject(fields: Map<String, IntRange>, acceptsText: (String, String) -> Boolean = { _, _ -> true }): ToolSchema {
+            val lengths = fields.toMap()
+            require(lengths.isNotEmpty()) { "text object must have required properties" }
+            val properties = lengths.mapValues { (name, length) ->
+                ToolPolicy.requireToken("schema property", name)
+                require(length.first >= 0 && !length.isEmpty()) { "invalid text length range" }
+                JsonValue.obj(
+                    "type" to JsonValue.text("string"),
+                    "minLength" to JsonValue.integer(length.first.toLong()),
+                    "maxLength" to JsonValue.integer(length.last.toLong()),
+                )
+            }
+            val json = JsonValue.obj(
+                "type" to JsonValue.text("object"),
+                "properties" to JsonValue.Object.from(properties),
+                "required" to JsonValue.array(lengths.keys.map(JsonValue::text)),
+                "additionalProperties" to JsonValue.bool(false),
+            )
+            return ToolSchema(json) { value ->
+                val objectValue = value as? JsonValue.Object ?: return@ToolSchema false
+                objectValue.size == lengths.size && lengths.all { (name, length) ->
+                    val text = (objectValue[name] as? JsonValue.Text)?.value ?: return@all false
+                    text.codePointCount(0, text.length) in length && acceptsText(name, text)
+                }
+            }
+        }
+
         fun signedIntegerPair(first: String, second: String): ToolSchema {
             require(first.isNotBlank() && second.isNotBlank() && first != second) {
                 "signedIntegerPair needs two distinct property names"

@@ -2,6 +2,7 @@ package com.deepstudent.app.runtime
 
 import com.deepstudent.app.BuildConfig
 import com.deepstudent.app.DstuApplication
+import com.deepstudent.app.runtime.agent.MainWorkspaceTurnSource
 import com.deepstudent.app.runtime.tools.MainProviderToolRound
 import com.deepstudent.app.runtime.tools.MainRuntimeTools
 import com.deepstudent.app.runtime.tools.S318AttachmentArtifacts
@@ -60,7 +61,7 @@ internal class MainChatConversationRuntime private constructor(
                 provider.context,
                 provider.modelPolicy,
                 replay,
-                MainProviderToolRound(loop, tools),
+                MainProviderToolRound(loop, tools, MainWorkspaceTurnSource(storage.agentWorkspace)),
                 allowUnauthenticatedTestLoopback = BuildConfig.DEBUG && BuildConfig.APPLICATION_ID == "com.deepstudent.app.s2device",
             )
             return create(storage::chatDatabase, storage::chatUsageDatabase, transport, AndroidOperationLogger, completion)

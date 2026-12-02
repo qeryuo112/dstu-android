@@ -1,9 +1,11 @@
 package com.deepstudent.app.runtime.tools
 
+import com.deepstudent.app.runtime.agent.MainScopedChatTool
 import com.deepstudent.app.storage.AndroidOperationLogger
 import com.deepstudent.core.common.id.Digests
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.core.common.logging.Logger
+import com.deepstudent.features.chat.backend.application.ChatGenerationRunScope
 import com.deepstudent.features.plugins.api.LocalPluginPolicy
 import com.deepstudent.features.plugins.api.PluginOwnerId
 import com.deepstudent.services.runtime.api.RuntimeTaskContext
@@ -23,6 +25,7 @@ import com.deepstudent.services.tools.api.ToolSession
 import com.deepstudent.services.tools.api.ToolTarget
 import com.deepstudent.services.tools.api.ToolTurnState
 import com.deepstudent.services.tools.backend.ToolDispatcher
+import com.deepstudent.services.tools.backend.ToolRegistry
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 
@@ -49,6 +52,16 @@ internal class MainRuntimeTools(val broker: CapabilityBroker, appUid: Int, logge
 
     fun chatTurn(context: RuntimeTaskContext, approvalLane: Mutex = Mutex()): MainToolTurn =
         MainToolTurn(dispatcher, broker, context, approvalLane)
+
+    fun registerChatTools(session: ToolSession, scope: ChatGenerationRunScope, tools: List<MainScopedChatTool>): AutoCloseable? {
+        if (tools.isEmpty()) return null
+        return registry.registerScoped(
+            session,
+            tools.map { tool ->
+                ToolRegistry.ScopedTool(tool.descriptor, tool.handler(scope), appBinding.copy(resourceKey = tool.resourceKey))
+            },
+        )
+    }
 
     fun registerPlugin(owner: PluginOwnerId, policy: LocalPluginPolicy, descriptor: ToolDescriptor, handler: ToolHandler): AutoCloseable {
         require(descriptor.owner == owner.value) { "descriptor owner does not match the plugin" }

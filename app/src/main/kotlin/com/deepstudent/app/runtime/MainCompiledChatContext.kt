@@ -1,5 +1,6 @@
 package com.deepstudent.app.runtime
 
+import com.deepstudent.app.runtime.agent.MainChatTurnFeatures
 import com.deepstudent.core.common.id.CorrelationId
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.features.chat.api.ActiveChatCompaction
@@ -36,6 +37,7 @@ internal data class MainTurnContext(
     val budget: ContextBudget = ContextBudget(),
     val references: List<InjectedContext.FormattedBlock> = emptyList(),
     val memorySources: List<String> = emptyList(),
+    val features: MainChatTurnFeatures = MainChatTurnFeatures.EMPTY,
 ) {
     override fun toString(): String = "MainTurnContext(redacted)"
 }
@@ -78,9 +80,10 @@ internal class MainCompiledChatContext(private val history: ChatContextHistoryRe
 
     private fun frozenPrompt(turn: MainProviderTurn, now: Instant) = FrozenPrompt(
         runtimeFacts = AndroidRuntimeFacts.freeze(turn.user.text, now, ZoneId.systemDefault()),
-        contextRefs = turn.context.references.toList() + turn.user.nativeContent?.imageDataUrls.orEmpty().mapNotNull(::inputImage),
+        contextRefs = turn.context.references + turn.context.features.additionalReferences +
+            turn.user.nativeContent?.imageDataUrls.orEmpty().mapNotNull(::inputImage),
         turnVolatile = ContextMemorySources.format(turn.context.memorySources.toList()),
-        stableSystem = ChatStablePrompt.default,
+        stableSystem = ChatStablePrompt.withProjectInstructions(turn.context.features.projectInstructions),
     )
 
     private fun inputImage(url: String): InjectedContext.FormattedBlock.Image? {

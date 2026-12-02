@@ -1,0 +1,2912 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-02T14:42:27.922Z",
+  "source": {
+    "repository": ".dstu-s319-22-wired",
+    "ref": "HEAD",
+    "revision": "e99fbf72ea0525a69eec7682a4ca12f5665084a4",
+    "selection": "worktree",
+    "entryCount": 359,
+    "trackedCount": 0,
+    "presentCount": 359,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-19-22-wired-r2-v2232a-20261202/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-19-22-wired-r2-v2232a-20261202/evidence.tar.gz",
+    "size": 141140,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "c277101ea9b95361a98f2ef5aeb0975110330d16e2b9c4f924f324a6e1572993"
+    },
+    "manifest": {
+      "relativeLocation": "s3-19-22-wired-r2-v2232a-20261202/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-19-22-wired-r2-v2232a-20261202/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "44d38601675e23b012bdafd5f817e4baee197f3bed20848cdd16683cf548ee1f"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-host-commands.json",
+      "size": 1735,
+      "sha256": "53e4484c2297e736d9d1c746ffef09432ff36d0070e0d36c8d5a4379edc9d3a1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-host-frozen-inputs.log",
+      "size": 260,
+      "sha256": "92e31ef122889a45536245949d47ea48a38c112ab87de483a9eac1e6aa22ff3f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-host-gradle-final.log",
+      "size": 150511,
+      "sha256": "04361ad4c6e8f4853814a114ac3870539042375af814682b3cd81ec26924633c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-host-jvm-summary.json",
+      "size": 1922,
+      "sha256": "3da553bd956c88be13c8bc5d409f7504ace0037aa553e4fdd92b443a0650c374",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-host-repository-test.log",
+      "size": 22179,
+      "sha256": "b05be3435cdee6b5f2b323fde32595ffa7b43f873252d99f750bab7e3a653bd3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-host-repository-verify.log",
+      "size": 11100,
+      "sha256": "15db9d53c1a503844e53b5f3795c4f28d0d01984a7dd89310d2612efa11542a3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-host-source-after.log",
+      "size": 92,
+      "sha256": "a90daefb2ce5a450feea3f33334eba127c96b41df72b9fc2ed112035a99c3eae",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-host-source-before.log",
+      "size": 92,
+      "sha256": "a90daefb2ce5a450feea3f33334eba127c96b41df72b9fc2ed112035a99c3eae",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-host-source-tree-proof.json",
+      "size": 243,
+      "sha256": "1e34a4f9f7f63d791cffed2801d3b49ed438a66358c1dd83b72944a271d273f6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-001.log",
+      "size": 858,
+      "sha256": "c7e0c52a609684fb4b84637174cf158369801a91453ab1b99fac79dc6dcd25ce",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-002.log",
+      "size": 852,
+      "sha256": "c04e29cacacdb8f182a66b1182f07def6ac4763574aa18279129a4f0d61e4d01",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-003.log",
+      "size": 856,
+      "sha256": "e2e4be50392c4d787c0d5f3f802fe5801fd9b77b78eab64d07c9f0508c2ad7a2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-004.log",
+      "size": 818,
+      "sha256": "66c7ff7eaacf40770f2a0de057f35d016fe327ed1bd192dd3a926cdf83d6bf60",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-005.log",
+      "size": 825,
+      "sha256": "69bff231a51ef8b483c0b4b85191eea0fa679baaa93f64006ecf29992b2b148b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-006.log",
+      "size": 848,
+      "sha256": "cb47027bc05d3ead07d39268da1a66147811e3c269215661e6723fc872249779",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-007.log",
+      "size": 822,
+      "sha256": "178741b8982ea21c4691e509a090d455755cc8c4ea0912117fafcd630fb88e4c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-008.log",
+      "size": 857,
+      "sha256": "95384e9e71074337eb8cd3c5ef673539a6cdee54f52eeecf0685f4b1211f7100",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-009.log",
+      "size": 827,
+      "sha256": "12c5986eb6279bd6d498fd5d19091e610ea0fd7d11d4405bf69915f1ae70bb92",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-010.log",
+      "size": 849,
+      "sha256": "0437cf8bb2f1cbdb050a60e584f3b7c2aafa5d59b90218f84fdf331359a6c348",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-011.log",
+      "size": 834,
+      "sha256": "d4e11ac1c85642c34106440007f498383f3c493620e50842ddce7211a8b886b6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-012.log",
+      "size": 862,
+      "sha256": "357dd45880c400c21464c666ec43050677e982f4ad76cb2be809735aa0119cce",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-013.log",
+      "size": 826,
+      "sha256": "20673b6c2c39c1809c06fc2066489e90009b25558d6827efcacdeaf430c3196e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-014.log",
+      "size": 848,
+      "sha256": "8b2d7355adee96f7a852be4463a931fa5ad848933bd9a732185f257bfd4eec9b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-015.log",
+      "size": 838,
+      "sha256": "024d8b762ccea36565d240f07b1bd06723a883b05a39a4bec91297ad0bf5b3ef",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-016.log",
+      "size": 834,
+      "sha256": "a29c2b689b22e6a7f8718ba87113c8ebc08cddfc4680e75cce3d63238a391510",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-017.log",
+      "size": 852,
+      "sha256": "696db405341176b051f689eec26753b91fcffc16193cfdd54ab021c84d70671e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-018.log",
+      "size": 840,
+      "sha256": "d133993b5f456b44e24c2ecccb642ca713ca0d7cc1262d97102b2e4b7b0e732a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-019.log",
+      "size": 844,
+      "sha256": "6e069711b7aba5709a1bdf774eaeb4b6338ed9e2a45d1958224e5aebe279f88e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-020.log",
+      "size": 839,
+      "sha256": "dd864c04dbde0e32c01b91d736d6b0a3370cbc768085329568c23246778ba75f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-021.log",
+      "size": 851,
+      "sha256": "f01dcbeb4426979434b3708f09ca0c4f86b0e666c767cc07538759c0d681692d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-022.log",
+      "size": 844,
+      "sha256": "1d693c70d378a507ffeea67b6a302d02c25194fcba8d46bd55bdee2077b41c51",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-023.log",
+      "size": 858,
+      "sha256": "5f65710abf07188082ddfbc5e35298fb70f8f87f3acb72b79359ae164c355eb9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-024.log",
+      "size": 808,
+      "sha256": "21e18a4e3085ed0f6d9a69fcddccb2621aa81fcf5c996c4a2e0390c7313e8796",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-025.log",
+      "size": 804,
+      "sha256": "c010e24c0ae7df6d8381718b9b176b30e62e8a9231cb461a58c13678643ba3e7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-026.log",
+      "size": 807,
+      "sha256": "e172f1163c528c92c6c086c16cbabcda94cde7494f6cf92df0161c8bb5085cc9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-027.log",
+      "size": 806,
+      "sha256": "5b92c6602348f172a2e835b8366731382c9bdafc3c3783725813fd9c4303e934",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-028.log",
+      "size": 840,
+      "sha256": "3e39b5b21d1f5cd1aa9a59fbaff7db834be3e5dfb7b56c1d41ca3c8625bb5a54",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-029.log",
+      "size": 838,
+      "sha256": "e0d83feda4e0a899f8dbce3147114f917bf484139ae2578cd50446e26b297970",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-030.log",
+      "size": 806,
+      "sha256": "5939651498a1f920a7d05375086fe83fc2506293c56f6f117a77fbfadf941739",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-031.log",
+      "size": 864,
+      "sha256": "4ca8f5b1d821fb7a46247f0b36611a761b89def1beea5ce396b9dcc0507a0c4f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-032.log",
+      "size": 822,
+      "sha256": "f1c029770d2e3bf222327af43186cb8f5298d9261aa9003ad56e91baed1d9532",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-033.log",
+      "size": 845,
+      "sha256": "c99c731ef03833b3d347e850e30884e49a85967ba589275495ae95aa25c2a1d5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-034.log",
+      "size": 865,
+      "sha256": "fa51932e39ae602bbf72b8dc348e50a659e175549d98a0150e06b0cb80a5ce3c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-035.log",
+      "size": 855,
+      "sha256": "996a326569c44a49d79445d99bced4aecf4f4afada437ade61795a44e9f61116",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-036.log",
+      "size": 839,
+      "sha256": "ffbbf684175397ba257b9eabb54de0d57c63f811c715475f582dd4f8da05cf2c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-037.log",
+      "size": 837,
+      "sha256": "fee32dd69e07eb4a1b8a5cf1bcf84c74df26ca8b9bd6896bb70f193841f78106",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-038.log",
+      "size": 811,
+      "sha256": "979b49475c823217edce29a0cc4fce9f7cfa20620de224a400548d3fadeb34a4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-039.log",
+      "size": 880,
+      "sha256": "1dcf2ce7f309d74933de7402a00ce1226d1fc93db4b8e36fddfa7c75ddcc0396",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-040.log",
+      "size": 840,
+      "sha256": "a7fa82aafa93db1a9298b470526da174c41b049c8f9b5812e27fbb5044495b35",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-041.log",
+      "size": 874,
+      "sha256": "4e2b43c27232cb11b1d8853359183bc6641593469d571de94fadbcf9a19fd7b3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-042.log",
+      "size": 868,
+      "sha256": "6ce1a52955a1a7ea0adc7f651d4caf8a2b75126779fdb7ca890b44de3a3e9dc4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-043.log",
+      "size": 832,
+      "sha256": "a49a4745e286b60d53d940cac82ab4edc23ba623eec57496bd1d07391deb4796",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-044.log",
+      "size": 848,
+      "sha256": "7f8a69aed50852047b961ff52267d23215a322ce54e4e9b1bda1c13dd4f3cd9c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-045.log",
+      "size": 842,
+      "sha256": "28348d31e17a1fbd9daf300245c26c3c3d5289bb7dad20cd4806ddeb5f81bd7c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-046.log",
+      "size": 807,
+      "sha256": "75a491f953a27aec1b01a675b74affd7b194d78bf8f02f6d339f2a5edb35e3d9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-047.log",
+      "size": 807,
+      "sha256": "c686bf2f749e59ed02b76210e02cd24e382e443bf364ed6cc7143643802367c0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-048.log",
+      "size": 791,
+      "sha256": "3f4ecd7ea6a91bfff51479e20ff59b30f444c30fd7d18e787323a03542d61768",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-049.log",
+      "size": 861,
+      "sha256": "3bcad59f8f03a739bfed1c39db414f785b3084f67a5979b6b07532f9d1bb06ea",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-050.log",
+      "size": 839,
+      "sha256": "200a388f003a33b1ea384810fde58da1687d7d2b314d9204d131f6ae99a033cd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-051.log",
+      "size": 835,
+      "sha256": "863d74bf5a6329b55ea9bdccb47db75d92aae547fbc662f1af340349edb45957",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-052.log",
+      "size": 875,
+      "sha256": "e89b90d0f192f3ee6c756ce4b4ba4353db4ca739b3f75ec67979475becca8ead",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-case-matrix.json",
+      "size": 10168,
+      "sha256": "d9f5a13c58cde3f0fdcbe9828d8e354341c540de48cc73f79c3fa6b26c71d466",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-preflight.log",
+      "size": 1512,
+      "sha256": "ffc7cc61d8f30f46cdfef7cb7debdc31cd8cdf98045933f4596a69f2205f2161",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-receipt.json",
+      "size": 7712,
+      "sha256": "2d978cdf25e856b9d3b9d19582f8e9b4dfc7c0594e6891c9946f05002f72b574",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-run.log",
+      "size": 7712,
+      "sha256": "2d978cdf25e856b9d3b9d19582f8e9b4dfc7c0594e6891c9946f05002f72b574",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-01-s319-phone-verified.json",
+      "size": 1486,
+      "sha256": "53917c54112a4e768b92e7d7374c9f8f50633c100331796c828741edda8aa471",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-host-commands.json",
+      "size": 2446,
+      "sha256": "cc313f7f3a79bfced92633e8db7cdeebaf862b466bd37ccdb1fd69502507c9f4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-host-frozen-inputs.log",
+      "size": 260,
+      "sha256": "69a1a3dbd490b8d8cca1f05f89edc7a7664257ac1f9a5bf84a1d7e704b67687f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-host-gradle-final.log",
+      "size": 154406,
+      "sha256": "d76beb3e8abdb0427044f40507c9feb10588ace4b2ad186b30042c030ef78dea",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-host-jvm-summary.json",
+      "size": 2901,
+      "sha256": "e394dabcbd7a96f69275d0c161d7f72fa1669c461c44bd111d68e40690905b94",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-host-repository-test.log",
+      "size": 22174,
+      "sha256": "f9042a7c217518d0c5f39cd087154f96b9fd89a927f5f564f5075c67429693af",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-host-repository-verify.log",
+      "size": 11100,
+      "sha256": "91ecffedfe56a0b8f7a084843b5c78ce3dce4c7a674aa5cfde8091812bf50910",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-host-source-after.log",
+      "size": 92,
+      "sha256": "c338f5519abd4af3bc4aa70c1b14d3149da4557b2be09543cdde2306b5687d4f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-host-source-before.log",
+      "size": 92,
+      "sha256": "c338f5519abd4af3bc4aa70c1b14d3149da4557b2be09543cdde2306b5687d4f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-host-source-tree-proof.json",
+      "size": 243,
+      "sha256": "f721261f221805366fb2451f1a6d9804e59333f71bbc84e1ecd4c5f8ab73c644",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-001.log",
+      "size": 858,
+      "sha256": "a308e8dbc95f0778edf1572f516ca3bc6404b1d2ac852c2f1446a925719fe55f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-002.log",
+      "size": 852,
+      "sha256": "bc92417fed46c5e4f7ccaf1652e5f4da55350eb0db8dc88204c887601a39787e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-003.log",
+      "size": 856,
+      "sha256": "2038525c052a447cf7b713a73be3cdcec11697dba6ef0473608519421ee9d465",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-004.log",
+      "size": 818,
+      "sha256": "02d3b311187b09e3e66e62d8bcccb7636a8feb1bb8e94ed60944386b76b13f73",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-005.log",
+      "size": 825,
+      "sha256": "434a4350de03c0acbaff919b26752c9328a52c637a5b8c4e667c5ace7d2e7a6a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-006.log",
+      "size": 848,
+      "sha256": "6708da3046095b8c194fdd35c9781a41ad0a1984bc6e957c2659ce547cb739fa",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-007.log",
+      "size": 822,
+      "sha256": "c2cfec956689dd52432b75b43b71e7da62697a71af25a60dba13a855c638fb85",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-008.log",
+      "size": 857,
+      "sha256": "13cf3b7964a541b2b9f2a9f54c2939f2f7bd3d783f1fcd113c8d3d9ec69b9af8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-009.log",
+      "size": 827,
+      "sha256": "ae3cd27761d16a448011cc2fede69be4fe0a7bc56053c3e28a4b6af50fa13587",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-010.log",
+      "size": 849,
+      "sha256": "0f7e8d9d4d72493db15fe2f279c38d2b64adf59b0946b15ef5dbd6379083d497",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-011.log",
+      "size": 834,
+      "sha256": "5e16c5acbd4acaa323ce330b6cad72fc2528ca25f5138ac17058118149dd918f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-012.log",
+      "size": 862,
+      "sha256": "8f03a46d15ba250cf9fc5c9497be5e863cb98b6d02113c8e5595d809b84988bf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-013.log",
+      "size": 826,
+      "sha256": "31d73b5db6c9bbd1d09dd4b264676cf08f2acb778d5ada448e3fc3e2208286ac",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-014.log",
+      "size": 848,
+      "sha256": "3469c58dec62314455e47f48d7a87641ec392f172742b74278366a53b301867c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-015.log",
+      "size": 837,
+      "sha256": "6a43e1ae9b99dc3490ab91b43334c61a1f1abe8e4f2843c27bda83f1eae937ac",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-016.log",
+      "size": 834,
+      "sha256": "58bd7e4eef54469cb438cb9775678a840eead6ca38ee04cd8570d203d2defece",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-017.log",
+      "size": 852,
+      "sha256": "d8f44a81ae8f88c5a4abd37af4c42bdc69f67cbb27162d190087065f80652522",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-018.log",
+      "size": 840,
+      "sha256": "f0011ab95f77b383f7e43bdf67d8ce28e7b7b5b18039dd33069f6af97e4cb5d6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-019.log",
+      "size": 844,
+      "sha256": "e411f83e839e5372b9a3aa66cccede47f1523d43a78e43edbde490823fa381fb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-020.log",
+      "size": 839,
+      "sha256": "608c75e862b1bd8a1b10144525f898152991069c5395efc4f519f2c5692123af",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-021.log",
+      "size": 850,
+      "sha256": "94250811f8081e6ca8ce6630b735f69c45389ad136563deb3b9b0889c06e4157",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-022.log",
+      "size": 844,
+      "sha256": "87dc636ea82ed5aa9a702f5d9eb4dee4f5e00e45cc4c0977b8ff497ad860a31d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-023.log",
+      "size": 858,
+      "sha256": "6dd67c578bc58f102f0fb4589d9951fb841cac9f39ac771b00619dba79570f05",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-024.log",
+      "size": 808,
+      "sha256": "b4abbebf420c3efde8f80ea55b5631c315182ddff9d94f6a758c81d67761e932",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-025.log",
+      "size": 804,
+      "sha256": "2a39266c9735360670d114cd5ef9bddee5e2e069b4ab0fdd799b7349be1b19b3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-026.log",
+      "size": 808,
+      "sha256": "67dc635850c1ee6093546084447a84d8dbbbc39503ea7de839fe35e0a5952dfd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-027.log",
+      "size": 805,
+      "sha256": "4c28d665a16fbad4b4337e7917881ecdab32069d55e122e576e96f49edfe6342",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-028.log",
+      "size": 841,
+      "sha256": "c85f2b2849bbcadb17f3d2dc55d37438365cf1dabf1eb90154c9e25abb76cf03",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-029.log",
+      "size": 838,
+      "sha256": "1cd2fb869e11eff6e5d47fa66496da7415be96ad928ccee6b62bc395b026f6cb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-030.log",
+      "size": 806,
+      "sha256": "267d62f213273c19487d625dfe31d22ca1a2e9a83684538208b8edbce1ec5736",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-031.log",
+      "size": 864,
+      "sha256": "5c9917216b9e5a907477017554d43cc592a411b019c5c1ae5abbdd0fce465434",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-032.log",
+      "size": 822,
+      "sha256": "c66e9c55dc1da6010372164ad0da5e9efc9423e0d3e955a7f6b7650144b58a0d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-033.log",
+      "size": 845,
+      "sha256": "3c10ea2831933354d082ae834011a20517b38370f2706663edac9f3700892330",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-034.log",
+      "size": 865,
+      "sha256": "420559dc940e5a1a9773997273cda7dd59ff91307734f5595fdadab094441660",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-035.log",
+      "size": 854,
+      "sha256": "53170cf7c8bc7812c72d205d0b4403918a540308ab6c1f7638af17958329ed3d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-036.log",
+      "size": 839,
+      "sha256": "e189fc62ba763424b6d39e177c0302f6a0e9bc15e3228cbf1758a81fb8ff42fa",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-037.log",
+      "size": 837,
+      "sha256": "e4fce7d20b0c2211f9249a983550442bc465813249bce0eae32ae0b81be35584",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-038.log",
+      "size": 811,
+      "sha256": "d13ef5a7a7dc276a838a64fde87f883cca2626046780f322f7ed1fa47de12695",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-039.log",
+      "size": 880,
+      "sha256": "e956303a80efe0e32989dc87b8979abaa77f71ee420882b5e7d71dc316e83fb4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-040.log",
+      "size": 840,
+      "sha256": "e3b37ca0ebf10bf64a442bb128fa8ff68129a7470ecfcb787636f1c9b65df720",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-041.log",
+      "size": 874,
+      "sha256": "64c380f348c83ec2e1fb6de77a4c8f88055fd12441faea138272f24cf29e5c43",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-042.log",
+      "size": 868,
+      "sha256": "3714a09b710f74d92ad0693471828497f34a7fe9f1f6181aeba70195c959aeb5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-043.log",
+      "size": 832,
+      "sha256": "087ab70d8bd814882c4568f7ef4b64daa5366c20b1fb74ce7a5626de592c2746",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-044.log",
+      "size": 848,
+      "sha256": "a9bd180d402bd00280c82f60bd64e7144bcc961783f431e438c37e1aa1e8a4d3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-045.log",
+      "size": 842,
+      "sha256": "0c2fc1516be58c5f08b2572da106840072521405e859b0b22f396b7174bd19bd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-046.log",
+      "size": 807,
+      "sha256": "d367544a29e2dc067205ff4bd61637dc0c2bb044a575c1d11ac982eb485f5b60",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-047.log",
+      "size": 807,
+      "sha256": "53c7ce5a225d0c3f0407740eca8b1eb343b766ec257464848336ac4406627ea9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-048.log",
+      "size": 790,
+      "sha256": "5c3fda32522ea30faeb3a2422d754d83947ecc7c6cb0b5fe36e3c5563df918ae",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-049.log",
+      "size": 860,
+      "sha256": "0d837ccb6467d2263cf41a565a2efb3cffb34cdeef6abb7c010cdf21faffc868",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-050.log",
+      "size": 838,
+      "sha256": "df2c7dbea9dc12ed838f3000def5a2922f514b2693e1b28ccf81a0e66beacc49",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-051.log",
+      "size": 835,
+      "sha256": "910da9f3b26eae973d4830b679e067a74af687ab4697c141763ffa84daecd0f0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-052.log",
+      "size": 875,
+      "sha256": "dbb50a01d1250b5482f5f578f5364e150ef9c671930d03c1d6f78d6275f9afd7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-053.log",
+      "size": 810,
+      "sha256": "a3e716db4e00eea51f7eb905150ea60f663554023ea0c2f65f1c62b4aac3b254",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-054.log",
+      "size": 820,
+      "sha256": "39386668ff29a3322633ac42a140648a0bb6f83c5348849c46be19c152836f81",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-055.log",
+      "size": 828,
+      "sha256": "0a995eb919011e0e8d140731becb164736ccbafb4cef6e620a989738f8b3e1f5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-056.log",
+      "size": 827,
+      "sha256": "66db9eac719394761befdc085c8b371c5c7a0350f16612616a5e6b93a239d921",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-057.log",
+      "size": 837,
+      "sha256": "0a6f39003a91f4028016a553226f99766e169d412972a8897ce6bb48123530be",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-058.log",
+      "size": 829,
+      "sha256": "e0e72691c6e89be99c79faebf7775b989b5531b41fc122c2d57dea2a48fc6567",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-case-matrix.json",
+      "size": 11316,
+      "sha256": "3975be141f463953d6bffb126bc7456a333297c0aa56c27737156ec5dff8d4af",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-preflight.log",
+      "size": 1543,
+      "sha256": "2e65de0c63836402f0eeda1627525170ccdaf1c2a4b54b945191c67650aa769f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-receipt.json",
+      "size": 8377,
+      "sha256": "c2fceb026c81b5814a5d37043b7b6b1c202b58900407487402e608fcb2fb69c3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-run.log",
+      "size": 8377,
+      "sha256": "c2fceb026c81b5814a5d37043b7b6b1c202b58900407487402e608fcb2fb69c3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-02-s320-phone-verified.json",
+      "size": 1502,
+      "sha256": "4feb37d17bd16169d2cfb2f6c281d4245c7b5096eb5e1b82d02d0cd3d2d474da",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-host-commands.json",
+      "size": 3034,
+      "sha256": "166fefb9528fc7125e6dedcc8fb69f7034805d7f08a98a6ec81069a48b0c7e7c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-host-frozen-inputs.log",
+      "size": 260,
+      "sha256": "fe09928f56eec25dad04aec20ac4c24b206eccdb974b7e7e0fc285a4fe9ef59a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-host-gradle-final.log",
+      "size": 155965,
+      "sha256": "7eea8b7319ee96e7b16b88e8f865328d63cb999acf4d4ddfa949c6e792126551",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-host-jvm-summary.json",
+      "size": 3736,
+      "sha256": "029c2394fceda55d1bb0a077b9f771c52f1756b5057b237fc84caa7df7002215",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-host-repository-test.log",
+      "size": 22169,
+      "sha256": "867f19949579c330b06246739fd2632271ff72c67656f4ccc6d99d30fc992a87",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-host-repository-verify.log",
+      "size": 11100,
+      "sha256": "92c7c4c9d680f1b9f0fcbe9a0968488d1b15bec0868e867aa69f0580fd11f3a4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-host-source-after.log",
+      "size": 92,
+      "sha256": "3c30a795fdfa363250189027858962f41f03d2b405fada347c7c1c8aebdc3b4a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-host-source-before.log",
+      "size": 92,
+      "sha256": "3c30a795fdfa363250189027858962f41f03d2b405fada347c7c1c8aebdc3b4a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-host-source-tree-proof.json",
+      "size": 244,
+      "sha256": "fa451275290090532394be056dd927103e04163d63945cd4ec8f7303d020e29c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-001.log",
+      "size": 858,
+      "sha256": "91cd8cf2ede3938986fa00685d16c8da1c2e9afe691dafda025e49b08d08d392",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-002.log",
+      "size": 852,
+      "sha256": "0a9bbaaaf0832706e6ff8c0f6da263b6e328ade56f0dfd1a300f79212256478e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-003.log",
+      "size": 856,
+      "sha256": "2fa3151573f2c3f553ed809de8e1c23d5bb620dc8d94b3f675cd206368ac321b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-004.log",
+      "size": 818,
+      "sha256": "6b72fef48715abf1bd82b78b059ea87ce92b3a04cee58b51182995b375075d30",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-005.log",
+      "size": 826,
+      "sha256": "d1d732432f0ea90a5611c57e3d09ee8216ab633cb673d304ca211bde08ba214f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-006.log",
+      "size": 847,
+      "sha256": "fde214bee5c7cf1dccdc5dc9a1484251822c72668f8f0929a396e3b52763bc1b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-007.log",
+      "size": 822,
+      "sha256": "5c1bb73710c88653d870ce7890ce3967349adead2ec3c065b2407d4758d0ea58",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-008.log",
+      "size": 857,
+      "sha256": "78f86a68df45b6d8d491372f4ecb197982238bb19cacd5c09c3ae8800b0e50d4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-009.log",
+      "size": 827,
+      "sha256": "ea5a2bef5bdb02d00bd8aaee6737864851024e3d93bcb8cb3db6b58101ad9b9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-010.log",
+      "size": 849,
+      "sha256": "15cdafbe935935fe2c9bc7d7ef33eb34aad8fa898b1c310b31c1d149d88d9135",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-011.log",
+      "size": 835,
+      "sha256": "64377fe0559021ba24c891e9ef1b6b7c3dbc7d58a76f411c0507e24a14494beb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-012.log",
+      "size": 862,
+      "sha256": "0e9a457ce13791b9551e4b3e8a9dc0eae05e3d207fe76c803090331c81b2465b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-013.log",
+      "size": 825,
+      "sha256": "5f4ef6795103cf9d001b40b6ff087e706ef6556e67808b32b590379c09ae5586",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-014.log",
+      "size": 848,
+      "sha256": "c08d2bc7c3acffb6c677fcc692a7c4ce9133b6f3668687d8445766c7ea91c690",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-015.log",
+      "size": 838,
+      "sha256": "74c6e427d1a530d35628398a8151f50c63319ecb80f84b7a99ab1b130ffd4b45",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-016.log",
+      "size": 834,
+      "sha256": "f16bab450533f831a52610731af75a4685a917514616d46a160c6a97a736616a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-017.log",
+      "size": 852,
+      "sha256": "0c6b12dfa4ff65759da9a3024e4abb0a3be0775322ef65c1ccf8aed898d00209",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-018.log",
+      "size": 840,
+      "sha256": "5171dfa34de8e2eb44717803f8ff2138b30ad8597e9d767b8703bf2dccc7946a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-019.log",
+      "size": 844,
+      "sha256": "648856b4fa8901c5e76df0f26ffdaf73baa3dcec89611aff0aa5e32652da4e9c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-020.log",
+      "size": 839,
+      "sha256": "47c131cf6fd92cf7d6d053c02f9d402e01b73eb7a9c71935d08238e7f7bdb7be",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-021.log",
+      "size": 851,
+      "sha256": "8ee5c0b4919600fcabfafc6d6cdf75c9f1bd96d2881db3024de4aebb4fc8e084",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-022.log",
+      "size": 843,
+      "sha256": "2521fc39df82234c7985dd37ca4f72465e3dd93e6fa533c420c0a4677d768cf6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-023.log",
+      "size": 858,
+      "sha256": "d77b2e7641cf514a1226dc1df14a618abd29d26e0d5abe740946aaf9e9fa27dc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-024.log",
+      "size": 808,
+      "sha256": "4179aa8e69f879f2206f980afb21fd37fe5869091a89bf3927d0801d924aa58c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-025.log",
+      "size": 804,
+      "sha256": "7ef6d610f113081f623a717d7ac892fd337259a29dee6c51fa93dd4b61c92a2f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-026.log",
+      "size": 808,
+      "sha256": "81c54dd2424b2abe41e854bcf5f522d4153e4d77236ece63cd0d89eef33e13f4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-027.log",
+      "size": 806,
+      "sha256": "2558349e5131a9f4549afd39ebd3cb7eb139e5d2bb3a4fa1e1f9ccc3b6ed232e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-028.log",
+      "size": 841,
+      "sha256": "5c3f5bd528bcdf4d017e0f4f82ca23728f9a13bde8a843065e5d0c1823695979",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-029.log",
+      "size": 838,
+      "sha256": "e4a24a5c7228111117ee6f2da8918c1ef6ab59ba4697baad523a307d0a0a457f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-030.log",
+      "size": 806,
+      "sha256": "c806e581e3258730152dbbed5d6d894c93dc32bd71ab232ad3b8e5d0426ec4d1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-031.log",
+      "size": 864,
+      "sha256": "71a9882e8f258128d12d8c139a246dcc5715ac4bf287859a904dffe9e24cedb2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-032.log",
+      "size": 822,
+      "sha256": "92c2c52b505db153f7ecc97c344e47fcc2dac46e2f80a9ceeb05c5a6dde1b604",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-033.log",
+      "size": 845,
+      "sha256": "23eb3ff271b804e17536857f976fea12273ab991762e34073f38ffefcc6d8d60",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-034.log",
+      "size": 865,
+      "sha256": "90e5032584dbfb7a65eb8b5fa61e2a4e34ec0b73f2caa494f76419e85090b7b4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-035.log",
+      "size": 855,
+      "sha256": "84fda90fa1da435192ce525134e67df91025412002b9f974f7797cdbbf30c9dd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-036.log",
+      "size": 839,
+      "sha256": "13b439c897dbea6ef2c56f1e01e39a3c8f4e0cb559a5156e3a8159381b8ca141",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-037.log",
+      "size": 836,
+      "sha256": "8cb12ada3107acbe04c6d4853934708e96fb281fb5f3cfa2f3e0331908e7881f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-038.log",
+      "size": 811,
+      "sha256": "8b664ae0dc99100428e979de1919dd23c08107c48dd5a3b159f7a0953a4cd623",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-039.log",
+      "size": 880,
+      "sha256": "1dcf2ce7f309d74933de7402a00ce1226d1fc93db4b8e36fddfa7c75ddcc0396",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-040.log",
+      "size": 840,
+      "sha256": "dc5d64c5234a092b5ac0651e537a67adcbddb2d549160f865de4b8579813f587",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-041.log",
+      "size": 874,
+      "sha256": "73703a74629eeacfdcfae82222a8147fc55be546bc8da0688b5db5bb001579bb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-042.log",
+      "size": 868,
+      "sha256": "781fc6a98eb935e810bd0e62d5bcac1c9a2a497356f020d44a354da9855a1762",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-043.log",
+      "size": 832,
+      "sha256": "3875754e36ea96b1f9243d8d9658d8328fd8013af72729f82ee54310be84bf22",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-044.log",
+      "size": 848,
+      "sha256": "4f0a6f8223446a8b28266e1e000663064e4a459edbe5031bf984bc45f365fb9a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-045.log",
+      "size": 842,
+      "sha256": "90ec02eed92c1594f4343d4b8ac66a7b49d7bed775b52d520ead0326e0657223",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-046.log",
+      "size": 807,
+      "sha256": "6bd7ecb249b44dc4dedaeef7496bb6cc16742d7ca21518c4254107e82563b4a2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-047.log",
+      "size": 807,
+      "sha256": "2a7164f88d238891b991dbf13f240fc6e93ed0f80154f920f063c76c2b10cf3d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-048.log",
+      "size": 791,
+      "sha256": "f7ba1b3048797dfe45da7317fce542b0e758cbea748de3bcde09643e0d63c15c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-049.log",
+      "size": 861,
+      "sha256": "3ba08585664ebf7bb31c9a0815ab794617423147af93d707eeabd2b89a06eb11",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-050.log",
+      "size": 839,
+      "sha256": "0eeb6a433de11cb34c095055b920ff716a94cdccded18851aaa88bd419920e0a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-051.log",
+      "size": 835,
+      "sha256": "fd7a0bb43929443e18e4241b1c97834f3d2cd5b38bd5c5f2fcb19a427ab36015",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-052.log",
+      "size": 875,
+      "sha256": "aa98e3a7de0ff6348c97b6c6e72554c1cf127560a1c15ebf24c45a0ddb32c8cd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-053.log",
+      "size": 809,
+      "sha256": "fae9a7d9eb9bea77a7136e249f95e860a313fbe9f2c1902344cedf93efb3b5fd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-054.log",
+      "size": 818,
+      "sha256": "f47ac3a46b10ecd1fc9511271344ed3a74a8819bd995feacd47cd343689fbf29",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-055.log",
+      "size": 828,
+      "sha256": "93fd0266a21c25de9dad26cd9b3200931a4ef7cd1cfe745589c1a2d613c702bd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-056.log",
+      "size": 827,
+      "sha256": "d93542a7f3fdc9df2761d7bc9f09e2bbfeeb2026c9bff9d3845d53162597b361",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-057.log",
+      "size": 837,
+      "sha256": "78d66a31d7443bd553bb5e9061df816266b4b96c2b516197a3d433dc25e1030c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-058.log",
+      "size": 829,
+      "sha256": "16d88853c20492f177fd5f7142bb0c796d37f7f4b7aec0564fd51269369b2e0e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-059.log",
+      "size": 856,
+      "sha256": "5171e5a671b75bd14c382114702c9642ea62d8a4c4ebb707d6b8c00e67ee89bc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-060.log",
+      "size": 832,
+      "sha256": "a5f2b2c28a3f33f39bca29366838c7a74658071523b6f665fc843c06006d176c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-061.log",
+      "size": 834,
+      "sha256": "c0af2d283f5321cf85e0d8a4ab2b48dba732390a0a2c2138e8195585658d7a58",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-062.log",
+      "size": 829,
+      "sha256": "02ef1986e7368b507f84d368f5ce17b97d8d1b43d117d7261191bc5567f767b2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-063.log",
+      "size": 815,
+      "sha256": "77fc2d0542586dd28dd90f142424ea40a01da1dcd9d17e8be18c5dee50250775",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-064.log",
+      "size": 823,
+      "sha256": "524e9067cb30e782e0777524d4500370ebd7b3787b122c571a698850060f590b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-case-matrix.json",
+      "size": 12486,
+      "sha256": "89455ef5d2fbb33df17d42fd8a3388067a1c7699d840754cfae0e63cbbc5a053",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-preflight.log",
+      "size": 1574,
+      "sha256": "865074cc478ed1b6be727e5f2b887519ef856fdf1256281acb0f2b99472ad541",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-receipt.json",
+      "size": 9064,
+      "sha256": "9c98463e05e89e17f79dacc76d0bd2b234e20a2a0ace98833942733468393a5f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-run.log",
+      "size": 9064,
+      "sha256": "9c98463e05e89e17f79dacc76d0bd2b234e20a2a0ace98833942733468393a5f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-03-s321-phone-verified.json",
+      "size": 1518,
+      "sha256": "274c840d5c01add48b6bafcfe2e38beecb6bf70743291542d2fd2a5b0dc06d9a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-host-commands.json",
+      "size": 3351,
+      "sha256": "2f1c616fe493720eeff61a4542426e0cc55e49852d0c4e6071ec49eaa7ce6f13",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-host-frozen-inputs.log",
+      "size": 260,
+      "sha256": "0ad79f3e56c6fd20268bc9a71ed62abc8825f1f87d988f478c4dd38b9e7afeba",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-host-gradle-final.log",
+      "size": 157211,
+      "sha256": "6090cd39b2ee453f3fbaa3832d090efeca4a43f6861a42d7e098732f01e90221",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-host-jvm-summary.json",
+      "size": 4168,
+      "sha256": "ac2316a4db4907dc332b3c72360146e3e59786567be57f4a36de1aec2a58d14d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-host-repository-test.log",
+      "size": 22175,
+      "sha256": "095d2fbfac69cb6c8bc6eac6014fdad7834c40672ac0b3f3dbf49cfee8cab7eb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-host-repository-verify.log",
+      "size": 11100,
+      "sha256": "d99c02825b6f347c6250fa4cae007a20b320298654f31a653670eef9f1d54a12",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-host-source-after.log",
+      "size": 92,
+      "sha256": "e1cf9c7401192391a93bdf90cc38411e48965b0d7ff21912660e005650b380e6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-host-source-before.log",
+      "size": 92,
+      "sha256": "e1cf9c7401192391a93bdf90cc38411e48965b0d7ff21912660e005650b380e6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-host-source-tree-proof.json",
+      "size": 244,
+      "sha256": "bb7566509fcdd758f81a008d110c79af59fd9dc82c96ba3088b5e121e4ef9da9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-001.log",
+      "size": 858,
+      "sha256": "cfd76c3bd0f708efe30224c048c99a0038467e3c480d0d16ee3f5af77987de4c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-002.log",
+      "size": 852,
+      "sha256": "c04e29cacacdb8f182a66b1182f07def6ac4763574aa18279129a4f0d61e4d01",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-003.log",
+      "size": 856,
+      "sha256": "2f070bec08a703c6d5d563a334b623e6512f62c64651b5640d707b9afb830492",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-004.log",
+      "size": 818,
+      "sha256": "1bb898c8aad67cd77a68095c61968d9de5a8f5a6723a51d5b92f5d4df42a6ceb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-005.log",
+      "size": 826,
+      "sha256": "647a9542ea16098bc4e2b5063b6285aae47faba7c93d205d012d252dc20f612b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-006.log",
+      "size": 847,
+      "sha256": "66f35520253277d599fc592f40e68eb0d775a08e1d875d965a92a1998d3c1755",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-007.log",
+      "size": 822,
+      "sha256": "df8ef8d46b8fac27d192528d9046a58deacc5ec5d7f6e0933f9605e2e37424cc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-008.log",
+      "size": 857,
+      "sha256": "c257fe930206f8569b41f1e88aad7edf89d1a5af87b8814f55d4ad3b4f48ea0c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-009.log",
+      "size": 827,
+      "sha256": "510d5e33f2aad9ed948e84d1b7779f935f83c24d3fb3506d93f82df3531513cf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-010.log",
+      "size": 849,
+      "sha256": "a31c2ce911fc0eaf10cc5197f1cb7d0ec0306410ea10c0b318c1172d6aecfffc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-011.log",
+      "size": 835,
+      "sha256": "baeead561ebcca7c129c3cd3e60db19515782b06190904eb297f025125f7e908",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-012.log",
+      "size": 862,
+      "sha256": "06ff72dd91ad4d6cefda59d8452bcf8b98f66587234dc5f2a3d493746cc4c41f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-013.log",
+      "size": 826,
+      "sha256": "c4b47b54a3fb377f6b12bbc29a3cc98b240c1c101cefee57c6719aaf1e87d5ef",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-014.log",
+      "size": 848,
+      "sha256": "633d35b37e199aa395176c7ea528a8a2aed73d97276c00308a42f6367873b800",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-015.log",
+      "size": 838,
+      "sha256": "54619e51debf25bb2e1ca45e17aa7bf379f76f3fbe39e32be5cfc4dd77a464b7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-016.log",
+      "size": 834,
+      "sha256": "2e256a31334ad7dd1d57661aadd84d2bb96974136ecc144f72b7af94c6793e65",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-017.log",
+      "size": 851,
+      "sha256": "ce0f672a6669a295b37f12aaa001d05b36a28d0b3c7858919639de6e06bdeb38",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-018.log",
+      "size": 840,
+      "sha256": "fa2f45f3bf15ccd4aecfa41d21e68a8d30df3be4ce8a44d9c54c8db3a29c3640",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-019.log",
+      "size": 844,
+      "sha256": "c8686cb46ed9066ca43c83c25d3425d704dde87dabade9cddca4e705dc1ff88d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-020.log",
+      "size": 839,
+      "sha256": "e540662e2dac67d8fc6bfc00919196afff4c2fd0e47d1dcb1567db0e3d4af710",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-021.log",
+      "size": 850,
+      "sha256": "7163ab9b27cc36b1cd1ec69158fcd096e3b0e85c13e294ffedba128974b53c09",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-022.log",
+      "size": 844,
+      "sha256": "dcd759a0f37b3ed10e6ceb41ee29a2c01d591809f6bbef85413ea783da232807",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-023.log",
+      "size": 858,
+      "sha256": "f7b438edd6da683a257514f413bd6f9fdbba8e19fe14555628c6e91f220b9d9d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-024.log",
+      "size": 807,
+      "sha256": "8f38b346891189aaf3403f4a4c1ed3fb5be91b184e58dbf10f4b8c0adbafa0c6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-025.log",
+      "size": 804,
+      "sha256": "ff341d48e1ca3cc037ee9ff71ce8dd5ab6c4e9c84edf32ca78d516e4b668fbf9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-026.log",
+      "size": 808,
+      "sha256": "cd2b4c07fb5d2bee7e96b25b15d5c6fecf0762558128f75dfcc87216e0e936d7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-027.log",
+      "size": 806,
+      "sha256": "b8afe8270ca5ecc5d51a0faecdb892c1ea332130e78f420d671873f6452e8bd7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-028.log",
+      "size": 841,
+      "sha256": "b92b4fec884856c72659e808b1b29910133b54433ceecca2ee07c3c0cc737355",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-029.log",
+      "size": 838,
+      "sha256": "12889455a4e3facac53ab6d800006bac2c3bbf033fcb9dd15544f202edd0c626",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-030.log",
+      "size": 806,
+      "sha256": "0e175f67856d1e21c0b1b4da9e62752b4668fe5ed40c89439feee03dd54ddda8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-031.log",
+      "size": 864,
+      "sha256": "cf7ec40b6c1509c424bc2f0083f9773bce38324d1cf198cca9b2040660d901f7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-032.log",
+      "size": 822,
+      "sha256": "daf07866c07138d3d80e85698a0359caa667ac3b9ce5e889b197e1add719d34c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-033.log",
+      "size": 845,
+      "sha256": "305c55beece61d3642affece2ca87646e6c04a8d7af2d56a93cd93dc47e090b1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-034.log",
+      "size": 865,
+      "sha256": "6351c8e92ea7acd60b7ddec1de6f8822fda48f3b7ad6200309dae2208db3ea0d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-035.log",
+      "size": 855,
+      "sha256": "751239f649b64023b173b3c7890ada279303ce5c085d986e4628226db6e71173",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-036.log",
+      "size": 838,
+      "sha256": "8b10067d205cb6ffa765ddf9c7e791db37c495ab1b182e8e9bd26cfd12df49b9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-037.log",
+      "size": 837,
+      "sha256": "fee32dd69e07eb4a1b8a5cf1bcf84c74df26ca8b9bd6896bb70f193841f78106",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-038.log",
+      "size": 811,
+      "sha256": "b93472a3b611fdf44404f424f63dc778311452e9bd048f1556b65906475a01aa",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-039.log",
+      "size": 880,
+      "sha256": "7c74feb9ebab008507fff22f0ea90cbf97aee196514becf3addcf73e5c5a4749",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-040.log",
+      "size": 840,
+      "sha256": "c7fd26eb933d5a92a3c39adca35a97f42f6be51d51eafd5b09ad188db4060d50",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-041.log",
+      "size": 874,
+      "sha256": "21cf96367d0d633a4063f104776bd37c5fccb602481fac789764296ba09b4e05",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-042.log",
+      "size": 868,
+      "sha256": "f3821955b9dffad4a144ce844dfe2d21f467106ce860de3226d9d56fe4356248",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-043.log",
+      "size": 832,
+      "sha256": "ab4725f6f19882af3f0983f25209ec1138b6c6277fe09e6cf057a8141caac283",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-044.log",
+      "size": 848,
+      "sha256": "4e77d271c614e415d286867698cb8f1c99e25514b93867e31b19e054bd8d1d15",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-045.log",
+      "size": 842,
+      "sha256": "bffb237a980f78211ce8dabfef0f9d2b8578efa2b1ed75ebf3c448af37b56f96",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-046.log",
+      "size": 807,
+      "sha256": "c45cedd62caa0e5309cefa9f056b3ab6698876676dba88e317331483ac7dd867",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-047.log",
+      "size": 807,
+      "sha256": "b17d1794bd399d896939fa222cd2962e1f93929273fa0347f02f86c1402eee2e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-048.log",
+      "size": 791,
+      "sha256": "962ed8297067afa011c004a49c3e5466d7dafc935ad3ff31b669aa08fb07adab",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-049.log",
+      "size": 861,
+      "sha256": "bd92132001220c5cbf2f156bc560c1ab024796b6959935f0015aab437df0af61",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-050.log",
+      "size": 839,
+      "sha256": "78a4fe814434623c3f3c28705ac9a69b314455701b21ea7e16394d94e30e7c37",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-051.log",
+      "size": 835,
+      "sha256": "0660c6ac14fad66fef5cb6775721fb2301ea32bc584f572d4925d8865d76fb5b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-052.log",
+      "size": 875,
+      "sha256": "dd9fe6b15ce676f31e5e0e01ada776796379b51ba39674de3e846030894c5204",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-053.log",
+      "size": 810,
+      "sha256": "ba4fbe65f595ad34ff65d8cf4784d658e2581879d71b57c42df26a8b12e50d89",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-054.log",
+      "size": 820,
+      "sha256": "8d40c92d65d343fee3be23864dafa3485e44fc9bd3b69f8a48c6b22c53fca8be",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-055.log",
+      "size": 828,
+      "sha256": "603de337cbc31ce950b00ee37f2d54b899920a2bca5bdd44bcad9ed65e35d16c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-056.log",
+      "size": 827,
+      "sha256": "5ca7d3ee856d19cdbe05907055162e4ab289d9ea66d0d6b57f7a7afdcf919eb7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-057.log",
+      "size": 836,
+      "sha256": "d065a2df47a01888b3507ac883bc492fe46ebca9342918d14c256cdddc7542df",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-058.log",
+      "size": 829,
+      "sha256": "fcf018a1e9796946abbcf49daffbfc360bcace97b37073ed1e388e87c7b76dd5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-059.log",
+      "size": 856,
+      "sha256": "3fe8505ede3e2c6c9ceda0fbb49dcb1ce9070bb6c920023918698d5bec9cf05e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-060.log",
+      "size": 832,
+      "sha256": "7f59338e93f1a1684950970ca6f87c09b814f5264c774413030ff753244b5df4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-061.log",
+      "size": 833,
+      "sha256": "9bf91b81adf531da04159cb290fdb3cbd8f768a52efd66eff333783a8cd00a1f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-062.log",
+      "size": 829,
+      "sha256": "c239dadb5572e06197cb88b7a87d60d7306ae907fd5bcb25643f8ff62b4e43fc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-063.log",
+      "size": 815,
+      "sha256": "7748a56e4774c03be5e5596b164350d0dacd5a536bd2192177cb9fa589425ccf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-064.log",
+      "size": 823,
+      "sha256": "3eb0a9ca2c38763e0893a5da48d8c9673c48d997d9d4d22f865588f01190239f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-065.log",
+      "size": 862,
+      "sha256": "23775e7a905c71d0e7fccd6d11afdf4d4c69a652afdda14decc515e8d3fc02e7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-066.log",
+      "size": 884,
+      "sha256": "16b68edd184b398eb3bad16798a4773979b11c806066abe9c2edb1c3237baca4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-067.log",
+      "size": 844,
+      "sha256": "7f28bd794ede76054ae727c8f2ae88798aa0ac627468b1990f862462c3cb26d4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-068.log",
+      "size": 857,
+      "sha256": "f861e44f442dd687781130e09762903d8bbeafaa16d93f72e347853ce717cefc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-069.log",
+      "size": 875,
+      "sha256": "aa5693e3ffda3a6bf872f6c2e10983827533f756682782358728922ae0da44a8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-070.log",
+      "size": 857,
+      "sha256": "8e68d9fd1433c1b4c99c0e85fea188f025e171bf1ab28b8c8412545e2a8ff333",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-case-matrix.json",
+      "size": 13733,
+      "sha256": "05ad07573ae68348610f3cf8f48a8e8647df73b4b5e31803ff4c96e63707b304",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-preflight.log",
+      "size": 1605,
+      "sha256": "c86073ea61751d52de216778aa868fce9fadec77f33e81cb18d0ef17c7265f39",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-receipt.json",
+      "size": 9828,
+      "sha256": "78e855f4b64ffe80b4b4193691de4441a096329838586e7b8fe67c9cb367c437",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-run.log",
+      "size": 9828,
+      "sha256": "78e855f4b64ffe80b4b4193691de4441a096329838586e7b8fe67c9cb367c437",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-04-s322-phone-verified.json",
+      "size": 1534,
+      "sha256": "32608c499006fbfb6f18e20223b77f4f22865f30f0c0cd0ccf40b148f99c8f4e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-fixture-fix.json",
+      "size": 667,
+      "sha256": "db0ec5df3f4b322eecd7ca8a0a720aacd550055d1161f3fc383dbc1ca221b595",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-phone-result.json",
+      "size": 8916,
+      "sha256": "4c8256842640cc64680027d29d036501f89dc17f917f78d06f357520123dc796",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-diagnostic-clean-051-051-clean.log",
+      "size": 19734,
+      "sha256": "af6dd032277a0b5f461d0f0630b4139e0f30f49d6b4d6c89e29c23859ebd519e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-diagnostic-clean-051-receipt.json",
+      "size": 1171,
+      "sha256": "5e6eae9b39e4546f338763c33ab32727d736c11447ccb20055064f2a6b95d767",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-001.log",
+      "size": 858,
+      "sha256": "4fdc1445254101b7e3b8c17f37a55546879b9000b8bb7aeb5fa1d7099f01cb7d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-002.log",
+      "size": 852,
+      "sha256": "82ca6d79b250e4bb03a47e62f932a5ce4edeafb3bb40918c9df4080aa40bb5bf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-003.log",
+      "size": 856,
+      "sha256": "99db9fe692e8da02efeab2563a1b1d06e07436c5802955dc7ed6747a2a7a87e4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-004.log",
+      "size": 818,
+      "sha256": "57996213d70aa05cd6f720673df178906d9ddd31cbc491b6c6b05fe2f5fa6db1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-005.log",
+      "size": 825,
+      "sha256": "25c292f7c5fad911301093ca9754ab7313277d62c71df82837a2a91983119209",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-006.log",
+      "size": 848,
+      "sha256": "25e1d2b6623c946cacd90d64bbbeb3e8684d35ec4f6a3fe1976bbbac148bfdcb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-007.log",
+      "size": 822,
+      "sha256": "05e06e6e023d93f0e5d0c05345f6875233edb36f16f85462c8cdc9d8740162d3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-008.log",
+      "size": 857,
+      "sha256": "cfab63aefc97795d9fbb309c708877f443280c2532938971aa287c5736c415b5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-009.log",
+      "size": 827,
+      "sha256": "1d471e8b490d6cf9b56d04806eb4e2cafed4570fc7b84d612f36298eae6e6afa",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-010.log",
+      "size": 848,
+      "sha256": "9302cd1577d2965687dab03abaa2af763624cffd56c48ebd89f457f9feff99ba",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-011.log",
+      "size": 835,
+      "sha256": "0f237070646fe7cb9de5ce0aae0e997c003be875814d521d75c209c966489d26",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-012.log",
+      "size": 862,
+      "sha256": "2a89da282c801b3bed6490d3e0ddef3d86d5893777a69767325e4d92d8a30193",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-013.log",
+      "size": 826,
+      "sha256": "a306d48a6e7dd5df67c4ac5924ab6c686528c3fa28ca47fe3341f93d5e52dc99",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-014.log",
+      "size": 848,
+      "sha256": "84119f2dfa0d641ae50f4b72203fe875b718e3a7faece38cbf95ad69dac0f00e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-015.log",
+      "size": 838,
+      "sha256": "b97d532c003865ca69aa4b1f3b89b88f0ff0d472c6aa447b7120b0b56fd92b7f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-016.log",
+      "size": 834,
+      "sha256": "5e5cc8b67752a624547c91f679aa424b2cef639a899f71cadab2e8607dac2c3c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-017.log",
+      "size": 852,
+      "sha256": "674b5c0acdbf3eb85e92ff1667c9b2d1526dd74e0678798a68c0eb14a707dfac",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-018.log",
+      "size": 840,
+      "sha256": "70b47f6a73f1476add1b7cc4334136c1aa07479b2db5833cc8776df92d7d9785",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-019.log",
+      "size": 843,
+      "sha256": "d4adea28b838a07ffc3c7c074b2aa458b2410736b7a528bf95e30d7d5ce790ea",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-020.log",
+      "size": 839,
+      "sha256": "8f7ae935899dbb75aaaef7976eb4b12bfe4c362d22870cb5097c8cdfe878c2c3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-021.log",
+      "size": 851,
+      "sha256": "01bccd6b10fd0e98c96434f942efdc0cdabee108950417818ad7da71a3f86ca1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-022.log",
+      "size": 844,
+      "sha256": "77b45877267d85190fecbd450c60862b5d73789916320ff002666585c82802aa",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-023.log",
+      "size": 858,
+      "sha256": "2fd64b7498db8221f61c715292dbefababa39687cc0bf609cfe64930723f9a71",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-024.log",
+      "size": 806,
+      "sha256": "de58b50e7a0cd9d803418ee158efad470ad6d510fffe3f1437e42b6726cb0576",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-025.log",
+      "size": 804,
+      "sha256": "2be1e3ea884118284c5238ac4b1161888395fec8e30b371e232a404701339179",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-026.log",
+      "size": 808,
+      "sha256": "6dc0abe66c94a286969beb99d3de7443b3872a4b1ca17c3118fd3e7b616e5b45",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-027.log",
+      "size": 806,
+      "sha256": "80d3e1d2bce4db796643bbb1dd654a3c4ffba395de3fdf67b9d830a5419501e8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-028.log",
+      "size": 841,
+      "sha256": "7440699adc1cbe80f82fbba3b488f87f35a38fcf8d8f052c0b2e777e1d910b3f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-029.log",
+      "size": 838,
+      "sha256": "6ec224f325eeb17657109da7347027a47b583f53f71dbdeb7c5aec613c709fa6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-030.log",
+      "size": 806,
+      "sha256": "08ba5d9c1cbae193134950b4f048893fc2a27f9f11a6c5496ef0c9a848408444",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-031.log",
+      "size": 863,
+      "sha256": "930e0991b0ff1a9c1731e2daef5b021ce6e9d01198444b4e0a7e5dbbddead3a8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-032.log",
+      "size": 822,
+      "sha256": "f2dca980187069b418395160ccbd6036822a908aee79055e11c62d9e6f08b8af",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-033.log",
+      "size": 845,
+      "sha256": "65dd9a12669f85595a47a3cb518ca11d5d034a557eb51b23270acb4a869420bb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-034.log",
+      "size": 865,
+      "sha256": "aa33b9b3dc9864ee3759075feac63ebb6646871b8b28ee9e0e1fd1da174a55a2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-035.log",
+      "size": 855,
+      "sha256": "e4c50feafcac6a37104547fee79473cca2b42612a69ba9e5aa97031c2b3e8739",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-036.log",
+      "size": 839,
+      "sha256": "74b8c0cc6a52435a5221d622e5be838d364064c2a18e9876e1657730f6abb762",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-037.log",
+      "size": 837,
+      "sha256": "0c4b4b34771a059c9032b6a4e967af65f0ae7cf31b263aeb6f4379e8f8252d9a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-038.log",
+      "size": 811,
+      "sha256": "95db14b79ef4726ac64a5763ea9e5773f8930a42c46aea03e6ae793e0795a2dd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-039.log",
+      "size": 880,
+      "sha256": "f67b16638b790fb0df7d6282802b12376d7d96abb443b687dd0abdf7a1d9c149",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-040.log",
+      "size": 840,
+      "sha256": "5b5d7eb925b5704cd7483c0ca7ad16243b393c4f04cb92f97d3589c3f12e415c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-041.log",
+      "size": 874,
+      "sha256": "81a7a08148d417cebdac8fc9299cf74c8216e5306d78482cc6b46efbfade36a3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-042.log",
+      "size": 868,
+      "sha256": "346039beb6016c4250460c7f8854195b7c20e1bc7adefbc55ce6251d24e66adb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-043.log",
+      "size": 832,
+      "sha256": "9a47a1842ddadfacefa1ecd3798b507ca1a60b6ff37683ee84d19e96c976b924",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-044.log",
+      "size": 848,
+      "sha256": "e1d614cc2d586178ea56262c3ae4b85c70a200afaac9166d6ff8e0098a14d2e2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-045.log",
+      "size": 842,
+      "sha256": "330a2b78249d68b0532bc11f197068ae3c59e0027bdc6be0ec05cc1c7331eabd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-046.log",
+      "size": 807,
+      "sha256": "9597882b909fd3d12411782ec246f041cd3d6419e7ca623c491e9d6acd176e39",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-047.log",
+      "size": 807,
+      "sha256": "85fc49953dcd333e76a4a7eb94a6d29bb8d6fc3421c1dd97573c17bde4e2418f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-048.log",
+      "size": 790,
+      "sha256": "a0975b06ebf2d2c5ec0d20edcf3f05de335b8ef23e0e0bb131bdc8afc2f0735f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-049.log",
+      "size": 861,
+      "sha256": "d136a5bb6ccf3524cb24df5f71e86c026d9054e578c07ed0639b2dd95129f891",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-050.log",
+      "size": 839,
+      "sha256": "8c27de76739c9cfc92f81e069342df11e818827d197c611a552ca498b5193cee",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-051.log",
+      "size": 19062,
+      "sha256": "592f0439a9391d2f0099a0256e626b3de56d45dbeee1c3fe361df91494a5651a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-case-matrix.json",
+      "size": 10168,
+      "sha256": "d9f5a13c58cde3f0fdcbe9828d8e354341c540de48cc73f79c3fa6b26c71d466",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-red-phone-evidence-receipt.json",
+      "size": 6956,
+      "sha256": "23785e2b40af62b2af6d05b069d012d5351e804d44c855b671c67503643be0d4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-SHA256SUMS",
+      "size": 392,
+      "sha256": "7d6cd0d29bfeb15843da1baff10845ccea1fc1e7b4825646dd060a1854e03a88",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-v2232a-20261202-test-packages.json",
+      "size": 3638,
+      "sha256": "004f86ac3b765b813a317f6aeb6a167dd548cb4d85857321c672a98748475f5f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

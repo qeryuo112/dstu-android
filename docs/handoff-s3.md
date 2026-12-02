@@ -339,3 +339,11 @@
 - 正式聊天续轮验证两次真实审批、按原调用 ID 有序落库后才发下一请求、两轮用量 16/5/21 只入账一次；同时验证待票取消、轮次/工具上限、LENGTH/EOF 和独立变体共用一条审批通道。独立夹具验证读并行、同资源写串行、父取消等待已启动子调用结束和完整 VFS 字节重开读回，不将这些当作生产并行审批或实际插件调用。
 - 真正受测提交 `62812bd1e67b90691b8a912ca689ea9bf7a3c026`、树 `f899fe02a78c0ccec6cc4525776d4ee93e9cb6e4`、2,612 项构建输入清单 `9f3dd892eb88ef4dc52d1896b097c75af31ced0493b4a7f191dfa7ade216b2dd` 已逐项比对；APK 组 `4fd07d57b4b010187112f56a0a96768d376dd653d7731d0cfec25f54d0078f68`，方法矩阵 `05b25e09a2e99e973ee30ae9d73bb7ca3b097d22cf25149a061b728c019d3982`。原始证据在仓库外；[本机](evidence/logs-index-s3-18-formal-local-20261201.json)、[平板](evidence/logs-index-s3-18-formal-ipa2475-20261201.json)、[手机](evidence/logs-index-s3-18-formal-v2232a-20261201.json)索引分别核验 29/52/53 项。手机证据索引包含同包校验与双机逐项审查。
 - [正式回执](../config/stages/s3-progress.json)登记 S3.18 已签收，下一单元 `S3.19`，S3.G 仍未签收。本条提交只补签收与证据，不改原候选源码或冻结合同；本机和平板沿用前条同包证据。
+
+
+## 2026-12-02T23:29:51+08:00 — S3.19 工作区与 Agent 编辑双机正式签收
+
+- `S3.17`、`S3.18`、`S2.G` 的签收已核对。冻结桌面 `e6b2657:host/plugins/chat/src/agents-md.ts`、`host/plugins/chat-pipeline/src/prompt-builder.ts` 和 `host/plugins/agent-workspace/src/workspace-change-set.ts` 的显式项目根、稳定清洗及版本复核对应 Android 工作区；Operit `7a39941:WorkspaceRuleFileReader.kt` 仅作显式根读取对照。普通 App 的 `DstuApplication.chatConversation()` 装配受信的 `MainWorkspaceTurnSource`；宿主从 `DstuApplication.agentWorkspace()` 选择会话根和执行审阅，模型通过 Broker 只获得暂存权，不获得批准权。普通包只有既有模型回环例外受隔离 Debug 条件约束，工作区不依赖该条件。
+- 两台用相同 R2 首档原包，各 **52 项通过，0 失败、0 跳过**。S3.19 包含 4 个正式入口和 3 个 VFS/OCC 合同方法：已选项目才读取和冻结规则；未选或无工具能力不会广告越权工具；Broker 确认只暂存，第二次独立人审才可写；并发人工更新保留当前文件与原提案，拒绝和取消保全原文。审阅和 VFS 资源版本/收据同事务检查，未变更共享 schema 或同步 wire。均用合成回环，未访问正式 App 数据。
+- 实现提交 `68f7395c23c0d99b4e86a3f2b834a662240bab92` 的完整树 `cb8f15f6748e6b868d1ab9090008ab9ccd5ab1c2` 与受测树完全一致，35 路径，2,561 个封存构建输入逐字节核对。复验 `qualityGate`、普通 App release Kotlin、普通 App JVM（380 通过、0 失败、3 项既有备份夹具跳过）、仓库 120 项与 286 个冻结输入；原受测隔离配置另有 12 模块 JVM 845 项通过。索引：[本机](evidence/logs-index-s3-19-r2-formal-review-20261202.json)、[平板](evidence/logs-index-s3-19-22-wired-r2-ipa2475-20261202.json)、[手机](evidence/logs-index-s3-19-22-wired-r2-v2232a-20261202.json)。APK、矩阵与归档摘要在 [S3 回执](../config/stages/s3-progress.json)。
+- 本条只签收 S3.19，回执推进至 `S3.20`，S3.G 未签收。后三档的隔离双机通过不是普通包签收；其普通 App 入口仍需补齐并验证。目前只在本地签收分支，未合入 `main` 或推送。

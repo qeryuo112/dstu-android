@@ -1,5 +1,9 @@
 package com.deepstudent.app.runtime
 
+import com.deepstudent.app.runtime.agent.MainChatTurnSource
+import com.deepstudent.app.runtime.agent.MainWorkspaceTurnSource
+import com.deepstudent.app.runtime.agent.S319WorkspaceReplayPort
+import com.deepstudent.app.runtime.agent.chatWorkspaceRoot
 import com.deepstudent.app.runtime.tools.MainProviderToolRound
 import com.deepstudent.app.runtime.tools.MainRuntimeTools
 import com.deepstudent.app.runtime.tools.S318LoopFrames
@@ -10,10 +14,12 @@ import com.deepstudent.core.common.id.TaskId
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.core.common.logging.NoopLogger
 import com.deepstudent.core.common.time.SystemWallClock
+import com.deepstudent.features.chat.api.ChatConversation
 import com.deepstudent.features.chat.api.ChatGenerationIntent
 import com.deepstudent.features.chat.api.ChatGenerationModel
 import com.deepstudent.features.chat.api.ChatGenerationRequest
 import com.deepstudent.features.chat.api.ChatMessageTarget
+import com.deepstudent.features.chat.api.ChatSession
 import com.deepstudent.features.chat.backend.application.ChatGenerationTask
 import com.deepstudent.features.chat.backend.context.ContextCompiler
 import com.deepstudent.features.chat.data.SqlChatContextHistoryReader
@@ -53,11 +59,13 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 import java.nio.file.Files
 import java.time.Duration
+import java.time.Instant
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
@@ -174,6 +182,68 @@ class S315ChatConversationRuntimeTest {
                 }
             }
         }
+    }
+
+    @Test fun boundWorkspaceProposalUsesRealBrokerAndPersistsTheContinuationResult() = runBlocking {
+        val route = "s319-workspace"
+        val workspace = S319WorkspaceReplayPort(chatWorkspaceRoot(session))
+        ProviderReplayPeer(ProviderReplayReply.sse(workspaceFrames())).use { first ->
+            ProviderReplayPeer(ProviderReplayReply.sse(S318LoopFrames.stop())).use { second ->
+                val url = endpoint(route)
+                val peers = ConcurrentHashMap(mapOf(url to first))
+                withRuntime(peers, toolApprovals = true, turnSource = MainWorkspaceTurnSource(workspace)) { runtime, chat, _ ->
+                    val now = Instant.now().toString()
+                    SqlChatRepository(chat).save(ChatConversation(ChatSession(session, "general_chat", now, now), emptyList(), emptyList()))
+                    val request = ChatGenerationRequest(
+                        "workspace-proposal",
+                        session,
+                        null,
+                        ChatGenerationIntent.Send("Suggest an edit"),
+                        listOf(model(route, "cfg_s319_propose", tools = true)),
+                    )
+                    val task = runtime.ports.generation.submit(request).taskId
+                    val initial = first.captured().requestBody()
+                    val prompt = (initial.messages().first()["content"] as JsonValue.Text).value
+                    assertTrue(prompt.contains("<project_agents_instructions>\n项目 &amp; &lt;规则&gt;\n</project_agents_instructions>"))
+                    val tools = (initial["tools"] as JsonValue.Array).values
+                    assertEquals((expectedAdvertisedTools() as JsonValue.Array).values, tools.dropLast(1))
+                    val scoped = (tools.last() as JsonValue.Object)["function"] as JsonValue.Object
+                    assertEquals(JsonValue.text("builtin-workspace_propose_edit"), scoped["name"])
+                    val ticket = runtime.toolTicket(task)
+                    assertWaitingForTool(runtime, chat, ticket.address)
+                    assertNull(workspace.draft.get())
+
+                    peers[url] = second
+                    workspace.rules = "changed during approval"
+                    assertTrue(checkNotNull(runtime.broker).decide(ticket.address, allow = true))
+                    val continued = second.captured().requestBody()
+                    assertEquals(initial.messages(), continued.messages().take(initial.messages().size))
+                    assertEquals(initial["tools"], continued["tools"])
+                    assertEquals(RuntimeState.COMPLETED, runtime.await(task))
+                    assertEquals("synthetic.txt" to "model suggestion", workspace.draft.get())
+                    val expected = JsonValue.obj(
+                        "proposalId" to JsonValue.text(S319WorkspaceReplayPort.PROPOSAL),
+                        "state" to JsonValue.text("PENDING"),
+                    )
+                    assertEquals(JsonValue.text(expected.canonical()), continued.messages().last()["content"])
+                    val saved = checkNotNull(runtime.ports.history.snapshot(session)).conversation.blocks.single { it.type == "mcp_tool" }
+                    assertEquals("call-workspace", saved.storage.toolCallId)
+                    assertNull(saved.details.error)
+                    assertEquals(expected, saved.details.toolOutput)
+                    assertEquals(2, runtime.network.requests)
+                }
+            }
+        }
+    }
+
+    private fun workspaceFrames(): List<String> {
+        val input = JsonValue.obj("relativePath" to JsonValue.text("synthetic.txt"), "content" to JsonValue.text("model suggestion"))
+        val arguments = JsonValue.text(input.literal()).literal()
+        return listOf(
+            """{"choices":[{"delta":{"tool_calls":[{"index":0,"id":"call-workspace","type":"function","function":{"name":"builtin-workspace_propose_edit","arguments":$arguments}}]}}]}""",
+            """{"choices":[{"delta":{},"finish_reason":"tool_calls"}]}""",
+            DONE,
+        )
     }
 
     private fun withUsage(frames: List<String>, input: Int, output: Int): List<String> = frames.dropLast(1) + listOf(
@@ -390,6 +460,7 @@ class S315ChatConversationRuntimeTest {
         peers: MutableMap<String, ProviderReplayPeer>,
         attachments: MainGenerationAttachments = MainGenerationAttachments { _, _ -> null },
         toolApprovals: Boolean = false,
+        turnSource: MainChatTurnSource? = null,
         run: suspend (RunningChat, SqlDatabase, SqlDatabase) -> T,
     ): T = open(SharedDatabase.CHAT_V2).use { chat ->
         open(SharedDatabase.LLM_USAGE).use { usage ->
@@ -406,7 +477,7 @@ class S315ChatConversationRuntimeTest {
                     val toolRounds = broker?.let {
                         val tools = MainRuntimeTools(it, 19_318, NoopLogger)
                         val loop = S318ProviderToolLoop(config, access, tools.catalog, tools.dispatcher, S318RejectingArtifacts())
-                        MainProviderToolRound(loop, tools)
+                        if (turnSource == null) MainProviderToolRound(loop, tools) else MainProviderToolRound(loop, tools, turnSource)
                     }
                     val transport = MainChatGenerationTransport(config, access, context, policy, attachments, toolRounds)
                     val wiring = MainChatConversationRuntime.create({ chat }, { usage }, transport, NoopLogger)

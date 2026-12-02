@@ -86,13 +86,13 @@ class ToolDispatcher(
 
     private fun prepareOutcome(session: ToolSession, invocation: ToolInvocation): ToolPreparation {
         guidanceFailure(session, invocation)?.let { return ToolPreparation.Rejected(it) }
-        val entry = registry.find(invocation.name) ?: return ToolPreparation.Rejected(ToolDispatchCodes.TOOL_NOT_FOUND)
+        val entry = registry.find(session, invocation.name) ?: return ToolPreparation.Rejected(ToolDispatchCodes.TOOL_NOT_FOUND)
         val descriptor = entry.descriptor
         ToolDispatchLimits.argumentFailure(invocation.arguments)?.let { return ToolPreparation.Rejected(it) }
         if (!descriptor.input.accepts(invocation.arguments)) {
             return ToolPreparation.Rejected(ToolDispatchCodes.ARGUMENTS_INVALID)
         }
-        val binding = bindingFor(session.caller, descriptor, invocation.arguments)
+        val binding = bindingFor(session.caller, entry, invocation.arguments)
             ?: return ToolPreparation.Rejected(ToolDispatchCodes.TARGET_UNAVAILABLE)
         bindingFailure(descriptor, binding)?.let { return ToolPreparation.Rejected(it) }
         reserve(session.turn, session.caller.origin, invocation.callId)?.let { return ToolPreparation.Rejected(it) }
@@ -116,8 +116,8 @@ class ToolDispatcher(
         else -> null
     }
 
-    private fun bindingFor(caller: ToolCaller, descriptor: ToolDescriptor, arguments: JsonValue): ToolBinding? = try {
-        resolver.resolve(caller, descriptor, arguments)
+    private fun bindingFor(caller: ToolCaller, entry: ToolRegistry.Entry, arguments: JsonValue): ToolBinding? = try {
+        entry.trustedBinding ?: resolver.resolve(caller, entry.descriptor, arguments)
     } catch (cancelled: CancellationException) {
         throw cancelled
     } catch (_: Exception) {
@@ -141,11 +141,11 @@ class ToolDispatcher(
             return ToolDispatchResult.Failure(ToolDispatchCodes.PREPARED_REUSED)
         }
         currentCoroutineContext().ensureActive()
-        val current = registry.find(call.invocation.name)
-        if (current !== call.entry || !registry.isCurrent(call.entry.handle)) {
+        val current = registry.find(call.session, call.invocation.name)
+        if (current !== call.entry) {
             return ToolDispatchResult.Failure(ToolDispatchCodes.STALE_ENTRY)
         }
-        if (bindingFor(call.session.caller, call.descriptor, call.invocation.arguments) != call.binding) {
+        if (bindingFor(call.session.caller, current, call.invocation.arguments) != call.binding) {
             return ToolDispatchResult.Failure(ToolDispatchCodes.BINDING_CHANGED)
         }
         currentCoroutineContext().ensureActive()
