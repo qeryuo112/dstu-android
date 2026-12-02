@@ -103,6 +103,7 @@ internal class S318FormalChatToolLoopFixture(
         name: String = "gpt-4o-mini",
         maxRounds: Long? = null,
         maxToolCalls: ULong = ChatTreeLimits().maxToolCalls,
+        supportsTools: Boolean = true,
     ): ChatGenerationModel {
         check(peer in peers) { "the provider route must use this fixture's peer" }
         val base = "http://127.0.0.1:${peer.port}/v1"
@@ -116,7 +117,7 @@ internal class S318FormalChatToolLoopFixture(
                 "profile":{"id":"$config","vendorId":"vendor","model":"$name","label":"$name","adapter":"general",
                     "protocol":"openai_chat_completions","parameters":{"maxOutputTokens":512,"temperature":0,"extraBody":{}},
                     "reasoning":{},"enabled":true,"status":"active","isBuiltin":false,
-                    "capabilities":{"text":true,"streaming":true,"tools":true,"images":false,"audio":false,"video":false},
+                    "capabilities":{"text":true,"streaming":true,"tools":$supportsTools,"images":false,"audio":false,"video":false},
                     "features":{"reasoning":false,"embeddings":false,"imageGeneration":false,"reranking":false,"favorite":false}}
                }""",
         )
@@ -154,6 +155,8 @@ internal class S318FormalChatToolLoopFixture(
     }
 
     suspend fun approve(ticket: CapabilityTicket): Boolean = runtime.capabilities.decide(ticket.address, allow = true)
+
+    suspend fun deny(ticket: CapabilityTicket): Boolean = runtime.capabilities.decide(ticket.address, allow = false)
 
     suspend fun pendingAddresses(): List<CapabilityAddress> = withTimeout(10_000) {
         runtime.capabilities.pending().first().filter { it.address.task.taskId == taskId }.map { it.address }
@@ -245,7 +248,10 @@ internal fun s318WithUsage(frames: List<String>, input: Int, output: Int): List<
 internal fun CountDownLatch.awaitS318Response(frames: List<String>): MockResponse =
     if (await(20, TimeUnit.SECONDS)) s318Sse(frames) else MockResponse().setResponseCode(504)
 
-internal suspend fun MockWebServer.s318Request(model: ChatGenerationModel): JsonValue.Object = withContext(Dispatchers.IO) {
+internal suspend fun MockWebServer.s318Request(
+    model: ChatGenerationModel,
+    assertTools: (JsonValue?) -> Unit = { assertEquals(expectedAdvertisedTools(), it) },
+): JsonValue.Object = withContext(Dispatchers.IO) {
     val received = checkNotNull(takeRequest(10, TimeUnit.SECONDS)) { "expected a loopback chat request" }
     assertEquals("POST", received.method)
     assertEquals("/v1/chat/completions", received.path)
@@ -255,6 +261,6 @@ internal suspend fun MockWebServer.s318Request(model: ChatGenerationModel): Json
     )
     val body = JsonValue.parseObject(received.body.readUtf8())
     assertEquals(JsonValue.text(model.modelId), body["model"])
-    assertEquals(expectedAdvertisedTools(), body["tools"])
+    assertTools(body["tools"])
     body
 }

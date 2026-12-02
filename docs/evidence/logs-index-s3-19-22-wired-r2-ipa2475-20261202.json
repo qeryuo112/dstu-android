@@ -1,0 +1,2656 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-02T15:19:57.777Z",
+  "source": {
+    "repository": ".dstu-s319-22-wired",
+    "ref": "HEAD",
+    "revision": "e99fbf72ea0525a69eec7682a4ca12f5665084a4",
+    "selection": "worktree",
+    "entryCount": 327,
+    "trackedCount": 0,
+    "presentCount": 327,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-19-22-wired-r2-ipa2475-20261202/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-19-22-wired-r2-ipa2475-20261202/evidence.tar.gz",
+    "size": 64459,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "bc502b6af4d5accdebe06be52a31c805bb4bf1d7b33e9e5ebc1d8bca8d80253e"
+    },
+    "manifest": {
+      "relativeLocation": "s3-19-22-wired-r2-ipa2475-20261202/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-19-22-wired-r2-ipa2475-20261202/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "49f0372287e31b7f1eb02233471f7c7b8e74318a102a806016dd7796a693b896"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-path-map.json",
+      "size": 84085,
+      "sha256": "9bb720078b7f7c757e4b9e3fafff878f5d70da4c5950d4a8e422898ad7126ea2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-preflight.log",
+      "size": 1484,
+      "sha256": "f383ec2681e27a8b524366055ca6ff6b724f3f08b0c47d5ef2cd10ff63e1f493",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-run.log",
+      "size": 7476,
+      "sha256": "b410fd8f333e226a927b8e6a9b6f43c44959812b9883eea6995a595b66e0420f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-001.log",
+      "size": 858,
+      "sha256": "c8820b23607ca987e550d0899ad2583fa517eda0fa9fb1b2b45dd8a859c9fbfa",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-002.log",
+      "size": 852,
+      "sha256": "6cec7de454ed7dc7dacd1e46564098661288c98d5d7903c821c8f45da0064e49",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-003.log",
+      "size": 855,
+      "sha256": "8f4c04ac2498d3f7a6e31def8535dec9de0a7a9e0d0138a82fb7439e562b351c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-004.log",
+      "size": 818,
+      "sha256": "329a2c9ee180d4fc3f40a7cd188b94bdb4eca5d76e322c4d936456de341c2915",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-005.log",
+      "size": 826,
+      "sha256": "4c4145408f35cc714a9619a52dbb43f83ccad1117f328ba1b2bdb18c4cd785d1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-006.log",
+      "size": 848,
+      "sha256": "28a85c39df8c765ac752566f72b308f5ff0174691890cd8af227e6e13c4e07bf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-007.log",
+      "size": 822,
+      "sha256": "1365d165b23189245200327bdecd11c2a01b7f0cf43ba93032357b217e815d1b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-008.log",
+      "size": 857,
+      "sha256": "c76c7509b3e2d53d94f088806a7d1365bd2dd6b94bdd665c53969560434c35f6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-009.log",
+      "size": 827,
+      "sha256": "21dbf8a788a1a695df0cd1a91062b4aa39241c2603f110f5f815e73be852f7e9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-010.log",
+      "size": 849,
+      "sha256": "5cf6b757aad4653e4b3cf042bccaafd1497e300f16fc5ddb492adc1cf0137017",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-011.log",
+      "size": 835,
+      "sha256": "eda7fcba3be49558e8171ce2ec5aa6ca2fb044c27de57ce71938d8cbf294fc51",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-012.log",
+      "size": 862,
+      "sha256": "6e5afc1b57bac952a0ceb9330ec7ff2db997bae912378202bbb5f2c2451dd326",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-013.log",
+      "size": 826,
+      "sha256": "de8eba368fbcc7fcc4bcb5cc2e1be63cfc804b3158f2626002b10c2a29ffbbfd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-014.log",
+      "size": 848,
+      "sha256": "3e247fdb5297126e55c8d81bf578cac4279e43e525f8ac66a1d385db3678d7ad",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-015.log",
+      "size": 838,
+      "sha256": "53136eb443f89016dcf3b0937dca07057f4ece11496a178fb3063df524fe1bfe",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-016.log",
+      "size": 833,
+      "sha256": "efd9e899bf670721a292f939e7575fb1f3d0492ac59ba3c0d18be0effa4cf39a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-017.log",
+      "size": 852,
+      "sha256": "5bc38f6383d5160d372647e4ad65864101f8ec9f7d67d8809002c9875dff4744",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-018.log",
+      "size": 840,
+      "sha256": "9227b19aa4864db5a4116dbee98f1b2c46dc75b0c8052f5677ce43fb114e61bc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-019.log",
+      "size": 844,
+      "sha256": "24233d6fbe561edc81ca44da8f50ae3ddf9452004ff51c2a88d9245d224acbb1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-020.log",
+      "size": 839,
+      "sha256": "1b105ccd66e13b07dc0a00b69a0d5bf6df3b5df1edd5cc85bf14f296a6c7d222",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-021.log",
+      "size": 851,
+      "sha256": "8d2651ad9056a121a05b12c33823d18010147fbc4a0094df9dbbe899927f4da3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-022.log",
+      "size": 844,
+      "sha256": "b336e169bc283b29b721ce67f902c6df817df9179f322a12864f894b57e6a417",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-023.log",
+      "size": 858,
+      "sha256": "7e542da67b6eee3e92f618fd6e67a8c6a77e1a9bd92042cf869feba1a920416a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-024.log",
+      "size": 808,
+      "sha256": "b88a0b1e7babffd9aaab1d778d7f7243028137b8c40f7a2f5c65f7af60242adf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-025.log",
+      "size": 804,
+      "sha256": "9b342cb9ed813076f775bc49fe3e06733d7866b2f1831a0a52e5e7404b41ec4b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-026.log",
+      "size": 807,
+      "sha256": "359700f6c4aba8cf7767eedfa8e4770edcb8e374b1b86adba663bb83c6dc076c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-027.log",
+      "size": 806,
+      "sha256": "cf2699b7bcb4fe2efed2299e95773c5979db885b9310dddf1fc6939c7822f8e6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-028.log",
+      "size": 841,
+      "sha256": "b15daded4e7d32b3bb19180052a413679f7a4cb78bfd667d62a926b993b174b2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-029.log",
+      "size": 838,
+      "sha256": "7d9a221c99234763af944a79362bdb7df001c97a3b197c0e0572d539e6848300",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-030.log",
+      "size": 806,
+      "sha256": "af1a35aaf471cfa7c334940064aff258bc060960180235e4f1d4a0fd7baa233f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-031.log",
+      "size": 864,
+      "sha256": "ddecf081cead7d29f7e1c99fd7f1743ffb9488d0791fa79f1ce0269ff1816df6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-032.log",
+      "size": 822,
+      "sha256": "46ec76ef06752086d2660f86bea159671d44fdfcc5f4053493c9245b1c953b80",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-033.log",
+      "size": 845,
+      "sha256": "8eae17c23245c077f103d01dd6ef274c52a41914663480e73c0ca0c027d8919e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-034.log",
+      "size": 865,
+      "sha256": "6181069d034d48118d104852766ff9d08ad2aec71b77a2726912146215b27ce0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-035.log",
+      "size": 855,
+      "sha256": "bc70c743cbd4558612ed8ac0088e0ddd287b2acc91c350c60bdc83996b094c0f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-036.log",
+      "size": 838,
+      "sha256": "97357ec66a5f3695b30d2b0f208a28de1f9206cb22757cd45cea5f6ea9426ea8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-037.log",
+      "size": 837,
+      "sha256": "d9d2452e3727463d293f169cf1d8a7a14b3aa21791209f065af7a5e4059ff28c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-038.log",
+      "size": 811,
+      "sha256": "9c76f6f7cb57001de3ca27a7467634d4aed4f7dcc129a514501e915dee08547a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-039.log",
+      "size": 880,
+      "sha256": "f31bb216cadd5c235b5ebf075c39d5d6a10b8838b0ba1895ff314788fff28571",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-040.log",
+      "size": 840,
+      "sha256": "03eeadc37b01b048e80bb196be8f4f3e8229ccc67820936f0f5a455a8184fe5e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-041.log",
+      "size": 874,
+      "sha256": "6e150b50dc2c01184df3ee18ec26aef5461f2d0eb3624ec0bfcee5de457b1ba9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-042.log",
+      "size": 868,
+      "sha256": "bc64e490ca3ad7fcb225a46c925a0b27ee043b587637bc89d28b91f2370ad377",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-043.log",
+      "size": 832,
+      "sha256": "cc67ea16d1461371b4b6ee5d52b9c366687cbccc91fb40794f0d0e526c9ee127",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-044.log",
+      "size": 848,
+      "sha256": "e010f0947c8614fabe773dbf749c47894f84bc3f23181ab265897d175d314fbc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-045.log",
+      "size": 842,
+      "sha256": "39994537dfb3475646d61c3232c494213f2f914d838f23be5346c5268a1faf63",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-046.log",
+      "size": 805,
+      "sha256": "5bbb49eecff8e5380d5a2be1266a4e878810ad94476503669e799963e937db86",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-047.log",
+      "size": 807,
+      "sha256": "e07be1a05ee33665b4377b97d77dda82186fc2f0f2de8bb3d306b53473e7ac69",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-048.log",
+      "size": 791,
+      "sha256": "7acb58f4233d2a8fe962339a542260bd22425846f5a70450eb94ed6c34b92ef9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-049.log",
+      "size": 860,
+      "sha256": "cfac3769677e3849d705627213b5c98e258204b8176758dec3c747b3ed3abdd5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-050.log",
+      "size": 839,
+      "sha256": "7feea47fa0bb5493c552f73c6adf1ddeccc88092e0074bade35067eff31579c1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-051.log",
+      "size": 835,
+      "sha256": "540c3bb2bcad9a09a60a27bf821bbba521f49798a1dcd0587fa899fdc8ff06e2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-052.log",
+      "size": 875,
+      "sha256": "41774b843eadf607206ca82ca247dd54ba7412ac8a0844d75484cadf761cc3b5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-case-matrix.json",
+      "size": 10168,
+      "sha256": "d9f5a13c58cde3f0fdcbe9828d8e354341c540de48cc73f79c3fa6b26c71d466",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-tablet-evidence-receipt.json",
+      "size": 7476,
+      "sha256": "b410fd8f333e226a927b8e6a9b6f43c44959812b9883eea6995a595b66e0420f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-01-s319-inP8JGNv-verified.json",
+      "size": 951,
+      "sha256": "ad7a360d8595871a59bf2fc1a50ec82dfbcf03d39ed61590c73b740fa6c12d45",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-preflight.log",
+      "size": 1515,
+      "sha256": "0d9fe1ba12a69d1a313b5295695ed24aa4bac99a453c1a3d77d36353b1459883",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-run.log",
+      "size": 8141,
+      "sha256": "43653a4ec118091e2ec753ce461fb0796fa92b6bcda40821f43f7c7b0b6bc9de",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-001.log",
+      "size": 858,
+      "sha256": "4851c34f5da53042de098f1c026d65a8783217b7ee0801c5cea4738355591340",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-002.log",
+      "size": 852,
+      "sha256": "b49545a4171c1746ea119e2cd60406fc5a91f15542de04432e6446f5a61733b3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-003.log",
+      "size": 856,
+      "sha256": "5cc585ffde73146ae30de87259a09d62cc4784195658ce5f77301a9dc059fed2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-004.log",
+      "size": 818,
+      "sha256": "09a4d01d1c9ba0e68d6900cda78fa5169fcd55c6ac4a6572a5636173a25693b4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-005.log",
+      "size": 826,
+      "sha256": "3dfab082b64cfc3978d1f8b15dd23a04861d2d4abc72fbc2b05c0638f65f12cd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-006.log",
+      "size": 848,
+      "sha256": "473f810e7d29299195ed1d87fa693bf31ecda1658443426987a8ee29784b655c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-007.log",
+      "size": 822,
+      "sha256": "e7545127a74b7fff9e923a3e469f71f9d2c257508d110d311043124edf2ec781",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-008.log",
+      "size": 857,
+      "sha256": "bc10a5ebe6b9faa6c31923a5f3c7fa97e313423ada9e4dce1f5ad0dfbfb1b650",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-009.log",
+      "size": 827,
+      "sha256": "d45c9531ad79d7774a5c282205a8071c0d55399619b3a4e0655833eeced69289",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-010.log",
+      "size": 849,
+      "sha256": "d898eb11a2a1eeee5f37a060143a7854e60d0412a61c9f29f6b88d98accb1965",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-011.log",
+      "size": 835,
+      "sha256": "9c1a58bd1df8fbfe4c831d18aa31086f14b6910a5e8f07360d29ee3ec9de3326",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-012.log",
+      "size": 862,
+      "sha256": "84fda473dfb98b746cdadd8e7a564c835f55e3d7bf1e226284e8a598fbf3c620",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-013.log",
+      "size": 826,
+      "sha256": "ca5971c7d2925237d614c4a8fedef2773ecb1fc8bc3a99ecdea6ac2b0bccc212",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-014.log",
+      "size": 848,
+      "sha256": "e125b910e1507a057602ebb08e47b3d32f408e78ac1eb2d8a8ed570dc8f39cdd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-015.log",
+      "size": 838,
+      "sha256": "ac6b8bd0b5e6e30aeb67aabae3616b154b43167e82983637f49d3357e071ddc4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-016.log",
+      "size": 834,
+      "sha256": "4423dbb330cc64270ef3f2c49c4729999aa2023209a5bfaacc641171b78c03f6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-017.log",
+      "size": 852,
+      "sha256": "f82d733c1ba7da90c88af71f71f983134cf95fa1f70b80b83091cb6bc1f2f014",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-018.log",
+      "size": 840,
+      "sha256": "dd1d183b1d313a169f7f7643fa58424189c489dfe5ee6517a61b2fed085b8391",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-019.log",
+      "size": 844,
+      "sha256": "dfe0d9f6b41191b06f1eec0fdd3d18ff44d5696778384e6e8e9cb3538d527440",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-020.log",
+      "size": 839,
+      "sha256": "1b105ccd66e13b07dc0a00b69a0d5bf6df3b5df1edd5cc85bf14f296a6c7d222",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-021.log",
+      "size": 849,
+      "sha256": "83a3e8ed02033b66b001b73d3269dcbae4341247b006b366808a833018ac373f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-022.log",
+      "size": 844,
+      "sha256": "e4b10b6f6f4bec11a15ef3f8b3ac042c03581ac439e783a8a0bf84a8b7729424",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-023.log",
+      "size": 857,
+      "sha256": "5193a5a4e878df57b9d8817b0023e4c1e473b43364f974e5e935409c09e3d75f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-024.log",
+      "size": 808,
+      "sha256": "d200c9d8e63d20c7acbaff16eb755c05658f24348e5120eb8921d1a0b227ec35",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-025.log",
+      "size": 804,
+      "sha256": "b0f36609d0ebd3acbaced398270e6208efbe2750f67957babc5d3c6fec770538",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-026.log",
+      "size": 808,
+      "sha256": "581581f539818239ffe2ebc3456dcf8e01320fcbd63992944634803f4857bf9d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-027.log",
+      "size": 806,
+      "sha256": "85e548fefa448ea649c6343524b8848ce899ca061f398376a9ab5992af5f7ebd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-028.log",
+      "size": 841,
+      "sha256": "c359f1e4127016df34df4453346a1c34de966e062a5ae48c43d1c9399859b24e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-029.log",
+      "size": 838,
+      "sha256": "c4b3937eaa4ad0d2ce8b4be29ab850a84045ff0064df258f1b6a9f85a3462c1d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-030.log",
+      "size": 805,
+      "sha256": "0758c83fe56aaa80e2811edd27046fbc8db4b4908326aafe37a94e2218ddf3d4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-031.log",
+      "size": 864,
+      "sha256": "e02132982abd3c69a49c4761bd1f395504054ff836bd9d214a6a9a02619da726",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-032.log",
+      "size": 822,
+      "sha256": "0ad1c43730950ac970a66f887f7e32890c688f3c50158309b19d9fbb8b3acd10",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-033.log",
+      "size": 845,
+      "sha256": "395c3b6bb4fdb3f8c5806a8994f815266dee1f4a584ddc9e5ceff5c14dc15454",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-034.log",
+      "size": 865,
+      "sha256": "6181069d034d48118d104852766ff9d08ad2aec71b77a2726912146215b27ce0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-035.log",
+      "size": 855,
+      "sha256": "7106cb686aaa7b17db03ba1933b296bb504609bbf4a039a35858843d111faeec",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-036.log",
+      "size": 839,
+      "sha256": "f262a08afa94ee92695937c8e8bffc962d5565f2e3ab38f398bed83d9473afee",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-037.log",
+      "size": 837,
+      "sha256": "928eafe2986be74f910ea9ffae51fb0bd71df958c74c2f0da654e86b89cdb27d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-038.log",
+      "size": 810,
+      "sha256": "4f7cf35801c26703b224edaa4cf0587b450782815508c4e54bdb2db96059e479",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-039.log",
+      "size": 880,
+      "sha256": "92294223dbad3e2ee5ef6614fc5c94edcc040586f779f52a00c444f74aeff83e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-040.log",
+      "size": 840,
+      "sha256": "5d0873eddc12bdfabe2977b3f7ccf52c68c4a7aabf2c2acbce35d1d1401f82dd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-041.log",
+      "size": 874,
+      "sha256": "9a4336b8a46c633d1e114cf47f9dce904fc0cca2336f6be544260738b107d650",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-042.log",
+      "size": 868,
+      "sha256": "02dec45a4df68a62a930289bea628f2435d168b5595031a4386caf5580c1b603",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-043.log",
+      "size": 832,
+      "sha256": "ec7a962338a69dbbcc9ec5368af09911f578ea0b185d890c006378ae4174ab22",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-044.log",
+      "size": 848,
+      "sha256": "dae6c27f52f106572329a5cde8851a85e2719bf883b7d07e69c666f130ee7b51",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-045.log",
+      "size": 842,
+      "sha256": "5bb29807589e4cabb4bc9ee0eae885f352bcfedfc1f4134dbff5413b53099e8c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-046.log",
+      "size": 807,
+      "sha256": "08726d00c9e3690fbb22014fb6c0cd26c57a74526f63cdcecf8a71aaa1d2add0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-047.log",
+      "size": 807,
+      "sha256": "e5ff1a99a0f8bea6fc9654092270a1ff7442f256ca25a166c62ecf3b90098120",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-048.log",
+      "size": 791,
+      "sha256": "af014f6fb71f286bbb24fb97f115aff8d1e5545ba73413d3ad27664878b6d3b7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-049.log",
+      "size": 860,
+      "sha256": "7082e6e63df020931eebe932a8ad5335c209a5b92c3a2f78c00ea509dc13865c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-050.log",
+      "size": 839,
+      "sha256": "df3de1ac50b9e344335a9a0b128d9b6e2e09ae6bce095e822e2e6208ab8acd82",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-051.log",
+      "size": 835,
+      "sha256": "8ffe7ca6f776ac621fdda02a62d93bb5b6d1c3917913fffa02cdf42a413fe4c8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-052.log",
+      "size": 875,
+      "sha256": "86548f26fde3c1b9abdd92535442495121a0977b04c824e7d8f55428fbf2a91a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-053.log",
+      "size": 810,
+      "sha256": "7ef6221c0d32a041adc896756300a97cadcba2b25737ea7b1b2a62b73d101f9c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-054.log",
+      "size": 820,
+      "sha256": "bb5e62fe101f8b11ecd7ec8f9db83349630d3bc0c05e2e4f84534e757e37ee27",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-055.log",
+      "size": 828,
+      "sha256": "ab353d8d8b285230397b655abe41c420db7fcec3800891846964048cee4160a9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-056.log",
+      "size": 827,
+      "sha256": "cb0940d44de09ff23299a47a260f2c6c8c614d68fdac1d39c05f3c206b01ef79",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-057.log",
+      "size": 836,
+      "sha256": "97043f9b9ea5941520e3e7b6d08424e1e2f23359e2be8d7c01dcff7407d17f60",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-058.log",
+      "size": 829,
+      "sha256": "f6693d67d96542510ad872d25664e70b0253e7f61ef6a344c56bff295f6dea42",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-case-matrix.json",
+      "size": 11316,
+      "sha256": "3975be141f463953d6bffb126bc7456a333297c0aa56c27737156ec5dff8d4af",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-tablet-evidence-receipt.json",
+      "size": 8141,
+      "sha256": "43653a4ec118091e2ec753ce461fb0796fa92b6bcda40821f43f7c7b0b6bc9de",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-02-s320-MWacg2Ux-verified.json",
+      "size": 982,
+      "sha256": "c06213ac9671150d8ef3234ea01fe61377386c2b4242416c2340432498504516",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-preflight.log",
+      "size": 1546,
+      "sha256": "77e3a4c820aa27a28a611c5c8ff2fd790ee466b10c665ecfcceee6eece1b1a1a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-run.log",
+      "size": 8828,
+      "sha256": "049c58d3f56c3ec1d321cda01f548410957990f0ec7fae84d9a34922c2544382",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-001.log",
+      "size": 858,
+      "sha256": "28dd79db4bd273df3e82efc94a825f9e0c6e950ec818c9d762fdad62704f2f86",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-002.log",
+      "size": 852,
+      "sha256": "7d050d285b22c45cafbde0e4c0df789889dfa32e294c816f19a5bf0e53251d9b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-003.log",
+      "size": 856,
+      "sha256": "048ed1690a2c57acd3d46762968b2e2b73d6c0ca1e81b43db55977f338d1c09f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-004.log",
+      "size": 818,
+      "sha256": "0a63e485512a4f485c8de82afcf6bebce4a4303c54c5f40344d1007607cca0a0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-005.log",
+      "size": 826,
+      "sha256": "3be49eda24ade8b1278961276c382441c906cb5a4e4bb80004d8f7f0d0a1bbc3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-006.log",
+      "size": 848,
+      "sha256": "01cc54f9d8e4e70c54c4a0009443a5b5022f1f2ffd33b5981e38afe4c39d50c7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-007.log",
+      "size": 821,
+      "sha256": "13e8e1ad0550e136c9c325a231075005244c03b5d453d2e423f97c00fbe90262",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-008.log",
+      "size": 857,
+      "sha256": "5470a3e67f4fb396ab369da66ecabfccaffc38425716103b748d02225a3fa110",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-009.log",
+      "size": 827,
+      "sha256": "951764786fc812aaa102664460f71351d2ea78ce9582bbeb60cbdb68ee1888b5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-010.log",
+      "size": 849,
+      "sha256": "2d0fe46bd7fa0123b4f439777ce560166e7b4a93d0da0d11d4c9f312454eea5e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-011.log",
+      "size": 834,
+      "sha256": "0d61f65210289892a0c78ea3dc044be728e8e32c46594f4081f34eb640e5b289",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-012.log",
+      "size": 861,
+      "sha256": "170e09318cf1b4b80436511ee29ac16d2d7a153e0e9157bfab0a4c64d3257197",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-013.log",
+      "size": 826,
+      "sha256": "9f2afa3f3e81626d0efda0e46680952d6f19ce3a91147c94f0be21606b0a566f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-014.log",
+      "size": 848,
+      "sha256": "86d1a04aca8da7693138325b7ca167cae6cab931d3896a1d0e05c90e33198f14",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-015.log",
+      "size": 838,
+      "sha256": "6246f5121bbfcab7731fdf0512f0a9435d7d4ef6c733004fd50e69c5fca80e1d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-016.log",
+      "size": 834,
+      "sha256": "15895e43d45d9ed00b0258537360d7848abe469929cefe869f866f502c43a71e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-017.log",
+      "size": 852,
+      "sha256": "fbb21c1465ca2a777da7626f361c585780813f8f101585afee2cf215719f4ca8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-018.log",
+      "size": 838,
+      "sha256": "b143d2cc6d1423c5930008ab77f18af1158a48c5b6aca886ca302919112dbfef",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-019.log",
+      "size": 844,
+      "sha256": "fe6c005f63a65bf36412a2d6c5d8865e9168c674185fb032e7d9d92167b9e8fa",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-020.log",
+      "size": 839,
+      "sha256": "489f39563f7d282b49b17cfcfedbbda719b8826b263b3ee35d3da9f33ac495ef",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-021.log",
+      "size": 851,
+      "sha256": "faea439996ce8d80e8edfa3a528caeb3edf63a8c72ae30e506cd1293ec472489",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-022.log",
+      "size": 844,
+      "sha256": "ee7cd1c21cd2cd65bda107d19a19754ea9107196b1a584c5b88299e5e006afae",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-023.log",
+      "size": 858,
+      "sha256": "23b2d466e4e4b442709b7a79307a2bc7dd663ac65d557af40e1ba71f1ba11669",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-024.log",
+      "size": 808,
+      "sha256": "b88a0b1e7babffd9aaab1d778d7f7243028137b8c40f7a2f5c65f7af60242adf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-025.log",
+      "size": 803,
+      "sha256": "d6415c086c1c8c780f698790be3920da92d1605adf7112fcc7635fb91c111ee2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-026.log",
+      "size": 808,
+      "sha256": "581581f539818239ffe2ebc3456dcf8e01320fcbd63992944634803f4857bf9d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-027.log",
+      "size": 806,
+      "sha256": "b1ce4bd31deedd4f0ff435155a76fdf858f6b7c9990fbfd18b0be95b48dd4144",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-028.log",
+      "size": 841,
+      "sha256": "f0373524496b302d627818b426ceed37aa8a974b5b3ffcce95b0049c904a9bbc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-029.log",
+      "size": 838,
+      "sha256": "c666c4162ea4e84aad33e3a0bea32cd826f4f5a6acf5ad7609352cf42ea0621c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-030.log",
+      "size": 806,
+      "sha256": "901c2ee90f51c1d84a47041141a96991cffe8b2ac45a59543cf44c6ec5b413f0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-031.log",
+      "size": 863,
+      "sha256": "4570aaab895d6a253242c2bde9a2eaa4353ab23fa533396d1c516e9923de25eb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-032.log",
+      "size": 821,
+      "sha256": "0c72d6628958d83c4f569503f15480259bdaca6b576bf722f4b5d4a9d2940cb1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-033.log",
+      "size": 845,
+      "sha256": "98b0122c8e0c7a4711faa812588f44f83d8852a4f3cb23f89a1a800ebcbcaa74",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-034.log",
+      "size": 865,
+      "sha256": "dd98672d26f2338631d78cd4d6c3cb648834c621796e615616476b651450512d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-035.log",
+      "size": 855,
+      "sha256": "ac2d129f465950ef95744784d252bb047f7f777ea025bc23d572d78a3219eae6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-036.log",
+      "size": 839,
+      "sha256": "fe3a8e310649994099854bd4d36c1e483323c3e500f35c56a3d9cdda49add909",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-037.log",
+      "size": 836,
+      "sha256": "e83f0c345e5d606524849076793ac9dee6084fd7cf9b79d93275d625fcc2b026",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-038.log",
+      "size": 811,
+      "sha256": "9c76f6f7cb57001de3ca27a7467634d4aed4f7dcc129a514501e915dee08547a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-039.log",
+      "size": 880,
+      "sha256": "cc932b0f2bf3990a4d92790b1dc60815cf5baa6e8a45c4390a56bf7d7185e6a6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-040.log",
+      "size": 840,
+      "sha256": "41a1b3f0c4de436b7a999f5c8bbc06a175658e303b15998901090db0f418c438",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-041.log",
+      "size": 874,
+      "sha256": "27d442ef7bfd24c5eba56766aa145ffc18f4652695b9db59b7b6e584994b20be",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-042.log",
+      "size": 868,
+      "sha256": "c373b42ad1a906d0cb6ce65b1e8dbee56326b790f80225055520a2a4cecccde7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-043.log",
+      "size": 832,
+      "sha256": "6f5015f9a5c452446c0aa76efffaf7056c4d945290e38a94b51815b5dc061b98",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-044.log",
+      "size": 848,
+      "sha256": "7bc89294ebdab5f44660bd326985f1c74c82bea837ec60fdc9bc2fad9089c129",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-045.log",
+      "size": 841,
+      "sha256": "a04d15ab87c0a09b69caf487f391efede565b789357cdcb94541383c620da952",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-046.log",
+      "size": 807,
+      "sha256": "5a859e1a63b8b73412266d7c2047ac87d420a19cb4b67f36799cdba5e87f2c15",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-047.log",
+      "size": 807,
+      "sha256": "b87405f9d2cf0e0cec8c91fab43e750aa4b28be6d0165671e8255998a8f7f148",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-048.log",
+      "size": 791,
+      "sha256": "aaba8d547dca3b61fb73962f4c9c3bda0a26d467da5c39a3c066a70afca9fbbc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-049.log",
+      "size": 861,
+      "sha256": "06a4a67b967128a800dbd23670229a28a6027014e0ddd723802628a75b2d33d3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-050.log",
+      "size": 839,
+      "sha256": "9a47f04bba2084a5e9d470a36e1ea62bff5b5e079c242e3e12348247ec2581df",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-051.log",
+      "size": 835,
+      "sha256": "f4217a440e5ec9baf16466971b86f790e7046cbdf7a64739dc59ecd5b9e9917f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-052.log",
+      "size": 874,
+      "sha256": "2c71354f6ac8555fb845af9b47cb50367eaec14dc4a5136a1e47ed6598db53f4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-053.log",
+      "size": 810,
+      "sha256": "b30c2e4864102078d757722f0eb840d8ef65812e366229e7bbcc65e16ad9db7c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-054.log",
+      "size": 820,
+      "sha256": "55296c0ac2aeae12d6d324347a63f337d64e19375c4c14eff55c7d33c3d62cba",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-055.log",
+      "size": 828,
+      "sha256": "0f690184ddb22e6936fe6f32585c7e09580abd6d12494729ba9be0322d5c4ee4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-056.log",
+      "size": 827,
+      "sha256": "75bc1d2c6ae8285fd18fd33b01e60bd3d316935d1fb0bbb9c5666da8cfe720e3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-057.log",
+      "size": 836,
+      "sha256": "717ffc1e62a6424a734b98aeefb93aaabfe81efec7493c2a5a22cf751c18e9ad",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-058.log",
+      "size": 829,
+      "sha256": "c739e2eb39ea2dde1545c743e2e907c3714634be39a8d3e34fe04f4bd12262c6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-059.log",
+      "size": 856,
+      "sha256": "7028d02e4594b08cb2d6888e7b24b25fdd248074d2c43e6de7eed7b452bf483a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-060.log",
+      "size": 832,
+      "sha256": "507e019fddf86a0b796da8451327a9b8f1ba40bcee76d55e050e35cffef28908",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-061.log",
+      "size": 834,
+      "sha256": "e728fae775dfaf3cea9db136f144ddd8ac156eab7eafbea6ea5c05e44318e80b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-062.log",
+      "size": 827,
+      "sha256": "9f30ac818cc8f0844fa70500cc5b8af81f8a0395e4fb6855690017f2147b69c9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-063.log",
+      "size": 814,
+      "sha256": "a457141d5cfe8638f697985a2f8519d861061fe05a1051af01c90d964f720a69",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-064.log",
+      "size": 823,
+      "sha256": "8811557c3d8914b7de82c66ef402b38c2bfd8302d510288426a2f59248ce4f8a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-case-matrix.json",
+      "size": 12486,
+      "sha256": "89455ef5d2fbb33df17d42fd8a3388067a1c7699d840754cfae0e63cbbc5a053",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-tablet-evidence-receipt.json",
+      "size": 8828,
+      "sha256": "049c58d3f56c3ec1d321cda01f548410957990f0ec7fae84d9a34922c2544382",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-gR5hC9oY-verified.json",
+      "size": 1013,
+      "sha256": "e38002dcda3b6b8ad70d98c5e606f2411bda27f370f30fd99fcae00b3367417a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-device-040-diagnosis.json",
+      "size": 703,
+      "sha256": "c27c312c8a348df76ffc289b220b9676e8a39daa38e5ef173a29818f1449ca7f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-device-040-launch.log",
+      "size": 21229,
+      "sha256": "520635494a945977b9e7929e611d2ffaf35240f0044ef6bbc8cbd5ff1d69e2dc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-preflight.log",
+      "size": 1546,
+      "sha256": "77e3a4c820aa27a28a611c5c8ff2fd790ee466b10c665ecfcceee6eece1b1a1a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-run.log",
+      "size": 1255,
+      "sha256": "6da7d1068349d5023d8e38989d574de0ccf979c24d75455cf14e65272cd65b46",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-001.log",
+      "size": 858,
+      "sha256": "f56d133623bb4ec6f5d3ad09955c586e452b557a2e9f7de7a3022563ff485e83",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-002.log",
+      "size": 852,
+      "sha256": "b49545a4171c1746ea119e2cd60406fc5a91f15542de04432e6446f5a61733b3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-003.log",
+      "size": 856,
+      "sha256": "5cb6946a880a0f33f2a69733ffca44f0dc69cf054e2fa32f608d5f4e2c31aa4d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-004.log",
+      "size": 818,
+      "sha256": "576b8e8793fbeae4cd76db7ea8dfda7012d2ae43947f595244275f9c2e12ca9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-005.log",
+      "size": 826,
+      "sha256": "7f5dc700336d9bfb93754a8dabd7a0035350dc007be306d8c224140864f0465c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-006.log",
+      "size": 847,
+      "sha256": "d29a6fe9a36073bd9e338b2af19fbc77da6dfb016929e502d531ac747449077b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-007.log",
+      "size": 822,
+      "sha256": "8cb72e206b32644e09b055f26e371d3b1116ac816b5a58af7914b438b82b033b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-008.log",
+      "size": 856,
+      "sha256": "f1ec9a88fa70de48c728c0c9a409a022791d327e451b0468814cf919ac21bf0d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-009.log",
+      "size": 827,
+      "sha256": "44e91319e60538ae3dfb4bbe1e7eca9197b1fef1d7372b834cdbf96254095cb5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-010.log",
+      "size": 849,
+      "sha256": "2d0fe46bd7fa0123b4f439777ce560166e7b4a93d0da0d11d4c9f312454eea5e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-011.log",
+      "size": 835,
+      "sha256": "fcc470f1eb7538768dc83e61f09c9c2059bc183b3bc0a8027f0c36c5a3df4707",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-012.log",
+      "size": 862,
+      "sha256": "5038643fbe8b745fcb5af9928ab0412ee18f68b3e1b5c84d073e82b4609ea5a5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-013.log",
+      "size": 826,
+      "sha256": "c91d108c80974f8a28658f5035ef97abf55eca37e0486201e83ed09f61038b25",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-014.log",
+      "size": 848,
+      "sha256": "06994eca452eac3890c254dda265b7a73c3c043f5e5436bec52ffecff028256a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-015.log",
+      "size": 838,
+      "sha256": "bb53af32cbe865519c7e2c5d457bc63eab027f1ba54943b59008e89b1dcec5a5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-016.log",
+      "size": 834,
+      "sha256": "1330abf1a4da36f6f64326edbfc060300fd37c96ce0b4c191c3219ad28555a95",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-017.log",
+      "size": 852,
+      "sha256": "bd5c840b2b364f5ecc0d632d3edbccb94abfa0f8f158e476a437a286ed802a1e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-018.log",
+      "size": 840,
+      "sha256": "acd55fdf7cb2422df5cdc331671be37d54ac18a961e075e87da3d2bca34f2d72",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-019.log",
+      "size": 843,
+      "sha256": "35f12e41e0a4d43fd89023fefe50620a0464fa95b05b00299c30086a4ef3413b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-020.log",
+      "size": 839,
+      "sha256": "022c2159dd6d89f7e57545034f00a24e0689bc8423cc7e972d5f5cc7050fa995",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-021.log",
+      "size": 851,
+      "sha256": "e53013c1603d35c5f3158861470293e2d010c7431dbccb851b3abfb8aac1a1ec",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-022.log",
+      "size": 844,
+      "sha256": "27c2fd25a1a757a05b705042a956996fd3c7b74075b9cf046686e425b27d7643",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-023.log",
+      "size": 857,
+      "sha256": "494012fe424900a791dbfce35c2cd9a0eaee4dc71cf038c53e0ca7ecc886c863",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-024.log",
+      "size": 807,
+      "sha256": "1106cd1b26141344ffdb02731d500a015d334655da0d5fd2a6cf259d7243e728",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-025.log",
+      "size": 804,
+      "sha256": "9b342cb9ed813076f775bc49fe3e06733d7866b2f1831a0a52e5e7404b41ec4b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-026.log",
+      "size": 808,
+      "sha256": "a1086f79e366e335341f6a923b1da7de39d81780ba8b7f48ab966f30804b789e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-027.log",
+      "size": 806,
+      "sha256": "705cc8dcf02d11638b3626f8f1aa36bb4449e5957a3742ba88b44fb24f60c3a2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-028.log",
+      "size": 841,
+      "sha256": "8f6a50cb972e4f6114e43638de34f36fc7e0358e9580b02dc87fcae4151f2a5a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-029.log",
+      "size": 838,
+      "sha256": "845dd95b46ce82e4eccb80f808240886bc0bdbcdfa7f42e09838caa59f540f6a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-030.log",
+      "size": 806,
+      "sha256": "c9c36819070796fc7892105e6b342eda6855a657f5c8e517ecd39ce534c33ca6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-031.log",
+      "size": 864,
+      "sha256": "f627095771143ab80942e0e4441aef963cef7d694befe3beabb483f874c4dcc3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-032.log",
+      "size": 822,
+      "sha256": "dc01a263ff56821bae635ab073a661966c2348ecf111b6bec02f7732e1d1ca07",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-033.log",
+      "size": 845,
+      "sha256": "395c3b6bb4fdb3f8c5806a8994f815266dee1f4a584ddc9e5ceff5c14dc15454",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-034.log",
+      "size": 865,
+      "sha256": "6181069d034d48118d104852766ff9d08ad2aec71b77a2726912146215b27ce0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-035.log",
+      "size": 855,
+      "sha256": "c6927a9410edb7e160d384cd857cc1f039684b4e7a65ef5f0f8c771e1e9b1d5d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-036.log",
+      "size": 839,
+      "sha256": "fe3a8e310649994099854bd4d36c1e483323c3e500f35c56a3d9cdda49add909",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-037.log",
+      "size": 837,
+      "sha256": "928eafe2986be74f910ea9ffae51fb0bd71df958c74c2f0da654e86b89cdb27d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-038.log",
+      "size": 811,
+      "sha256": "623464e656abdd4fb7bc0f93ec224e2f94b1968a5e3a38c2bd9220e223dd9be9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-039.log",
+      "size": 880,
+      "sha256": "4e52877eb5dc88f6b61ad28f27c7e4ea7609c79d36ff4b2b35258c423c750a9a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-040.log",
+      "size": 74,
+      "sha256": "cc376fcd260b55a01f82c04af5e0a9ead88516f600131a38bdea1a3e05b10a8d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-case-matrix.json",
+      "size": 12486,
+      "sha256": "89455ef5d2fbb33df17d42fd8a3388067a1c7699d840754cfae0e63cbbc5a053",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-03-s321-IJN6oBgj-tablet-evidence-receipt.json",
+      "size": 5464,
+      "sha256": "0e98654e581b0da5bc01aa0fd06011a37f4e4dd3b81260ccf04e9822d7796d21",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-preflight.log",
+      "size": 1577,
+      "sha256": "c485abf86fbb666b37ef37d39c98503ad6999e451fe2aa6184b4f6862f813af2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-run.log",
+      "size": 9592,
+      "sha256": "be5923b7d4396911368eef5cd6ab3499fc1348a013a501a4c58e022481a5f44b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-001.log",
+      "size": 858,
+      "sha256": "ebe25c1e6c4b88b0dbbaa5689700aba78e02d3cf8f9333871952aee6949463f3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-002.log",
+      "size": 852,
+      "sha256": "b49545a4171c1746ea119e2cd60406fc5a91f15542de04432e6446f5a61733b3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-003.log",
+      "size": 855,
+      "sha256": "8f4c04ac2498d3f7a6e31def8535dec9de0a7a9e0d0138a82fb7439e562b351c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-004.log",
+      "size": 818,
+      "sha256": "a78b1cff18b8216aaaa89fafb96152987ca08d711c302e67603014ad3c4503e7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-005.log",
+      "size": 826,
+      "sha256": "1c66d756c8def57a75d3b6e9da0ae0f16d082788fd22f06aace49c0acbbcda6f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-006.log",
+      "size": 848,
+      "sha256": "1dacdc8800cb01e5b42942c433db4c3099c76a2d4dfcfad79a3098179360b3a0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-007.log",
+      "size": 822,
+      "sha256": "602cd45e0d487962b77b676846a91e9ec28d015df58b85b8b38db16ff019e44e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-008.log",
+      "size": 857,
+      "sha256": "b988fd8138f6b44d32ea371bb3fe37bd437d139896929f69f33b5a0450ecf357",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-009.log",
+      "size": 826,
+      "sha256": "9616705172853008a3208ac9808accd9231a3ec994503f25c6978c2c2e6b1771",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-010.log",
+      "size": 849,
+      "sha256": "126573f33a14ef706a0cd7bab69b2bc4037e5da9b97380a4d830761f9793f3a3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-011.log",
+      "size": 835,
+      "sha256": "9c1a58bd1df8fbfe4c831d18aa31086f14b6910a5e8f07360d29ee3ec9de3326",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-012.log",
+      "size": 862,
+      "sha256": "97752bd2e8496b10e9bb4cc99845b2156b57fc05a1536492b7ca0c46cb38dcd2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-013.log",
+      "size": 826,
+      "sha256": "19de076919733328d811a001f5bd6cb3a0365772582c8ac3f94a101ba624b38f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-014.log",
+      "size": 848,
+      "sha256": "a180a7c2bcc4f39d0e7a0c3dced083b56968eb037b9e6071a0323f8ad2ef91b9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-015.log",
+      "size": 838,
+      "sha256": "c9f518adff7faf037fdd9918a02f2b09dbc785fd5a3a66b16700f1fdcb19c2cd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-016.log",
+      "size": 834,
+      "sha256": "108ef11d33cdd20ce6a1b2e67976e1df396b08b9cfe536a2c7782e144e0d6f22",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-017.log",
+      "size": 852,
+      "sha256": "bd5c840b2b364f5ecc0d632d3edbccb94abfa0f8f158e476a437a286ed802a1e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-018.log",
+      "size": 839,
+      "sha256": "799ca4d9f40941ab1aa029f36ec7331d36ff331d9e1d853f5db81005b200b5de",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-019.log",
+      "size": 844,
+      "sha256": "eb2c83094c1f5228e0331ea9ecbdfefc776ae81aa77f7a4507deb22e965825d1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-020.log",
+      "size": 839,
+      "sha256": "e994fd43613207be3e021bd58093910d39e7f1b19b0be2823d6f4bf7421be453",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-021.log",
+      "size": 851,
+      "sha256": "a552d11bbd9e04838f65eb2f8b772b3668cd3d99ddc0bee40873be5f9d9d10a0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-022.log",
+      "size": 844,
+      "sha256": "5fa61ffc6783acc5cdb5254d629e04e860cdee2831680bd53a415ddfe61582ff",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-023.log",
+      "size": 858,
+      "sha256": "337923b50d99a7dc755ed27c780101ba3b33f8beae034b5ad7a955ff6b850486",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-024.log",
+      "size": 807,
+      "sha256": "03c7c8b7a04f85f1006d802ff8f8e15c5a1e771756b1573713b035c0f9385463",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-025.log",
+      "size": 804,
+      "sha256": "25b3065428a165c8d1a100aa6a966ed39c746700e0c32f9135464e32508f39de",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-026.log",
+      "size": 808,
+      "sha256": "5e5c4ab55dd6f34f90fb764d4a36e4b7fbadf4d30657cd93cfd6298bba216243",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-027.log",
+      "size": 806,
+      "sha256": "40975b23d53dbfaaf8778346dde7b0399dcc4b637d26a5d47871f4bcee91f28c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-028.log",
+      "size": 841,
+      "sha256": "a09b30f53e23aba89e7a3021da4846172db3c8973eb6be989ba8f732f09463df",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-029.log",
+      "size": 838,
+      "sha256": "87ddce8e7174e8affb5f519fffb906dfd6610852917b6571feef2824d23841f6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-030.log",
+      "size": 805,
+      "sha256": "e6acf21a7d10ee88920d725014312ea52308c58025abf8b6bb1f242ef1c24638",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-031.log",
+      "size": 864,
+      "sha256": "5d6731be459b932372a0f0f278196ae4117dc6402d91ccc3fafb7270b174b401",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-032.log",
+      "size": 822,
+      "sha256": "ce2dc4f71b9b0f97af5183ad3d7e6e166e670da2df3585b202d3f17a05954467",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-033.log",
+      "size": 845,
+      "sha256": "fab29779d179682f97de82e099259a2e11fcd5b8d2fcf64ded2ca17ea8a9184b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-034.log",
+      "size": 864,
+      "sha256": "951801c28009f0597cb5ac41f0d8d19f5f6c75e1b3311bbb02f58df5ab7c5eea",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-035.log",
+      "size": 855,
+      "sha256": "77d1c44451c4d02b3a17db9929a5ef8a77e75bec363879bec9560f593d3782a5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-036.log",
+      "size": 839,
+      "sha256": "a0ea1281bac58af3fd4396cc3eafedf781efab8da74321a4ff921f96377abd2d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-037.log",
+      "size": 836,
+      "sha256": "e83f0c345e5d606524849076793ac9dee6084fd7cf9b79d93275d625fcc2b026",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-038.log",
+      "size": 811,
+      "sha256": "9c76f6f7cb57001de3ca27a7467634d4aed4f7dcc129a514501e915dee08547a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-039.log",
+      "size": 880,
+      "sha256": "0acfd033874746dc56172dcb8750fe2e492992bc75b604303d406ebbd75a4b48",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-040.log",
+      "size": 840,
+      "sha256": "16faf6cd054087b4ccf0519b49d476b02a74776e9ff8a8810a4d358ec4f23782",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-041.log",
+      "size": 874,
+      "sha256": "4dc496f96c2e626e50fa62ac314ed96eca774aff65ebd2f4511f3e5be428205b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-042.log",
+      "size": 868,
+      "sha256": "1cdbee15de992a6dd09db04b15247ad627ef467865038eaee7a366af45408306",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-043.log",
+      "size": 832,
+      "sha256": "10a7a7672d3c240bf4c0edaa84e5f36e65ed3f4add051c64f8f8d315502472f9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-044.log",
+      "size": 848,
+      "sha256": "a07b8344649019a405f7b54502d9c8c4a0122cd002d6b28b786244adfaaeb1dc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-045.log",
+      "size": 842,
+      "sha256": "73306f014406d8c1d030c5cc975de44a5c2b70ea9024852924c9fd3cdb6d1ba4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-046.log",
+      "size": 807,
+      "sha256": "1826646d9bdb89f4206ce17a5e00116ba05e874777ae204aed80ea31ed4a4769",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-047.log",
+      "size": 807,
+      "sha256": "8d3be70530e772ad8672656ebef049d4b7c58d62d8a53dc1fe8e0af4950fc676",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-048.log",
+      "size": 791,
+      "sha256": "9e8ab240a44938bd075ce7680cad3b2996f2bfc98b180533ea3d999b21323633",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-049.log",
+      "size": 861,
+      "sha256": "3641ac70b375e713af395ad0794253d62b436ac84c42e5a2ceb766c25de256de",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-050.log",
+      "size": 839,
+      "sha256": "f5c4089b95f4fb59db08e6d391d3a1c6a2830e9d6f517c4ddae2cdabe799c6f2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-051.log",
+      "size": 835,
+      "sha256": "2c3fc67b350bef0208cd39578617af1b14c0dfda2189a676cceea57c6600af61",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-052.log",
+      "size": 875,
+      "sha256": "5fef98a452d375b2d6f29a08aea6a6e741d2936a938e83fb9ca6f6ab82acb6e5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-053.log",
+      "size": 810,
+      "sha256": "7ef6221c0d32a041adc896756300a97cadcba2b25737ea7b1b2a62b73d101f9c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-054.log",
+      "size": 820,
+      "sha256": "46ce2be1c4507bfb7b5f4f48c3a73d1b82b338ed7e1015c199eb43939e830a12",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-055.log",
+      "size": 828,
+      "sha256": "bdfed7233b42b99723d385c7e0605eda47503e0a03dc98d947af990cdc56b5bc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-056.log",
+      "size": 826,
+      "sha256": "dcc2eb46606ad83e606bd48468bd3bfa6a9580b7b662435e45b16ddfd76b4ed1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-057.log",
+      "size": 837,
+      "sha256": "8b379506ae83465e0360163e90662d622f50383df4e5cba73e1e7d96af940757",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-058.log",
+      "size": 829,
+      "sha256": "563270bc9242bad79606d6897ea854107f39cd2c5b491797e58d6846938a92d9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-059.log",
+      "size": 856,
+      "sha256": "caa09498e4a1741ee8a9ab25d3db410a13da0e7ae078473ed8acf748fca7df06",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-060.log",
+      "size": 831,
+      "sha256": "22d9668b259e2933ce521f53a6ee72e3148b12f12f94d18dfcf51c40bc716aa1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-061.log",
+      "size": 834,
+      "sha256": "c6ea1d5ab42cbb7bc652966e04fc7ec0dcb5ea08ad3401fa204470ae0608a1fb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-062.log",
+      "size": 829,
+      "sha256": "649730901f91d68c76330e5840c50c8e7d7e8dd0acb88068ec6f42203e6e358c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-063.log",
+      "size": 815,
+      "sha256": "d4335fd6a250ef249318d5d26d9200c58e5dec8d35fd9285f6fc4c4dcbe44ebe",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-064.log",
+      "size": 823,
+      "sha256": "354b760d034272dc9b0e1a5c48a64dd99c14bfc0bbf0579048becb493e4777a7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-065.log",
+      "size": 862,
+      "sha256": "cb214788dbfb7a0662695631537ae178dea95c9d4536541dc2c2389194c4cbf2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-066.log",
+      "size": 884,
+      "sha256": "892c2d446d89627c56a21105aafcfb31d11d5e0ad3eb27546968b771dd794950",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-067.log",
+      "size": 844,
+      "sha256": "6403d5f23880f02e61811726889ac02d5f0cb50d5fffc6f6b9b6f0e7c457f606",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-068.log",
+      "size": 857,
+      "sha256": "d8c699d0df749242024100fa5b2060eb9609fc43a07cdde3170d0a66311a4715",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-069.log",
+      "size": 875,
+      "sha256": "db6189ca24e6442a6735f01ed8f763639995ef2844c518d69d0af78c94e448ea",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-070.log",
+      "size": 857,
+      "sha256": "414a060628b549fd1bca2473917700e536f35686c9b882dd09fefc263ebe47e9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-case-matrix.json",
+      "size": 13733,
+      "sha256": "05ad07573ae68348610f3cf8f48a8e8647df73b4b5e31803ff4c96e63707b304",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-tablet-evidence-receipt.json",
+      "size": 9592,
+      "sha256": "be5923b7d4396911368eef5cd6ab3499fc1348a013a501a4c58e022481a5f44b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-bw1SOTca-verified.json",
+      "size": 1044,
+      "sha256": "b5f7f46afd91dfa99281c4a81165121529912c34088f62c2b79f2babd9c1be8d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-KB2LPb9R-device-005-diagnosis.json",
+      "size": 745,
+      "sha256": "c047ba0de9329f09d25def0eb140c08d937ab81cc8394bfd32df41d717c14c77",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-KB2LPb9R-device-005-events.log",
+      "size": 1865,
+      "sha256": "00cee98652b4b41d81c844d7928ce34c2a53dee2d6c477add7bad56d7c97783b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-KB2LPb9R-device-005-policy.log",
+      "size": 3580,
+      "sha256": "33c878b1a03907a152cf217253d090599677edc4acd4c846d8372ec25fc5f223",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-KB2LPb9R-device-005-timeout-detail.log",
+      "size": 1971,
+      "sha256": "8ab1c649fbf810811e1ac8c94d483b598041433ac5921077ce52753fdf4dec44",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-KB2LPb9R-preflight.log",
+      "size": 1577,
+      "sha256": "c485abf86fbb666b37ef37d39c98503ad6999e451fe2aa6184b4f6862f813af2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-KB2LPb9R-run.log",
+      "size": 1225,
+      "sha256": "58d7d1fe2fd6cbfee010c95fede79231bd9339f6bf616b00eb24c3e4ac2c625e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-KB2LPb9R-tablet-evidence-001.log",
+      "size": 858,
+      "sha256": "7d656812858e983bcc1517ef93b5ca3e111737c3f98a69197fc4bdcbe9c5e440",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-KB2LPb9R-tablet-evidence-002.log",
+      "size": 852,
+      "sha256": "b49545a4171c1746ea119e2cd60406fc5a91f15542de04432e6446f5a61733b3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-KB2LPb9R-tablet-evidence-003.log",
+      "size": 855,
+      "sha256": "8f4c04ac2498d3f7a6e31def8535dec9de0a7a9e0d0138a82fb7439e562b351c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-KB2LPb9R-tablet-evidence-004.log",
+      "size": 818,
+      "sha256": "1f6c2ea3a7c368e5487a7b6089d6f53a9ee193eaa7676b2147d40408e08cb10b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-KB2LPb9R-tablet-evidence-005.log",
+      "size": 400,
+      "sha256": "f75b59eb4c2019ffa0b634e97015e41f13eb5649584d62ae657045f3692122de",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-KB2LPb9R-tablet-evidence-case-matrix.json",
+      "size": 13733,
+      "sha256": "05ad07573ae68348610f3cf8f48a8e8647df73b4b5e31803ff4c96e63707b304",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-ipa2475-04-s322-KB2LPb9R-tablet-evidence-receipt.json",
+      "size": 1406,
+      "sha256": "9f06fb40d7f93d32dee8ae8a8e7faf8551bf604603d8c4283e3d3f58bf02be05",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-result.json",
+      "size": 8703,
+      "sha256": "0224dca23314ee4da82b25fd18686adb8de6cd6a107577170fb3b339a031f63d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-watch-s322-V3kfxAj5-process.log",
+      "size": 4270,
+      "sha256": "a669debd43e067a31936935a3a6adf8c5e22317458705fd69baeb9cacb308382",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-22-wired-r2-ipa2475-20261202-tablet-watch-s322-V3kfxAj5-run-result.log",
+      "size": 301,
+      "sha256": "9c4acbacf9b37d58eba6256c6daea7cea455b06b0edc55e40ecf3581a676e803",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

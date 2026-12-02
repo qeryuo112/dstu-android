@@ -3,6 +3,9 @@ package com.deepstudent.app.runtime.tools
 import com.deepstudent.app.runtime.MainChatModel
 import com.deepstudent.app.runtime.MainProviderReplyHistory
 import com.deepstudent.app.runtime.MainProviderTurn
+import com.deepstudent.app.runtime.agent.MainChatTurnFeatures
+import com.deepstudent.app.runtime.agent.MainChatTurnSource
+import com.deepstudent.app.runtime.agent.MainScopedChatTool
 import com.deepstudent.app.runtime.toChatBlockEvent
 import com.deepstudent.core.common.error.DstuError
 import com.deepstudent.core.common.error.DstuException
@@ -25,13 +28,24 @@ import com.deepstudent.services.providers.api.ProviderMessage
 import com.deepstudent.services.providers.api.ProviderResult
 import com.deepstudent.services.providers.api.ProviderStreamEvent
 import com.deepstudent.services.providers.api.ProviderStreamResult
+import com.deepstudent.services.providers.api.ProviderTool
 import com.deepstudent.services.providers.api.ProviderUsage
 import com.deepstudent.services.runtime.api.RuntimeTaskInterruptedException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 
-internal class MainProviderToolRound(private val loop: S318ProviderToolLoop, private val tools: MainRuntimeTools) {
-    fun advertisedTools(model: MainChatModel) = loop.advertisedTools(model.selection)
+internal class MainProviderToolRound(
+    private val loop: S318ProviderToolLoop,
+    private val tools: MainRuntimeTools,
+    val source: MainChatTurnSource = MainChatTurnSource { _, _ -> MainChatTurnFeatures.EMPTY },
+) {
+    fun advertisedTools(model: MainChatModel, scopedTools: List<MainScopedChatTool>): List<ProviderTool> {
+        if (!model.selection.runtime.capabilities.tools) return emptyList()
+        return loop.advertisedTools(model.selection) + scopedTools.map { tool ->
+            val descriptor = tool.descriptor
+            ProviderTool(descriptor.name, descriptor.description, descriptor.input.json.literal())
+        }
+    }
 
     suspend fun collect(
         turn: MainProviderTurn,
@@ -48,13 +62,16 @@ internal class MainProviderToolRound(private val loop: S318ProviderToolLoop, pri
         val session = tools.chatTurn(context, scope.approvalLane).chat
         val rounds = LiveToolRequests(scope, sink, identity, ContinuationInput(model, messages.size, estimatedInput))
         val hooks = ToolLoopRoundHooks(rounds::beforeRequest, scope::reserveToolBatch, scope::publishToolBatch)
-        return when (val outcome = loop.run(prepared, session, context, hooks, rounds::observe)) {
-            is ToolLoopOutcome.Completed -> {
-                sink.emit(ChatTurnEvent.Completed)
-                rounds.metadata
-            }
+        val advertised = turn.context.features.scopedTools.filter { tool -> turn.tools.any { it.name == tool.descriptor.name } }
+        return tools.registerChatTools(session, scope, advertised).use {
+            when (val outcome = loop.run(prepared, session, context, hooks, rounds::observe)) {
+                is ToolLoopOutcome.Completed -> {
+                    sink.emit(ChatTurnEvent.Completed)
+                    rounds.metadata
+                }
 
-            is ToolLoopOutcome.Failed -> outcome.reject()
+                is ToolLoopOutcome.Failed -> outcome.reject()
+            }
         }
     }
 }

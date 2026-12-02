@@ -3,6 +3,7 @@ package com.deepstudent.app.storage
 import android.content.Context
 import android.util.Log
 import com.deepstudent.app.graph.MainProcessResources
+import com.deepstudent.app.storage.agentworkspace.SqlAgentWorkspace
 import com.deepstudent.core.common.id.ResourceId
 import com.deepstudent.core.common.logging.Logger
 import com.deepstudent.core.common.time.SystemWallClock
@@ -18,6 +19,7 @@ import com.deepstudent.features.notes.data.NoteResourceWriter
 import com.deepstudent.features.notes.data.NoteTaskCancellations
 import com.deepstudent.features.notes.data.SqlNoteRepository
 import com.deepstudent.features.notes.data.SqlNoteTaskStore
+import com.deepstudent.features.workspace.api.agent.AgentWorkspace
 import com.deepstudent.platform.database.BundledMigrationSource
 import com.deepstudent.platform.database.DatabaseRegistry
 import com.deepstudent.platform.database.MigrationMaintenance
@@ -61,6 +63,7 @@ internal class MainStorageResources private constructor(
     val attachmentStreams: com.deepstudent.services.resources.api.AttachmentStreams get() = assetPorts.attachments
     val documentTransfers: MainDocumentTransfers get() = assetPorts.documentTransfers
     val workspaceFiles: WorkspaceFiles get() = assetPorts.workspaceFiles
+    val agentWorkspace: AgentWorkspace get() = assetPorts.agentWorkspace
     val assetLedger: AssetLedger get() = assetPorts.ledger
     val capabilityEpochs get() = assetPorts.capabilityEpochs
     val activeRoot: File get() = slot.root
@@ -130,6 +133,8 @@ internal class MainStorageResources private constructor(
                 val noteRepository = SqlNoteRepository(database, writer, SystemWallClock)
                 val files = SqlAttachmentRepository(database, File(active, "vfs_blobs"), SystemWallClock)
                 val attachments = AttachmentService(files, AndroidOperationLogger)
+                val workspace =
+                    SqlAgentWorkspace(database, files, File(active, "agent_workspace"), context.applicationInfo.uid, AndroidOperationLogger)
                 val assetLedgerResources = MainAssetLedgerResources.open(context, active, database, assetLedgerLogger)
                 return MainStorageResources(
                     database,
@@ -138,7 +143,7 @@ internal class MainStorageResources private constructor(
                         SqlNoteTaskStore(database, noteRepository),
                         NoteTaskCancellations(database),
                     ),
-                    MainAssetPorts(attachments, MainDocumentTransfers(context, attachments), assetLedgerResources, files),
+                    MainAssetPorts(attachments, MainDocumentTransfers(context, attachments), assetLedgerResources, files, workspace),
                     OkHttpNetworkTransport { event ->
                         Log.i(
                             "DstuNetwork",
@@ -171,6 +176,7 @@ private class MainAssetPorts(
     val documentTransfers: MainDocumentTransfers,
     private val ledgerResources: MainAssetLedgerResources,
     val workspaceFiles: WorkspaceFiles,
+    val agentWorkspace: AgentWorkspace,
 ) : AutoCloseable {
     val ledger: AssetLedger get() = ledgerResources.ledger
     val capabilityEpochs get() = ledgerResources.capabilityEpochs

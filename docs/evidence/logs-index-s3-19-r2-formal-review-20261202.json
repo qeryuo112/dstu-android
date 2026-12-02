@@ -1,0 +1,768 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-02T15:28:09.975Z",
+  "source": {
+    "repository": ".dstu-s319-formal",
+    "ref": "HEAD",
+    "revision": "68f7395c23c0d99b4e86a3f2b834a662240bab92",
+    "selection": "worktree",
+    "entryCount": 91,
+    "trackedCount": 0,
+    "presentCount": 91,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-19-r2-formal-review-20261202/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-19-r2-formal-review-20261202/evidence.tar.gz",
+    "size": 46290,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "e31c72cca3cd7377e17b3fe20579e77971b03377fa8fa1ed75185bc02c66e537"
+    },
+    "manifest": {
+      "relativeLocation": "s3-19-r2-formal-review-20261202/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-19-r2-formal-review-20261202/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "74a50375a33c55f7bbfdddf4d198706b884d780465bb7fa11ec9a27a3462db8a"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-clean-baseline-test.log",
+      "size": 22170,
+      "sha256": "3bc061d98bc7dc37469b1fe5a6978a4f40f39386e3c683a5c099d054fff9c5e7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-clean-baseline-verify.log",
+      "size": 10384,
+      "sha256": "ea50e0b627c7922d66b7d35ebc9cecc82fa330b81160eeba6c1a773f805ba674",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-exact-r2-dual-verification.json",
+      "size": 951,
+      "sha256": "ad7a360d8595871a59bf2fc1a50ec82dfbcf03d39ed61590c73b740fa6c12d45",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-exact-source-frozen-inputs.log",
+      "size": 260,
+      "sha256": "d0aaacf13ba36db9e7edac86cc755a9c14ea80e23cfeb2c1971c93d083f8254c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-exact-source-repository-test.log",
+      "size": 22173,
+      "sha256": "9867b3829451f61d8de421b684357e4709716d1be28c2dad00614e0333f46f1c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-exact-source-repository-verify.log",
+      "size": 10384,
+      "sha256": "80c1bf5d0aeede56d2b6893089fd730b4313c59c642cc87d5b7b4d5ab0c93a9d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-normal-app-gradle.log",
+      "size": 147232,
+      "sha256": "cfed9f3de0a944c93795a3e5fc0ea12bf7aea75c61d343da9de5231e759032c0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-normal-app-jvm-summary.json",
+      "size": 67,
+      "sha256": "f56e4e8c1d2f3031564ab56aeb620e1da3438339537a26043583fdff3c9efaf9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-source-commit-proof.json",
+      "size": 457,
+      "sha256": "66c2d60061e5e625394caa7a6af1f47ff20ce8617437e1ad3df74cc993e55fe6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.backup.ContinuityRestoreJournalTest.xml",
+      "size": 856,
+      "sha256": "2fdb8b89c7d3bf31ad111c0a075d474aece04c418a1eeb2d893a98bea19c38b2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.backup.EncryptedBackupFilesTest.xml",
+      "size": 1394,
+      "sha256": "93f3e9e416eb88b72c601afed18032a98da38a22950b025b9bb92f03c513aa1c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.backup.EncryptedBackupModelTest.xml",
+      "size": 1573,
+      "sha256": "724e156f41a3fdb1fc658ce0f554faf636d0905c20e36a9a0bbe4e9a93fe4e39",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.backup.OrdinaryRestoreBaselineTest.xml",
+      "size": 692,
+      "sha256": "4004dc0250c9d91dd51e2728327af7083e4e22221fcc4783e69436edd468bd95",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.backup.PortableBackupFilesTest.xml",
+      "size": 16398,
+      "sha256": "11a3098847d84e4c6d9a2a648fcb9781be0fe1e1c830f8c4f0c7815918dea636",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.backup.RestoreBlobReferencesTest.xml",
+      "size": 1146,
+      "sha256": "00fa36f72455733ff252af12936131a85124de271ba3ad327a848416b02b02d3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.diagnostics.S231ApplyContractTest.xml",
+      "size": 662,
+      "sha256": "3158cbf7f7f040cd9d5c6b85f868d7b70a1dd494036b12157a3ce408cbc7bd79",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.diagnostics.S231HistoryTest.xml",
+      "size": 654,
+      "sha256": "2de9f1cea588dc8598cdb938775883167592d90d2b78f778e1e8bc2a1ed8f5b4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.diagnostics.S231ProductionTest.xml",
+      "size": 1234,
+      "sha256": "fa30f7d01f189a2c4366b7e9abb2b4b5ec5c78bcf1fdfc3bb433aad294f98bc4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.diagnostics.S231RealDomainsTest.xml",
+      "size": 1108,
+      "sha256": "127aba596d50c71a726a55d749ef8512c721803df58bdd90b8b4e390c1279361",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.diagnostics.S231SnapshotTest.xml",
+      "size": 1351,
+      "sha256": "e600b432c0f570b1b79ed8906b4296d5bb8da7374440fd0f90535997b0c210a9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.environments.LazyEnvironmentOwnerTest.xml",
+      "size": 678,
+      "sha256": "20be1a2427fdff2b75ce2ae3c7193b1412db62a9981bf2e448cd3d48fa59ca4a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.execution.LazyExecutionOwnerTest.xml",
+      "size": 1073,
+      "sha256": "2f1d9decd2abe6496b09f76546bbdb157fd1e3e26103069460eac602ab804b53",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.graph.AppGraphFactoryTest.xml",
+      "size": 1341,
+      "sha256": "59d885dc9fc7cd9aa6bf92082c79075ea8d6724d6ab42a81fdcfbbd81b79877c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.graph.GraphLogFormatterTest.xml",
+      "size": 773,
+      "sha256": "1f442c293873520c363d152140f9f1fe1e2ec9221d39645b4cf73a022ec69151",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.graph.GraphReportTest.xml",
+      "size": 471,
+      "sha256": "14ec72b0149a840660a88c6f1d704bf272ce163a95310fe592d998dcfad371dc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.graph.LazyProcessOwnerTest.xml",
+      "size": 870,
+      "sha256": "00e7e5396f65179d87fe6d6ea8de223b0ea8f3719c649e66d2c36f925e81a963",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.graph.MigrationRetryOwnerTest.xml",
+      "size": 655,
+      "sha256": "370d7516aa79e8e628d628d2c036b30a1b1ce9e455426d1b289e5e3f04fc6ca7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.graph.ProcCmdlineReaderTest.xml",
+      "size": 992,
+      "sha256": "ad328a7a6766affd5e44cd864a70059285dbb6510fbb8e1d5d7b03577a6873f4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.graph.ProcessClassifierTest.xml",
+      "size": 900,
+      "sha256": "fef7242f91b6c7f1cf006cad25eb4ea5da417567fbbf9671684a7599846e48a0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.graph.ProcessIdentityResolverTest.xml",
+      "size": 1731,
+      "sha256": "9ce5803836c7b3da3fb13f7afd30571b455f2d0fa7df88b0689713c6e21dfc14",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.power.BackgroundPreferencesTest.xml",
+      "size": 497,
+      "sha256": "6f93a1f1b34a9a4217900f47e8ea04ee4b381230161aaf517eb25228a56d8a49",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.AppRecoverySqliteTest.xml",
+      "size": 1527,
+      "sha256": "f035defbfac20d5685f625abcfbc580cbf963fea3298e0034d7cc326ac25848c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.ChatTurnRecoveryIntegrationTest.xml",
+      "size": 537,
+      "sha256": "715e74ee733234406aa3fd0ff704cfad2f2ad3222a8197b7359f5def3d6b3283",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.NoteImportInputTest.xml",
+      "size": 621,
+      "sha256": "ced89e8343e94cf48762c42e8ef9fe7d76d50f4280f9e3916c6d32c432d35f7f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.RuntimeProcessLockTest.xml",
+      "size": 495,
+      "sha256": "4e9f2a63d69170b544e470159a8f012d61fff35f9f241acb1e167fbbad2cb46e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S304DirectChatRegressionTest.xml",
+      "size": 779,
+      "sha256": "0c4cf4eedebdb6dd27eff203959d33ba0112a7ed8489f96ead89d871fe8f5d83",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S304FrozenRequestTest.xml",
+      "size": 2950,
+      "sha256": "803890361bee4b45235344d371fcdba6817f74eba651992ecbd6f162a9fa9ad4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S304FrozenStreamTest.xml",
+      "size": 1450,
+      "sha256": "2f896fcd796b591aa88b4e4aaa5097f51e4a954d54fadb5bbdc8cfe9d24b1193",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S304ProviderFailureTest.xml",
+      "size": 1561,
+      "sha256": "c54044251743e688f0bd0e606aba86d017d4e96f8aa10ce92b33d0ea0017526e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S304TerminalEdgeTest.xml",
+      "size": 904,
+      "sha256": "e2b9e6d168ee315d988f55dd97e9e5a54b9829ce919cb620b4d8d71f1ab16b87",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S305CodexAccountIntegrationTest.xml",
+      "size": 534,
+      "sha256": "ccf0b996e1ed1647ede575b642d6ae28d99304fa1880b43b98b45a57283ed000",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S305CodexLoopbackTest.xml",
+      "size": 652,
+      "sha256": "cc8797aac78d4a42651f0691f74f2611c598a8c3360552222634b52908c49fc6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S305CodexSessionVaultTest.xml",
+      "size": 649,
+      "sha256": "db7885d677b07d9a7b1e412790b3a5e16b34e03c55f9af6556e6add9f1efeba3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S305CodexTransportTest.xml",
+      "size": 1139,
+      "sha256": "bda94aa6efecadf1a563a9a1cc2e27bf8b921761e640b39831b516cc09e27eb5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S305ErrorCancelTest.xml",
+      "size": 1103,
+      "sha256": "da0663792698f746696f1124c04eb80ea280e3cd3d134f39cfe2c750f6bbd505",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S305FrozenRequestTest.xml",
+      "size": 2146,
+      "sha256": "b3743ff78f788f43275813c4b16a41f2ce0d3216a898f2b7f02ac80ff57d674e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S305FrozenStreamTest.xml",
+      "size": 1099,
+      "sha256": "cbdbfb7ed4c985494a69fdf468af1798c4db030ade0d62cc93bf7c9bf47c36c4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S305ProviderConversationFailureTest.xml",
+      "size": 674,
+      "sha256": "36156638461a4e35db6cdb7864694541404a32f4da4159b883425a9fa13f5aed",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S305ProviderConversationTest.xml",
+      "size": 525,
+      "sha256": "10d38fae7dde52b09ec8d1e81be590261503c863e019164123b29628c1ebf307",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S305ResponsesBoundaryTest.xml",
+      "size": 1419,
+      "sha256": "4010cde1530cf676b67ac676f7dd814576b3b15d61983152f310fad903729742",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S306ErrorCancelTest.xml",
+      "size": 685,
+      "sha256": "100de8b71475971b6a3422ac06f5ae8aab26e0c5b58ba829915489bf26559608",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S306FrozenRequestTest.xml",
+      "size": 1966,
+      "sha256": "1f29701da4025b9563b227f36994550caa89133d22c40968ce0b84f5bfadbe98",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S306FrozenStreamTest.xml",
+      "size": 1561,
+      "sha256": "fe8600e17e76d42b63a467510042c30c9ebda1fc53e8dd08eac4d46083c4284f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S306ReplayBoundaryTest.xml",
+      "size": 631,
+      "sha256": "20caef263562dd1ea94fc5c756bc7571a8263a57097ca78318622e7749f23512",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S307FrozenRequestTest.xml",
+      "size": 3175,
+      "sha256": "ad98bd5432ed418baa3148599c3688cb7cd6a9d2563637ba942a36ed4f2c42e5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S307FrozenStreamTest.xml",
+      "size": 1842,
+      "sha256": "a28a901a54b1586d6a4c4b79f13cb7ec057b8a1ceb00335c17ff85862749cb17",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S307GeminiErrorCancelTest.xml",
+      "size": 1181,
+      "sha256": "0b11763b62ace574319e6f83c79bc9c3f26795eb77ef52da6d084be54f318a9d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S307GeminiSetupTest.xml",
+      "size": 758,
+      "sha256": "f7fe80fdefbc0f9014a55aab623f568b703a67c1034c4fbe62b8e279851f52ef",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S307GeminiSignatureScopeTest.xml",
+      "size": 508,
+      "sha256": "eaa00802cc10fa304c90cabb3203780c08fb2516383e3c29947c36036dc2e7d5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S307StoredToolHistoryTest.xml",
+      "size": 514,
+      "sha256": "945308c903bfcb27b9f0573aa97b80b59871080a8c56aaff597e3c4a5aff170d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S308FrozenRequestTest.xml",
+      "size": 1449,
+      "sha256": "c0fd3a4661ffd3d04de1bed5709a2bdc33ef7e7459a1fbd8e342b4aeba7bf273",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S308FrozenResponsesTest.xml",
+      "size": 457,
+      "sha256": "91dd742a57865843d4c1c5b0d0e519e538bb7c72f77ba292c4abfb02fedee075",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S308FrozenRouteTest.xml",
+      "size": 446,
+      "sha256": "74ec9b2e0dbf81249b712768d4335bc0a92811e6e45dc482fba4385a96e2cc4b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S308FrozenStreamTest.xml",
+      "size": 1430,
+      "sha256": "f941924a05b08c6832a8afe2669dbef433319f514b1b484f141b471a77ccf0a2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S308ModelListCanaryTest.xml",
+      "size": 597,
+      "sha256": "600d288f030190adb414ed6a6803b4a3fad2bb1a6235aa0d046617f849712e39",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S308ProviderFailureTest.xml",
+      "size": 1532,
+      "sha256": "62a26819b3f1cef212a55c4b4ccf3addc392a43e54e7882e647a39ef71b68b52",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S309TurnSupervisorIntegrationTest.xml",
+      "size": 659,
+      "sha256": "d6b61fcd3679dc69f131c2f57ed9edf3a4b784af2810745a17beaaa9232de298",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S310ProviderFrameReopenTest.xml",
+      "size": 1098,
+      "sha256": "09c15a6d9d733b81c5e3d080f06e34ac5490ef800df61595f4d807138ed4ca80",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S310ProviderFrameReplayTest.xml",
+      "size": 1284,
+      "sha256": "e04180832269ea22c093d8fbd480134d667fb23721ebc134f76731d0d3e34c9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S313AttachmentUploadLoopbackTest.xml",
+      "size": 685,
+      "sha256": "9a812f9f836310702c9c1ddf518a697b25d53e965970c3b1875ca6956b8177c8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S315ChatConversationRuntimeTest.xml",
+      "size": 1539,
+      "sha256": "665690c4369741db2e366021d7ba45d72894ff1530f82eda671e42046d92dc57",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.S316RuntimeCatalogWiringTest.xml",
+      "size": 490,
+      "sha256": "ee3b66736451a2d01580ea6b381cb3ea01318cb243d22adbc26fa24994f7c8ea",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.script.ScriptOutboxCompletionSourceTest.xml",
+      "size": 838,
+      "sha256": "9e5abca81f77f1d7e33e682e4d87b01e7923826ee968cc69ff974a30d714e49e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.script.ScriptRecoveryAcrossLedgersTest.xml",
+      "size": 703,
+      "sha256": "0d0ae118f9148e7ac13068face2a03e6403b402da12faaacfb4895341fcc39de",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.tools.S316BuiltinToolCatalogTest.xml",
+      "size": 1398,
+      "sha256": "7a7a3d636dd20ce3b128ed60127e925e893e1eb7a403a77368bf2b379b9df877",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.tools.S317CapabilityGateTest.xml",
+      "size": 959,
+      "sha256": "de2e2137481eea291606e136773221cb97ab928d0d2b934a8834f10a39b6bd6f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.tools.S317ConnectorDispatchTest.xml",
+      "size": 983,
+      "sha256": "1b589de1d53e270e16fccd7b80ad661386c4f0b38ad6a11347f7af64eb33884a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.tools.S317PluginDispatchTest.xml",
+      "size": 832,
+      "sha256": "0ce05c8e7dfce853d4ddf4688d2dac61670202da16fc436f9be65bc2cb9e5b7d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.tools.S317RuntimeToolsWiringTest.xml",
+      "size": 500,
+      "sha256": "a719a9996fdf6efe1973eb1f220d359baff0dcb06dd448929e33f203b073040a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.tools.S317ScriptRuntimeHandlerTest.xml",
+      "size": 1134,
+      "sha256": "9ac40c79dd4d6d114c643a3053a4b7cbd015d7560461c43bcab60798945879a0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.tools.S318ArtifactLoopReplayTest.xml",
+      "size": 688,
+      "sha256": "2bc4fca72e6b35de4e6fd9aab32e65dee40349e897dc8525cfdd30341ca09c6a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.tools.S318AttachmentArtifactsTest.xml",
+      "size": 966,
+      "sha256": "b73bbd077de4c8019101e50d585823211a83e25df959335dc32cfeb01cf7b008",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.tools.S318DispatcherRoundTest.xml",
+      "size": 514,
+      "sha256": "ec5873a3023d5792649661f00d0319ad771ca3f3bcb21a92793fdb590026ab94",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.tools.S318FormalWiringTest.xml",
+      "size": 660,
+      "sha256": "df3d2a24b81c9282eda2aba8475546406c50f01300dc08ce116c7e381662b248",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.runtime.tools.S318ProviderToolLoopTest.xml",
+      "size": 965,
+      "sha256": "e3a8386baa4c9dd62428b64d40469cd1e3deac86cb4b95c548e1487cfb312fe8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.security.MainSecurityResourcesTest.xml",
+      "size": 1066,
+      "sha256": "2eb2346480c52d7a5e1863a6a5d4f6c602dc360e5eb187ce2def22329d66989e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.storage.AssetLedgerCompositionTest.xml",
+      "size": 949,
+      "sha256": "30118717524d9260749001b1d19c1e9d4c67683abf0b00ad92473004e8fb5611",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.storage.DocumentResourceCompositionTest.xml",
+      "size": 1593,
+      "sha256": "d93aafd86378488014952178773806ea9adf705d37eb3bd9baa3291c19461fda",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.storage.documents.WorkspaceSharePolicyTest.xml",
+      "size": 506,
+      "sha256": "a990b80921b20428039fa42f281d0490da780757714610be346211efa4007cfb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.sync.LazySyncOwnerTest.xml",
+      "size": 721,
+      "sha256": "1e608b56e34db2e0b4666f181428a624a2ddf531a5c01e22c0f2b39fc11d7d25",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-19-r2-formal-review-20261202-TEST-com.deepstudent.app.sync.ProductionApplyHostTest.xml",
+      "size": 619,
+      "sha256": "046834713500bcb308b3f2aadbf679477cde0026444c88e8aa2eb693435efbaa",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

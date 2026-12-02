@@ -156,27 +156,28 @@ class SqlAttachmentRepository internal constructor(
         prepared: PreparedBlob,
         context: kotlin.coroutines.CoroutineContext,
         trace: ResourceTrace?,
+    ): AttachmentMetadata = registerWorkspaceAware(write.workspace, write.receipt, prepared, context, faults) { existing ->
+        publishPrepared(write, prepared, context, trace, existing)
+    }
+
+    private fun SqlOperations.publishPrepared(
+        write: AttachmentWrite,
+        prepared: PreparedBlob,
+        context: kotlin.coroutines.CoroutineContext,
+        trace: ResourceTrace?,
+        existing: AttachmentRow?,
     ): AttachmentMetadata {
-        context.ensureActive()
-        val edit = write.workspace
-        val current = edit?.let { workspaceEditRow(it) }
-        val existing = attachmentByHash(prepared.hash)
-        validateWorkspaceHash(edit, existing)
-        if (current?.storage?.sha256 == prepared.hash) return current.metadata()
         val shouldBlob = prepared.size >= AttachmentService.INLINE_LIMIT || existing?.storage?.blobHash != null
         val previousPath = if (shouldBlob) blobPath(prepared.hash) else null
         val path = if (shouldBlob) phase(trace, ResourcePhase.PUBLISH) { blobs.publish(prepared, previousPath) } else null
         context.ensureActive()
         faults.hit(ResourceCut.BEFORE_DATABASE, prepared.size)
         val now = clock.now()
-        val result = if (edit == null && existing != null) {
+        return if (write.workspace == null && existing != null) {
             reuse(existing, write.source.name, now)
         } else {
             storeFile(write, prepared, path, now)
         }
-        faults.hit(ResourceCut.BEFORE_COMMIT, prepared.size)
-        context.ensureActive()
-        return result
     }
 
     private fun SqlOperations.storeFile(write: AttachmentWrite, prepared: PreparedBlob, path: String?, now: Instant): AttachmentMetadata {
@@ -281,10 +282,30 @@ class SqlAttachmentRepository internal constructor(
         return copyTo(id, output, onProgress = { check() })?.takeIf { it == allowed }
     }
 
-    override suspend fun write(request: WorkspaceFileWrite, input: InputStream): AttachmentMetadata {
+    override suspend fun write(request: WorkspaceFileWrite, input: InputStream): AttachmentMetadata = writeWorkspace(request, input, null)
+
+    /** Local data composition only. Both callbacks run on VFS's scoped writer, not a second transaction. */
+    suspend fun writeWithWorkspaceReceipt(
+        request: WorkspaceFileWrite,
+        input: InputStream,
+        expectedContentSha256: String? = null,
+        checkProposal: SqlOperations.() -> Unit = {},
+        record: SqlOperations.(AttachmentMetadata) -> Unit,
+    ): AttachmentMetadata = try {
+        writeWorkspace(request, input, WorkspaceWriteReceipt(expectedContentSha256, checkProposal, record))
+    } catch (failure: WorkspaceReceiptFailure) {
+        failure.suppressed.forEach(failure.original::addSuppressed)
+        throw failure.original
+    }
+
+    private suspend fun writeWorkspace(
+        request: WorkspaceFileWrite,
+        input: InputStream,
+        receipt: WorkspaceWriteReceipt?,
+    ): AttachmentMetadata {
         require(WorkspaceFileIds.isOwned(request.id)) { "not a workspace file" }
         validateWorkspaceTitle(request.source.name)
-        return save(AttachmentWrite(request.source, request), input, {})
+        return save(AttachmentWrite(request.source, request, receipt), input, {})
     }
 
     override suspend fun renameWorkspace(id: String, title: String): AttachmentMetadata {
@@ -331,12 +352,11 @@ class SqlAttachmentRepository internal constructor(
     }
 }
 
-/** Refuse removal for any durable direct or indirect reference, including deletion journals. */
-private fun validateWorkspaceHash(edit: WorkspaceFileWrite?, existing: AttachmentRow?) {
-    if (edit != null && existing != null && existing.id != edit.id) resourceConflict()
-}
-
-private data class AttachmentWrite(val source: StreamAttachmentRequest, val workspace: WorkspaceFileWrite? = null)
+private data class AttachmentWrite(
+    val source: StreamAttachmentRequest,
+    val workspace: WorkspaceFileWrite? = null,
+    val receipt: WorkspaceWriteReceipt? = null,
+)
 
 private class CommitState {
     var committed: AttachmentMetadata? = null
