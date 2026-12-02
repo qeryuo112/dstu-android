@@ -3,6 +3,7 @@ package com.deepstudent.app.script
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.deepstudent.app.runtime.MainRuntimeResources
 import com.deepstudent.core.common.json.JsonValue
+import com.deepstudent.services.runtime.api.RuntimeApprovalState
 import com.deepstudent.services.runtime.api.RuntimeCancelResult
 import com.deepstudent.services.runtime.api.RuntimeState
 import com.deepstudent.services.runtime.api.RuntimeTaskGeneration
@@ -10,7 +11,9 @@ import com.deepstudent.services.script.api.ScriptFailureKind
 import com.deepstudent.services.script.backend.ScriptTerminalState
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -117,8 +120,9 @@ class ScriptRuntimeDeviceTest {
         try {
             var runtime = fixture.open()
             val cancelledTask = runtime.controller.submit(scriptSubmission(CANCELLABLE, maxCalls = 5))
-            approveScriptTool(runtime, cancelledTask.taskId)
-            awaitRunningCheckpoint(runtime, cancelledTask.taskId)
+            val firstCancelled = approveScriptTool(runtime, cancelledTask.taskId)
+            val pendingCancelled = awaitToolTicket(runtime, cancelledTask.taskId, after = firstCancelled)
+            assertEquals(RuntimeState.WAITING_APPROVAL, checkNotNull(runtime.controller.snapshot(cancelledTask.taskId)).state)
             val sibling = runtime.controller.submit(scriptSubmission(TWO_TOOLS))
             assertTrue(runtime.controller.cancel(cancelledTask.taskId) is RuntimeCancelResult.Requested)
             val first = approveScriptTool(runtime, sibling.taskId)
@@ -137,9 +141,19 @@ class ScriptRuntimeDeviceTest {
                 runtime.script.receipts.findReceipt(sibling.taskId, completed.ownership.generation),
             )
             assertEquals(ScriptTerminalState.CANCELLED, cancelledReceipt.state)
+            assertEquals(ScriptFailureKind.CANCELLED, cancelledReceipt.failure?.kind)
+            assertNull(cancelledReceipt.result)
+            assertEquals(listOf("builtin-script_echo"), cancelledReceipt.trace.filter { it.ok }.map { it.tool })
             assertEquals(cancelledReceipt.factId, cancelled.execution.businessFactId)
             assertEquals(ScriptTerminalState.COMPLETED, completedReceipt.state)
             assertEquals(completedReceipt.factId, completed.execution.businessFactId)
+
+            val cancelledApproval = runtime.ledger.approvals(pendingCancelled.address.task, null, 20).single {
+                it.id == pendingCancelled.address.id
+            }
+            assertEquals(RuntimeApprovalState.CANCELLED, cancelledApproval.state)
+            assertEquals(pendingCancelled.binding, cancelledApproval.binding)
+            assertFalse(runtime.capabilities.decide(pendingCancelled.address, allow = true))
             assertEquals(1, terminalEventCount(runtime, cancelledTask.taskId))
             assertEquals(1, terminalEventCount(runtime, sibling.taskId))
 
@@ -190,7 +204,8 @@ class ScriptRuntimeDeviceTest {
         """
         const val CANCELLABLE = """
             call("script_echo", {value:"started"});
-            while (true) {}
+            call("script_add", {a:1,b:2});
+            "unreachable";
         """
     }
 }

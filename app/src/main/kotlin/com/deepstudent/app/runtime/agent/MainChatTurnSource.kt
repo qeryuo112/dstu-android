@@ -37,5 +37,6 @@ internal class MainChatTurnFeatures(
 internal class MainScopedChatTool(
     val descriptor: ToolDescriptor,
     val resourceKey: String,
+    val durationMillis: Long? = null,
     val handler: (ChatGenerationRunScope) -> ToolHandler,
 )

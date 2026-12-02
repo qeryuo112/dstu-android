@@ -87,6 +87,26 @@ class ToolSchema private constructor(val json: JsonValue.Object, private val rul
             }
         }
 
+        fun closedObject(
+            properties: Map<String, JsonValue.Object>,
+            required: Set<String>,
+            validate: (JsonValue.Object) -> Boolean,
+        ): ToolSchema {
+            val fields = JsonValue.Object.from(properties)
+            val mandatory = required.toSet()
+            require(mandatory.all(fields::containsKey)) { "required properties must be declared" }
+            fields.keys().forEach { ToolPolicy.requireToken("schema property", it) }
+            val json = JsonValue.obj(
+                "type" to JsonValue.text("object"),
+                "properties" to fields,
+                "required" to JsonValue.array(mandatory.map(JsonValue::text)),
+                "additionalProperties" to JsonValue.bool(false),
+            )
+            return ToolSchema(json) { value ->
+                value is JsonValue.Object && value.keys().all(fields::containsKey) && mandatory.all(value::containsKey) && validate(value)
+            }
+        }
+
         fun signedIntegerPair(first: String, second: String): ToolSchema {
             require(first.isNotBlank() && second.isNotBlank() && first != second) {
                 "signedIntegerPair needs two distinct property names"

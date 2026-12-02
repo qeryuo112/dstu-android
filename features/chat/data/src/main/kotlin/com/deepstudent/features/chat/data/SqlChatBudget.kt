@@ -13,10 +13,13 @@ import com.deepstudent.features.chat.api.ChatTreeUsage
 import com.deepstudent.features.chat.api.ChatTurnUsage
 import com.deepstudent.features.chat.api.putUnsigned
 import com.deepstudent.features.chat.api.readUnsigned
+import com.deepstudent.features.chat.backend.application.ChatSubagentAllowance
+import com.deepstudent.features.chat.backend.application.ChatSubagentAllowanceRequest
 import com.deepstudent.platform.database.SqlDatabase
 import com.deepstudent.platform.database.SqlOperations
 import com.deepstudent.platform.database.SqlReadOperations
 import com.deepstudent.platform.database.SqlValue
+import java.time.Duration
 import java.time.Instant
 
 internal class SqlChatBudget(private val policy: ChatBudgetPolicy) {
@@ -43,23 +46,63 @@ internal class SqlChatBudget(private val policy: ChatBudgetPolicy) {
 
     fun reserveContinuation(db: SqlOperations, attempt: ChatBudgetAttempt, observed: ChatTurnUsage?, at: Instant) {
         val snapshot = db.activeSnapshot(attempt, at)
+        val admitted = policy.reserve(projectObserved(snapshot, observed, at), at)
+        db.writeRoundReservation(snapshot, admitted, at)
+    }
+
+    fun reserveSubagentAllowance(
+        db: SqlOperations,
+        attempt: ChatBudgetAttempt,
+        request: ChatSubagentAllowanceRequest,
+        observed: ChatTurnUsage?,
+        at: Instant,
+    ): ChatSubagentAllowance {
+        val snapshot = db.activeSnapshot(attempt, at) { subagentBudgetDenied("REQUIRED") }
+        val projected = projectObserved(snapshot, observed, at)
+        val admitted = policy.reserve(projected, at)
+        val allowance = admitted.subagentAllowance(request, at)
+        db.writeRoundReservation(snapshot, admitted, at)
+        return allowance
+    }
+
+    private fun projectObserved(snapshot: ChatBudgetSnapshot, observed: ChatTurnUsage?, at: Instant): ChatBudgetSnapshot {
         if (observed?.promptTokens == null || observed.completionTokens == null) {
             throw DstuException(
                 DstuError.unavailable("CHAT_BUDGET_USAGE_MISSING", "chat continuation requires input and output token counts"),
             )
         }
-        val projected = policy.settle(snapshot, observed, snapshot.limits.pricing, at).snapshot
-        val admitted = policy.reserve(projected, at)
+        return policy.settle(snapshot, observed, snapshot.limits.pricing, at).snapshot
+    }
+
+    private fun SqlOperations.writeRoundReservation(snapshot: ChatBudgetSnapshot, admitted: ChatBudgetSnapshot, at: Instant) {
         val root = snapshot.limits.rootId
-        db.execute("UPDATE __android_chat_budget SET rounds=? WHERE root_id=?", listOf(integer(admitted.spent.rounds), text(root)))
-        db.updateTree(root, snapshot.tree.copy(wallClockSecs = admitted.tree.wallClockSecs), at)
+        execute("UPDATE __android_chat_budget SET rounds=? WHERE root_id=?", listOf(integer(admitted.spent.rounds), text(root)))
+        updateTree(root, snapshot.tree.copy(wallClockSecs = admitted.tree.wallClockSecs), at)
     }
 
     fun reserveToolBatch(db: SqlOperations, attempt: ChatBudgetAttempt, count: Int, at: Instant) {
         val snapshot = db.activeSnapshot(attempt, at)
-        val admitted = policy.reserveToolBatch(snapshot, count, at)
+        db.writeToolReservation(snapshot, policy.reserveToolBatch(snapshot, count, at), at)
+    }
+
+    fun reservePtcAllowance(db: SqlOperations, attempt: ChatBudgetAttempt, maxCalls: Int, maxWallMillis: Long, at: Instant): Long {
+        require(maxWallMillis in 1..MAX_PTC_WALL_MILLIS) { "invalid PTC wall-time request" }
+        val snapshot = db.activeSnapshot(attempt, at)
+        val admitted = policy.reserveToolBatch(snapshot, maxCalls, at)
+        val limitSecs = snapshot.limits.treeLimits.maxWallClockSecs
+        val remainingSecs = limitSecs - minOf(limitSecs, admitted.tree.wallClockSecs)
+        val boundedSecs = remainingSecs.coerceAtMost((MAX_PTC_WALL_MILLIS / 1_000 + 1).toULong())
+        val remainingMillis = Duration.ofSeconds(boundedSecs.toLong()).minusNanos(at.nano.toLong()).toMillis()
+        if (remainingMillis <= 0) {
+            throw DstuException(DstuError.unavailable("CHAT_BUDGET_TIME", "chat budget has no time left for PTC"))
+        }
+        db.writeToolReservation(snapshot, admitted, at)
+        return minOf(maxWallMillis, remainingMillis)
+    }
+
+    private fun SqlOperations.writeToolReservation(snapshot: ChatBudgetSnapshot, admitted: ChatBudgetSnapshot, at: Instant) {
         val tree = snapshot.tree.copy(toolCalls = admitted.tree.toolCalls, wallClockSecs = admitted.tree.wallClockSecs)
-        db.updateTree(snapshot.limits.rootId, tree, at)
+        updateTree(snapshot.limits.rootId, tree, at)
     }
 
     fun settle(db: SqlOperations, attempt: ChatBudgetAttempt, usage: ChatTurnUsage?, at: Instant): Double? {
@@ -76,8 +119,12 @@ internal class SqlChatBudget(private val policy: ChatBudgetPolicy) {
         attempt.args(),
     ) { it.text(0) }.singleOrNull()
 
-    private fun SqlReadOperations.activeSnapshot(attempt: ChatBudgetAttempt, at: Instant): ChatBudgetSnapshot {
-        val root = checkNotNull(activeRoot(attempt)) { "chat budget attempt is no longer active" }
+    private fun SqlReadOperations.activeSnapshot(
+        attempt: ChatBudgetAttempt,
+        at: Instant,
+        missing: () -> Nothing = { error("chat budget attempt is no longer active") },
+    ): ChatBudgetSnapshot {
+        val root = activeRoot(attempt) ?: missing()
         val stored = checkNotNull(readLocal(root))
         return readSnapshot(root, stored.limits.copy(pricing = stored.activePricing?.pricing), stored.spent, at)
     }
@@ -156,6 +203,10 @@ internal class SqlChatBudget(private val policy: ChatBudgetPolicy) {
         val active: ChatBudgetAttempt?,
         val activePricing: ChatRunBudget?,
     )
+
+    private companion object {
+        const val MAX_PTC_WALL_MILLIS = 300_000L
+    }
 }
 
 internal data class ChatBudgetAttempt(val taskId: TaskId, val generation: Long) {

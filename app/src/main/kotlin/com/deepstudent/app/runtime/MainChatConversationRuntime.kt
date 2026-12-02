@@ -3,7 +3,14 @@ package com.deepstudent.app.runtime
 import com.deepstudent.app.BuildConfig
 import com.deepstudent.app.DstuApplication
 import com.deepstudent.app.runtime.agent.MainWorkspaceTurnSource
+import com.deepstudent.app.runtime.skills.MainLocalSkills
+import com.deepstudent.app.runtime.skills.MainSkillChatSource
+import com.deepstudent.app.runtime.skills.MainSkillHost
+import com.deepstudent.app.runtime.subagent.MainSubagentAuthority
+import com.deepstudent.app.runtime.subagent.MainSubagentTurnSource
 import com.deepstudent.app.runtime.tools.MainProviderToolRound
+import com.deepstudent.app.runtime.tools.MainPtcAuthority
+import com.deepstudent.app.runtime.tools.MainPtcTurnSource
 import com.deepstudent.app.runtime.tools.MainRuntimeTools
 import com.deepstudent.app.runtime.tools.S318AttachmentArtifacts
 import com.deepstudent.app.runtime.tools.S318ProviderToolLoop
@@ -34,6 +41,7 @@ internal class MainChatConversationRuntime private constructor(
     val handler: RuntimeChatGeneration,
     val completion: BusinessCompletionSource,
     val recovery: RecoveryHandler,
+    val skillHost: MainSkillHost?,
 ) {
     fun ports(controller: RuntimeController): ChatConversationPorts =
         ChatConversationPorts(mutations, handler.operations(controller, controller, controller, controller))
@@ -44,6 +52,9 @@ internal class MainChatConversationRuntime private constructor(
             provider: MainProviderRuntime,
             completion: BusinessCompletionSource,
             tools: MainRuntimeTools,
+            ptc: MainPtcAuthority,
+            subagents: MainSubagentAuthority,
+            skills: MainLocalSkills? = null,
         ): MainChatConversationRuntime {
             val attachments = MainChatAttachments(storage, MainDeepSeekFiles(storage.network, provider.access.credentials))
             val replay = MainGenerationAttachmentReplay(storage.attachments, attachments)
@@ -55,16 +66,27 @@ internal class MainChatConversationRuntime private constructor(
                 S318AttachmentArtifacts(storage.attachmentStreams),
                 logger = AndroidOperationLogger,
             )
+            val workspace = MainWorkspaceTurnSource(storage.agentWorkspace)
+            val source = skills?.let { MainSkillChatSource(workspace, it, AndroidOperationLogger) } ?: workspace
+            val scoped = MainPtcTurnSource(source, ptc, AndroidOperationLogger)
+            val subagentSource = MainSubagentTurnSource(subagents, provider.config, provider.access)
             val transport = MainChatGenerationTransport(
                 provider.config,
                 provider.access,
                 provider.context,
                 provider.modelPolicy,
                 replay,
-                MainProviderToolRound(loop, tools, MainWorkspaceTurnSource(storage.agentWorkspace)),
+                MainProviderToolRound(loop, tools, scoped, subagentSource),
                 allowUnauthenticatedTestLoopback = BuildConfig.DEBUG && BuildConfig.APPLICATION_ID == "com.deepstudent.app.s2device",
             )
-            return create(storage::chatDatabase, storage::chatUsageDatabase, transport, AndroidOperationLogger, completion)
+            return create(
+                storage::chatDatabase,
+                storage::chatUsageDatabase,
+                transport,
+                AndroidOperationLogger,
+                completion,
+                skills?.let { MainSkillHost(it, storage.chatRepository) },
+            )
         }
 
         fun create(
@@ -76,6 +98,7 @@ internal class MainChatConversationRuntime private constructor(
                 SqlChatTurnStore(chat, logger = logger),
                 SqlChatTurnUsageReconciler(chat, usage, logger = logger),
             ),
+            skillHost: MainSkillHost? = null,
         ): MainChatConversationRuntime {
             val store = SqlChatGenerationStore(chat, ChatRunBudgetPolicy)
             val recovery = RecoveryHandler { task ->
@@ -87,6 +110,7 @@ internal class MainChatConversationRuntime private constructor(
                 RuntimeChatGeneration(store, transport, logger),
                 completion,
                 recovery,
+                skillHost,
             )
         }
     }

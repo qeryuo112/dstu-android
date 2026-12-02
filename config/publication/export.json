@@ -1,10 +1,7 @@
 {
   "formatVersion": 1,
-  "sourceCommit": "c9a85b6fb15781bb3995338d95a53c3477812bde",
+  "sourceCommit": "fd3fa602bf9476016756ac77bc7edb849999259b",
   "formatBaseline": "481e81b9283d53be423b25e84b9428eeeb175d74",
   "excludesPrivateHistory": true,
-  "excludesRawEvidence": true,
-  "acceptedThrough": "S3.19",
-  "testedSourceCommit": "68f7395c23c0d99b4e86a3f2b834a662240bab92",
-  "testedSourceTree": "cb8f15f6748e6b868d1ab9090008ab9ccd5ab1c2"
+  "excludesRawEvidence": true
 }

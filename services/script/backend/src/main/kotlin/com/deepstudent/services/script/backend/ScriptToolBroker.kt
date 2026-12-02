@@ -5,20 +5,20 @@ import com.deepstudent.core.common.id.TaskId
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.core.common.time.ClockChecks
 import com.deepstudent.core.common.time.MonotonicClock
-import com.deepstudent.services.script.api.ScriptFailureKind
 import com.deepstudent.services.script.api.ScriptCancellation
+import com.deepstudent.services.script.api.ScriptFailureKind
 import com.deepstudent.services.script.api.ScriptToolPort
 import com.deepstudent.services.script.api.ScriptToolResult
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
+import java.util.concurrent.RejectedExecutionException
+import java.util.concurrent.SynchronousQueue
+import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
 import java.util.concurrent.atomic.AtomicBoolean
-import java.util.concurrent.ThreadPoolExecutor
-import java.util.concurrent.SynchronousQueue
-import java.util.concurrent.RejectedExecutionException
 
 data class ScriptTraceEntry(
     val sequence: Int,
@@ -30,12 +30,7 @@ data class ScriptTraceEntry(
     val error: String? = null,
 )
 
-data class ScriptToolAuthorizationRequest(
-    val taskId: TaskId,
-    val generation: Long,
-    val tool: String,
-    val arguments: JsonValue,
-)
+data class ScriptToolAuthorizationRequest(val taskId: TaskId, val generation: Long, val tool: String, val arguments: JsonValue)
 
 sealed interface ScriptAuthorization {
     data object Allowed : ScriptAuthorization
@@ -55,23 +50,59 @@ fun interface ScriptToolAuthorizer {
  * The allowlist and the authorizer are both mandatory on every call. Repeating
  * the same tool does not reuse a previous decision.
  */
-class ScriptToolPolicy(
+class ScriptToolPolicy private constructor(
     allowedTools: Set<String>,
     val authorizer: ScriptToolAuthorizer,
+    private val registered: ((String) -> Boolean)?,
 ) {
+    constructor(allowedTools: Set<String>, authorizer: ScriptToolAuthorizer) : this(allowedTools, authorizer, null)
+
     val canonicalTools: Set<String> = allowedTools.mapNotNull(::canonicalToolName).toSet()
 
     init {
         require(canonicalTools.isNotEmpty()) { "the PTC allowlist must not be empty" }
+        require(registered == null || canonicalTools == allowedTools) { "strict tool names must be exact" }
     }
 
     fun allows(tool: String): Boolean = tool in canonicalTools
+
+    internal fun resolve(raw: String): String? = if (registered == null) canonicalToolName(raw) else raw
+
+    internal fun refusal(tool: String): ScriptToolResult? {
+        val checkRegistration = registered
+        if (checkRegistration == null) return if (allows(tool)) null else ScriptToolResult.Failure("UNKNOWN_TOOL", "unknown tool")
+        return if (allows(tool) && runCatching { checkRegistration(tool) }.getOrDefault(false)) null else policyFailure()
+    }
+
+    internal fun finish(result: ScriptToolResult): ScriptToolResult {
+        if (registered == null || result !is ScriptToolResult.Failure) return result
+        return when (result.code) {
+            "EXECUTION_TIMEOUT" -> ScriptToolResult.Fatal(ScriptFailureKind.WALL_TIME, "tool wall-time budget exhausted")
+            in refusals -> policyFailure()
+            else -> result
+        }
+    }
+
+    companion object {
+        fun strict(allowedTools: Set<String>, authorizer: ScriptToolAuthorizer, registered: (String) -> Boolean): ScriptToolPolicy =
+            ScriptToolPolicy(allowedTools, authorizer, registered)
+
+        private val refusals = setOf(
+            "DENIED",
+            "EXPIRED",
+            "STALE",
+            "TOOL_NOT_FOUND",
+            "STALE_ENTRY",
+            "BINDING_CHANGED",
+            "TARGET_NOT_ALLOWED",
+            "TARGET_UNAVAILABLE",
+        )
+
+        private fun policyFailure() = ScriptToolResult.Fatal(ScriptFailureKind.POLICY_VIOLATION, "tool not permitted by ptc_run")
+    }
 }
 
-data class ScriptCallControl(
-    val deadlineNanos: Long = Long.MAX_VALUE,
-    val cancellation: ScriptCancellation = ScriptCancellation { false },
-)
+data class ScriptCallControl(val deadlineNanos: Long = Long.MAX_VALUE, val cancellation: ScriptCancellation = ScriptCancellation { false })
 
 class ScriptToolBroker(
     private val taskId: TaskId,
@@ -96,14 +127,12 @@ class ScriptToolBroker(
         if (closed.get()) {
             return ScriptToolResult.Fatal(ScriptFailureKind.INTERNAL, "script broker is closed")
         }
-        val canonical = canonicalToolName(tool)
+        val canonical = policy.resolve(tool)
             ?: return denied(ScriptFailureKind.POLICY_VIOLATION, "invalid tool name")
         if (canonical == PTC_RUN_TOOL) {
             return denied(ScriptFailureKind.POLICY_VIOLATION, "ptc_run cannot invoke itself")
         }
-        if (!policy.allows(canonical)) {
-            return ScriptToolResult.Failure("UNKNOWN_TOOL", "unknown tool")
-        }
+        policy.refusal(canonical)?.let { return it }
         callViolation()?.let { return it }
         val sequence = calls++
         val started = monotonicClock.nowNanos()
@@ -136,7 +165,7 @@ class ScriptToolBroker(
             return ScriptToolResult.Fatal(ScriptFailureKind.CANCELLED, "script cancelled")
         }
         val result = invokeWithinDeadline(sequence, canonical, arguments, started)
-        return recordResult(sequence, canonical, arguments, started, result)
+        return policy.finish(recordResult(sequence, canonical, arguments, started, result))
     }
 
     private fun callViolation(): ScriptToolResult.Fatal? = when {
@@ -154,14 +183,14 @@ class ScriptToolBroker(
         }
     }
 
-    private fun invokeWithinDeadline(
-        sequence: Int,
-        tool: String,
-        arguments: JsonValue,
-        started: Long,
-    ): ScriptToolResult {
-        val future = try { TOOL_EXECUTOR.submit<ScriptToolResult> { tools.call(tool, arguments) } }
-        catch (_: RejectedExecutionException) { return ScriptToolResult.Fatal(ScriptFailureKind.INTERNAL, "tool execution capacity exhausted") }
+    private fun invokeWithinDeadline(sequence: Int, tool: String, arguments: JsonValue, started: Long): ScriptToolResult {
+        val future = try {
+            TOOL_EXECUTOR.submit<ScriptToolResult> { tools.call(tool, arguments) }
+        } catch (
+            _: RejectedExecutionException,
+        ) {
+            return ScriptToolResult.Fatal(ScriptFailureKind.INTERNAL, "tool execution capacity exhausted")
+        }
         synchronized(openCalls) { openCalls[sequence] = future }
         return try {
             awaitCall(future)
@@ -194,9 +223,11 @@ class ScriptToolBroker(
         }
     }
 
-    private fun executionViolation(): ScriptToolResult.Fatal? =
-        if (closed.get() || cancellation.isCancelled()) denied(ScriptFailureKind.CANCELLED, "script cancelled")
-        else deadlineViolation()
+    private fun executionViolation(): ScriptToolResult.Fatal? = if (closed.get() || cancellation.isCancelled()) {
+        denied(ScriptFailureKind.CANCELLED, "script cancelled")
+    } else {
+        deadlineViolation()
+    }
 
     private fun deadlineViolation(): ScriptToolResult.Fatal? {
         if (deadlineNanos != Long.MAX_VALUE && monotonicClock.nowNanos() >= deadlineNanos) {
@@ -214,27 +245,39 @@ class ScriptToolBroker(
     ): ScriptToolResult {
         when (result) {
             is ScriptToolResult.Success -> record(
-                sequence, tool, arguments, started, result.value.utf8Size(), true, null,
+                sequence,
+                tool,
+                arguments,
+                started,
+                result.value.utf8Size(),
+                true,
+                null,
             )
+
             is ScriptToolResult.Failure -> record(
-                sequence, tool, arguments, started, 0, false, "${result.code}: ${result.message}",
+                sequence,
+                tool,
+                arguments,
+                started,
+                0,
+                false,
+                "${result.code}: ${result.message}",
             )
+
             is ScriptToolResult.Fatal -> record(
-                sequence, tool, arguments, started, 0, false, result.message,
+                sequence,
+                tool,
+                arguments,
+                started,
+                0,
+                false,
+                result.message,
             )
         }
         return result
     }
 
-    private fun record(
-        sequence: Int,
-        tool: String,
-        arguments: JsonValue,
-        started: Long,
-        bytes: Int,
-        ok: Boolean,
-        error: String?,
-    ) {
+    private fun record(sequence: Int, tool: String, arguments: JsonValue, started: Long, bytes: Int, ok: Boolean, error: String?) {
         entries += ScriptTraceEntry(
             sequence,
             tool,
@@ -246,22 +289,26 @@ class ScriptToolBroker(
         )
     }
 
-    private fun denied(kind: ScriptFailureKind, message: String): ScriptToolResult.Fatal =
-        ScriptToolResult.Fatal(kind, message)
+    private fun denied(kind: ScriptFailureKind, message: String): ScriptToolResult.Fatal = ScriptToolResult.Fatal(kind, message)
 
-    private fun truncateError(value: String): String =
-        if (value.length <= MAX_ERROR_CHARS) value else value.take(MAX_ERROR_CHARS) + "..."
+    private fun truncateError(value: String): String = if (value.length <= MAX_ERROR_CHARS) value else value.take(MAX_ERROR_CHARS) + "..."
 
-    private fun sanitizeCode(value: String): String =
-        value.takeIf { SAFE_CODE.matches(it) } ?: "DENIED"
+    private fun sanitizeCode(value: String): String = value.takeIf { SAFE_CODE.matches(it) } ?: "DENIED"
 
     private companion object {
         const val PTC_RUN_TOOL = "builtin-ptc_run"
         const val MAX_ERROR_CHARS = 300
         const val POLL_MILLIS = 10L
         val SAFE_CODE = Regex("[A-Z0-9_]{1,64}")
-        val TOOL_EXECUTOR: ExecutorService = ThreadPoolExecutor(0, 4, 60, TimeUnit.SECONDS, SynchronousQueue(),
-            { runnable -> Thread(runnable, "dstu-script-tool").apply { isDaemon = true } }, ThreadPoolExecutor.AbortPolicy())
+        val TOOL_EXECUTOR: ExecutorService = ThreadPoolExecutor(
+            0,
+            4,
+            60,
+            TimeUnit.SECONDS,
+            SynchronousQueue(),
+            { runnable -> Thread(runnable, "dstu-script-tool").apply { isDaemon = true } },
+            ThreadPoolExecutor.AbortPolicy(),
+        )
     }
 }
 

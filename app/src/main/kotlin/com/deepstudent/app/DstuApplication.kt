@@ -24,6 +24,7 @@ import com.deepstudent.app.graph.ProcessRole
 import com.deepstudent.app.runtime.ForegroundRuntimePorts
 import com.deepstudent.app.runtime.MainRuntimeResources
 import com.deepstudent.app.runtime.NoteImportActions
+import com.deepstudent.app.runtime.skills.runtimeSkills
 import com.deepstudent.app.scheduling.mainWorkManagerConfiguration
 import com.deepstudent.app.scheduling.schedulePanelIntent
 import com.deepstudent.app.security.MainSecurityResources
@@ -365,7 +366,7 @@ class DstuApplication :
     }
 
     private suspend fun openRuntimeResources(): MainRuntimeResources = storage().let {
-        MainRuntimeResources.open(it.activeRoot, it, mainShellRouter(this, environmentOwner::console, ::execution)) {
+        MainRuntimeResources.open(it.activeRoot, it, mainShellRouter(this, environmentOwner::console, ::execution), runtimeSkills(it)) {
             security().credentials
         }
     }

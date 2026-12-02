@@ -9,6 +9,8 @@ import java.io.File
 
 /** Composition only: all journal, archive and process work belongs to the platform adapters. */
 internal object MainEnvironmentFactory {
+    fun baseDirectory(context: Context): File = File(context.filesDir, "environments")
+
     fun open(context: Context): OpenedEnvironment {
         val nativeDirectory = File(context.applicationInfo.nativeLibraryDir)
         val connectivity = requireNotNull(context.getSystemService(ConnectivityManager::class.java)) {
@@ -17,7 +19,7 @@ internal object MainEnvironmentFactory {
         val network = connectivity.activeNetwork
         val dns = network?.let { connectivity.getLinkProperties(it) }?.dnsServers.orEmpty()
             .mapNotNull { it.hostAddress }.distinct()
-        val base = File(context.filesDir, "environments")
+        val base = baseDirectory(context)
         val artifact = PackagedPRootArtifact.fromNativeDirectory(nativeDirectory)
         val platform = AndroidEnvironmentPlatform(
             baseDirectory = base,

@@ -15,6 +15,7 @@ import com.deepstudent.services.script.api.ScriptEngine
 import com.deepstudent.services.script.backend.PtcScriptHandler
 import com.deepstudent.services.script.backend.ScriptReceipt
 import com.deepstudent.services.script.backend.ScriptReceiptStore
+import com.deepstudent.services.script.backend.ScriptToolPolicy
 import com.deepstudent.services.tools.api.ToolCaller
 import com.deepstudent.services.tools.api.ToolDispatchPort
 import com.deepstudent.services.tools.api.ToolOrigin
@@ -37,6 +38,7 @@ internal class S317ScriptRuntimeHandler(
     private val broker: CapabilityBroker,
     private val monotonicClock: MonotonicClock = SystemMonotonicClock,
     private val logger: Logger = NoopLogger,
+    private val scriptPolicy: ScriptToolPolicy = MinimalScriptTools.policy,
 ) : RuntimeTaskHandler {
     override suspend fun execute(context: RuntimeTaskContext, payload: JsonValue) = coroutineScope {
         val invocationOwner = SupervisorJob(currentCoroutineContext().job)
@@ -49,7 +51,7 @@ internal class S317ScriptRuntimeHandler(
         val scripts = ScriptRuntimeHandler(
             PtcScriptHandler(
                 engine,
-                MinimalScriptTools.policy,
+                scriptPolicy,
                 port,
                 CommitDelegate(receipts, port),
                 logger,

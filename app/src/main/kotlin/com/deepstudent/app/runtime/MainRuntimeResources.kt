@@ -4,6 +4,10 @@ import android.os.Process
 import com.deepstudent.app.execution.MainShellTasks
 import com.deepstudent.app.execution.ShellRouter
 import com.deepstudent.app.runtime.script.MainScriptResources
+import com.deepstudent.app.runtime.skills.MainLocalSkills
+import com.deepstudent.app.runtime.subagent.MainSubagentAuthority
+import com.deepstudent.app.runtime.tools.MainPtcAuthority
+import com.deepstudent.app.runtime.tools.MainPtcChildTasks
 import com.deepstudent.app.runtime.tools.MainRuntimeTools
 import com.deepstudent.app.storage.AndroidDatabaseLog
 import com.deepstudent.app.storage.AndroidOperationLogger
@@ -55,6 +59,8 @@ internal class MainRuntimeResources private constructor(
     val supervisor: TaskSupervisor get() = composition.supervisor
     val controller: RuntimeController get() = composition.controller
     val completionSource: NotesCompletionSource get() = composition.completionSource
+    val ptc: MainPtcAuthority get() = composition.ptc
+    val subagents: MainSubagentAuthority get() = composition.subagents
     val ownerId: String get() = processLock.ownerId
     val capabilities: CapabilityBroker get() = tools.broker
     val shell get() = composition.shell
@@ -95,19 +101,12 @@ internal class MainRuntimeResources private constructor(
             activeRoot: File,
             storage: MainStorageResources,
             shellRouter: ShellRouter = ShellRouter(emptyMap()),
+            skills: MainLocalSkills? = null,
             credentials: suspend () -> CredentialStore? = { null },
         ): MainRuntimeResources {
             val parent = File(activeRoot, "databases")
             check(parent.isDirectory || parent.mkdirs()) { "private runtime directory unavailable" }
-            val processLock = RuntimeProcessLock.acquire(parent)
-            val database = try {
-                DatabaseRegistry.openLocal(File(parent, "runtime.db"), log = AndroidDatabaseLog)
-            } catch (
-                failure: Exception,
-            ) {
-                closeResource(processLock, failure)
-                throw failure
-            }
+            val (processLock, database) = openProcessDatabase(parent)
             var script: MainScriptResources? = null
             var providers: MainProviderRuntime? = null
             try {
@@ -123,7 +122,15 @@ internal class MainRuntimeResources private constructor(
                 providers = openedProviders
                 val chat = MainChatRuntime.create(storage, openedProviders)
                 val authority = MainRuntimeAuthority.create(database, storage)
-                val conversation = MainChatConversationRuntime.create(storage, openedProviders, chat.completion, authority.tools)
+                val conversation = MainChatConversationRuntime.create(
+                    storage,
+                    openedProviders,
+                    chat.completion,
+                    authority.tools,
+                    authority.ptc,
+                    authority.subagents,
+                    skills,
+                )
                 val composition = MainRuntimeComposition.create(
                     authority,
                     processLock.ownerId,
@@ -146,25 +153,43 @@ internal class MainRuntimeResources private constructor(
     }
 }
 
-private class MainRuntimeAuthority(val ledger: SqlTaskLedger, val tools: MainRuntimeTools) {
+private class MainRuntimeAuthority(
+    val ledger: SqlTaskLedger,
+    val tools: MainRuntimeTools,
+    val ptc: MainPtcAuthority,
+    val subagents: MainSubagentAuthority,
+) {
     companion object {
         fun create(database: SqlDatabase, storage: MainStorageResources): MainRuntimeAuthority {
             val ledger = SqlTaskLedger(database, AndroidOperationLogger)
             val broker = CapabilityBroker(ledger, ledger, storage.capabilityEpochs, SystemWallClock)
-            return MainRuntimeAuthority(ledger, MainRuntimeTools(broker, Process.myUid()))
+            val tools = MainRuntimeTools(broker, Process.myUid())
+            val ptc = MainPtcAuthority(storage.chatRepository)
+            val subagents = MainSubagentAuthority(
+                ledger,
+                storage.agentWorkspace,
+                storage::chatDatabase,
+                SystemWallClock,
+                AndroidOperationLogger,
+            )
+            return MainRuntimeAuthority(ledger, tools, ptc, subagents)
         }
     }
 }
 
 private class MainRuntimeComposition(
     val scope: CoroutineScope,
-    val ledger: SqlTaskLedger,
+    private val authority: MainRuntimeAuthority,
     val supervisor: TaskSupervisor,
     val controller: RuntimeController,
     val completionSource: NotesCompletionSource,
-    val tools: MainRuntimeTools,
     val shell: com.deepstudent.services.execution.api.ShellConsole,
 ) {
+    val ledger get() = authority.ledger
+    val tools get() = authority.tools
+    val ptc get() = authority.ptc
+    val subagents get() = authority.subagents
+
     companion object {
         fun create(
             authority: MainRuntimeAuthority,
@@ -181,7 +206,7 @@ private class MainRuntimeComposition(
             try {
                 val shell = MainShellTasks(shellRouter, tools.broker)
                 val source = NotesCompletionSource(storage.noteTasks, storage.noteCancellations)
-                val registry = runtimeRegistry(storage, script, shell, source, chat, conversation, tools)
+                val registry = runtimeRegistry(storage, script, shell, source, chat, conversation, authority)
                 val leases = LeaseManager(
                     ledger,
                     SystemWallClock,
@@ -203,7 +228,8 @@ private class MainRuntimeComposition(
                     SystemWallClock,
                     resumableKinds = registry.resumableKinds,
                 )
-                return MainRuntimeComposition(scope, ledger, supervisor, controller, source, tools, shell.console(controller, scope))
+                authority.ptc.bind(controller, script.ptcReceipts, AndroidOperationLogger)
+                return MainRuntimeComposition(scope, authority, supervisor, controller, source, shell.console(controller, scope))
             } catch (failure: Exception) {
                 scope.coroutineContext[Job]?.cancel()
                 throw failure
@@ -219,9 +245,10 @@ private fun runtimeRegistry(
     source: NotesCompletionSource,
     chat: MainChatRuntime,
     conversation: MainChatConversationRuntime,
-    tools: MainRuntimeTools,
+    authority: MainRuntimeAuthority,
 ): HandlerRegistry {
     val createNote = NoteCreationHandler(storage.noteTasks)
+    val ptc = script.ptcHandler(authority.tools, authority.ptc::parentTasks)
     return HandlerRegistry(
         mapOf(
             MainRuntimeResources.NOTE_CREATE to createNote,
@@ -234,8 +261,9 @@ private fun runtimeRegistry(
             RuntimeChatStreams.KIND to ChatStreamHandler(NetworkChatStream(storage.network), storage.chatRepository),
             ChatTurnContract.KIND to chat.handler,
             ChatGenerationTask.KIND to conversation.handler,
-            MainScriptResources.KIND to script.handler(tools),
+            MainScriptResources.KIND to script.handler(authority.tools),
             MainShellTasks.KIND to shell.handler,
+            MainPtcChildTasks.KIND to ptc,
         ),
         mapOf(
             MainRuntimeResources.NOTE_CREATE to source,
@@ -244,9 +272,20 @@ private fun runtimeRegistry(
             MainScriptResources.KIND to script.completionSource,
             ChatTurnContract.KIND to chat.completion,
             ChatGenerationTask.KIND to conversation.completion,
+            MainPtcChildTasks.KIND to script.completionSource,
         ),
         resumableKinds = setOf(MainRuntimeResources.SCHEDULED_NOTE_CREATE),
     )
+}
+
+private fun openProcessDatabase(parent: File): Pair<RuntimeProcessLock, SqlDatabase> {
+    val processLock = RuntimeProcessLock.acquire(parent)
+    return try {
+        processLock to DatabaseRegistry.openLocal(File(parent, "runtime.db"), log = AndroidDatabaseLog)
+    } catch (failure: Exception) {
+        closeResource(processLock, failure)
+        throw failure
+    }
 }
 
 private fun closeResource(resource: AutoCloseable?, failure: Throwable?): Throwable? = try {
