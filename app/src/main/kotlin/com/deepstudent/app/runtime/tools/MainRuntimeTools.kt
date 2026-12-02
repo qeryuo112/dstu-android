@@ -58,7 +58,12 @@ internal class MainRuntimeTools(val broker: CapabilityBroker, appUid: Int, logge
         return registry.registerScoped(
             session,
             tools.map { tool ->
-                ToolRegistry.ScopedTool(tool.descriptor, tool.handler(scope), appBinding.copy(resourceKey = tool.resourceKey))
+                val binding = appBinding.copy(
+                    resourceKey = tool.resourceKey,
+                    durationMillis =
+                    tool.durationMillis ?: appBinding.durationMillis,
+                )
+                ToolRegistry.ScopedTool(tool.descriptor, tool.handler(scope), binding)
             },
         )
     }

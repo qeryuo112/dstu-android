@@ -1,5 +1,7 @@
 package com.deepstudent.features.chat.data
 
+import com.deepstudent.core.common.error.DstuError
+import com.deepstudent.core.common.error.DstuException
 import com.deepstudent.core.common.id.TaskId
 import com.deepstudent.features.chat.api.ChatAttachmentRecord
 import com.deepstudent.features.chat.api.ChatBudgetPolicy
@@ -14,6 +16,8 @@ import com.deepstudent.features.chat.backend.application.ChatGenerationSlot
 import com.deepstudent.features.chat.backend.application.ChatGenerationSource
 import com.deepstudent.features.chat.backend.application.ChatGenerationStore
 import com.deepstudent.features.chat.backend.application.ChatGenerationToolBlock
+import com.deepstudent.features.chat.backend.application.ChatSubagentAllowance
+import com.deepstudent.features.chat.backend.application.ChatSubagentAllowanceRequest
 import com.deepstudent.features.chat.backend.application.ChatVariantOutcome
 import com.deepstudent.features.chat.backend.application.ChatVariantPhase
 import com.deepstudent.platform.database.SqlDatabase
@@ -99,6 +103,32 @@ class SqlChatGenerationStore(private val database: () -> SqlDatabase, budgetPoli
         if (slot.model.budget != null) {
             checkNotNull(budget).reserveToolBatch(this, run.budgetAttempt(slot.id), count, at)
         }
+    }
+
+    override suspend fun reservePtcAllowance(
+        plan: ChatGenerationPlan,
+        slot: ChatGenerationSlot,
+        maxCalls: Int,
+        maxWallMillis: Long,
+        at: Instant,
+    ): Long = write {
+        val run = requireStreaming(plan, slot)
+        if (slot.model.budget == null) {
+            throw DstuException(DstuError.unavailable("CHAT_BUDGET_REQUIRED", "PTC requires an explicit parent chat budget"))
+        }
+        checkNotNull(budget).reservePtcAllowance(this, run.budgetAttempt(slot.id), maxCalls, maxWallMillis, at)
+    }
+
+    override suspend fun reserveSubagentAllowance(
+        plan: ChatGenerationPlan,
+        slot: ChatGenerationSlot,
+        request: ChatSubagentAllowanceRequest,
+        observed: ChatTurnUsage?,
+        at: Instant,
+    ): ChatSubagentAllowance = write {
+        val run = requireStreaming(plan, slot)
+        if (slot.model.budget == null || budget == null) subagentBudgetDenied("REQUIRED")
+        budget.reserveSubagentAllowance(this, run.budgetAttempt(slot.id), request, observed, at)
     }
 
     override suspend fun publishToolBatch(

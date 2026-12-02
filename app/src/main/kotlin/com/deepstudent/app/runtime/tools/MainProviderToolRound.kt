@@ -6,6 +6,7 @@ import com.deepstudent.app.runtime.MainProviderTurn
 import com.deepstudent.app.runtime.agent.MainChatTurnFeatures
 import com.deepstudent.app.runtime.agent.MainChatTurnSource
 import com.deepstudent.app.runtime.agent.MainScopedChatTool
+import com.deepstudent.app.runtime.subagent.MainSubagentTurnSource
 import com.deepstudent.app.runtime.toChatBlockEvent
 import com.deepstudent.core.common.error.DstuError
 import com.deepstudent.core.common.error.DstuException
@@ -15,7 +16,9 @@ import com.deepstudent.features.chat.api.ChatTurnEvent
 import com.deepstudent.features.chat.api.ChatTurnEventSink
 import com.deepstudent.features.chat.api.ChatTurnUsage
 import com.deepstudent.features.chat.api.ChatTurnUsageMetadata
+import com.deepstudent.features.chat.backend.application.ChatGenerationPlan
 import com.deepstudent.features.chat.backend.application.ChatGenerationRunScope
+import com.deepstudent.features.chat.backend.application.ChatGenerationSlot
 import com.deepstudent.features.chat.backend.application.tools.ToolLoopFailure
 import com.deepstudent.features.chat.backend.application.tools.ToolLoopModel
 import com.deepstudent.features.chat.backend.application.tools.ToolLoopOutcome
@@ -38,7 +41,13 @@ internal class MainProviderToolRound(
     private val loop: S318ProviderToolLoop,
     private val tools: MainRuntimeTools,
     val source: MainChatTurnSource = MainChatTurnSource { _, _ -> MainChatTurnFeatures.EMPTY },
+    private val subagents: MainSubagentTurnSource? = null,
 ) {
+    suspend fun captureFeatures(plan: ChatGenerationPlan, slot: ChatGenerationSlot, approved: MainChatModel): MainChatTurnFeatures {
+        val base = source.capture(plan, slot)
+        return subagents?.append(base, plan, slot, approved) ?: base
+    }
+
     fun advertisedTools(model: MainChatModel, scopedTools: List<MainScopedChatTool>): List<ProviderTool> {
         if (!model.selection.runtime.capabilities.tools) return emptyList()
         return loop.advertisedTools(model.selection) + scopedTools.map { tool ->

@@ -1,0 +1,176 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-02T17:40:37.543Z",
+  "source": {
+    "repository": ".dstu-s319-formal",
+    "ref": "3b98f86d10db53d62127a9e135bfd2a96a6cf468",
+    "revision": "3b98f86d10db53d62127a9e135bfd2a96a6cf468",
+    "selection": "worktree",
+    "entryCount": 17,
+    "trackedCount": 0,
+    "presentCount": 17,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-20-formal-local-20261203/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-20-formal-local-20261203/evidence.tar.gz",
+    "size": 161850,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "c1cd0b9ea61adf977df09e228feec8fd932121ce01fec538353c134940409d8d"
+    },
+    "manifest": {
+      "relativeLocation": "s3-20-formal-local-20261203/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-20-formal-local-20261203/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "b8d055204fb826a594245a8d4b06f3e3fd5876d69ebc4c996a75c071378fe4e4"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s3-20-formal-local-20261203-commands.json",
+      "size": 2444,
+      "sha256": "48a2c46db767204188540dbad5cda7cd09d5197a394d00c61afd3b1168daaf3e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-20-formal-local-20261203-frozen-inputs.log",
+      "size": 260,
+      "sha256": "a2432ff7c54b07ddfc9797b51b59c1292509471ffcc9f68f33d1a0b41f53c273",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-20-formal-local-20261203-gradle-final.log",
+      "size": 157662,
+      "sha256": "354280f582b1cb8783e1f9988aef071f11b626790d4fbc0f93110f11322ece26",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-20-formal-local-20261203-jvm-summary.json",
+      "size": 2901,
+      "sha256": "e394dabcbd7a96f69275d0c161d7f72fa1669c461c44bd111d68e40690905b94",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-20-formal-local-20261203-normal-app-green.assert.log",
+      "size": 2255,
+      "sha256": "0aa618d251340115a6b06ed354c1fb040289f4bbc72d13614d1f12c427b4ae43",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-20-formal-local-20261203-normal-app-jvm.gradle.log",
+      "size": 83731,
+      "sha256": "ccbce4be1c356204f645902da3237a7144041a52511c905ac90feb57b7a66b45",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-20-formal-local-20261203-normal-app-main-thread-release.javap.txt",
+      "size": 20863,
+      "sha256": "8ff85b18745cc790bd6feaa0836c88d2101d67bde396c18c16ce018891b9cd67",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-20-formal-local-20261203-normal-app-red.assert.log",
+      "size": 810,
+      "sha256": "b7a629eb1e0f109aff1a6723abfdf3ea7c1a0771bfe30b30d3cbbfd30c097693",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-20-formal-local-20261203-repository-test.log",
+      "size": 22169,
+      "sha256": "0092a76d6e6fcbf0197b0642c7eb145b5f4581c3ee4737f82c6126a5f7194751",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-20-formal-local-20261203-repository-verify.log",
+      "size": 10862,
+      "sha256": "e6c6548ef80a7bd383f78ab3ab8ed4283cab3421f514e16cb626a475c33f434c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-20-formal-local-20261203-seal-result.json",
+      "size": 1581,
+      "sha256": "5711e3362d7602f844b3476f221289bc011aa963080ac7a7b672a92dbfa0060a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-20-formal-local-20261203-source-deltas.json",
+      "size": 12644,
+      "sha256": "e994ae06c6cdf27b90923121ea3609f5c4b617aeacee40af5c5f43f3f1fb8006",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-20-formal-local-20261203-source-inputs.sha256",
+      "size": 370281,
+      "sha256": "3acfc1c166d59ac17cb49868385c6f9dd430ffbba5cc104aa051b4465e1d7e73",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-20-formal-local-20261203-source-tree-proof.json",
+      "size": 243,
+      "sha256": "0debdc1eab39b1f7ab4c82a86d4bdc322c098fb85263adf8923dd0b7b54207b7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-20-formal-local-20261203-TEST-com.deepstudent.app.runtime.skills.S320MainLocalSkillsTest.xml",
+      "size": 1070,
+      "sha256": "2188f0a75ce9e90b7ee665250b320b42c266a588a7d88a94eecb2284f35e1d1e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-20-formal-local-20261203-TEST-com.deepstudent.app.runtime.skills.S320SkillChatJvmTest.xml",
+      "size": 1009,
+      "sha256": "09c642676892a1fc34b89752c279fd5460e490a08001df73313128e133382aed",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-20-formal-local-20261203-verified-ordinary-release.log",
+      "size": 2255,
+      "sha256": "0aa618d251340115a6b06ed354c1fb040289f4bbc72d13614d1f12c427b4ae43",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

@@ -2,6 +2,7 @@ package com.deepstudent.app.runtime
 
 import com.deepstudent.app.execution.MainShellTasks
 import com.deepstudent.app.runtime.script.MainScriptResources
+import com.deepstudent.app.runtime.tools.MainPtcChildTasks
 import com.deepstudent.app.storage.AndroidOperationLogger
 import com.deepstudent.core.common.id.TaskId
 import com.deepstudent.core.common.time.SystemMonotonicClock
@@ -39,6 +40,7 @@ internal class RuntimeStartupRecovery(private val runtime: MainRuntimeResources)
             RecoveryRegistration(MainRuntimeResources.SCHEDULED_NOTE_CREATE, runtime.completionSource) { snapshot ->
                 if (snapshot.execution.cancelRequested) RecoveryDecision.Interrupted else RecoveryDecision.KeepPaused
             },
+            RecoveryRegistration(MainPtcChildTasks.KIND, runtime.script.completionSource, handler),
         )
         val actions = RecoveryActions(
             runtime.ledger,
@@ -54,7 +56,10 @@ internal class RuntimeStartupRecovery(private val runtime: MainRuntimeResources)
         return RecoveryCoordinator(
             actions,
             registrations,
-            RecoveryPublisher { snapshots.value = snapshots.value + (it.taskId to it) },
+            RecoveryPublisher {
+                snapshots.value = snapshots.value + (it.taskId to it)
+                runtime.subagents.recover(it)
+            },
             AndroidOperationLogger,
             SystemMonotonicClock,
         ).recover()

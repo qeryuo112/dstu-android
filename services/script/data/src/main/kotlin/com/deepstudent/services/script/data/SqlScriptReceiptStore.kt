@@ -2,6 +2,8 @@ package com.deepstudent.services.script.data
 
 import com.deepstudent.core.common.id.TaskId
 import com.deepstudent.platform.database.SqlDatabase
+import com.deepstudent.platform.database.SqlOperations
+import com.deepstudent.platform.database.SqlReadOperations
 import com.deepstudent.platform.database.SqlRow
 import com.deepstudent.platform.database.SqlValue
 import com.deepstudent.services.script.backend.ScriptCompletion
@@ -20,32 +22,16 @@ class SqlScriptReceiptStore(private val database: SqlDatabase) : ScriptReceiptSt
         initialize()
     }
 
-    override suspend fun findReceipt(taskId: TaskId, generation: Long): ScriptReceipt? =
-        database.query(
-            "SELECT payload FROM script_receipts WHERE task_id = ? AND generation = ?",
-            listOf(text(taskId.value), integer(generation)),
-        ) { ScriptReceiptCodec.decode(it.text(0)) }.singleOrNull()
+    override suspend fun findReceipt(taskId: TaskId, generation: Long): ScriptReceipt? = database.scriptReceipt(taskId, generation)
 
     override suspend fun commit(receipt: ScriptReceipt) {
         database.transaction {
-            val existing = query(
-                "SELECT payload FROM script_receipts WHERE fact_id = ? OR " +
-                    "(task_id = ? AND generation = ?)",
-                listOf(text(receipt.factId), text(receipt.taskId.value), integer(receipt.generation)),
-            ) { ScriptReceiptCodec.decode(it.text(0)) }.singleOrNull()
+            val existing = scriptReceiptForCommit(receipt)
             if (existing != null) {
                 check(existing == receipt) { "script receipt conflict" }
                 return@transaction
             }
-            execute(
-                "INSERT INTO script_receipts(fact_id, task_id, generation, state, receipt, " +
-                    "payload, committed_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                listOf(
-                    text(receipt.factId), text(receipt.taskId.value), integer(receipt.generation),
-                    text(receipt.state.name), text(receipt.receipt),
-                    text(ScriptReceiptCodec.encode(receipt)), text(receipt.committedAt.toString()),
-                ),
-            )
+            insertScriptReceipt(receipt)
         }
     }
 
@@ -120,4 +106,29 @@ class SqlScriptReceiptStore(private val database: SqlDatabase) : ScriptReceiptSt
             )
         """.trimIndent()
     }
+}
+
+internal fun SqlReadOperations.scriptReceipt(taskId: TaskId, generation: Long): ScriptReceipt? = query(
+    "SELECT payload FROM script_receipts WHERE task_id = ? AND generation = ?",
+    listOf(SqlValue.Text(taskId.value), SqlValue.Integer(generation)),
+) { ScriptReceiptCodec.decode(it.text(0)) }.singleOrNull()
+
+internal fun SqlReadOperations.scriptReceiptForCommit(receipt: ScriptReceipt): ScriptReceipt? = query(
+    "SELECT payload FROM script_receipts WHERE fact_id = ? OR (task_id = ? AND generation = ?)",
+    listOf(SqlValue.Text(receipt.factId), SqlValue.Text(receipt.taskId.value), SqlValue.Integer(receipt.generation)),
+) { ScriptReceiptCodec.decode(it.text(0)) }.singleOrNull()
+
+internal fun SqlOperations.insertScriptReceipt(receipt: ScriptReceipt) {
+    execute(
+        "INSERT INTO script_receipts(fact_id, task_id, generation, state, receipt, payload, committed_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        listOf(
+            SqlValue.Text(receipt.factId),
+            SqlValue.Text(receipt.taskId.value),
+            SqlValue.Integer(receipt.generation),
+            SqlValue.Text(receipt.state.name),
+            SqlValue.Text(receipt.receipt),
+            SqlValue.Text(ScriptReceiptCodec.encode(receipt)),
+            SqlValue.Text(receipt.committedAt.toString()),
+        ),
+    )
 }

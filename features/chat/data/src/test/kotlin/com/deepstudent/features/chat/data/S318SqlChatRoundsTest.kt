@@ -6,6 +6,7 @@ import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.features.chat.api.ChatBudgetConsumption
 import com.deepstudent.features.chat.api.ChatGenerationIntent
 import com.deepstudent.features.chat.api.ChatGenerationModel
+import com.deepstudent.features.chat.api.ChatGenerationReadback
 import com.deepstudent.features.chat.api.ChatGenerationRequest
 import com.deepstudent.features.chat.api.ChatRunBudget
 import com.deepstudent.features.chat.api.ChatTokenPricing
@@ -19,6 +20,7 @@ import com.deepstudent.features.chat.backend.application.ChatGenerationPlan
 import com.deepstudent.features.chat.backend.application.ChatGenerationPlanner
 import com.deepstudent.features.chat.backend.application.ChatGenerationToolBlock
 import com.deepstudent.features.chat.backend.application.ChatRunBudgetPolicy
+import com.deepstudent.features.chat.backend.application.ChatSubagentAllowanceRequest
 import com.deepstudent.features.chat.backend.application.ChatVariantOutcome
 import com.deepstudent.features.chat.backend.application.ChatVariantPhase
 import com.deepstudent.platform.database.DatabaseDiagnostic
@@ -35,6 +37,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 import java.nio.file.Files
+import java.time.Duration
 import java.time.Instant
 
 class S318SqlChatRoundsTest {
@@ -220,6 +223,208 @@ class S318SqlChatRoundsTest {
             assertEquals(reserved, budgetState(db))
         }
     }
+
+    @Test fun ptcAllowanceChargesTheLiveParentWithoutAddingToolBlocks() = runBlocking {
+        val limits = budget.copy(treeLimits = ChatTreeLimits(maxToolCalls = 3uL, maxWallClockSecs = 3uL))
+        val at = now.plusSeconds(1).plusNanos(234_567_891)
+        val (plan, reserved, visible) = open().use { db ->
+            val store = store(db)
+            val plan = begin(store, limits)
+            val slot = plan.slots.single()
+            store.reserveToolBatch(plan, slot, 1, now)
+            store.publishToolBatch(plan, slot, tools.take(1), now)
+            val topLevel = budgetState(db)
+            val visible = checkNotNull(store.readback(task, 1))
+            val owner = checkNotNull(db.readGeneration(task, 1)).budgetAttempt(slot.id)
+            assertEquals(owner.taskId.value to owner.generation, topLevel.owner)
+            assertEquals(1uL, topLevel.tree.readUnsigned("toolCalls"))
+            assertEquals(ChatBudgetConsumption(rounds = 1), topLevel.spent)
+            assertEquals(listOf(tools.first().id), visible.blocks.filter { it.type == "mcp_tool" }.map { it.id })
+
+            val granted = store.reservePtcAllowance(plan, slot, 2, 120_000, at)
+            val remaining = Duration.between(at, now.plusSeconds(3)).toMillis()
+            assertTrue("PTC wall grant $granted ms exceeds the real remaining $remaining ms or is not positive", granted in 1..remaining)
+            val expectedTree = JsonValue.Object.from(topLevel.tree.withToolCalls(3).asMap() + ("wallClockSecs" to JsonValue.integer(1)))
+            val reserved = budgetState(db)
+            assertEquals(topLevel.copy(tree = expectedTree, updatedAt = at.toString()), reserved)
+            assertPtcVisibleUnchanged(store, visible)
+            println("ptc allowance wallMs=$granted/$remaining toolCalls=1->3 wallClockSecs=0->1 rounds=1->1 mcp_tool=1->1")
+            Triple(plan, reserved, visible)
+        }
+        open().use { db ->
+            val store = store(db)
+            assertEquals(reserved, budgetState(db))
+            assertPtcVisibleUnchanged(store, visible)
+            assertBudgetError("TOOL_CALLS") { store.reservePtcAllowance(plan, plan.slots.single(), 1, 120_000, at) }
+            assertEquals(reserved, budgetState(db))
+            assertPtcVisibleUnchanged(store, visible)
+        }
+    }
+
+    @Test fun ptcAllowanceRejectsBeforeChangingAnyBudgetWhenFenced() = runBlocking {
+        open("ptc-quota").use { db ->
+            val store = store(db)
+            val plan = begin(store, budget.copy(treeLimits = ChatTreeLimits(maxToolCalls = 1uL)))
+            val slot = plan.slots.single()
+            store.reserveToolBatch(plan, slot, 1, now)
+            assertPtcRejectionUnchanged(db, store) {
+                assertBudgetError("TOOL_CALLS") { store.reservePtcAllowance(plan, slot, 1, 120_000, now) }
+            }
+        }
+        open("ptc-time").use { db ->
+            val store = store(db)
+            val plan = begin(store, budget.copy(treeLimits = ChatTreeLimits(maxToolCalls = 3uL, maxWallClockSecs = 3uL)))
+            val slot = plan.slots.single()
+            for (at in listOf(now.plusSeconds(3), now.plusSeconds(4))) {
+                assertPtcRejectionUnchanged(db, store) {
+                    assertBudgetError("TIME") { store.reservePtcAllowance(plan, slot, 1, 120_000, at) }
+                }
+            }
+            store.settle(plan, slot, ChatVariantOutcome(ChatVariantPhase.CANCELLED), now)
+            assertPtcRejectionUnchanged(db, store) {
+                assertNotStreaming { store.reservePtcAllowance(plan, slot, 1, 120_000, now) }
+            }
+        }
+        open("ptc-no-budget").use { db ->
+            val store = store(db)
+            val plan = begin(store, null)
+            val visible = checkNotNull(store.readback(task, 1))
+            assertEquals(0L to 0L, ptcBudgetRowCounts(db))
+            assertBudgetError("REQUIRED") { store.reservePtcAllowance(plan, plan.slots.single(), 1, 120_000, now) }
+            assertEquals(0L to 0L, ptcBudgetRowCounts(db))
+            assertPtcVisibleUnchanged(store, visible)
+        }
+        println("ptc rejected exhausted calls, exact/elapsed wall clock, cancelled slot and absent budget with no SQLite changes")
+    }
+
+    @Test fun subagentAllowanceReservesOnlyRoundUsingObservedParentSpend() = runBlocking {
+        val limits = budget.copy(
+            maxRounds = 3,
+            maxCostMicrosUsd = 26,
+            pricing = ChatTokenPricing(1_000_000, 1_000_000, cacheHitMicrosPerMillion = 2_000_001, cacheWriteMicrosPerMillion = 3_000_001),
+            treeLimits = ChatTreeLimits(maxToolCalls = 1uL, maxTokens = 20uL, maxWallClockSecs = 3uL),
+        )
+        val at = now.plusSeconds(1).plusNanos(234_567_891)
+        val deadline = now.plusSeconds(3)
+        open("subagent-live").use { db ->
+            val store = store(db)
+            val plan = begin(store, limits)
+            val slot = plan.slots.single()
+            store.reserveToolBatch(plan, slot, 1, now)
+            store.publishToolBatch(plan, slot, tools.take(1), now)
+            val visible = checkNotNull(store.readback(task, 1))
+            val before = budgetState(db)
+            assertEquals(1uL, before.tree.readUnsigned("toolCalls"))
+            val observed = usage(5, 2).copy(cachedTokens = 0, cacheWriteTokens = 0)
+            val first = store.reserveSubagentAllowance(plan, slot, ChatSubagentAllowanceRequest(4uL, 120_000), observed, at)
+            val reserved = budgetState(db)
+            val tree = JsonValue.Object.from(before.tree.asMap() + ("wallClockSecs" to JsonValue.integer(1)))
+            assertEquals(before.copy(tree = tree, updatedAt = at.toString(), spent = before.spent.copy(rounds = 2)), reserved)
+            assertEquals(limits, first.budget)
+            assertEquals(deadline, first.deadline)
+            assertEquals(Duration.between(at, deadline).toMillis(), first.workerMillis)
+            assertEquals(4uL, first.tokens)
+            assertPtcVisibleUnchanged(store, visible)
+            assertEquals(0L, db.query("SELECT count(*) FROM __android_chat_variant_usage") { it.long(0) }.single())
+
+            val afterChild = usage(8, 3).copy(cachedTokens = 0, cacheWriteTokens = 0)
+            assertSubagentRejectionUnchanged(db, store) {
+                assertBudgetError("TOKENS") {
+                    store.reserveSubagentAllowance(plan, slot, ChatSubagentAllowanceRequest(10uL, 250), afterChild, at)
+                }
+                assertBudgetError("COST") {
+                    store.reserveSubagentAllowance(plan, slot, ChatSubagentAllowanceRequest(5uL, 250), afterChild, at)
+                }
+            }
+            val later = now.plusSeconds(2).plusMillis(100)
+            val second = store.reserveSubagentAllowance(plan, slot, ChatSubagentAllowanceRequest(3uL, 250), afterChild, later)
+            assertEquals(deadline, second.deadline)
+            assertEquals(250L, second.workerMillis)
+            val finalUsage = usage(9, 4).copy(cachedTokens = 0, cacheWriteTokens = 0)
+            assertSubagentRejectionUnchanged(db, store) {
+                assertBudgetError("ROUNDS") {
+                    store.reserveSubagentAllowance(plan, slot, ChatSubagentAllowanceRequest(1uL, 250), finalUsage, later)
+                }
+            }
+            repeat(2) { store.settle(plan, slot, ChatVariantOutcome(ChatVariantPhase.SUCCESS, finalUsage), later) }
+            val settled = budgetState(db)
+            assertEquals(ChatBudgetConsumption(rounds = 3, costMicrosUsd = 13), settled.spent)
+            assertEquals(9uL, settled.tree.readUnsigned("tokensIn"))
+            assertEquals(4uL, settled.tree.readUnsigned("tokensOut"))
+            assertEquals(1uL, settled.tree.readUnsigned("toolCalls"))
+            assertNull(settled.owner)
+            val usageRows = db.query("SELECT prompt_tokens,completion_tokens,total_tokens FROM __android_chat_variant_usage") {
+                listOf(it.long(0), it.long(1), it.long(2))
+            }
+            assertEquals(listOf(listOf(9L, 4L, 13L)), usageRows)
+        }
+    }
+
+    @Test fun subagentAllowanceRejectsMissingBudgetUsageAndExpiredParentWithoutWrites() = runBlocking {
+        val quota = ChatSubagentAllowanceRequest(1uL, 120_000)
+        val completeUsage = usage(2, 1)
+        open("subagent-no-budget").use { db ->
+            val store = store(db)
+            val plan = begin(store, null)
+            assertSubagentRejectionUnchanged(db, store) {
+                assertBudgetError("REQUIRED") { store.reserveSubagentAllowance(plan, plan.slots.single(), quota, completeUsage, now) }
+            }
+        }
+        open("subagent-fenced").use { db ->
+            val store = store(db)
+            val plan = begin(store, budget.copy(treeLimits = ChatTreeLimits(maxWallClockSecs = 3uL)))
+            val slot = plan.slots.single()
+            for (partial in listOf(null, completeUsage.copy(completionTokens = null, totalTokens = null))) {
+                assertSubagentRejectionUnchanged(db, store) {
+                    assertBudgetError("USAGE_MISSING") { store.reserveSubagentAllowance(plan, slot, quota, partial, now) }
+                }
+            }
+            for (at in listOf(now.plusSeconds(3), now.plusSeconds(3).plusMillis(1))) {
+                assertSubagentRejectionUnchanged(db, store) {
+                    assertBudgetError("TIME") { store.reserveSubagentAllowance(plan, slot, quota, completeUsage, at) }
+                }
+            }
+            store.settle(plan, slot, ChatVariantOutcome(ChatVariantPhase.CANCELLED), now)
+            assertSubagentRejectionUnchanged(db, store) {
+                assertNotStreaming { store.reserveSubagentAllowance(plan, slot, quota, completeUsage, now) }
+            }
+        }
+    }
+
+    private suspend fun assertSubagentRejectionUnchanged(db: SqlDatabase, store: SqlChatGenerationStore, action: suspend () -> Unit) {
+        val stored = subagentBudgetBytes(db)
+        val visible = checkNotNull(store.readback(task, 1))
+        action()
+        assertEquals(stored, subagentBudgetBytes(db))
+        assertPtcVisibleUnchanged(store, visible)
+    }
+
+    private fun subagentBudgetBytes(db: SqlDatabase) = db.query(
+        """SELECT json_array('tree',root_id,limits_json,usage_json,updated_at) FROM budget_snapshots
+           UNION ALL SELECT json_array('owner',root_id,limits_json,rounds,cost_micros_usd,cost_unknown,active_task,active_generation,
+               active_pricing) FROM __android_chat_budget
+           UNION ALL SELECT json_array('usage',task_id,generation,variant_id,session_id,provider,model,api_config_id,adapter,
+               prompt_tokens,completion_tokens,total_tokens,reasoning_tokens,cached_tokens,cache_write_tokens,token_source,state,
+               created_at,cost_estimate,acknowledged) FROM __android_chat_variant_usage ORDER BY 1""",
+    ) { it.text(0) }
+
+    private suspend fun assertPtcRejectionUnchanged(db: SqlDatabase, store: SqlChatGenerationStore, action: suspend () -> Unit) {
+        val before = budgetState(db)
+        val visible = checkNotNull(store.readback(task, 1))
+        action()
+        assertEquals(before, budgetState(db))
+        assertPtcVisibleUnchanged(store, visible)
+    }
+
+    private suspend fun assertPtcVisibleUnchanged(store: SqlChatGenerationStore, before: ChatGenerationReadback) {
+        val after = checkNotNull(store.readback(task, 1))
+        assertEquals(before.assistant, after.assistant)
+        assertEquals(before.blocks, after.blocks)
+    }
+
+    private fun ptcBudgetRowCounts(db: SqlDatabase): Pair<Long, Long> = db.query(
+        "SELECT (SELECT COUNT(*) FROM budget_snapshots),(SELECT COUNT(*) FROM __android_chat_budget)",
+    ) { it.long(0) to it.long(1) }.single()
 
     private suspend fun assertOrderedRows(store: SqlChatGenerationStore, plan: ChatGenerationPlan, batch: List<ChatGenerationToolBlock>) {
         val (first, sibling) = plan.slots

@@ -22,6 +22,20 @@ interface ChatGenerationStore {
     suspend fun reserveContinuation(plan: ChatGenerationPlan, slot: ChatGenerationSlot, observed: ChatTurnUsage?, at: Instant): Unit =
         missingRoundStore()
     suspend fun reserveToolBatch(plan: ChatGenerationPlan, slot: ChatGenerationSlot, count: Int, at: Instant): Unit = missingRoundStore()
+    suspend fun reservePtcAllowance(
+        plan: ChatGenerationPlan,
+        slot: ChatGenerationSlot,
+        maxCalls: Int,
+        maxWallMillis: Long,
+        at: Instant,
+    ): Long = missingRoundStore()
+    suspend fun reserveSubagentAllowance(
+        plan: ChatGenerationPlan,
+        slot: ChatGenerationSlot,
+        request: ChatSubagentAllowanceRequest,
+        observed: ChatTurnUsage?,
+        at: Instant,
+    ): ChatSubagentAllowance = missingRoundStore()
     suspend fun publishToolBatch(
         plan: ChatGenerationPlan,
         slot: ChatGenerationSlot,

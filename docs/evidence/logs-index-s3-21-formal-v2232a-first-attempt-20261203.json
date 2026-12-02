@@ -1,0 +1,368 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-02T18:51:30.427Z",
+  "source": {
+    "repository": ".dstu-s319-formal",
+    "ref": "ced97582dd15dec89262e66aa7eda2924eded3d1",
+    "revision": "ced97582dd15dec89262e66aa7eda2924eded3d1",
+    "selection": "worktree",
+    "entryCount": 41,
+    "trackedCount": 0,
+    "presentCount": 41,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-21-formal-v2232a-first-attempt-20261203/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-21-formal-v2232a-first-attempt-20261203/evidence.tar.gz",
+    "size": 10679,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "6c79d20239ca64522eea0d82f7fe5c87c7eebfca59ba8b77e9bce6bffa1caebd"
+    },
+    "manifest": {
+      "relativeLocation": "s3-21-formal-v2232a-first-attempt-20261203/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-21-formal-v2232a-first-attempt-20261203/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "9e3f6b9d15c938988f19158f1c734270527612ba447f69b2dfe6703e71320287"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-001.log",
+      "size": 858,
+      "sha256": "c54b65ffbfceb6c8c6a7329f9c334b4fa4f10c432967c0a099be0c9c69cd6d04",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-002.log",
+      "size": 852,
+      "sha256": "c04e29cacacdb8f182a66b1182f07def6ac4763574aa18279129a4f0d61e4d01",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-003.log",
+      "size": 856,
+      "sha256": "cc72cddcd20874afdc90a5433e9cacf50d1276420ca03bbc02618a5d371103ed",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-004.log",
+      "size": 818,
+      "sha256": "1b3f12c06dbf41c9ea9e26beac5aaed503086ff73c59f5b4f99eac0bfaa44646",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-005.log",
+      "size": 825,
+      "sha256": "0bbd0d01c1a0667f96c3993b4d5ed25b95f4d1942ce081f64d18bc59656780da",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-006.log",
+      "size": 848,
+      "sha256": "200b6b333f53c57f57cadc814c7742ae8bfbeeac78628683cccf66f6f412bc15",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-007.log",
+      "size": 822,
+      "sha256": "0d136b748978d16cf213103bab53e09490a0f1ea57ba642520c8de3c79ba846e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-008.log",
+      "size": 856,
+      "sha256": "6f320483668aa875448a2453db9111a8e9bd60cceb4eaf31290303c46ad720cc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-009.log",
+      "size": 827,
+      "sha256": "350d341a8cd6ae5aca836a2594e5160f3c3986901b7673110244422f2fa5fb79",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-010.log",
+      "size": 849,
+      "sha256": "f411dc5c7f2c64a491becb0d217329f6991bc548713c9d263da3dbeb4bd34c98",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-011.log",
+      "size": 835,
+      "sha256": "6d67fea118ec731a2e39f8286b3ba058e78879411b288078f0da91f0d6e47bf4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-012.log",
+      "size": 862,
+      "sha256": "979f8281b5adca767037c96f0f54ba635637358e4089c371d26d3a2cf2c9e0e6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-013.log",
+      "size": 825,
+      "sha256": "5eb1efd2be6d2b14009dd2ff46d3e9b9b1d1ec289b952f6e3edafbad7511f259",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-014.log",
+      "size": 848,
+      "sha256": "3c4f72c4b960e407712e00e4af34d38549e1ba48aa9e34167560e2283252aa76",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-015.log",
+      "size": 838,
+      "sha256": "2c6c5da8656dcc908e4267a75f7873a8f520bd97ff41f485643433d4fca5c9e1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-016.log",
+      "size": 834,
+      "sha256": "5e2aabc9a5dc2157a83e80ee1c55adb44079e0d77b61010d2ea16eadcb542b0f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-017.log",
+      "size": 852,
+      "sha256": "81a8eb7f919a325d3fe09192b889c5bc7f772053254a6d19866c4b1d3c301f92",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-018.log",
+      "size": 840,
+      "sha256": "7832cc8a102216378149441a34817bad78aa78896b4874af2edd0e5e6b794340",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-019.log",
+      "size": 844,
+      "sha256": "a19c17c2d149ae1ca4f7fb86c1ea16ab71f329734f26bf76a8892de8ad83f97e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-020.log",
+      "size": 839,
+      "sha256": "bfe967b10b9e600f70bbce133d5f3d5a3f14609f9480e2452b96a55390c45bc3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-021.log",
+      "size": 851,
+      "sha256": "146e9085798678d19da8751c20cbe7ea620cb5a82b0615cecfc57813767aecbf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-022.log",
+      "size": 844,
+      "sha256": "b61eecd6a036e5f3855e4f3cc0eb968b7afcdfb49e73022a4ebbda9afd60167a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-023.log",
+      "size": 858,
+      "sha256": "334b11303708e85267b733169b47b25beb1c8bb6db6b011626253fc74773765f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-024.log",
+      "size": 804,
+      "sha256": "8c5983176621360e8297d8b345feba26500da972f105e9adb354595727dd939a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-025.log",
+      "size": 804,
+      "sha256": "2582e81407a6c9a12b9b8bcb78078022f4911b4368a6aba2b9992a0bb4137ef5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-026.log",
+      "size": 808,
+      "sha256": "86652862d8eb0d6c8c47c1889fabdfc423070a50a8857d7db8571c186d1728d3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-027.log",
+      "size": 7125,
+      "sha256": "c65aae8506d68168620f372681399474ee5e08821ade39bc3b89fcf2c1e5ee71",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-budget-probe-result.json",
+      "size": 718,
+      "sha256": "ccb2a1eda3a7718c29bbdc18682ad916c14f74a34cb6c64eeee7e64dff21c7e8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-budget-probe-source.diff",
+      "size": 4167,
+      "sha256": "b8aeb195523cc51be4f088e7890ac9bc726425400f0c2973f5a3e5e45cede888",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-case-matrix.json",
+      "size": 12486,
+      "sha256": "89455ef5d2fbb33df17d42fd8a3388067a1c7699d840754cfae0e63cbbc5a053",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-original-apk-targeted-reruns.json",
+      "size": 2037,
+      "sha256": "f9570b8a7fe52ee2f5b41c01f6dbf0aafb3a6cacd99adb90023cd2a44959bba5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-original-seal-result.json",
+      "size": 1596,
+      "sha256": "fd73eca9702d65eb08010f3800bee7e2d5e80c2c97ed83ee164b19fe89d4992b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-phone-027-isolated-operations.log",
+      "size": 6875,
+      "sha256": "8a988889ebb8559a6d716a29df45a83027786a6b586e60f0e10dd168452777aa",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-phone-027-isolated-process-events.log",
+      "size": 7722,
+      "sha256": "71457b96e313bd4c777cc625271fd4a1deeb886b8415f602901a7abb8382b52b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-phone-exit.txt",
+      "size": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-phone-preflight.log",
+      "size": 201,
+      "sha256": "92e13ac40b2fa7463fcfa439b1ca779be007d9711d68e3c5223f5123d9e1cc2c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-phone-run.log",
+      "size": 1175,
+      "sha256": "0af1c6705d2b2b0bea8448e57e3ccfa25dee66e96d3f2354bf6b08a285dddd16",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-probe-budget-probe-only.log",
+      "size": 806,
+      "sha256": "1a5452e2c1a5d3a5fb8cadeeeaac16161d38fe5d5079b10869e42804daaa3a06",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-probe-budget-probe-operations.log",
+      "size": 927,
+      "sha256": "b4649db35155aed57319482929acc077caeca2f3af74ca7a82a686414759ba91",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-probe-receipt.json",
+      "size": 1644,
+      "sha256": "87137dac19f52d9556f357aa7ca25651523e3cdf6ed88c2e28648e0329122dc9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-v2232a-first-attempt-20261203-receipt.json",
+      "size": 4183,
+      "sha256": "f2dde249191aca04a58df234177e0b9f25b4b80f690c5f631387fa4742b6471f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

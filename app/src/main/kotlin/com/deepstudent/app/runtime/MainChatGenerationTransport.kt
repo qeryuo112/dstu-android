@@ -59,7 +59,7 @@ internal class MainChatGenerationTransport(
         val approved = modelPolicy.requireModel(decoded, model.confirmation, plan.request.attachments)
         val target = config.resolve(approved.selection).orThrow()
         val durable = attachments.prepare(plan, target)
-        val features = toolRounds?.source?.capture(plan, slot) ?: MainChatTurnFeatures.EMPTY
+        val features = toolRounds?.captureFeatures(plan, slot, approved) ?: MainChatTurnFeatures.EMPTY
         val turn = MainProviderTurn(
             approved.selection,
             plan.request.sessionId,

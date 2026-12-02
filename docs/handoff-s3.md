@@ -347,3 +347,85 @@
 - 两台用相同 R2 首档原包，各 **52 项通过，0 失败、0 跳过**。S3.19 包含 4 个正式入口和 3 个 VFS/OCC 合同方法：已选项目才读取和冻结规则；未选或无工具能力不会广告越权工具；Broker 确认只暂存，第二次独立人审才可写；并发人工更新保留当前文件与原提案，拒绝和取消保全原文。审阅和 VFS 资源版本/收据同事务检查，未变更共享 schema 或同步 wire。均用合成回环，未访问正式 App 数据。
 - 实现提交 `68f7395c23c0d99b4e86a3f2b834a662240bab92` 的完整树 `cb8f15f6748e6b868d1ab9090008ab9ccd5ab1c2` 与受测树完全一致，35 路径，2,561 个封存构建输入逐字节核对。复验 `qualityGate`、普通 App release Kotlin、普通 App JVM（380 通过、0 失败、3 项既有备份夹具跳过）、仓库 120 项与 286 个冻结输入；原受测隔离配置另有 12 模块 JVM 845 项通过。索引：[本机](evidence/logs-index-s3-19-r2-formal-review-20261202.json)、[平板](evidence/logs-index-s3-19-22-wired-r2-ipa2475-20261202.json)、[手机](evidence/logs-index-s3-19-22-wired-r2-v2232a-20261202.json)。APK、矩阵与归档摘要在 [S3 回执](../config/stages/s3-progress.json)。
 - 本条只签收 S3.19，回执推进至 `S3.20`，S3.G 未签收。后三档的隔离双机通过不是普通包签收；其普通 App 入口仍需补齐并验证。目前只在本地签收分支，未合入 `main` 或推送。
+
+
+## 2026-12-02T23:53:44+08:00 — S3.20 普通 App 技能宿主已接入，候选待双机
+
+- 以 S3.19 本地签收 `c9a85b6` 为已签前置，`S3.16`、`S2.G` 已核对。独立分支 `signoff/s3-20-formal` 重放 R2 的 40 个 S3.20 路径，复用前轮技能 ZIP、manifest、只读依赖与 digest 授信。主审核对冻结桌面 `e6b2657:host/plugins/chat-pipeline/src/skill-injection.ts:61–139` 的按选中且只在请求中追加，与 Operit `7a39941:SkillManager.kt:78–108` 的元数据分层；不引入自动安装、执行脚本或新的可见入口。
+- `agent-33` 交回 `MainSkillEnvironmentInventory.kt` 与 `MainSkillHost.kt`：正式 App 的实际 owner 不再被 Debug/隔离身份短路；普通 release 旧编译产物为返回 null（同一反汇编检查 RED），新产物直接构造原 owner（GREEN）。主审独立核对实际文件和字节码，另有普通 App 的技能 JVM 专项 8 项通过。状态依旧按会话显式选用、私有数据区/无备份授信槽、依赖缺失/篡改/撤销关闭；认证和隔离回环规则均未改。首次 Spotless 只指出表达式折行，按原输出修正格式后完整复跑，保留失败日志。
+- 新档 `PRIVATE_ARTIFACT_ROOT/s3-20-formal-o8hwfHxm/02-s320/s320-dual-device.tar.gz`，归档 SHA-256 `8471ce6b51bc40952176b241778cf730427f79a670d6da882dbe8cf0043f5d19`，APK 组 `648a07e0707ad4fd96b8ebc6f5138b3c832d6bf764cb1d1f8d4db648397430fd`，受测树 `291bfb14fdf69e9bd1ba247f3cd954168f171702`。独立索引从 `c9a85b6` 重放 40 路径、封包成员读回；相对 R2 只改上述两份源码及基线中已经提交的 S3.19 回执。矩阵与 R2 第二档逐字节相同，58 项不增减。`verify:repository`、仓库测试、冻结输入、`qualityGate`、release Kotlin、双隔离 APK 与适用 19 模块 JVM（932 通过、0 失败、3 个已有备份夹具按条件跳过）通过。`host-final/` 和 `wiring-local/` 保留原始证据。
+- 本新档尚未上设备；不能复用旧 R2 第二档的双机回执。先在 iPA2475 上跑新封存的 58 项，再让 V2232A 以相同两 APK 和矩阵复验，之后才登记 S3.20。此刻 ADB 仅识别 iPA2475，手机未连接。S3.20 未暂存、提交、签收，未合入或推送；`next=S3.20`（签收分支），S3.G 未签收。
+
+
+## 2026-12-02T23:59:15+08:00 — S3.20 正式候选平板验证通过，手机待复验
+
+- iPA2475（Android 16/API 36，ARM64）用上一条所列新封存包原字节通过全部 **58 项，0 失败、0 跳过**，含 S3.20 三个技能合同与三个真实宿主/聊天用例、前档 52 项累计回归。逐方法核对开始、通过和正常结束，两 APK 安装读回、非特权 App UID 与清理核验无误；正式包、用户数据、系统设置和 ADB reverse 未改。
+- [平板证据索引](evidence/logs-index-s3-20-formal-ipa2475-20261202.json)已核验 64 个成员，归档 SHA-256 `20b01256bde4e759cbe7007eb9c5df019fa3ae14c103a3205b2df51483916c39`。候选根 `s3-20-formal-o8hwfHxm/tablet-result.json` 绑定安装、源码树和方法矩阵；手机用同一归档 `02-s320/s320-dual-device.tar.gz`，双机校验器的 `--tablet` 指向 `tablet-ipa2475-5dSa3Y17/tablet-evidence`。Git 工程仅暂留索引，原始证据在仓库外，重复解包副本已清理。
+- USB 仍只识别平板；待 V2232A 接入，以本新封存件完整复跑后再签收。旧 R2 手机回执不是此包证据；没有新增正式签收、实现提交、合入或推送，签收分支 `next=S3.20`，S3.G 未签收。
+
+
+
+## 2026-12-03T01:40:58+08:00 — S3.20 技能加载与依赖声明双机正式签收
+
+- V2232A 接回后，以 iPA2475 已测的 S3.20 正式候选原包复验。两机各 **58 项通过、0 失败、0 跳过**：52 项前序回归、3 项技能包合同、3 项正式技能宿主和聊天。逐项核对仪器开始、结果和正常终态，平板原文与归档索引一致，装后两 APK 摘要与方法矩阵一致。手机正常唤醒并收起锁屏，确认的安装弹窗只对应两份隔离包；验后只卸载这两包，正式包状态和 ADB reverse 不变。
+- `DstuApplication.agentSkills()` 与 `chatConversation()` 共用活动数据区的技能 owner，复用 manifest / 正文分层和无备份的本机摘要授信。只有已授信且依赖满足的显式会话选择进入该轮合成回环请求，不污染持久化用户正文或其他会话；缺依赖返回计划且不发请求，替换或撤销后旧选择不能泄漏正文。设备另验无效 ZIP、重开后的摘要授信与隔离。不调用线上供应商，不安装依赖或执行技能脚本。
+- 实现提交 `3b98f86d10db53d62127a9e135bfd2a96a6cf468` 的完整树 `291bfb14fdf69e9bd1ba247f3cd954168f171702` 与封存受测树一致，40 路径、2,594 个构建输入逐字节核对。普通 App release 字节码复核实际调用技能 owner，普通 App JVM 技能专项 8/8；同树 `qualityGate`、release Kotlin、双隔离 APK、仓库 120 项、冻结输入 286 个及适用 JVM 932 项通过（另 3 项既有备份夹具条件跳过）。[本机](evidence/logs-index-s3-20-formal-local-20261203.json)、[平板](evidence/logs-index-s3-20-formal-ipa2475-20261202.json)、[手机](evidence/logs-index-s3-20-formal-v2232a-20261203.json)分别核验 17 / 64 / 67 个归档成员；手机索引包含双机核对与实现提交绑定。
+- [正式回执](../config/stages/s3-progress.json)推进至 `S3.21`，S3.G 未签收。签收提交只登记交接与证据，不改受测源码；本条尚未合入 `main` 或推送。
+
+
+
+## 2026-12-03T01:51:33+08:00 — S3.21 正式接线开工
+
+- 从 `ced9758` 确认 `S3.18`、`S1.19`、`S3.20`、`S2.G` 已签收。在 `signoff/s3-21-formal` 精确重放 R2 的 S3.21 增量（38 路径），没有引入 S3.22。主线程对照冻结桌面 `e6b2657:host/plugins/agent-skills/src/tools/{ptc-runtime.ts:357–474,ptc-executor.ts:143–195,229–267}` 和 `tests/ptc-production-wiring.test.ts:80–129`，保留有界调用、子审批隔离、大结果原子物化与分页。Operit `7a39941:QuickJsNativeRuntime.kt:48–79`、`QuickJsNativeHostDispatcher.kt:11–40` 仅作引擎与宿主边界对照。复用已签 S1 QuickJS 与应用 Broker、SQLite，不接任意 I/O、命令或新宿主 API。
+- 旧候选普通 release 编译通过，但 `MainRuntimeAuthority.create` 传给运行时的 PTC 参数为 `aconst_null`，同一实参字节码断言 RED。计划将既有 PTC owner 接入普通 App 的可信会话宿主、聊天包络、子任务注册和恢复；不自动启用 PTC，不修改隔离回环、两次审批、预算、取消或分页所有权。待独立本机门禁与同包 64 项双机复验后才签收。
+
+
+
+## 2026-12-03T02:04:02+08:00 — S3.21 正式候选封存，待双机复验
+
+- `agent-34` 终态交回四处接线。普通 App 的 `MainRuntimeAuthority` 持有唯一非空 PTC owner，正式聊天复用同一 owner 的 `MainPtcTurnSource`，子任务及原完成/中断恢复注册均已接入。主审核对只有这四处偏离已重放的旧候选，其余 34 路径未变；可信 host 仍只显式为活动会话启用，既有预算、每次子批准、纯 ADD/ECHO、取消及同轮分页不变。无凭据回环许可仍限原隔离 Debug 包。
+- 同一实参检查在旧普通 release 上为 `aconst_null`（RED，退出 1），在新普通 release 上确认实际传入构造好的 owner（GREEN，退出 0）；普通 App JVM 专项 12/12 无跳过。首次校验传错 `:app:spotlessCheck`，在任务解析阶段退出，根级 `:spotlessCheck` 复跑通过；保留原失败日志，未降低门禁。新档的 `qualityGate`、release Kotlin、两隔离 APK、仓库 120 项、冻结输入 286 个、25 模块 JVM **1065 通过、0 失败、3 项既有备份夹具条件跳过**。
+- 封存 `PRIVATE_ARTIFACT_ROOT/s3-21-formal-k42R78Rc/03-s321/s321-dual-device.tar.gz`，SHA-256 `64dd3f043685f5301044736804ce421aa28afe10234efceeeba0f1bd9074dd17`，APK 组 `b9b35509aab27d94e87f354b10f8098b15cb53bcbc37d58fdb0a0302cf35845d`。受测源码树 `712bb9e767c618f9ee0bcb87d5b6f32a0912f836`，2,617 构建输入清单 SHA-256 `2b931b9697ca47c18497fa3472a9d17f75b68c3c50f7a7a511a582150218bbb6`。38 路径可从 `ced9758` 独立索引重放；19 个封包成员、APK 签名/ARM64/16 KiB、DEX 名单逐项读回。矩阵与旧 R2 第三档逐字节相同，**64 项**，其中 6 项 S3.21、3 项通过正式宿主和聊天入口。仓外 `wiring-local/` 与 `host-final/` 保留原始证据。
+- 新包尚未上设备，不沿用旧 R2 设备回执。下一步用同一封存件依次在 iPA2475 和 V2232A 上跑足 64 项。当前改动保留在 `signoff/s3-21-formal`，未暂存、提交、签收、合入、推送或发布；签收工作树的 `next=S3.21`，S3.G 未签收。
+
+
+
+## 2026-12-03T02:31:41+08:00 — S3.21 首包手机复验失败，已验证取消夹具竞态
+
+- `s3-21-formal-k42R78Rc/dual-replay-gWujlOxb/` 保留首包原证据。iPA2475 完整 **64 通过、0 失败、0 跳过**；V2232A 第 27 项 `ScriptRuntimeDeviceTest#cancelKeepsReceiptAndDoesNotAffectAnotherTask` 预期 `CANCELLED`、实际 `FAILED`，其前 26 项通过，余项未运行。隔离进程正常结束；限定在该 PID/UID 的日志显示首个工具调用成功，脚本和任务随后写入 `FAILED`，兄弟任务成功。首次失败未记录更细的失败类型。手机用原字节定向重跑本项三次通过，不能补算第一次全矩阵。
+- `agent-34` 交回独立诊断 APK 并恢复原仪器源；主线程在 V2232A 用封存 App 原字节和仅用于诊断的仪器 APK，批准原脚本的首个 `echo`，不发取消，实际从 SQLite 读出 `FAILED / INSTRUCTION_LIMIT`、一个成功调用、一个终态事件，耗时 184 ms。该探针确认无限循环可因既有指令预算先退出，原夹具的 `running` 检查不是保证取消先到的同步点。诊断详见 `s3-21-formal-k42R78Rc/phone-027-instruction-probe-7oo4HvU3/{probe-result.json,phone-evidence/}`，不计入签收。正式 App 状态、ADB reverse 与两机系统设置未改，验后只卸载本次隔离包。
+- 下一步只修仪器夹具：第一个真实纯工具批准并执行后，等第二个纯工具进入独立待审状态再取消；继续断言原任务/收据 `CANCELLED`、兄弟任务成功、终态唯一和重开读回，并核对待审批取消且未执行。不开大脚本预算、不改生产代码、不改或删方法矩阵；复验后重新封包并双机各跑完整 64 项。当前首包 2,617 个构建输入全部校验一致，`next=S3.21`；没有实现/签收提交、合入或推送。
+
+
+
+## 2026-12-03T02:51:53+08:00 — S3.21 PTC 编排双机正式签收
+
+- `agent-34` 交回两处仪器源码，主审确认其余 2,615 个构建输入均与首包一致。取消回归现在在首个 `echo` 已执行、第二个 `add` 待独立审批时发取消。原有取消/兄弟成功、唯一终态和重开收据断言未减；另验取消原因、无成功结果、首调用是唯一成功 trace，第二票已持久取消且不能再批准。不改产品代码或预算。修正版 App APK 和 64 项矩阵与首包逐字节一致，仅仪器 APK 更新。[首次失败及诊断](evidence/logs-index-s3-21-formal-v2232a-first-attempt-20261203.json)保留 41 个成员，不算通过。
+- iPA2475 和 V2232A 对同一修正版各 **64 项通过、0 失败、0 跳过**，含 58 项前序回归和 6 项 S3.21（3 项经正式 `DstuApplication.agentPtc()` / `chatConversation()`、3 项独立引擎与数据合同）。验证获批脚本以真实 QuickJS 调纯工具、子审批独立、完整 JSON 物化并按字节分页重组、同轮跨变体不能读、父预算与白名单拒绝有收据、父取消结清子任务和票且不生成可读产物。只在一次性隔离包和设备内合成回环执行，无线上模型调用，验后隔离包已清理，正式包状态和 ADB reverse 不变。
+- 封存件 `s3-21-formal-k42R78Rc/cancel-fixture-e1jalfVc/03-s321/s321-dual-device.tar.gz`，SHA-256 `16b26d5b42cda471ccf12cda95f6b2ab1e58807ee20e2097df1f3ee87fb4714e`。实现 `82ec13fba4a8c755d8529bc07b7e541726f709fc` 的完整树 `852ebfb76236db25430dd104865a5f55888b4469` 与封包一致（40 路径，2,617 输入）；主审核对安装读回、完整矩阵与逐项仪器终态。本机门禁、仓库 120 项、冻结输入 286 个、release Kotlin 与 25 模块 JVM 1,065 项通过，3 项既有备份夹具按原条件跳过。普通 App 装配和 12 项 PTC 专项证据仍适用，因为正式源码未改。
+- [本机](evidence/logs-index-s3-21-formal-local-20261203.json)、[平板](evidence/logs-index-s3-21-formal-ipa2475-20261203.json)、[手机](evidence/logs-index-s3-21-formal-v2232a-20261203.json)索引分别核验 19 / 71 / 74 个成员，手机索引含双机和实现提交绑定。[正式回执](../config/stages/s3-progress.json)推进至 `S3.22`；S3.G 未签收。本条不改受测源码，尚未合入 `main` 或推送。
+
+
+
+## 2026-12-03T03:00:29+08:00 — S3.22 正式接线开工
+
+- 已核 `S3.18`、`S3.11`、`S3.21`、`S2.G`，从签收 `c057229` 复用隔离工作树 `signoff/s3-22-formal`。在独立临时索引逐档复算 R2 原树后重放 S3.22 的 42 路径。`MainRuntimeResources.kt`、`MainChatConversationRuntime.kt` 的两处文件重叠只叠加子代理实现，保留 S3.21 已签非空 PTC 装配和前档取消回归。普通 release 同一实参检查已确认 PTC 构造、子代理实参为 `aconst_null`（RED）。
+- 冻结桌面 `e6b2657:host/plugins/agent-orchestration/src/subagent-executor.ts:199–285,320–395` 和 `host/plugins/agent-workspace/src/workspace/subagent-task.ts:78–192` 提供深度、选中工作区、父取消、结果去重和 SQLite 终态依据；Operit `7a39941:AIAgentTasker.kt:69–119` 是事件派发，相关 `automatic_ui_subagent.js` 只适用于 UI 子代理，不复用外部应用控制。Android 继续使用当前选中工作区、显式宿主启用、已批准父模型和真实父任务额度的单次有界文本请求；不继承文件、工具、历史或新的凭据。沿用现有 SQLite 消费和恢复，不改共享 schema/wire、本阶段验收、普通 App 数据或线上供应商。
+- 本轮只补齐普通 App 的子代理 owner、聊天、入口和回收接线。先独立核验普通 release 和普通 App JVM，再封存同一原矩阵的 70 项候选；正式签收须另跑新包双机。
+
+
+
+## 2026-12-03T03:12:36+08:00 — S3.22 正式候选封存，待双机复验
+
+- `agent-35` 终态交回四处装配改动；主审核对重放后的其余 38 路径不变。普通 App 的运行时以真实 ledger、所选工作区与原 SQLite owner 同时构造 PTC 和子代理；`agentSubagents()`、正式聊天与启动恢复共用同一子代理 owner。普通 release 的同一实参检查从 PTC 存在、子代理 `aconst_null`（RED）变为两者均实际构造传入（GREEN），BuildConfig 不变。保留可信宿主显式启用、实际父代际与额度、已批准父模型的单次有界文本请求、SQLite 回传去重；不继承工具、文件、父历史，不改变隔离回环鉴权。普通 App 子代理专项 5/5。
+- 签收候选 `PRIVATE_ARTIFACT_ROOT/s3-22-formal-sI5frkuH/04-s322/s322-dual-device.tar.gz`，SHA-256 `28e0c14f5aad774181d5f90f65345324963a87fee121c0c6ab20844a8ce775f8`，APK 组 `04bc44adca53f5aff28a552b4307980b172a82e6cb046bfb5268701443a8c934`。受测树 `2ede94d7cc6d64a2970c439d5417e0f0b181c131`，42 路径、2,649 构建输入清单 SHA-256 `2a0f371ef91d6086c4ac0517b04842bc778d9bbd201225b10a3a408828e2bed8`；独立索引重放和 19 个归档成员、APK 签名/ABI/16 KiB、DEX 与矩阵已校验。70 项名单与 R2 第四档相同，含前档已签的取消时序修正与 S3.22 六项（三条正式链路）。
+- 仓库检查、冻结输入、`qualityGate`、release Kotlin、双隔离 APK 及 28 模块 JVM **1,405 通过、0 失败、3 项既有备份夹具条件跳过**，原始证据在仓外 `wiring-local/` 与 `host-final/`。新包尚未上设备；S3.22 未暂存、提交、签收，未合入或推送。下一步用同一封存件在 iPA2475 和 V2232A 上各跑完整 70 项，再按实际源码树登记回执；`next=S3.22`，S3.G 未签收。
+
+
+
+## 2026-12-03T03:26:44+08:00 — S3.22 子代理生命周期双机正式签收
+
+- iPA2475 首轮在第 51 项仪器开始前被 `com.vivo.sps:rms`（系统 UID 1000）强停；前 50 项结果保留但不并入签收，[首次中断证据](evidence/logs-index-s3-22-formal-ipa2475-first-attempt-20261203.json)归档 60 个成员。平板用封存原字节从头完整重跑，手机随后以同一对 APK 和矩阵复验；两台各 **70 项通过、0 失败、0 跳过**，含前序 64 项及 S3.22 六项（三条正式入口）。仅正常唤醒、使用隔离包；安装读回及卸载已核对，正式包状态、用户数据、系统设置、ADB reverse 未变。
+- 实测 `DstuApplication.agentSubagents()` / `chatConversation()`：可信宿主选择工作区并启用；两次独立批准发起两个有界文本子请求，分别完成、失败，父回合按原调用 ID 收结果并只入账一次，SQLite 投递重放不重复。父取消断开仍打开的子连接，无成功事实或输出投递；额度、深度和伪造模型/工作区在子请求前被拒。另有隔离引擎用例覆盖并发/排队、父取消和状态重开。无工具、文件、父历史或线上供应商调用。
+- 42 路径实际实现 `f31f0ea8437fcaec3985f1fe33685f121e6d2165` 的完整树 `2ede94d7cc6d64a2970c439d5417e0f0b181c131` 与封包一致，2,649 构建输入逐字节校验。`qualityGate`、release Kotlin、双隔离 APK、仓库 120 项、冻结输入 286 及 28 模块 JVM 1,405 项通过；另有 3 项既有桌面备份夹具按原条件跳过。普通 App 的子代理/PCT 装配字节码和 5 项专项通过。[本机](evidence/logs-index-s3-22-formal-local-20261203.json)、[平板](evidence/logs-index-s3-22-formal-ipa2475-20261203.json)、[手机](evidence/logs-index-s3-22-formal-v2232a-20261203.json)索引各 18 / 77 / 80 个成员，手机索引内关联同包双机校验和实现提交。
+- [正式回执](../config/stages/s3-progress.json)推进至 `S3.23`，S3.G 仍未签收。本条不改受测源码，当前仅本地签收，尚未合入 `main`、推送或发布。

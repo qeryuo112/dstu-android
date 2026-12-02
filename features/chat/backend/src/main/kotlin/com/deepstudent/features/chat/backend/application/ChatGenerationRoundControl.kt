@@ -12,6 +12,8 @@ import com.deepstudent.features.chat.api.ChatUsageAccounting
 import com.deepstudent.features.chat.api.ChatUsageSource
 import com.deepstudent.features.chat.backend.application.tools.ToolRoundResult
 import com.deepstudent.services.providers.api.ProviderMessage
+import com.deepstudent.services.providers.api.ProviderUsage
+import com.deepstudent.services.runtime.api.RuntimeRecordKey
 import com.deepstudent.services.runtime.api.RuntimeTaskContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
@@ -58,6 +60,21 @@ class ChatGenerationRunScope internal constructor(
         store.reserveToolBatch(plan, slot, count, clock.now())
     }
 
+    suspend fun reservePtcAllowance(maxCalls: Int, maxWallMillis: Long): Long {
+        requireLive()
+        return store.reservePtcAllowance(plan, slot, maxCalls, maxWallMillis, clock.now())
+    }
+
+    suspend fun reserveSubagentAllowance(maxTokens: ULong, maxWorkerMillis: Long): ChatSubagentAllowance {
+        requireLive()
+        val request = ChatSubagentAllowanceRequest(maxTokens, maxWorkerMillis)
+        return store.reserveSubagentAllowance(plan, slot, request, usage.total, clock.now())
+    }
+
+    fun observeSubagentUsage(runId: String, inputEstimate: Long, outputEstimate: Long, reported: ProviderUsage?) {
+        usage.observeSubagentUsage(runId, inputEstimate, outputEstimate, reported)
+    }
+
     suspend fun publishToolBatch(round: Int, results: List<ToolRoundResult>) {
         requireLive()
         val blocks = results.mapIndexed { index, result ->
@@ -96,12 +113,32 @@ internal class ObservedModelUsage(
     private val identity: ChatTurnUsageMetadata,
     private val taskId: TaskId,
 ) {
+    private val absorbedSubagentRuns = mutableSetOf<String>()
+
     var total: ChatTurnUsage? = null
         private set
 
     fun observe(input: Long, reported: ChatTurnUsage?, output: Long) {
         val measured = normalizer.resolve(identity, reported, { ChatUsageEstimate(input, output) }, taskId).usage
         total = total?.plusRequest(measured) ?: measured
+    }
+
+    fun observeSubagentUsage(runId: String, inputEstimate: Long, outputEstimate: Long, reported: ProviderUsage?) {
+        RuntimeRecordKey.parse(runId)
+        if (runId in absorbedSubagentRuns) return
+        val measured = reported?.let {
+            ChatTurnUsage(
+                metadata = identity,
+                promptTokens = it.inputTokens,
+                completionTokens = it.outputTokens,
+                totalTokens = it.totalTokens,
+                reasoningTokens = it.reasoningTokens,
+                cachedTokens = it.cachedInputTokens,
+                cacheWriteTokens = it.cacheWriteInputTokens,
+            )
+        }
+        observe(inputEstimate, measured, outputEstimate)
+        absorbedSubagentRuns.add(runId)
     }
 
     private fun ChatTurnUsage.plusRequest(next: ChatTurnUsage) = ChatTurnUsage(

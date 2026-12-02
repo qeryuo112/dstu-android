@@ -1,0 +1,192 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-02T18:51:29.931Z",
+  "source": {
+    "repository": ".dstu-s319-formal",
+    "ref": "82ec13fba4a8c755d8529bc07b7e541726f709fc",
+    "revision": "82ec13fba4a8c755d8529bc07b7e541726f709fc",
+    "selection": "worktree",
+    "entryCount": 19,
+    "trackedCount": 0,
+    "presentCount": 19,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-21-formal-local-20261203/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-21-formal-local-20261203/evidence.tar.gz",
+    "size": 164593,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "acad936758aa8b5b3e8bdada73937841c48a9e315711882a085d68eb46d80e9c"
+    },
+    "manifest": {
+      "relativeLocation": "s3-21-formal-local-20261203/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-21-formal-local-20261203/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "dd03c4da5b58d698debe5d9b481dc631ccde0bf1a64cff9bccc0973c1461cd79"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s3-21-formal-local-20261203-commands.json",
+      "size": 3032,
+      "sha256": "05e2e23182e7e015b2af1b3d624ec933568410236499f31472ab69e5f9319156",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-local-20261203-frozen-inputs.log",
+      "size": 260,
+      "sha256": "b2b729a64389189344cd0ef7f005906a8a1802163f4a27ebaf4852ea3d752374",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-local-20261203-gradle-final.log",
+      "size": 153648,
+      "sha256": "669347731eb163507f2342942fd9bd262679fc7bd66a6726bdbcbb18b2ba8ab7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-local-20261203-instrument-cancel-fixture.diff",
+      "size": 5640,
+      "sha256": "b7ee4dc95ed75bce7de946385bd20038d7d06bb353fe8e5e58ad18add432537b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-local-20261203-jvm-summary.json",
+      "size": 3736,
+      "sha256": "029c2394fceda55d1bb0a077b9f771c52f1756b5057b237fc84caa7df7002215",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-local-20261203-main-review.command.txt",
+      "size": 188,
+      "sha256": "2ca43dd3340ad41a91b72cfade5d7c35e6f5c054621e9f73306873d0ec522582",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-local-20261203-main-review.gradle.log",
+      "size": 120717,
+      "sha256": "ac2decdf9a0224f5169ba225c4ca3311d3e7cb646571de3e419b846417878e82",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-local-20261203-main-review.green.assert.log",
+      "size": 4252,
+      "sha256": "68c6e102a30b5f3ccd516f0a95acec595ae30b66dd5c85a4394ed45a9a5c63fe",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-local-20261203-red.argument.assert.log",
+      "size": 3812,
+      "sha256": "65f9c9742a1e1e7f825ced6d799167259df499240cf2d772e4573ac162169ac9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-local-20261203-repository-test.log",
+      "size": 22176,
+      "sha256": "6c38a9f25d128b057cfeae8d1237ac41b573f323d688db7027050b216d7a1033",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-local-20261203-repository-verify.log",
+      "size": 11312,
+      "sha256": "67b3ec0a874ab8ea26f7278ac7e7d61fd02eef00087e015c9629c9a20353f312",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-local-20261203-seal-result.json",
+      "size": 1620,
+      "sha256": "26393120c3be20524e4942f11518014f8237c21726b30e3677881a31a474ea55",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-local-20261203-source-deltas.json",
+      "size": 12858,
+      "sha256": "f22f6e894f80b78753c3d715c8b868a2718e3a5d52ffb377c9bf45db862483a1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-local-20261203-source-deltas.log",
+      "size": 55,
+      "sha256": "b54b0e64093915c2d947a7f2086984fb15033d4c895ba261d9670aaa810c6596",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-local-20261203-source-inputs.sha256",
+      "size": 373777,
+      "sha256": "aa09cc97463cf2790e73d40655f5ae7a8079da3e0bfa4fed4280b91ce12559a9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-local-20261203-source-tree-proof.json",
+      "size": 243,
+      "sha256": "7a79772d75d2515031138ec45df1f70468762f09b0b49a4493cf0ef32bcaa383",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-local-20261203-TEST-com.deepstudent.app.runtime.tools.S321PtcBridgeTest.xml",
+      "size": 1104,
+      "sha256": "d4617ba92764a5638c0e3dc945ef18a14b37fc4ed7cf4eff0fa27bd7b0bc3eaf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-local-20261203-TEST-com.deepstudent.app.runtime.tools.S321PtcChildTasksTest.xml",
+      "size": 803,
+      "sha256": "4476a23fa4f85d182708cad6f5c2063ac92b6c9e68afd7692eb440453693786d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-21-formal-local-20261203-TEST-com.deepstudent.app.runtime.tools.S321PtcRunTest.xml",
+      "size": 942,
+      "sha256": "641bfec1bc7f7cb7f1098cf9f9369e33e80498461b68b6f52a2110301eb6b7f1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

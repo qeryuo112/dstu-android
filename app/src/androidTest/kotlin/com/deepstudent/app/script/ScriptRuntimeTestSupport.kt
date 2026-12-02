@@ -9,7 +9,6 @@ import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.services.runtime.api.CapabilityAddress
 import com.deepstudent.services.runtime.api.CapabilityTicket
 import com.deepstudent.services.runtime.api.RuntimeSnapshot
-import com.deepstudent.services.runtime.api.RuntimeState
 import com.deepstudent.services.runtime.api.TaskSubmission
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -80,21 +79,8 @@ internal suspend fun awaitTerminal(runtime: MainRuntimeResources, taskId: TaskId
     snapshot
 }
 
-internal suspend fun awaitRunningCheckpoint(runtime: MainRuntimeResources, taskId: TaskId): RuntimeSnapshot =
-    withTimeout(TEST_TIMEOUT_MILLIS) {
-        var snapshot = checkNotNull(runtime.controller.snapshot(taskId))
-        while (snapshot.state != RuntimeState.RUNNING || snapshot.checkpointStage() != "running") {
-            delay(POLL_MILLIS)
-            snapshot = checkNotNull(runtime.controller.snapshot(taskId))
-        }
-        snapshot
-    }
-
 internal suspend fun terminalEventCount(runtime: MainRuntimeResources, taskId: TaskId): Int =
     runtime.controller.events(taskId).count { it.state.terminal }
-
-private fun RuntimeSnapshot.checkpointStage(): String? =
-    ((execution.checkpoint as? JsonValue.Object)?.get("stage") as? JsonValue.Text)?.value
 
 private const val TEST_TIMEOUT_MILLIS = 20_000L
 private const val POLL_MILLIS = 10L
