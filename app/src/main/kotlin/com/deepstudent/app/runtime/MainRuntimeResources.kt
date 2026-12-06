@@ -229,6 +229,7 @@ private class MainRuntimeComposition(
                     resumableKinds = registry.resumableKinds,
                 )
                 authority.ptc.bind(controller, script.ptcReceipts, AndroidOperationLogger)
+                conversation.goalPorts(controller, scope)
                 return MainRuntimeComposition(scope, authority, supervisor, controller, source, shell.console(controller, scope))
             } catch (failure: Exception) {
                 scope.coroutineContext[Job]?.cancel()

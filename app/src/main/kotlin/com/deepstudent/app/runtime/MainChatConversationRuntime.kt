@@ -42,9 +42,12 @@ internal class MainChatConversationRuntime private constructor(
     val completion: BusinessCompletionSource,
     val recovery: RecoveryHandler,
     val skillHost: MainSkillHost?,
+    private val goals: com.deepstudent.app.runtime.goal.MainChatGoals,
 ) {
     fun ports(controller: RuntimeController): ChatConversationPorts =
         ChatConversationPorts(mutations, handler.operations(controller, controller, controller, controller))
+
+    fun goalPorts(controller: RuntimeController, scope: kotlinx.coroutines.CoroutineScope) = goals.bind(controller, scope)
 
     companion object {
         fun create(
@@ -105,12 +108,17 @@ internal class MainChatConversationRuntime private constructor(
                 store.interrupt(task.taskId, task.ownership.generation, SystemWallClock.now())
                 RecoveryDecision.Interrupted
             }
+            val goals = com.deepstudent.app.runtime.goal.MainChatGoals(chat, logger)
+            if (transport is MainChatGenerationTransport) transport.attachGoals(goals)
+            val handler = RuntimeChatGeneration(store, transport, logger, goalSubmissions = goals)
+            goals.attach(handler)
             return MainChatConversationRuntime(
                 SqlChatConversationMutations(chat, logger),
-                RuntimeChatGeneration(store, transport, logger),
+                handler,
                 completion,
                 recovery,
                 skillHost,
+                goals,
             )
         }
     }

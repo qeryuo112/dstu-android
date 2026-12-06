@@ -98,7 +98,10 @@ internal object ToolRoundResults {
         val bytes = canonical.toByteArray(Charsets.UTF_8)
         return when {
             bytes.size > ABSOLUTE_BYTES -> failed(declaration, OUTPUT_TOO_LARGE)
-            bytes.size > BOUND_BYTES -> bounded(declaration, canonical, bytes, artifacts)
+
+            bytes.size > BOUND_BYTES && declaration.name !in com.deepstudent.features.chat.backend.goal.LOCAL_GOAL_TOOLS ->
+                bounded(declaration, canonical, bytes, artifacts)
+
             else -> ToolRoundResult(declaration, output, null, canonical)
         }
     }

@@ -23,6 +23,7 @@ class ChatGenerationPlan(
     val attempt: ChatGenerationAttempt,
     val input: ChatGenerationInput,
     val response: ChatGenerationResponse,
+    val goal: com.deepstudent.features.chat.backend.goal.ChatGoalTurn? = null,
 ) {
     val user: ChatMessage get() = input.user
     val prompt: String get() = input.prompt
@@ -50,6 +51,7 @@ object ChatGenerationPlanner {
         taskId: TaskId,
         generation: Long,
         at: Instant,
+        goal: com.deepstudent.features.chat.backend.goal.ChatGoalTurn? = null,
     ): ChatGenerationPlan {
         val expected = request.revision
         if (expected != null &&
@@ -73,6 +75,7 @@ object ChatGenerationPlanner {
             ChatGenerationAttempt(taskId, generation, source.revision, at),
             input,
             ChatGenerationResponse(assistantId, slots, variant),
+            goal,
         )
     }
 

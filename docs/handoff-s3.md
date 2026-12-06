@@ -353,7 +353,7 @@
 
 - 以 S3.19 本地签收 `c9a85b6` 为已签前置，`S3.16`、`S2.G` 已核对。独立分支 `signoff/s3-20-formal` 重放 R2 的 40 个 S3.20 路径，复用前轮技能 ZIP、manifest、只读依赖与 digest 授信。主审核对冻结桌面 `e6b2657:host/plugins/chat-pipeline/src/skill-injection.ts:61–139` 的按选中且只在请求中追加，与 Operit `7a39941:SkillManager.kt:78–108` 的元数据分层；不引入自动安装、执行脚本或新的可见入口。
 - `agent-33` 交回 `MainSkillEnvironmentInventory.kt` 与 `MainSkillHost.kt`：正式 App 的实际 owner 不再被 Debug/隔离身份短路；普通 release 旧编译产物为返回 null（同一反汇编检查 RED），新产物直接构造原 owner（GREEN）。主审独立核对实际文件和字节码，另有普通 App 的技能 JVM 专项 8 项通过。状态依旧按会话显式选用、私有数据区/无备份授信槽、依赖缺失/篡改/撤销关闭；认证和隔离回环规则均未改。首次 Spotless 只指出表达式折行，按原输出修正格式后完整复跑，保留失败日志。
-- 新档 `PRIVATE_ARTIFACT_ROOT/s3-20-formal-o8hwfHxm/02-s320/s320-dual-device.tar.gz`，归档 SHA-256 `8471ce6b51bc40952176b241778cf730427f79a670d6da882dbe8cf0043f5d19`，APK 组 `648a07e0707ad4fd96b8ebc6f5138b3c832d6bf764cb1d1f8d4db648397430fd`，受测树 `291bfb14fdf69e9bd1ba247f3cd954168f171702`。独立索引从 `c9a85b6` 重放 40 路径、封包成员读回；相对 R2 只改上述两份源码及基线中已经提交的 S3.19 回执。矩阵与 R2 第二档逐字节相同，58 项不增减。`verify:repository`、仓库测试、冻结输入、`qualityGate`、release Kotlin、双隔离 APK 与适用 19 模块 JVM（932 通过、0 失败、3 个已有备份夹具按条件跳过）通过。`host-final/` 和 `wiring-local/` 保留原始证据。
+- 新档 `/home/xutao/deepstudent/artifacts/android-evidence/s3-20-formal-o8hwfHxm/02-s320/s320-dual-device.tar.gz`，归档 SHA-256 `8471ce6b51bc40952176b241778cf730427f79a670d6da882dbe8cf0043f5d19`，APK 组 `648a07e0707ad4fd96b8ebc6f5138b3c832d6bf764cb1d1f8d4db648397430fd`，受测树 `291bfb14fdf69e9bd1ba247f3cd954168f171702`。独立索引从 `c9a85b6` 重放 40 路径、封包成员读回；相对 R2 只改上述两份源码及基线中已经提交的 S3.19 回执。矩阵与 R2 第二档逐字节相同，58 项不增减。`verify:repository`、仓库测试、冻结输入、`qualityGate`、release Kotlin、双隔离 APK 与适用 19 模块 JVM（932 通过、0 失败、3 个已有备份夹具按条件跳过）通过。`host-final/` 和 `wiring-local/` 保留原始证据。
 - 本新档尚未上设备；不能复用旧 R2 第二档的双机回执。先在 iPA2475 上跑新封存的 58 项，再让 V2232A 以相同两 APK 和矩阵复验，之后才登记 S3.20。此刻 ADB 仅识别 iPA2475，手机未连接。S3.20 未暂存、提交、签收，未合入或推送；`next=S3.20`（签收分支），S3.G 未签收。
 
 
@@ -385,7 +385,7 @@
 
 - `agent-34` 终态交回四处接线。普通 App 的 `MainRuntimeAuthority` 持有唯一非空 PTC owner，正式聊天复用同一 owner 的 `MainPtcTurnSource`，子任务及原完成/中断恢复注册均已接入。主审核对只有这四处偏离已重放的旧候选，其余 34 路径未变；可信 host 仍只显式为活动会话启用，既有预算、每次子批准、纯 ADD/ECHO、取消及同轮分页不变。无凭据回环许可仍限原隔离 Debug 包。
 - 同一实参检查在旧普通 release 上为 `aconst_null`（RED，退出 1），在新普通 release 上确认实际传入构造好的 owner（GREEN，退出 0）；普通 App JVM 专项 12/12 无跳过。首次校验传错 `:app:spotlessCheck`，在任务解析阶段退出，根级 `:spotlessCheck` 复跑通过；保留原失败日志，未降低门禁。新档的 `qualityGate`、release Kotlin、两隔离 APK、仓库 120 项、冻结输入 286 个、25 模块 JVM **1065 通过、0 失败、3 项既有备份夹具条件跳过**。
-- 封存 `PRIVATE_ARTIFACT_ROOT/s3-21-formal-k42R78Rc/03-s321/s321-dual-device.tar.gz`，SHA-256 `64dd3f043685f5301044736804ce421aa28afe10234efceeeba0f1bd9074dd17`，APK 组 `b9b35509aab27d94e87f354b10f8098b15cb53bcbc37d58fdb0a0302cf35845d`。受测源码树 `712bb9e767c618f9ee0bcb87d5b6f32a0912f836`，2,617 构建输入清单 SHA-256 `2b931b9697ca47c18497fa3472a9d17f75b68c3c50f7a7a511a582150218bbb6`。38 路径可从 `ced9758` 独立索引重放；19 个封包成员、APK 签名/ARM64/16 KiB、DEX 名单逐项读回。矩阵与旧 R2 第三档逐字节相同，**64 项**，其中 6 项 S3.21、3 项通过正式宿主和聊天入口。仓外 `wiring-local/` 与 `host-final/` 保留原始证据。
+- 封存 `/home/xutao/deepstudent/artifacts/android-evidence/s3-21-formal-k42R78Rc/03-s321/s321-dual-device.tar.gz`，SHA-256 `64dd3f043685f5301044736804ce421aa28afe10234efceeeba0f1bd9074dd17`，APK 组 `b9b35509aab27d94e87f354b10f8098b15cb53bcbc37d58fdb0a0302cf35845d`。受测源码树 `712bb9e767c618f9ee0bcb87d5b6f32a0912f836`，2,617 构建输入清单 SHA-256 `2b931b9697ca47c18497fa3472a9d17f75b68c3c50f7a7a511a582150218bbb6`。38 路径可从 `ced9758` 独立索引重放；19 个封包成员、APK 签名/ARM64/16 KiB、DEX 名单逐项读回。矩阵与旧 R2 第三档逐字节相同，**64 项**，其中 6 项 S3.21、3 项通过正式宿主和聊天入口。仓外 `wiring-local/` 与 `host-final/` 保留原始证据。
 - 新包尚未上设备，不沿用旧 R2 设备回执。下一步用同一封存件依次在 iPA2475 和 V2232A 上跑足 64 项。当前改动保留在 `signoff/s3-21-formal`，未暂存、提交、签收、合入、推送或发布；签收工作树的 `next=S3.21`，S3.G 未签收。
 
 
@@ -418,7 +418,7 @@
 ## 2026-12-03T03:12:36+08:00 — S3.22 正式候选封存，待双机复验
 
 - `agent-35` 终态交回四处装配改动；主审核对重放后的其余 38 路径不变。普通 App 的运行时以真实 ledger、所选工作区与原 SQLite owner 同时构造 PTC 和子代理；`agentSubagents()`、正式聊天与启动恢复共用同一子代理 owner。普通 release 的同一实参检查从 PTC 存在、子代理 `aconst_null`（RED）变为两者均实际构造传入（GREEN），BuildConfig 不变。保留可信宿主显式启用、实际父代际与额度、已批准父模型的单次有界文本请求、SQLite 回传去重；不继承工具、文件、父历史，不改变隔离回环鉴权。普通 App 子代理专项 5/5。
-- 签收候选 `PRIVATE_ARTIFACT_ROOT/s3-22-formal-sI5frkuH/04-s322/s322-dual-device.tar.gz`，SHA-256 `28e0c14f5aad774181d5f90f65345324963a87fee121c0c6ab20844a8ce775f8`，APK 组 `04bc44adca53f5aff28a552b4307980b172a82e6cb046bfb5268701443a8c934`。受测树 `2ede94d7cc6d64a2970c439d5417e0f0b181c131`，42 路径、2,649 构建输入清单 SHA-256 `2a0f371ef91d6086c4ac0517b04842bc778d9bbd201225b10a3a408828e2bed8`；独立索引重放和 19 个归档成员、APK 签名/ABI/16 KiB、DEX 与矩阵已校验。70 项名单与 R2 第四档相同，含前档已签的取消时序修正与 S3.22 六项（三条正式链路）。
+- 签收候选 `/home/xutao/deepstudent/artifacts/android-evidence/s3-22-formal-sI5frkuH/04-s322/s322-dual-device.tar.gz`，SHA-256 `28e0c14f5aad774181d5f90f65345324963a87fee121c0c6ab20844a8ce775f8`，APK 组 `04bc44adca53f5aff28a552b4307980b172a82e6cb046bfb5268701443a8c934`。受测树 `2ede94d7cc6d64a2970c439d5417e0f0b181c131`，42 路径、2,649 构建输入清单 SHA-256 `2a0f371ef91d6086c4ac0517b04842bc778d9bbd201225b10a3a408828e2bed8`；独立索引重放和 19 个归档成员、APK 签名/ABI/16 KiB、DEX 与矩阵已校验。70 项名单与 R2 第四档相同，含前档已签的取消时序修正与 S3.22 六项（三条正式链路）。
 - 仓库检查、冻结输入、`qualityGate`、release Kotlin、双隔离 APK 及 28 模块 JVM **1,405 通过、0 失败、3 项既有备份夹具条件跳过**，原始证据在仓外 `wiring-local/` 与 `host-final/`。新包尚未上设备；S3.22 未暂存、提交、签收，未合入或推送。下一步用同一封存件在 iPA2475 和 V2232A 上各跑完整 70 项，再按实际源码树登记回执；`next=S3.22`，S3.G 未签收。
 
 
@@ -429,3 +429,68 @@
 - 实测 `DstuApplication.agentSubagents()` / `chatConversation()`：可信宿主选择工作区并启用；两次独立批准发起两个有界文本子请求，分别完成、失败，父回合按原调用 ID 收结果并只入账一次，SQLite 投递重放不重复。父取消断开仍打开的子连接，无成功事实或输出投递；额度、深度和伪造模型/工作区在子请求前被拒。另有隔离引擎用例覆盖并发/排队、父取消和状态重开。无工具、文件、父历史或线上供应商调用。
 - 42 路径实际实现 `f31f0ea8437fcaec3985f1fe33685f121e6d2165` 的完整树 `2ede94d7cc6d64a2970c439d5417e0f0b181c131` 与封包一致，2,649 构建输入逐字节校验。`qualityGate`、release Kotlin、双隔离 APK、仓库 120 项、冻结输入 286 及 28 模块 JVM 1,405 项通过；另有 3 项既有桌面备份夹具按原条件跳过。普通 App 的子代理/PCT 装配字节码和 5 项专项通过。[本机](evidence/logs-index-s3-22-formal-local-20261203.json)、[平板](evidence/logs-index-s3-22-formal-ipa2475-20261203.json)、[手机](evidence/logs-index-s3-22-formal-v2232a-20261203.json)索引各 18 / 77 / 80 个成员，手机索引内关联同包双机校验和实现提交。
 - [正式回执](../config/stages/s3-progress.json)推进至 `S3.23`，S3.G 仍未签收。本条不改受测源码，当前仅本地签收，尚未合入 `main`、推送或发布。
+
+
+## 2026-12-03T18:03:58+08:00 — S3.23 开工：目标与续轮（仅本机）
+
+- 已查当前卡 `S3.23/implementation` 和 `sync.registry:chat_v2.chat_v2_goals`；`S3.22`、`S2.G` 已签收，`next=S3.23`。从私有 `fd3fa602bf9476016756ac77bc7edb849999259b` 建 `dev/s3-23-local` 与 `.dstu-s323-local`，不搬入或改动 `main` 既有未提交文件。前轮候选增量只到 S3.22。开工基线仓库检查、120 项仓库测试和 Chat backend/data 主机编译/测试通过。
+- 冻结桌面 `e6b2657:host/plugins/chat/src/goal-runtime.ts:79–166`、`goal-actions.ts:15–42`、`send-message.ts:182–222`、`goal-steering.ts:4–29` 约定目标续轮、状态、预算、取消和虚拟提示不写为用户消息；`host/plugins/chat/repository/goals.ts:5–56` 是 SQLite 事实；`host/plugins/agent-orchestration/src/goal-executor.ts:90–134` 限定模型工具，`host/plugins/chat-pipeline/src/execution-capabilities.ts:23–78` 累计用量。Operit `7a39941` 的 `api/chat/enhance/ConversationRoundManager.kt` 和 `integrations/tasker/AIAgentTasker.kt` 分别是会话轮展示和系统事件；按 App 源树及目标状态/计数字段查无对应持久目标，不引入其执行链。
+- 计划复用已迁移 `chat_v2_goals` 与普通聊天任务/审批/用量。目标状态和续轮权保留本机；只验证主机 JVM、文件型 SQLite、合成回环与代码门禁。未授权设备、合入、推送或发布；开发轮不推进正式回执。
+
+
+## 2026-12-03T20:20:42+08:00 — S3.23 目标与续轮：本机候选验证完成，待设备验收
+
+- 普通 App 的 `DstuApplication.chatGoals()` 和 `chatConversation()` 共用一个应用级 Goal owner：显式创建或继续后在既有 `chat.conversation_turn` 续跑，暂停只取消该会话的在途续轮。继续与取消收尾重叠时记住一次继续意图，确认旧任务终态后重读目标和预算再发。真实用户回复可唤醒 `waiting_user`；编辑保留在途授权，旧目标工具不能改写或读出变化后的目标，后续轮读取新设置。忙会话和不可写会话不接新目标；准备失败、断流、限流、取消、完成、令牌/20 次续轮上限有各自停止状态。
+- SQLite 使用原 `chat_v2_goals` 和本机 task/generation 关联，原子认领、归一用量及秒数随终态幂等写入；边界使用精确整数。目标工具经现有 Dispatcher / Broker；续轮唤醒不产生可同步的用户消息，工具私有数据不写聊天块、物化资源或供应商回放元数据。两套迁移后的本机库验证：助手内容通过真实注册入站端口读回，目标不触发采集、未进入 manifest 校验、入站拒收，接收库不发续轮请求。冻结 schema / wire 不变。
+- 主审重新运行普通 App、chat API/backend/data、runtime backend、tools backend、sync data：**879 项通过，0 失败，3 项既有桌面备份夹具跳过**。其中 S3.23 专项 **40 项通过，无跳过**。`qualityGate`、普通 release Kotlin 编译、仓库校验、120 项仓库测试及 286 个冻结输入均通过。主审复核的取消收尾、发请求前失败、会话写入权限和整数溢出的红绿证据一并保留。
+- [本机证据索引](evidence/logs-index-s3-23-local-20261203.json)的 13 项已按字节复验，归档 SHA-256 `03a6fed1e12c666b3045b98eb10f487743e6ddd28669cb03e80ed8ac6557d7e0`。`fd3fa602bf9476016756ac77bc7edb849999259b` 是基线而非实现提交；受测 37 个 Kotlin 变更在 `dev/s3-23-local` / `.dstu-s323-local`，测试前后 2,764 个输入逐文件一致（清单 SHA-256 `89def19521155ee7b927758a9a8b2645b971eedef0bfe9cde933e466530b6371`），可重放代码补丁 SHA-256 `37494d2fd6cdd4f9c6b2d239b94f0d6fa81e1a97500b9cad58c2e1c7cb9f6943`。
+- 本轮无手机、平板、模拟器、线上模型或真实跨端同步，不提交、不合入、不推送、不发包；[阶段回执](../config/stages/s3-progress.json)仍为 `next=S3.23`，未正式签收。下一轮若获授权，按同一实现候选补正式应用设备验证，并检查真实跨端只同步内容。
+
+
+## 2026-12-04T03:23:10+08:00 — S3.23 iPA2475 平板验证：前序回归通过，续轮专项受阻
+
+- 本轮仅用 iPA2475（Android 16 / API 36，ARM64）及 `com.deepstudent.app.s2device` / `.test` 隔离包。先确认 S3.22、S2.G 已签收。基线仍是 `fd3fa602bf9476016756ac77bc7edb849999259b`，不是 S3.23 实现提交；上轮 37 个 Kotlin 文件未动。2,765 个本轮构建前输入在设备测试后字节一致，使用独立临时 Git 索引和对象库重放原补片，逐路径读回后受测代码树为 `eefe4589f75a4f2069ea4a7d6ea849dc56315b59`（不含仓外诊断源码）。
+- 0.21.0 原样隔离 App APK 摘要 `d9c6e56024cfd8b16314d0fec7b8eab2c9d3d2ed29d9e8f4526427bf7b489352`。用与 S3.22 正式候选字节相同的矩阵，在该 S3.23 App 上运行 S3.16–S3.22 前序回归 **70 通过、0 失败、0 跳过**。逐方法核验实际开始、终态与选择器，装后摘要读回，普通 App UID 执行。仓外诊断只更换仪器 APK，App APK 完全相同；两次都只卸载本轮两份隔离包，正式包状态及 ADB reverse 未变。
+- 仓外续轮诊断 **1 通过、1 失败**，不并入前序回归。已登记目录模型经真实目标入口、回环 HTTP/SSE、任务账本、Android SQLite 持久化两条续轮及两段助手正文，原有用户消息数不变，正好 14 tokens 后 `budget_limited`。同一端点、同一未知型号已明确确认的自定义模型首轮成功，却只收到 1 请求、用掉 7/14 tokens 后 `blocked`；第二个任务在 `chat.variant.prepare` 拒绝、未发 HTTP。`app/src/main/kotlin/com/deepstudent/app/runtime/goal/MainChatGoals.kt:235` 的 `forContinuation()` 重建型号时将 `ChatModelConfirmation` 置空，源码和同构建的字节码均可定位；S3.14 的 `MainChatModelPolicy` 因而在续轮正常执行其未确认拒绝，不应降低该门槛。
+- 原实现者及用户要求的新会话 `agent-38` 都在工具执行前被模型供应商返回不可重试的 `HTTP 402`；没有正式仪器测试源码落盘。仓外探针只用于复现，不折抵原定 9 个正式专项。后续应交实现者保留同一端点和型号的确认，保留不同端点/型号的拒绝，再完成并跑足 S3.23 设备专项与前序回归。未进行手机或真实跨端验证、未改产品或回执、未提交/合入/推送；仍为 `next=S3.23`，未签收。
+- [平板证据索引](evidence/logs-index-s3-23-tablet-ipa2475-20261204.json) 的 91 个成员已读回校验，归档 SHA-256 `ea592fea699d56e5cc2a048daa45d5b494002a03c75c92de14e9924cc7a44cd4`。两组原 APK、运行器、仓外诊断源、逐文件清单及 `tablet-result.json` 保存在私有 `artifacts/android-evidence/s3-23-tablet-R1-zZtx6x4P/`，由其中 `replay-files.sha256` 绑定。
+
+
+## 2026-12-04T04:26:05+08:00 — S3.23 平板续验：修复已实测，9 项专项全过，累计矩阵仍未通过
+
+- 实现者 `agent-39` 终态交回：`MainChatGoals.kt:235` 续轮只保留当前 `ChatModelConfirmation`，仍清除重试变体 ID，不改变 S3.14 对端点/型号错配的门槛，不持久化或同步授权。新 JVM 红测重现 1 请求、7/14 tokens、`BLOCKED`；修后 2 请求、两次续轮、14/14 tokens、`BUDGET_LIMITED`。错配端点和错配型号仍各 0 请求。普通 release 类字节码确认把原确认传入续轮构造。主审运行 `qualityGate`、普通 release Kotlin 和 8 模块 **942 项 JVM 通过、0 失败、3 项既有桌面备份夹具条件跳过**；仓库 120 项、冻结输入 286 个及冻结来源校验均通过。
+- iPA2475（Android 16/API 36、ARM64）在同一对隔离 APK 上，两次各 **9/9 S3.23 专项通过**：真实审批后继续至完成、实际 SQLite 持久化与重开、预算与 20 次上限、暂停及取消的回环客户端断开、限流/断流制止续跑、真实用户回复唤醒，以及同端点和型号的自定义确认延续、双库只传内容。同步用例使用生产 `rowSyncKeys` 驱动 `DatabaseManifestScope` / 发布 / 注册入站；仅勘误误用的 VFS 单列 checksum 接口，目标编辑不改清单，实际注册出站无目标，目标入站拒绝且不留痕。双库均在平板，未运行真实独立两端同步。
+- 完整 79 项矩阵保留每轮原始结果，不拼接通过数。首轮 78 通过、1 断言失败：发送已排队、认领未提交时应仍可为 `WAITING_USER`，夹具过早要求 `ACTIVE`；仅修该等待条件，仍断言认领后实际审批时为 `ACTIVE`，App APK 和方法矩阵与首轮字节相同。第二轮 #071 开始后未在 240 秒内返回，原因未确认，原包定向复跑通过。第三轮 #065 的隔离 PID 被系统冻结、没有返回开始/终态；第四轮 #041 在开始回执前被系统 UID 1000 强停，仪器输出 `Process crashed`；最后一轮 **78 通过、0 断言失败、0 跳过、1 未完成**（含 9 项 S3.23），不能作整轮通过。只用正常唤醒和已有 debug 前台宿主，不改冻结/安全/省电策略或正式应用；本轮停止盲重试，下一步补同包无中断整轮再验手机。
+- 修正版原包 `/home/xutao/deepstudent/artifacts/android-evidence/s3-23-tablet-R2-U4D0j50G/final/s323-device-replay.tar.gz`（SHA-256 `384ee20424e05b01784f1027c223e2bf705e471db372547bba428245630f16e5`）；16 个成员、装后两 APK 摘要、方法开始/终态及隔离包卸载读回。APK 组 `007be144dcded4a25559b41ff4bff0dcdcf520d89252577adf3e364f2dd17c20`；79 项矩阵 `fb1387bec04877c2e64a582c145fc7edb833becd15933f2d39d233d71f99522c`；2,771 个输入逐路径一致，42 个 Kotlin 变更可从 `fd3fa602bf9476016756ac77bc7edb849999259b` 重放到受测树 `57b2fddb46dbb51fc1ea1c10d567ba2af1df619e`。该 HEAD 是基线而非实现提交。 [平板证据索引](evidence/logs-index-s3-23-tablet-r2-ipa2475-20261204.json) 128 项逐字节复验，归档 SHA-256 `4b16ee180f83634b721f908e08437f12cf696dd3e2e58d317d11391fd91b29b9`。
+- 未跑手机、真实供应商或发布流程，未签收、暂存/提交、合入或推送；仍在 `dev/s3-23-local`，回执 `next=S3.23`。只卸载本轮隔离包，正式应用状态、ADB reverse 与 `main` 原有 19 个未提交文件不变。
+
+
+## 2026-12-05T00:15:32+08:00 — S3.23 同包平板补跑：设备环境仍阻断完整矩阵
+
+- 只在 iPA2475（Android 16/API 36、ARM64）复验。直接解开 [R2 续验证据](evidence/logs-index-s3-23-tablet-r2-ipa2475-20261204.json) 对应的封存件，校验 16 个成员及装后两 APK 的读回摘要；源码树、APK 组与 79 项方法清单不变，没有重打包或改动源码。主审逐方法核对开始、结果与正常结束；各轮彼此独立，不合并通过数。
+- **逐项轮 78/79**：70 项前序回归与 8 项 S3.23 专项有完整通过回执，0 断言失败、0 跳过、1 未完成。即使在启动前确认旧进程退出与锁屏解除，第 71 项 `continuesUntilApprovedCompletionWithoutPersistingPrivateInputs` 仍在开始回执前被系统 UID 1000 强停（`forceStopPackageByUid`）；AndroidJUnitRunner 仅报告 `Process crashed`，不能算业务断言失败或通过。此前同 APK 的 S3.23 9/9 专项记录仍有效，不补入本轮整套。
+- **按单元批跑**复用原 AndroidJUnitRunner 和完整 79 个选择器，减少反复启动应用进程，两次均只有 S3.16（三项）完整结束。第一次 S3.17 的第 8 个方法开始后进程冻结，第二次启动原包 debug 测试宿主，命令返回成功且核为同一 PID，但未能确认窗口保持前台，随后系统照样冻结，S3.17 的第 10 个方法无终态。两批尚未跑到 S3.18–S3.23；未结束批次里的部分方法完成回执不算批通过。未改系统冻结、省电、安全策略或设备权限；本轮停止盲重跑，完整验证仍需在能让测试进程稳定完成的真机环境中使用原包重跑。
+- [补跑证据索引](evidence/logs-index-s3-23-tablet-replay-ipa2475-20261205.json) 共 115 个成员，归档 SHA-256 `3a715c0e7da0686884eeab8ab4da448545ddb0874f62406fa8c9ad80ec04f3a4`；仓库外 `s3-23-tablet-same-bundle-wVoj8GPj/` 保留每轮原始输出、主审回执和执行脚本。隔离两包已卸载，正式应用包状态、ADB reverse、`main` 既有改动未变。未测手机或真实跨端，未签收、暂存/提交、合入或推送，回执仍为 `next=S3.23`。
+
+## 2026-12-05T03:05:29+08:00 — S3.23 修复测试宿主，iPA2475 同包整轮通过
+
+- 补充上条诊断：S3.17 旧宿主曾拿到焦点，但 `AndroidJUnitRunner` 在首个用例开始时主动结束它（`MonitoringInstr: Finishing activity`），约 6.6 秒后系统 `fast_freezer` 冻结隔离进程。逐项轮第 71 项则是 `com.vivo.sps:rms`（系统 UID 1000/PID 3542）强停，未确认其触发规则，两者不混判。
+- 只修仓外平板回放：用现有隔离 debug 宿主和 runner 参数 `-e waitForActivitiesToComplete false`，按单元独立发起 instrumentation，并按同一隔离 PID、`RESUMED`、显示焦点验证宿主。旧回执对前台条件为 RED；原 APK 的新定向轮 S3.16 **3/3**、S3.17 **25/25**，S3.17 同一 PID 的焦点观测约 12 秒，为 GREEN。未变更 Android 策略、业务源码、仪器断言或 APK 字节。
+- 另开一次完整的安装/测试会话：同一 APK 组 `007be144dcded4a25559b41ff4bff0dcdcf520d89252577adf3e364f2dd17c20` 和矩阵 `fb1387bec04877c2e64a582c145fc7edb833becd15933f2d39d233d71f99522c`，八组原始回执逐项核对开始、通过和正常终态：**79/79、0 失败、0 跳过、0 未完成、0 未运行**，其中 S3.23 **9/9**。定向轮和旧轮不补入。两份实装 APK 的摘要已读回，两隔离包已卸载；正式包状态、ADB reverse 与 `main` 既有改动未变。原受测树仍为 `57b2fddb46dbb51fc1ea1c10d567ba2af1df619e`；封存输入 2,769 个字节一致，另两个交接/局限文档只追加。
+- [平板整轮证据索引](evidence/logs-index-s3-23-tablet-foreground-ipa2475-20261205.json)记录 41 个成员，归档 SHA-256 `d2188161d0b2d457412d75939ee9d2e32359e77762d9aa3a9c22a40baf2c6af4`。仓外 `s3-23-tablet-foreground-fix-HUi2aP6r/` 保留 `tablet-result.json`、原始 `tablet-round/` 和回放脚本。把上条原封存包解到该目录下的 `bundle/` 并核对清单；运行 `node run-tablet-foreground.mjs --serial "$SERIAL" --model iPA2475 --candidate "$PWD/bundle/candidate" --output "$PWD/new-tablet-round"`，再用 `node verify-grouped.mjs --verify "$PWD/bundle/candidate" "$PWD/new-tablet-round"`；`--probe` 只跑定向诊断，不作整轮证据。
+- 本轮修复的是平板验收运行条件，不宣称阻止厂商强停。待授权后用同一原包在 V2232A 上复验，真实跨设备同步仍未验证。未暂存/提交、签收、合入或推送；回执仍为 `next=S3.23`，S3.G 未签收。
+
+
+## 2026-12-06T13:08:13+08:00 — S3.23 手机原包复验通过，待补另一设备读回
+
+- V2232A（Android 16/API 36、ARM64、ADB UID 2000）使用 iPA2475 已通过的封存 APK 组，未重建、未改测试用例。两机各独立完成 **79/79**（其中 S3.23 **9/9**），均无失败、跳过、未完成或未运行；对照两机原始开始/正常结束/逐项终态、方法清单与实装 APK 摘要一致。手机 S3.17 同 PID 前台焦点观测 21 次、跨度 11.106 秒；仅按系统安装器识别确认两隔离包，已卸载，无清理失败，正式 App 包状态与 ADB reverse 不变。
+- [手机证据索引](evidence/logs-index-s3-23-formal-v2232a-20261206.json) 27 个成员已复核，归档 SHA-256 `4164c1b18d514641db25d60206ffd784d02c151ef0a164081770e28e451d2af8`，含双机逐项对照。原包补片独立重放得受测树 `57b2fddb46dbb51fc1ea1c10d567ba2af1df619e`，42 个工作树源码和测试文件逐字节对应；基线 `fd3fa60` 仍不是实现提交。
+- 正式入口实机专项已覆盖完成、预算与次数耗尽、取消、继续和目标排除出入站；本轮同步方法的对端仍是同设备双库，不替代原卡「另一设备只读取内容」。正式签收前另验证隔离 Android 实际产出的聊天内容在独立端读回，目标、续轮状态与私有输入不出站；保留现有同包矩阵，不以局部探针重算 79 项。`next=S3.23`、S3.G 未签收，尚未提交、合入或推送。
+
+
+## 2026-12-06T13:37:10+08:00 — S3.23 目标与续轮正式签收
+
+- 手机和平板的正式入口在同一对封存 APK 各通过 **79/79**（各含 S3.23 专项 **9/9**）；原始用例开始、通过、正常终态及装后字节逐一匹配。通过实际聊天任务、审批、回环模型和 Android SQLite 验证达成、耗尽、取消等终止，暂停与显式继续、真实用户回复唤醒、自定义模型确认和私有输入隔离。此前中断或定向轮不补算。
+- [跨端补测](evidence/logs-index-s3-23-cross-device-20261206.json)使用相同封存 App APK 和独立补测仪器包；手机用正式目标端口生成后，实际全域 `MainSyncFactory` 经隔离 WebDAV 发布。平板以不同设备身份加入同一仓库，正式聊天历史读取同一正文，目标、续轮、聊天任务均为 0，无会话回声。冻结桌面 `e6b2657fd59014a73f5bbb1d14c2db732cf23e87` 解码手机 1 批 7 行，实际持久化同一正文并推进游标，不见目标、续轮或私有目标内容；手机本机目标、续轮及任务终态各保留 1 条。两隔离包和本次临时映射已清理，正式 App、用户数据和原 reverse 未改。首次宿主导入错误和桌面查询列名错误归档，不纳入最终补测。
+- 实现提交 `5788a0f60ce41827c4ae1fe2997759acb7f52c04` 的完整 Git 树与双机封存受测树 `57b2fddb46dbb51fc1ea1c10d567ba2af1df619e` 完全相同，42 个 Kotlin 路径；原 `fd3fa60` 仅为构建基线。R2 同树 `qualityGate`、普通 release Kotlin、适用 JVM 942 项（3 个既有备份夹具条件跳过）、仓库 120 项和冻结输入 286 项通过。补测仪器源和原始日志在仓外归档，不进入实现树，不替换原仪器候选或扩大 79 项计数。
+- [阶段回执](../config/stages/s3-progress.json)只签收 S3.23，推进到 `S3.24`；S3.G 仍未签收。覆盖边界见[测试局限](test-limitations.md)。

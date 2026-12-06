@@ -67,7 +67,7 @@ enum class ToolLoopFailure {
 }
 
 sealed interface ToolLoopOutcome {
-    data class Completed(val finalRound: ToolModelRoundOutput) : ToolLoopOutcome
+    data class Completed(val finalRound: ToolModelRoundOutput, val localGoalTools: Boolean = false) : ToolLoopOutcome
 
     data class Failed(val reason: ToolLoopFailure, val providerCode: ProviderFailureCode? = null) : ToolLoopOutcome
 }
@@ -110,7 +110,7 @@ class ToolLoop(
                 is RoundResult.Fatal -> return requested.outcome
 
                 is RoundResult.Ready -> {
-                    evaluateRound(turn, requested.output, roundIndex)?.let { return it }
+                    evaluateRound(turn, requested.output, roundIndex, state.localGoalTools)?.let { return it }
                     processToolRound(turn, requested.output, state, advertised, roundIndex, hooks)?.let { return it }
                 }
             }
@@ -192,10 +192,15 @@ class ToolLoop(
         else -> "none"
     }
 
-    private fun evaluateRound(turn: ToolLoopTurn, output: ToolModelRoundOutput, roundIndex: Int): ToolLoopOutcome? {
+    private fun evaluateRound(
+        turn: ToolLoopTurn,
+        output: ToolModelRoundOutput,
+        roundIndex: Int,
+        localGoalTools: Boolean,
+    ): ToolLoopOutcome? {
         val startedAt = System.nanoTime()
         val outcome = when (output.result.stopReason) {
-            ProviderStopReason.STOP -> ToolLoopOutcome.Completed(output)
+            ProviderStopReason.STOP -> ToolLoopOutcome.Completed(output, localGoalTools)
 
             ProviderStopReason.TOOL_CALL ->
                 if (output.calls.isEmpty()) ToolLoopOutcome.Failed(ToolLoopFailure.INVALID_TOOL_STREAM) else null
@@ -220,6 +225,7 @@ class ToolLoop(
         hooks: ToolLoopRoundHooks?,
     ): ToolLoopOutcome? {
         val calls = output.calls
+        state.localGoalTools = state.localGoalTools || calls.any { it.name in com.deepstudent.features.chat.backend.goal.LOCAL_GOAL_TOOLS }
         if (calls.size > AssistantBlockLimits().maxTools || calls.size > limits.maxCalls - state.declaredCalls) {
             return failed(turn, ToolLoopFailure.TOOL_CALL_LIMIT, roundIndex)
         }
@@ -238,7 +244,8 @@ class ToolLoop(
             ToolRoundResults.materialize(calls[index], outcome, artifacts)
         }
         currentCoroutineContext().ensureActive()
-        hooks?.publishToolBatch?.invoke(roundIndex, Collections.unmodifiableList(results))
+        val durable = results.filterNot { it.declaration.name in com.deepstudent.features.chat.backend.goal.LOCAL_GOAL_TOOLS }
+        if (durable.isNotEmpty()) hooks?.publishToolBatch?.invoke(roundIndex, Collections.unmodifiableList(durable))
         currentCoroutineContext().ensureActive()
         appendRoundMessages(turn, state, output, calls, results, roundIndex)
         return null
@@ -348,4 +355,5 @@ class ToolLoop(
 private class TurnState(val history: MutableList<ProviderMessage>, val usedCallIds: HashSet<String>) {
     var requests = 0
     var declaredCalls = 0
+    var localGoalTools = false
 }

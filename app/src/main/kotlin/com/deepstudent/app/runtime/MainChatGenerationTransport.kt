@@ -45,6 +45,13 @@ internal class MainChatGenerationTransport(
     private val toolRounds: MainProviderToolRound? = null,
     private val allowUnauthenticatedTestLoopback: Boolean = false,
 ) : ChatGenerationTransport {
+    private var goals: com.deepstudent.app.runtime.goal.MainGoalTurnSource? = null
+
+    fun attachGoals(owner: com.deepstudent.app.runtime.goal.MainChatGoals) {
+        check(goals == null) { "goal context already attached" }
+        goals = com.deepstudent.app.runtime.goal.MainGoalTurnSource(owner)
+    }
+
     override suspend fun prepare(plan: ChatGenerationPlan, slot: ChatGenerationSlot): ChatVariantCall {
         val model = slot.model
         val decoded = ProviderRawConfigDecoder.decodeSelection(
@@ -59,7 +66,8 @@ internal class MainChatGenerationTransport(
         val approved = modelPolicy.requireModel(decoded, model.confirmation, plan.request.attachments)
         val target = config.resolve(approved.selection).orThrow()
         val durable = attachments.prepare(plan, target)
-        val features = toolRounds?.captureFeatures(plan, slot, approved) ?: MainChatTurnFeatures.EMPTY
+        val baseFeatures = toolRounds?.captureFeatures(plan, slot, approved) ?: MainChatTurnFeatures.EMPTY
+        val features = goals?.append(baseFeatures, plan, slot) ?: baseFeatures
         val turn = MainProviderTurn(
             approved.selection,
             plan.request.sessionId,

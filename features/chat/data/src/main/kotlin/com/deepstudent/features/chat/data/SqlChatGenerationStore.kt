@@ -20,6 +20,10 @@ import com.deepstudent.features.chat.backend.application.ChatSubagentAllowance
 import com.deepstudent.features.chat.backend.application.ChatSubagentAllowanceRequest
 import com.deepstudent.features.chat.backend.application.ChatVariantOutcome
 import com.deepstudent.features.chat.backend.application.ChatVariantPhase
+import com.deepstudent.features.chat.data.goal.claimGoalTurn
+import com.deepstudent.features.chat.data.goal.ensureGoalRuntimeSchema
+import com.deepstudent.features.chat.data.goal.finishGoalTurn
+import com.deepstudent.features.chat.data.goal.rejectUnclaimedGoal
 import com.deepstudent.platform.database.SqlDatabase
 import com.deepstudent.platform.database.SqlOperations
 import com.deepstudent.services.runtime.api.RuntimeState
@@ -36,6 +40,7 @@ class SqlChatGenerationStore(private val database: () -> SqlDatabase, budgetPoli
         val db = database()
         db.ensureChatTurnSchema()
         db.ensureChatGenerationSchema()
+        db.ensureGoalRuntimeSchema()
         budget?.initialize(db)
     }
 
@@ -59,6 +64,10 @@ class SqlChatGenerationStore(private val database: () -> SqlDatabase, budgetPoli
             }
         }
 
+    override suspend fun rejectGoalBeforeAdmission(rejection: com.deepstudent.features.chat.backend.goal.ChatGoalRejection) = write {
+        rejectUnclaimedGoal(rejection)
+    }
+
     override suspend fun begin(plan: ChatGenerationPlan, attachments: List<ChatAttachmentRecord>) = write {
         val session = plan.request.sessionId
         val attempt = plan.attempt
@@ -67,6 +76,7 @@ class SqlChatGenerationStore(private val database: () -> SqlDatabase, budgetPoli
             chatConflict("CHAT_REQUEST_REPLAY", "this chat task was already applied")
         }
         requireChatRevision(session, attempt.revision)
+        claimGoalTurn(plan)
         applyGenerationStart(plan)
         applyGenerationAttachments(plan, attachments)
         writeGeneration(plan)
@@ -153,6 +163,7 @@ class SqlChatGenerationStore(private val database: () -> SqlDatabase, budgetPoli
         val result = terminalState(states)
         convergeVariants(run, plan, at)
         finishGeneration(run, result)
+        finishGoalTurn(run.taskId, run.generation, result, at)
         if (result != "interrupted") writeFact(run, plan, result, at)
         when (result) {
             "success" -> RuntimeState.COMPLETED
@@ -175,6 +186,7 @@ class SqlChatGenerationStore(private val database: () -> SqlDatabase, budgetPoli
         }
         convergeVariants(run, plan, at)
         finishGeneration(run, "cancelled")
+        finishGoalTurn(run.taskId, run.generation, "cancelled", at)
         writeFact(run, plan, "cancelled", at)
     }
 
@@ -194,6 +206,7 @@ class SqlChatGenerationStore(private val database: () -> SqlDatabase, budgetPoli
             if (state in LIVE_SLOT_STATES) settleSlot(run, id, ChatVariantOutcome(ChatVariantPhase.INTERRUPTED), at)
         }
         finishGeneration(run, "interrupted")
+        finishGoalTurn(run.taskId, run.generation, "interrupted", at)
     }
 
     private fun SqlOperations.settleSlot(run: StoredChatGeneration, id: String, outcome: ChatVariantOutcome, at: Instant) {
@@ -202,6 +215,12 @@ class SqlChatGenerationStore(private val database: () -> SqlDatabase, budgetPoli
         updateVariantPhase(run, id, state, outcome)
         val cost = budget?.settle(this, run.budgetAttempt(id), outcome.usage, at)
         putVariantUsage(run, id, outcome, cost, at)
+        outcome.goalStop?.let { status ->
+            execute(
+                "UPDATE __android_chat_goal_turns SET stop_status=? WHERE task_id=? AND generation=? AND variant_id=? AND terminal=0",
+                listOf(text(status.wire)) + run.args() + text(id),
+            )
+        }
         writeSlotState(run, id, state)
     }
 

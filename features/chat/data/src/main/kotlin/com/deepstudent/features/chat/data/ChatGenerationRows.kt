@@ -114,7 +114,7 @@ internal fun SqlOperations.applyGenerationStart(plan: ChatGenerationPlan) {
         putMessage(resetTargetVariants(assistant, current.blocks.filter { it.messageId == assistant.id }, plan.slots))
         return
     }
-    if (plan.request.intent is com.deepstudent.features.chat.api.ChatGenerationIntent.Send) saveNewUser(plan)
+    if (plan.request.intent is com.deepstudent.features.chat.api.ChatGenerationIntent.Send && plan.goal?.wake != true) saveNewUser(plan)
     val meta = JsonValue.Object.Builder().put("chatParams", JsonValue.Object.Builder().put("multiVariantMode", true).build()).build()
     val assistant = ChatMessage(
         plan.assistantId,

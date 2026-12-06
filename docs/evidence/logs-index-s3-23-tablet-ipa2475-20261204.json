@@ -1,0 +1,768 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-03T19:23:09.946Z",
+  "source": {
+    "repository": ".dstu-s323-local",
+    "ref": "HEAD",
+    "revision": "fd3fa602bf9476016756ac77bc7edb849999259b",
+    "selection": "worktree",
+    "entryCount": 91,
+    "trackedCount": 0,
+    "presentCount": 91,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-23-tablet-ipa2475-20261204/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-23-tablet-ipa2475-20261204/evidence.tar.gz",
+    "size": 204714,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "ea592fea699d56e5cc2a048daa45d5b494002a03c75c92de14e9924cc7a44cd4"
+    },
+    "manifest": {
+      "relativeLocation": "s3-23-tablet-ipa2475-20261204/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-23-tablet-ipa2475-20261204/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "e504b8cb3bb286a6fc8b9c6186cafcce95751da5f695d5b724af6fcdf90ab0d4"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s3-23-tablet-ipa2475-build-diagnostic.log",
+      "size": 104515,
+      "sha256": "80a86ef17eaa207865adbbf7c101e01e3fbf83031a5d926e8bd200ade3333372",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-build-standard.log",
+      "size": 108863,
+      "sha256": "751547d6f0fc6a18f09d9d5fc4d98c8f82b867183c5a7aea71e1772a0e0d2c31",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-continuation-bytecode.log",
+      "size": 1620,
+      "sha256": "5c2977ac012186a67798bdce4e66ffa97a2541b778d59a12355bd3341cda7e7a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-diagnosis-001.log",
+      "size": 834,
+      "sha256": "a9db8cebe26741016a10a0f8396d988ece04150201e26ad003d98c97849a3a68",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-diagnosis-002.log",
+      "size": 5561,
+      "sha256": "98cff12c46a5be416698ed76ea81a9bee0b2d9a69fbc2be3b8ca73bafbf36aa0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-diagnosis-case-matrix.json",
+      "size": 324,
+      "sha256": "3309ba49152360fd5cb1cf09def220d34ee0451d67fa51378b229a493d6da052",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-diagnosis-isolated-event-trace.log",
+      "size": 1726,
+      "sha256": "bf6fe4420f587a078d6b868937ac59c8bb7daa96c38b2e8708b862f2297fd172",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-diagnosis-method-status.json",
+      "size": 403,
+      "sha256": "3f04a65bb368113337e5df62213ddd948a29d3a64e0f2963da30248b56909faf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-diagnosis-receipt.json",
+      "size": 1315,
+      "sha256": "525c7d1c0eb16973dd75ebc44b72202efd054ab613bdb5b7d2adb0c8eea3f33a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-diagnostic-verified.json",
+      "size": 566,
+      "sha256": "621f4f14307e8bdf032e24bb8da295d387440f0fefe1656b03488afd06c6e994",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-probe-source-diagnostic.init.gradle",
+      "size": 450,
+      "sha256": "efe639ac3238d1603041d4830c219cefe9a608e1224089d2d0fc1047f14bcfca",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-probe-source-S323TabletModelContinuationDiagnostic.kt",
+      "size": 6868,
+      "sha256": "8008afaf27dffb358e50e361c8ab3ceb3099487dcb23cf44ab42fe26e7be7ff9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-001.log",
+      "size": 858,
+      "sha256": "12a237956afe3e98e819fb57f36171c48705070978d9cb6e255ea4a5732ace2c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-002.log",
+      "size": 852,
+      "sha256": "b49545a4171c1746ea119e2cd60406fc5a91f15542de04432e6446f5a61733b3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-003.log",
+      "size": 856,
+      "sha256": "5cc585ffde73146ae30de87259a09d62cc4784195658ce5f77301a9dc059fed2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-004.log",
+      "size": 818,
+      "sha256": "a78b1cff18b8216aaaa89fafb96152987ca08d711c302e67603014ad3c4503e7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-005.log",
+      "size": 825,
+      "sha256": "d436a92139816f06dab30b0bc3747fc07137d1ab20bb8f490378b40724916060",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-006.log",
+      "size": 847,
+      "sha256": "904e11a3c1324d6734eb2cad55cf77a7d6bb2238fde485c3ac20bb1a8a5dadbe",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-007.log",
+      "size": 822,
+      "sha256": "f15a9cc4707a1d13ba6aad21175170a1a5ebfd8a6cb6a48127370804ad144a76",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-008.log",
+      "size": 857,
+      "sha256": "acae2c1b1b3cbbee3c730ced81865b1f0b0840296e4154a25df89d8740d5a02b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-009.log",
+      "size": 827,
+      "sha256": "4eebdf60ce599d21e484dfa78fff1ef677ec2e1403b27bbf9e0a5e1cea708344",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-010.log",
+      "size": 849,
+      "sha256": "8ae4fc177fbcab784e1bb530deb797f8a568d6c9ee9b443bef6eb02b857806eb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-011.log",
+      "size": 835,
+      "sha256": "c783f132bf2f3fa1eb90c92b9c945a9c6d1ed5974b3f7693f12e9e54036e4611",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-012.log",
+      "size": 862,
+      "sha256": "d57bd07854fef5ff776c5217647ad94e2dab2ef53e7f384d2d00b89e2d5ce091",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-013.log",
+      "size": 826,
+      "sha256": "c2a43f14dbd0157026a3054c5abef8c290cf0e5be70162223081ecb9713c7d15",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-014.log",
+      "size": 847,
+      "sha256": "7f229939018b90d9e517125c63a600d756a93d602a87758e2d0e614f5af281e5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-015.log",
+      "size": 838,
+      "sha256": "33765d89c4a32d6e1facad55963c50fb155de7f5d395de5c5131a76a86354581",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-016.log",
+      "size": 834,
+      "sha256": "b94df64a6c33f44aa2ba56b1abed51cf7eb23cba5d6f31537151da70abcfdf61",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-017.log",
+      "size": 852,
+      "sha256": "d0b2588998b8d8959343be27be62192410695425cb8fe4a4f961d2f0deaa48d6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-018.log",
+      "size": 840,
+      "sha256": "eaaf5277d360d95fe8c966e888d83603be467b591bfdd52fc2a8c05627d5ede4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-019.log",
+      "size": 844,
+      "sha256": "629c9823381ab12ea11489dcb30e70c627fa561818f06761cb7a26b372f2641c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-020.log",
+      "size": 839,
+      "sha256": "3609944eed05d1e114cc2e541efe26dd61b4a8381ec59ae41926bef73e3826dc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-021.log",
+      "size": 851,
+      "sha256": "6d1aafe984a04ed80b948f3e9ee5e648acb68ad9ad615bec1bf93bb103a8146d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-022.log",
+      "size": 844,
+      "sha256": "072f9f8b5a1927d0233511ec947ee126c623dfff93241c36ac673e6c1274ef4c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-023.log",
+      "size": 858,
+      "sha256": "7e542da67b6eee3e92f618fd6e67a8c6a77e1a9bd92042cf869feba1a920416a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-024.log",
+      "size": 808,
+      "sha256": "a08334561e7e6a57da813f8df279e25d953bebaa44343e6f5a4ca85f43809fc9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-025.log",
+      "size": 804,
+      "sha256": "d9c400722462876b8661cf2e45f0c6596a3922ce059df2eb6079a11aa0b371c0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-026.log",
+      "size": 807,
+      "sha256": "7f8f1910339609735ae0566015fd77af021925bfb856d67cb302cd1781f1886d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-027.log",
+      "size": 806,
+      "sha256": "6222017c4d4a18f45504fbccfa48ca814ef60371450c7e8c03462fe197700872",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-028.log",
+      "size": 841,
+      "sha256": "1266bb9e3b4e06d83f61fd3045f7c17f25ff1d89d511c7ad605c2df7c63269b8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-029.log",
+      "size": 838,
+      "sha256": "3042622ebae33c62a806611835be2fc859fc35ec426799bdb6d4917f072d123c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-030.log",
+      "size": 805,
+      "sha256": "6258d5ec762209c57a61bf43485ada38a439197155ed1de186b57424c6b14162",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-031.log",
+      "size": 864,
+      "sha256": "0409bb5996b21c3e14292539197e59ee6c5f473ae65d1a38e5c22356ed51c9d3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-032.log",
+      "size": 822,
+      "sha256": "458948c610ba0ab99719c226c87e2053e83d3359f5ebc80c0c391450a89051fd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-033.log",
+      "size": 845,
+      "sha256": "6bffd10773d3d1dc79969db94b5a9aefac5569ad1b2c7a26f560927155138b20",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-034.log",
+      "size": 865,
+      "sha256": "8433664d2bbbd42c968230fb11acbf8ed72fbd7b301d765a13614850217953ae",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-035.log",
+      "size": 854,
+      "sha256": "2115f1177a2cb28c881b966d640df5ef8524f2f3208082c298d778499714b4ca",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-036.log",
+      "size": 838,
+      "sha256": "97357ec66a5f3695b30d2b0f208a28de1f9206cb22757cd45cea5f6ea9426ea8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-037.log",
+      "size": 837,
+      "sha256": "29b0c19aa232efa2e36efec6ad0d21527e6e5e22b5eed165105a284be768f7d9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-038.log",
+      "size": 810,
+      "sha256": "4f7cf35801c26703b224edaa4cf0587b450782815508c4e54bdb2db96059e479",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-039.log",
+      "size": 880,
+      "sha256": "aaef54bc72d14491a029b8532dbe40fb041fdc5933efe1cd9d5b2e5a0c52f0f0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-040.log",
+      "size": 840,
+      "sha256": "b4ef91c70df75ff8083173567ca354019491e8f7a3ea99f528fd4d0ae36c18a4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-041.log",
+      "size": 874,
+      "sha256": "5220b2af6e59ebdbc4a458dce82c682cfafcdc77a14a84c92a73fdb243e170d9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-042.log",
+      "size": 868,
+      "sha256": "afcb099b15da3b1050803bbebfb037b0c804e02bb39621502f0665aed3e116f0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-043.log",
+      "size": 832,
+      "sha256": "5145a6f52b287aae1ea52fa2c593139de7dccebd5078be95bd2645754b0a069f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-044.log",
+      "size": 847,
+      "sha256": "3a84a7ec98cbddd9942df198847d1c3d0c4fc42dfaeb455665441e13417f739e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-045.log",
+      "size": 842,
+      "sha256": "c8d9b23dd939b916b8d36887e71db2a8b0b9fe2bed0fb031f4ec2abec2dc1fcf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-046.log",
+      "size": 807,
+      "sha256": "c2bd7665630b6876d0db8dbf1a880dab38e287927496c90d27502b87ade59435",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-047.log",
+      "size": 807,
+      "sha256": "7e2b3294184a9846cd57489f6416a51169a73924197bcc30e4b3cf95e54761d0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-048.log",
+      "size": 791,
+      "sha256": "2380b927849c10f73a73ef8bddf4210911257157719dbe116f3f452bb91d8093",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-049.log",
+      "size": 860,
+      "sha256": "0d63bb8032d8f9e556cc235c49fdd6d63ac82a43c0b350f1238baf611c8e8a1d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-050.log",
+      "size": 839,
+      "sha256": "e603cbeeb3e3fd95ca985c1c58079f94a1665d81340a06c9332c1cec1f133a91",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-051.log",
+      "size": 835,
+      "sha256": "e7be2f73336291d0c743049f9740d0b7f74302b6983696f2f8f56892e685f97f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-052.log",
+      "size": 875,
+      "sha256": "80e2a57f756f199573a6b7a2aa96f586321d9390212186548d4aa5849260d775",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-053.log",
+      "size": 810,
+      "sha256": "8cbb0f81b80144c11572242cbd94f0ee67c2008545800912882fc6803d22b32d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-054.log",
+      "size": 820,
+      "sha256": "55296c0ac2aeae12d6d324347a63f337d64e19375c4c14eff55c7d33c3d62cba",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-055.log",
+      "size": 828,
+      "sha256": "0f690184ddb22e6936fe6f32585c7e09580abd6d12494729ba9be0322d5c4ee4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-056.log",
+      "size": 827,
+      "sha256": "75d30c9b7ce7e17d814c7a6e13e39c58738b021734eb140fdb6ce4b496f77184",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-057.log",
+      "size": 837,
+      "sha256": "3efd5ea57027c38ce73d727c05d282c3cfeae916789a7cde71e331611ef74d71",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-058.log",
+      "size": 829,
+      "sha256": "09d29a1c1527690a721dab149695e49dbbc12bd462139e28c92aaadc6d372f32",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-059.log",
+      "size": 856,
+      "sha256": "ab73267e1acd4673be07b06522e12a0efdb9d1885c09640ea8067b8a481c15d7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-060.log",
+      "size": 831,
+      "sha256": "d2d1c8a2f77336746fc0cfc67f3e962bbaa4e452b659c6c28bdd23232d2b0bac",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-061.log",
+      "size": 834,
+      "sha256": "46d1edec18f1bce9d64b91ada15dfc3d53c59d306762fa233f6035d4fabea32f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-062.log",
+      "size": 829,
+      "sha256": "11cfead64140db4d2f0fdc9383805508b2d394131fbd7d7f9b73fd1b5bd47cdf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-063.log",
+      "size": 815,
+      "sha256": "1d68a682240988cd6dec14e9d9a72fb7d019b74e178f76a3edb2b0f3f7dcba75",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-064.log",
+      "size": 823,
+      "sha256": "7a6b1da96a968a0b013dbb1148b01bc054da89bafbf3fc2d2f215f7fad9130c8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-065.log",
+      "size": 861,
+      "sha256": "a61d3a9ddc5ee8b69ef220f11cc654696103f00e152ae0149259e087e544dbdc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-066.log",
+      "size": 884,
+      "sha256": "df91e20233026967a6458941e7e69e8ea474a6fe8b64afe5c6c003cffae8b9e2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-067.log",
+      "size": 844,
+      "sha256": "926371ffc962b940b103027471811931c3a6b1c0014eae922dc1f2b2fc4a709f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-068.log",
+      "size": 857,
+      "sha256": "b7e7efee53ee7af3c91d306d7ec4bcf04fe78e9f2efa3b8f3b3515ec6b43c267",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-069.log",
+      "size": 875,
+      "sha256": "8c8b4b54dd3a808d2a6224c174a649c33b7f31e376df6b6c2dde72cc92680f38",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-070.log",
+      "size": 857,
+      "sha256": "37c49a4e7e0e231900b1e880b22bdd9245cc29280a331250b5d4a982f7caa963",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-case-matrix.json",
+      "size": 13733,
+      "sha256": "05ad07573ae68348610f3cf8f48a8e8647df73b4b5e31803ff4c96e63707b304",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-method-status.json",
+      "size": 14252,
+      "sha256": "13e34063fecaec81e745cd0faeb5bc2e6b7112f2ad8346ef651f8447aac00559",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-receipt.json",
+      "size": 9299,
+      "sha256": "8b1d50f9be693b0928513fd378b51359d2cd0f3ed4b45b5efe78adc66ce9209c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-regression-verified.json",
+      "size": 569,
+      "sha256": "2a0cbe31cc78cc52310d8c791ce4f51e7a4ea20c3b212bef43a28dc3e79bd7cd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-replay-files.sha256",
+      "size": 2311,
+      "sha256": "ec13e088e8bcf215fa6baca7d5f4fecb573b2b56407215722715fbf3cb1f8ea2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-source-inputs.sha256",
+      "size": 393704,
+      "sha256": "ef8a7f707f5189208f616ed9be4bde4f2e896f7125cee4a0a2082da3862819c4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-source-proof.json",
+      "size": 894,
+      "sha256": "71e039e6bc808e14c5ab6d3be85025b68ec2d63a50d101ea75b3c8c8557a0d1f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-tablet-result.json",
+      "size": 4284,
+      "sha256": "1efd939007a40d01601a26b3694f6dfc57994f59d762deddf3cb8209c4721de0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-23-tablet-ipa2475-tested-source.patch",
+      "size": 170849,
+      "sha256": "37494d2fd6cdd4f9c6b2d239b94f0d6fa81e1a97500b9cad58c2e1c7cb9f6943",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

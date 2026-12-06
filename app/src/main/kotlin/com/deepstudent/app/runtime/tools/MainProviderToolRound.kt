@@ -76,7 +76,7 @@ internal class MainProviderToolRound(
             when (val outcome = loop.run(prepared, session, context, hooks, rounds::observe)) {
                 is ToolLoopOutcome.Completed -> {
                     sink.emit(ChatTurnEvent.Completed)
-                    rounds.metadata
+                    rounds.metadata.takeUnless { outcome.localGoalTools }
                 }
 
                 is ToolLoopOutcome.Failed -> outcome.reject()

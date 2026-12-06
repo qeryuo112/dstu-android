@@ -39,8 +39,28 @@ class RuntimeChatGeneration(
     private val transport: ChatGenerationTransport,
     private val logger: Logger = NoopLogger,
     private val clock: WallClock = SystemWallClock,
+    private val goalSubmissions: com.deepstudent.features.chat.backend.goal.ChatGoalSubmissions? = null,
 ) : RuntimeTaskHandler {
-    private class Pending(val request: ChatGenerationRequest, val payload: JsonValue)
+    private class Pending(
+        val request: ChatGenerationRequest,
+        val payload: JsonValue,
+        val goal: com.deepstudent.features.chat.backend.goal.ChatGoalTurn?,
+    ) {
+        fun rejection(
+            context: RuntimeTaskContext,
+            status: com.deepstudent.features.chat.api.goal.ChatGoalStatus,
+            at: java.time.Instant,
+        ): com.deepstudent.features.chat.backend.goal.ChatGoalRejection? {
+            val turn = goal?.takeIf { it.wake } ?: return null
+            return com.deepstudent.features.chat.backend.goal.ChatGoalRejection(
+                com.deepstudent.services.runtime.api.RuntimeTaskGeneration(context.taskId, context.generation),
+                request.sessionId,
+                turn,
+                status,
+                at,
+            )
+        }
+    }
 
     private val submissions = ConcurrentHashMap<String, Pending>()
     private val submitLocks = Array(32) { Mutex() }
@@ -52,7 +72,8 @@ class RuntimeChatGeneration(
         canceller: RuntimeTaskCanceller,
         query: RuntimeTaskQuery,
     ): ChatGenerationOperations = object : ChatGenerationOperations {
-        override suspend fun submit(request: ChatGenerationRequest) = enqueue(submitter, request)
+        override suspend fun submit(request: ChatGenerationRequest) =
+            goalSubmissions?.submit(request) { goal -> enqueue(submitter, request, goal) } ?: enqueue(submitter, request)
         override fun observe(taskId: TaskId) =
             observer.observeSnapshots(taskId).filterNotNull().filter { it.kind == ChatGenerationTask.KIND }
                 .map { ChatGenerationSnapshot(taskId, it.state, store.readback(taskId, it.ownership.generation)) }
@@ -79,6 +100,7 @@ class RuntimeChatGeneration(
                 context.taskId,
                 context.generation,
                 clock.now(),
+                pending.goal,
             )
             plan = captured
             val execution = ChatGenerationExecution(store, transport, clock, logger)
@@ -88,10 +110,10 @@ class RuntimeChatGeneration(
             val end = withContext(NonCancellable) { store.complete(captured, clock.now()) }
             if (end == RuntimeState.INTERRUPTED) throw RuntimeTaskInterruptedException()
         } catch (cancelled: CancellationException) {
-            withContext(NonCancellable) { settleCancelled(context, request.sessionId, plan) }
+            withContext(NonCancellable) { settleCancelled(context, pending, plan) }
             throw cancelled
         } catch (failure: Exception) {
-            withContext(NonCancellable) { store.interrupt(context.taskId, context.generation, clock.now()) }
+            withContext(NonCancellable) { settleFailure(context, pending, failure) }
             throw failure
         }
     }
@@ -131,24 +153,47 @@ class RuntimeChatGeneration(
         }
     }
 
-    private suspend fun settleCancelled(context: RuntimeTaskContext, sessionId: String, plan: ChatGenerationPlan?) {
+    private suspend fun settleCancelled(context: RuntimeTaskContext, pending: Pending, plan: ChatGenerationPlan?) {
         val now = clock.now()
         if (!context.cancelRequested) {
             store.interrupt(context.taskId, context.generation, now)
-        } else if (plan == null) {
-            store.cancelBeforeAdmission(context.taskId, context.generation, sessionId, now)
         } else {
-            store.cancel(plan, now)
+            pending.rejection(context, com.deepstudent.features.chat.api.goal.ChatGoalStatus.PAUSED, now)?.let {
+                store.rejectGoalBeforeAdmission(it)
+            }
+            if (plan == null) {
+                store.cancelBeforeAdmission(context.taskId, context.generation, pending.request.sessionId, now)
+            } else {
+                store.cancel(plan, now)
+            }
         }
     }
 
-    private suspend fun enqueue(submitter: TaskSubmitter, request: ChatGenerationRequest): TaskHandle {
+    private suspend fun settleFailure(context: RuntimeTaskContext, pending: Pending, failure: Exception) {
+        val now = clock.now()
+        com.deepstudent.features.chat.backend.goal.ChatGoalFailures.beforeAdmission(failure)?.let { status ->
+            pending.rejection(context, status, now)?.let { store.rejectGoalBeforeAdmission(it) }
+        }
+        store.interrupt(context.taskId, context.generation, now)
+    }
+
+    suspend fun submitGoal(
+        submitter: TaskSubmitter,
+        request: ChatGenerationRequest,
+        goal: com.deepstudent.features.chat.backend.goal.ChatGoalTurn,
+    ): TaskHandle = enqueue(submitter, request, goal)
+
+    private suspend fun enqueue(
+        submitter: TaskSubmitter,
+        request: ChatGenerationRequest,
+        goal: com.deepstudent.features.chat.backend.goal.ChatGoalTurn? = null,
+    ): TaskHandle {
         val submission = ChatGenerationTask.submission(request)
         val key = checkNotNull(submission.dedupeKey)
         val lock = submitLocks[(key.hashCode() and Int.MAX_VALUE) % submitLocks.size]
         return withContext(NonCancellable) {
             lock.withLock {
-                val entry = Pending(request, submission.payload)
+                val entry = Pending(request, submission.payload, goal)
                 val previous = submissions.putIfAbsent(key, entry)
                 if (previous != null &&
                     previous.payload != entry.payload

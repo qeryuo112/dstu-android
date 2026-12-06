@@ -86,7 +86,11 @@ internal class ChatGenerationExecution(
             ChatVariantOutcome(ChatVariantPhase.INTERRUPTED, accounted(false))
         } catch (failure: Exception) {
             if (!started) trace(plan, slot, "admit", "rejected", System.nanoTime())
-            ChatVariantOutcome(ChatVariantPhase.ERROR, accounted(false))
+            ChatVariantOutcome(
+                ChatVariantPhase.ERROR,
+                accounted(false),
+                goalStop = com.deepstudent.features.chat.backend.goal.ChatGoalFailures.stop(failure),
+            )
         }
     }
 

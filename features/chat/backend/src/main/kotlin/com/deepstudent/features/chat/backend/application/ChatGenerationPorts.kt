@@ -47,6 +47,8 @@ interface ChatGenerationStore {
     suspend fun cancel(plan: ChatGenerationPlan, at: Instant)
     suspend fun cancelBeforeAdmission(taskId: TaskId, generation: Long, sessionId: String, at: Instant)
     suspend fun interrupt(taskId: TaskId, generation: Long, at: Instant)
+    suspend fun rejectGoalBeforeAdmission(rejection: com.deepstudent.features.chat.backend.goal.ChatGoalRejection): Unit =
+        missingRoundStore()
 }
 
 private fun missingRoundStore(): Nothing = throw DstuException(
@@ -60,7 +62,12 @@ enum class ChatVariantPhase(val wire: String) {
     INTERRUPTED("interrupted"),
 }
 
-class ChatVariantOutcome(val phase: ChatVariantPhase, val usage: ChatTurnUsage? = null, val metadata: JsonValue.Object? = null)
+class ChatVariantOutcome(
+    val phase: ChatVariantPhase,
+    val usage: ChatTurnUsage? = null,
+    val metadata: JsonValue.Object? = null,
+    val goalStop: com.deepstudent.features.chat.api.goal.ChatGoalStatus? = null,
+)
 
 fun interface PreparedChatGeneration {
     suspend fun collect(scope: ChatGenerationRunScope, sink: ChatTurnEventSink): JsonValue.Object?
