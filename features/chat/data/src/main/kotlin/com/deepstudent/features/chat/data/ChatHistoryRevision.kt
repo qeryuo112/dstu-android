@@ -58,7 +58,8 @@ private val revisionQueries = listOf(
         a.error,a.content_hash,a.created_at,a.block_id,a.updated_at,a.deleted_at)
         FROM chat_v2_attachments a JOIN chat_v2_messages m ON m.id=a.message_id WHERE m.session_id=? ORDER BY a.id
     """.trimIndent(),
-    """SELECT json_array(chat_params_json,features_json,mode_state_json,active_skill_ids_json,loaded_skill_ids_json,skill_state_json)
+    """SELECT json_array(chat_params_json,features_json,mode_state_json,active_skill_ids_json,loaded_skill_ids_json,
+        skill_state_json,memory_enabled)
         FROM chat_v2_session_state WHERE session_id=?
     """.trimIndent(),
     """SELECT json_array(id,summary_message_id,tail_start_message_id,tail_start_time_created,is_overflow,model_id,

@@ -1,0 +1,240 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-07T09:06:07.218Z",
+  "source": {
+    "repository": "dstu-android",
+    "ref": "7401505d667872c33f7c5743d6d0504cf93bae56",
+    "revision": "7401505d667872c33f7c5743d6d0504cf93bae56",
+    "selection": "worktree",
+    "entryCount": 25,
+    "trackedCount": 0,
+    "presentCount": 25,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-24-local-signoff-20261207/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-24-local-signoff-20261207/evidence.tar.gz",
+    "size": 214854,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "ae9b42007ba7b2b7c8d151ead817483e0430be99eb75789c8219985c04747cd7"
+    },
+    "manifest": {
+      "relativeLocation": "s3-24-local-signoff-20261207/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-24-local-signoff-20261207/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "4d757d17d4abdc945649bd755d47ee65423e0c0b01509b5fc797e5455a65cca7"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s324-host-signoff-app-green.exit",
+      "size": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-app-green.stdout",
+      "size": 85387,
+      "sha256": "b86ef8da1c0595e804485dcc00f94549c7dd8c1b76bcb2559f71064c630b63a1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-app-green.xml",
+      "size": 1168,
+      "sha256": "a606cef901cf1a3bb1b160a8a6807aca8c5f20382f5103f3d7791c9223bcb78e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-app-red.exit",
+      "size": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-app-red.stdout",
+      "size": 86020,
+      "sha256": "0ad6746c073ab896cbddf659b09db685fcf6de7540a8b48ee44cc23f3e64d607",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-app-red.xml",
+      "size": 6242,
+      "sha256": "fc8ac3f496f6d583be3806bd5504a35aff43aff475dfca794e2b391c0925aaae",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-build-head-baseline.txt",
+      "size": 41,
+      "sha256": "df2d3b29e8cdd9d9638564904b57b1fbd42bdd3c4d4c42a57091f3d10e5d98f6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-frozen-inputs.log",
+      "size": 260,
+      "sha256": "b7ce5036fc05402023ede5b32169916f3cbd0f1526ddf7e38c3f5d9742f60e32",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-host-gradle-command.txt",
+      "size": 299,
+      "sha256": "ef47b8db5e91b57e100b9d1586249d0848aff9f76448cb28155de546d3e9f91a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-host-gradle.exit",
+      "size": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-host-gradle.log",
+      "size": 127081,
+      "sha256": "87d0e2769e519d2d69637f4616c649b6ec27ef3a8b3396b19e07ac1f70750167",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-host-junit-xml.tar.gz",
+      "size": 32398,
+      "sha256": "3162c8cb9f88dcaf597363998741bc6df5935bdd7e3e15ba2f8f7d301297f4e9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-host-test-summary.json",
+      "size": 5155,
+      "sha256": "e8f517b9cbf0e3fc86c42e35ddb0a5727ae84dafb237c1f44b852dd9edca628a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-implementation-commit.txt",
+      "size": 41,
+      "sha256": "981b43930fdc4995bf969f9507778e0a474e624e26dc9f5da5fb382a4bd20098",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-implementation-paths.txt",
+      "size": 3399,
+      "sha256": "ff92a88ccab04d2443fbb227be1ad81db9ecf842370e3411f2f5cf245726e21b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-implementation-stat.txt",
+      "size": 2768,
+      "sha256": "28667b8e172a2577fbe9a64df3f3a951e074bdb9f03de7394b91e4f46adb2018",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-notes-green.exit",
+      "size": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-notes-green.stdout",
+      "size": 22149,
+      "sha256": "c48522a389ba1f6d9cd7ca077e5b0299a88cd642a38f0c3cd91366fbb087dc7d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-notes-green.xml",
+      "size": 1159,
+      "sha256": "260d61113639214b9a617fb5f2e15443b5cba00e9df7b0eed546fcad7d225a39",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-red-conversation-history-conflict.xml",
+      "size": 6003,
+      "sha256": "bf8e49fc8d4f2cbdef34abf3620fc5063dca01a2958b792b1f065ac5dd66a7b2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-repository-tests.log",
+      "size": 22170,
+      "sha256": "d806aa3a47de050f07533fa698509b56e501d80caef719c4cb6d8509a6343574",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-repository-verify.log",
+      "size": 14731,
+      "sha256": "d7fb4eb0e52ff9d43dc7194646098e6489c37a3395e8520c5c8b9defc7624f47",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-tested-implementation.sha256",
+      "size": 6171,
+      "sha256": "8508c1edd958237c2a15d0714c23e9870c1347a3dc12ca4c0ed84f7d3e30cf7a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-tested-inputs.sha256",
+      "size": 398770,
+      "sha256": "7616921675c694cbc7843a6d0669700cab207d30403f5b63bbce08f08d257c1c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s324-host-signoff-tested-source-tree.txt",
+      "size": 41,
+      "sha256": "c41a721e34ac0a0672348bfe6c3990268fa3a5d1a254089ddddd6e008c959c8e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

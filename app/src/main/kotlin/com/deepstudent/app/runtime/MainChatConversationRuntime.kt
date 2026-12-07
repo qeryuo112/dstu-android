@@ -8,6 +8,7 @@ import com.deepstudent.app.runtime.skills.MainSkillChatSource
 import com.deepstudent.app.runtime.skills.MainSkillHost
 import com.deepstudent.app.runtime.subagent.MainSubagentAuthority
 import com.deepstudent.app.runtime.subagent.MainSubagentTurnSource
+import com.deepstudent.app.runtime.tools.MainMemoryTurnSource
 import com.deepstudent.app.runtime.tools.MainProviderToolRound
 import com.deepstudent.app.runtime.tools.MainPtcAuthority
 import com.deepstudent.app.runtime.tools.MainPtcTurnSource
@@ -71,7 +72,8 @@ internal class MainChatConversationRuntime private constructor(
             )
             val workspace = MainWorkspaceTurnSource(storage.agentWorkspace)
             val source = skills?.let { MainSkillChatSource(workspace, it, AndroidOperationLogger) } ?: workspace
-            val scoped = MainPtcTurnSource(source, ptc, AndroidOperationLogger)
+            val memorySource = MainMemoryTurnSource(source, storage.memoryNotes)
+            val scoped = MainPtcTurnSource(memorySource, ptc, AndroidOperationLogger)
             val subagentSource = MainSubagentTurnSource(subagents, provider.config, provider.access)
             val transport = MainChatGenerationTransport(
                 provider.config,

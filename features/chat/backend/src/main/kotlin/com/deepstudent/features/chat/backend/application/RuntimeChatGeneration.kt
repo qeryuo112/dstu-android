@@ -105,9 +105,11 @@ class RuntimeChatGeneration(
             plan = captured
             val execution = ChatGenerationExecution(store, transport, clock, logger)
             val prepared = execution.prepare(captured)
-            runVariants(context, captured, prepared, execution)
+            val effective = prepared.plan
+            plan = effective
+            runVariants(context, effective, prepared.slots, execution)
             currentCoroutineContext().ensureActive()
-            val end = withContext(NonCancellable) { store.complete(captured, clock.now()) }
+            val end = withContext(NonCancellable) { store.complete(effective, clock.now()) }
             if (end == RuntimeState.INTERRUPTED) throw RuntimeTaskInterruptedException()
         } catch (cancelled: CancellationException) {
             withContext(NonCancellable) { settleCancelled(context, pending, plan) }

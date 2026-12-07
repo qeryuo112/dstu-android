@@ -4,6 +4,7 @@ import com.deepstudent.app.runtime.agent.MainChatTurnFeatures
 import com.deepstudent.core.common.id.CorrelationId
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.features.chat.api.ActiveChatCompaction
+import com.deepstudent.features.chat.api.ChatCompactionReceipt
 import com.deepstudent.features.chat.api.ChatContextHistory
 import com.deepstudent.features.chat.api.ChatContextHistoryReader
 import com.deepstudent.features.chat.api.ChatConversation
@@ -23,6 +24,7 @@ import com.deepstudent.features.chat.backend.context.ContextToolDefinition
 import com.deepstudent.features.chat.backend.context.ContextTurn
 import com.deepstudent.features.chat.backend.context.FrozenPrompt
 import com.deepstudent.features.chat.backend.context.InjectedContext
+import com.deepstudent.features.memory.backend.MemorySearchService
 import com.deepstudent.services.providers.api.ProviderMediaKind
 import com.deepstudent.services.providers.api.ProviderMediaTurn
 import com.deepstudent.services.providers.api.ProviderMessage
@@ -42,14 +44,19 @@ internal data class MainTurnContext(
     override fun toString(): String = "MainTurnContext(redacted)"
 }
 
-internal class MainCompiledChatContext(private val history: ChatContextHistoryReader, private val compiler: ContextCompiler) {
+internal class MainCompiledChatContext(
+    private val history: ChatContextHistoryReader,
+    private val compiler: ContextCompiler,
+    private val memorySearch: MemorySearchService? = null,
+    private val compaction: MainChatCompactionService? = null,
+) {
     suspend fun compile(
         turn: MainProviderTurn,
         turnId: String,
         current: ContextTurn = ContextTurn(turn.sessionId, turn.user.text, "", ""),
         model: MainChatModel? = null,
         media: ProviderMediaTurn? = null,
-    ): MainCompiledTurn = compileCaptured(turn, turnId, current, model, media, history.capture(turn.sessionId))
+    ): MainCompiledTurn = compileCaptured(turn, turnId, current, model, media, history.capture(turn.sessionId)) { }
 
     suspend fun compileCaptured(
         turn: MainProviderTurn,
@@ -58,31 +65,62 @@ internal class MainCompiledChatContext(private val history: ChatContextHistoryRe
         model: MainChatModel?,
         media: ProviderMediaTurn?,
         captured: ChatContextHistory?,
+        acceptCommittedHistory: ((ChatCompactionReceipt) -> Unit)? = null,
     ): MainCompiledTurn = withContext(Dispatchers.Default) {
         val now = Instant.now()
-        val snapshot = captured?.turn ?: emptyChat(turn.sessionId, now)
-        val input = CompilerInputs(
+        val memoryEnabled = captured?.memoryEnabled != false
+        if (memoryEnabled && model != null) compaction?.recoverPending(model.selection)
+        val inputs = compilerInputs(turn, turnId, current, model, media, now, memoryEnabled)
+        val preparation = MainContextPreparation(model?.let { compiler.using(it.counter) } ?: compiler, inputs, now)
+        val first = preparation.compile(captured)
+        if (first.fits) return@withContext first
+        val committed = compactOverflow(captured, model, acceptCommittedHistory) ?: return@withContext first
+        preparation.compile(committed)
+    }
+
+    private suspend fun compactOverflow(
+        captured: ChatContextHistory?,
+        model: MainChatModel?,
+        acceptCommittedHistory: ((ChatCompactionReceipt) -> Unit)?,
+    ): ChatContextHistory? {
+        if (model == null || captured == null || acceptCommittedHistory == null) return null
+        val receipt = compaction?.compactCaptured(captured, model.selection, automatic = true, countTokens = model.counter::tokens)
+            ?: return null
+        acceptCommittedHistory(receipt)
+        return receipt.history
+    }
+
+    private suspend fun compilerInputs(
+        turn: MainProviderTurn,
+        turnId: String,
+        current: ContextTurn,
+        model: MainChatModel?,
+        media: ProviderMediaTurn?,
+        now: Instant,
+        memoryEnabled: Boolean,
+    ): CompilerInputs {
+        val sources = if (memoryEnabled) recall(turn, current.userContent) else emptyList()
+        val tools = turn.tools.map { ContextToolDefinition(it.name, JsonValue.parseObject(it.inputSchemaJson)) }
+        return CompilerInputs(
             turn = current,
-            prompt = frozenPrompt(turn, now),
-            history = ContextHistory(
-                compaction = captured?.compaction?.asCompilerRecord(),
-                tools = turn.tools.map {
-                    ContextToolDefinition(it.name, JsonValue.parseObject(it.inputSchemaJson))
-                },
-            ),
+            prompt = frozenPrompt(turn, now, sources),
+            history = ContextHistory(tools = tools),
             budget = model?.applyTo(turn.context.budget) ?: turn.context.budget,
             correlationId = CorrelationId.parse(turnId),
             attachedImages = media?.parts.orEmpty().count { it.kind == ProviderMediaKind.IMAGE },
         )
-        val requestCompiler = model?.let { compiler.using(it.counter) } ?: compiler
-        MainCompiledTurn(captured?.turn?.conversation, requestCompiler.compile(snapshot, input))
     }
 
-    private fun frozenPrompt(turn: MainProviderTurn, now: Instant) = FrozenPrompt(
+    private suspend fun recall(turn: MainProviderTurn, query: String): List<String> {
+        val recalled = if (query.isBlank()) emptyList() else memorySearch?.retrieve(query).orEmpty()
+        return recalled.map { "${it.title}\n${it.content}" } + turn.context.memorySources
+    }
+
+    private fun frozenPrompt(turn: MainProviderTurn, now: Instant, memory: List<String>) = FrozenPrompt(
         runtimeFacts = AndroidRuntimeFacts.freeze(turn.user.text, now, ZoneId.systemDefault()),
         contextRefs = turn.context.references + turn.context.features.additionalReferences +
             turn.user.nativeContent?.imageDataUrls.orEmpty().mapNotNull(::inputImage),
-        turnVolatile = ContextMemorySources.format(turn.context.memorySources.toList()),
+        turnVolatile = ContextMemorySources.format(memory).orEmpty(),
         stableSystem = ChatStablePrompt.withProjectInstructions(turn.context.features.projectInstructions),
     )
 
@@ -92,8 +130,16 @@ internal class MainCompiledChatContext(private val history: ChatContextHistoryRe
         if (!mime.startsWith("image/") || bytes.isEmpty()) return null
         return InjectedContext.FormattedBlock.Image(mime, bytes)
     }
+}
 
-    private fun emptyChat(sessionId: String, now: Instant): TurnSnapshot = TurnSnapshot.freeze(
+private class MainContextPreparation(private val compiler: ContextCompiler, private val inputs: CompilerInputs, private val now: Instant) {
+    suspend fun compile(captured: ChatContextHistory?): MainCompiledTurn {
+        val snapshot = captured?.turn ?: emptyChat(inputs.turn.sessionId)
+        val input = inputs.copy(history = inputs.history.copy(compaction = captured?.compaction?.asCompilerRecord()))
+        return MainCompiledTurn(captured?.turn?.conversation, compiler.compile(snapshot, input))
+    }
+
+    private fun emptyChat(sessionId: String): TurnSnapshot = TurnSnapshot.freeze(
         ChatConversation(ChatSession(sessionId, "general_chat", now.toString(), now.toString()), emptyList(), emptyList()),
     )
 

@@ -5,6 +5,7 @@ import com.deepstudent.core.common.error.DstuException
 import com.deepstudent.core.common.id.TaskId
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.features.chat.api.ChatAttachmentRecord
+import com.deepstudent.features.chat.api.ChatCompactionReceipt
 import com.deepstudent.features.chat.api.ChatGenerationReadback
 import com.deepstudent.features.chat.api.ChatTurnBlock
 import com.deepstudent.features.chat.api.ChatTurnEventSink
@@ -82,4 +83,11 @@ class ChatVariantCall(
 
 fun interface ChatGenerationTransport {
     suspend fun prepare(plan: ChatGenerationPlan, slot: ChatGenerationSlot): ChatVariantCall
+
+    /** Publishes a committed revision transition even when preparation later rejects the slot. */
+    suspend fun prepareWithCompaction(
+        plan: ChatGenerationPlan,
+        slot: ChatGenerationSlot,
+        acceptCommittedHistory: (ChatCompactionReceipt) -> Unit,
+    ): ChatVariantCall = prepare(plan, slot)
 }

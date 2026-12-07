@@ -2,6 +2,7 @@ package com.deepstudent.features.chat.backend.application
 
 import com.deepstudent.core.common.id.TaskId
 import com.deepstudent.features.chat.api.ChatBlock
+import com.deepstudent.features.chat.api.ChatCompactionReceipt
 import com.deepstudent.features.chat.api.ChatContextHistory
 import com.deepstudent.features.chat.api.ChatConversation
 import com.deepstudent.features.chat.api.ChatGenerationIntent
@@ -33,6 +34,23 @@ class ChatGenerationPlan(
     val assistantId: String get() = response.id
     val slots: List<ChatGenerationSlot> get() = response.slots
     val variantResponse: Boolean get() = response.variantResponse
+    internal fun afterCompaction(receipt: ChatCompactionReceipt): ChatGenerationPlan {
+        val next = receipt.history
+        check(request.intent is ChatGenerationIntent.Send && planMatches(receipt)) { "compaction does not belong to this turn" }
+        val revision = checkNotNull(next.revision)
+        return ChatGenerationPlan(
+            request,
+            ChatGenerationAttempt(attempt.taskId, attempt.generation, revision, attempt.startedAt),
+            ChatGenerationInput(user, prompt, next, input.rewind),
+            response,
+            goal,
+        )
+    }
+
+    private fun planMatches(receipt: ChatCompactionReceipt): Boolean =
+        history?.revision == attempt.revision && receipt.beforeRevision == attempt.revision &&
+            receipt.history.turn.conversation.session.id == request.sessionId
+
     override fun toString(): String = "ChatGenerationPlan(redacted)"
 }
 
@@ -120,7 +138,11 @@ object ChatGenerationPlanner {
         return ChatGenerationInput(
             plan.user,
             plan.prompt,
-            ChatContextHistory(TurnSnapshot.freeze(chat.copy(messages = messages, blocks = blocks)), compaction),
+            history.copy(
+                turn = TurnSnapshot.freeze(chat.copy(messages = messages, blocks = blocks)),
+                compaction = compaction,
+                revision = null,
+            ),
             plan,
         )
     }

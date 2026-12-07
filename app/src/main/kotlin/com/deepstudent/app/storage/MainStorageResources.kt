@@ -13,6 +13,7 @@ import com.deepstudent.features.chat.backend.application.ChatRunBudgetPolicy
 import com.deepstudent.features.chat.data.SqlChatContextHistoryReader
 import com.deepstudent.features.chat.data.SqlChatRepository
 import com.deepstudent.features.chat.data.SqlChatUsageDailyReader
+import com.deepstudent.features.notes.api.MemoryNotes
 import com.deepstudent.features.notes.api.Notes
 import com.deepstudent.features.notes.backend.application.NotesService
 import com.deepstudent.features.notes.data.NoteResourceWriter
@@ -57,6 +58,7 @@ internal class MainStorageResources private constructor(
     private val chatUsageReader = SqlChatUsageDailyReader(::chatUsageDatabase, AndroidOperationLogger)
     val chatUsageDays: ChatUsageDailyReader get() = chatUsageReader
     val notes: Notes get() = notePorts.notes
+    val memoryNotes: MemoryNotes get() = notePorts.memory
     val noteTasks: SqlNoteTaskStore get() = notePorts.tasks
     val noteCancellations: NoteTaskCancellations get() = notePorts.cancellations
     val attachments: Attachments get() = assetPorts.attachments
@@ -118,19 +120,7 @@ internal class MainStorageResources private constructor(
             check(databases.isDirectory || databases.mkdirs()) { "private database directory unavailable" }
             val database = maintenance.open()
             try {
-                val resources = SqlInlineResourceWriter()
-                val writer = NoteResourceWriter { transaction, value ->
-                    resources.put(
-                        transaction,
-                        InlineNoteResource(
-                            ResourceId.parse(value.resourceId),
-                            value.noteId,
-                            value.content,
-                            value.nowMillis,
-                        ),
-                    ).value
-                }
-                val noteRepository = SqlNoteRepository(database, writer, SystemWallClock)
+                val notePorts = openNotePorts(database)
                 val files = SqlAttachmentRepository(database, File(active, "vfs_blobs"), SystemWallClock)
                 val attachments = AttachmentService(files, AndroidOperationLogger)
                 val workspace =
@@ -138,11 +128,7 @@ internal class MainStorageResources private constructor(
                 val assetLedgerResources = MainAssetLedgerResources.open(context, active, database, assetLedgerLogger)
                 return MainStorageResources(
                     database,
-                    MainNotePorts(
-                        NotesService(noteRepository, AndroidOperationLogger),
-                        SqlNoteTaskStore(database, noteRepository),
-                        NoteTaskCancellations(database),
-                    ),
+                    notePorts,
                     MainAssetPorts(attachments, MainDocumentTransfers(context, attachments), assetLedgerResources, files, workspace),
                     OkHttpNetworkTransport { event ->
                         Log.i(
@@ -167,6 +153,28 @@ internal class MainStorageResources private constructor(
                 throw failure
             }
         }
+
+        private fun openNotePorts(database: SqlDatabase): MainNotePorts {
+            val resources = SqlInlineResourceWriter()
+            val writer = NoteResourceWriter { transaction, value ->
+                resources.put(
+                    transaction,
+                    InlineNoteResource(
+                        ResourceId.parse(value.resourceId),
+                        value.noteId,
+                        value.content,
+                        value.nowMillis,
+                    ),
+                ).value
+            }
+            val noteRepository = SqlNoteRepository(database, writer, SystemWallClock)
+            return MainNotePorts(
+                NotesService(noteRepository, AndroidOperationLogger),
+                noteRepository,
+                SqlNoteTaskStore(database, noteRepository),
+                NoteTaskCancellations(database),
+            )
+        }
     }
 }
 
@@ -189,4 +197,9 @@ private class StorageSlot(val root: File, private val owned: AutoCloseable?) : A
     }
 }
 
-private class MainNotePorts(val notes: Notes, val tasks: SqlNoteTaskStore, val cancellations: NoteTaskCancellations)
+private class MainNotePorts(
+    val notes: Notes,
+    val memory: MemoryNotes,
+    val tasks: SqlNoteTaskStore,
+    val cancellations: NoteTaskCancellations,
+)

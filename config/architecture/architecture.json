@@ -182,7 +182,7 @@
     {
       "from": ["feature-data"],
       "to": ["feature-api", "feature-backend", "core-common", "core-other", "service-api", "platform", "engine"],
-      "sameDomainFor": ["feature-api", "feature-backend"],
+      "sameDomainFor": ["feature-backend"],
       "description": "Feature data implements its own repositories and public service contribution ports; service implementations remain forbidden."
     },
     {
@@ -253,7 +253,13 @@
       "description": "Benchmarks measure shipped code."
     }
   ],
-  "crossDomainApiAllowlist": [],
+  "crossDomainApiAllowlist": [
+    {
+      "from": ":features:memory:data",
+      "to": ":features:notes:api",
+      "reason": "S3.24 memory retrieval adapter uses the existing VFS notes owner and stable notes-owned persistence contract."
+    }
+  ],
   "forbiddenExternalDependencies": [
     {
       "roles": ["core-common", "feature-api", "feature-backend", "service-api", "service-backend"],

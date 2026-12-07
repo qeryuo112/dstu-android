@@ -135,9 +135,10 @@ internal object S321FormalPtcFrames {
 
 internal suspend fun MockWebServer.s321Request(model: ChatGenerationModel): JsonValue.Object = s318Request(model) { advertised ->
     val tools = (advertised as JsonValue.Array).values.map { it as JsonValue.Object }
-    assertEquals((expectedAdvertisedTools() as JsonValue.Array).values.single(), tools.first())
-    val names = tools.map { tool -> ((tool["function"] as JsonValue.Object)["name"] as JsonValue.Text).value }
-    assertEquals(listOf(S316BuiltinToolCatalog.ADD, S321FormalPtcFrames.RUN, S321FormalPtcFrames.READ), names)
+    val expected = expectedFormalChatTools()
+    assertEquals(expected, tools.take(expected.size))
+    val names = tools.drop(expected.size).map { tool -> ((tool["function"] as JsonValue.Object)["name"] as JsonValue.Text).value }
+    assertEquals(listOf(S321FormalPtcFrames.RUN, S321FormalPtcFrames.READ), names)
 }
 
 internal fun JsonValue.Object.s321Result(callId: String): JsonValue.Object {

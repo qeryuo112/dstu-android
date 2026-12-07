@@ -1684,6 +1684,61 @@
         "evidenceIndex": "docs/evidence/logs-index-s3-23-formal-v2232a-20261206.json",
         "archiveSha256": "4164c1b18d514641db25d60206ffd784d02c151ef0a164081770e28e451d2af8"
       }
+    },
+    {
+      "id": "S3.24",
+      "card": "S3.24/implementation",
+      "status": "accepted",
+      "acceptedAt": "2026-12-07T18:16:01+08:00",
+      "dependsOn": [
+        "S3.12",
+        "S3.18",
+        "S2.02",
+        "S3.23",
+        "S2.G"
+      ],
+      "implementationCommit": "7401505d667872c33f7c5743d6d0504cf93bae56",
+      "sourceCommit": "47e2e3d873deb73f9e6982e13be040ef3f070ca7",
+      "testedSourceCommit": "47e2e3d873deb73f9e6982e13be040ef3f070ca7",
+      "testedSourceTree": "352cf7a257657a1de75c50ef323111bb107eb479",
+      "buildHeadBaseline": "310df7e0fb68286be94b07b2b324a78d2c71f31b",
+      "testedInputsSha256": "0e0a586804dc53023f1ab8eff68c515e6905bd6dbe6755786bfc958e7fc97f59",
+      "review": "docs/handoff-s3.md",
+      "testLimitations": "docs/test-limitations.md",
+      "evidenceIndex": "docs/evidence/logs-index-s3-24-final-20261207.json",
+      "archiveSha256": "5b76008dc5edf2fee287e4fb39f253d42f92fd34a9d4ebe54f2f820092ed2dce",
+      "localSignoff": {
+        "acceptedAt": "2026-12-07T17:06:07+08:00",
+        "evidenceIndex": "docs/evidence/logs-index-s3-24-local-signoff-20261207.json",
+        "archiveSha256": "ae9b42007ba7b2b7c8d151ead817483e0430be99eb75789c8219985c04747cd7"
+      },
+      "verification": {
+        "scope": "host-and-dual-isolated-physical-device-formal-memory-and-compaction",
+        "formalApplicationWiring": "passed",
+        "qualityGate": "passed",
+        "appReleaseKotlin": "compiled",
+        "jvmAndAndroidHostUnitTestsPassed": 2194,
+        "jvmAndAndroidHostUnitTestsFailed": 0,
+        "jvmAndAndroidHostUnitTestsSkipped": 3,
+        "s3_24JvmTestsPassed": 23,
+        "repositoryTestsPassed": 120,
+        "frozenInputsVerified": 286,
+        "physicalDevicesTested": true,
+        "physicalDeviceTestsPassed": 168,
+        "s3_24MethodsPerDevice": 5,
+        "identicalInstalledApks": true,
+        "identicalPassedMethods": true,
+        "apkSetSha256": "1ed35179e0eb9fe49aa9d2e120d1d83481017337e870f17bbb31ecb43f8e6818",
+        "caseMatrixSha256": "6fdb626a587c29374de53c07e33291278e0737e8af9bba13ce5e152d9f4d0b3a",
+        "candidatePackageSha256": "2878125f8b0898b5692e94a1849fbd7a5ee2e20d3af7357895692f7ef5048dc7",
+        "devices": [
+          { "model": "iPA2475", "api": 36, "passed": 84, "failed": 0, "skipped": 0, "incomplete": 0, "unrun": 0 },
+          { "model": "V2232A", "api": 36, "passed": 84, "failed": 0, "skipped": 0, "incomplete": 0, "unrun": 0 }
+        ],
+        "emulatorTested": false,
+        "crossDeviceSyncTested": false,
+        "liveVendorsTested": false
+      }
     }
   ],
   "dualDeviceSignoff": {
@@ -1706,8 +1761,8 @@
     "tabletEvidenceIndex": "docs/evidence/logs-index-s3-01-03-ipa2475-20261126.json",
     "phoneEvidenceIndex": "docs/evidence/logs-index-s3-01-03-v2232a-20261126.json"
   },
-  "next": "S3.24",
-  "nextName": "实现记忆与压缩",
+  "next": "S3.25",
+  "nextName": "移植工作流并接入自动化Agent轮",
   "providerDualDeviceSignoff": {
     "status": "accepted",
     "acceptedAt": "2026-11-28T20:15:10+08:00",

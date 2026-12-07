@@ -248,9 +248,65 @@ internal fun s318WithUsage(frames: List<String>, input: Int, output: Int): List<
 internal fun CountDownLatch.awaitS318Response(frames: List<String>): MockResponse =
     if (await(20, TimeUnit.SECONDS)) s318Sse(frames) else MockResponse().setResponseCode(504)
 
+internal fun expectedFormalChatTools(): List<JsonValue> = (expectedAdvertisedTools() as JsonValue.Array).values + listOf(
+    JsonValue.parseObject(
+        """{
+            "type":"function",
+            "function":{
+                "name":"builtin-memory_search",
+                "description":"Search personal memories in the memory folder",
+                "parameters":{
+                    "type":"object",
+                    "properties":{
+                        "query":{"type":"string","minLength":1,"maxLength":512},
+                        "topK":{"type":"integer","minimum":1,"maximum":10}
+                    },
+                    "required":["query"],
+                    "additionalProperties":false
+                }
+            }
+        }""",
+    ),
+    JsonValue.parseObject(
+        """{
+            "type":"function",
+            "function":{
+                "name":"builtin-memory_read",
+                "description":"Read one personal memory by note ID",
+                "parameters":{
+                    "type":"object",
+                    "properties":{"noteId":{"type":"string","minLength":1,"maxLength":128}},
+                    "required":["noteId"],
+                    "additionalProperties":false
+                }
+            }
+        }""",
+    ),
+    JsonValue.parseObject(
+        """{
+            "type":"function",
+            "function":{
+                "name":"builtin-memory_write",
+                "description":"Write a personal memory with an idempotency key",
+                "parameters":{
+                    "type":"object",
+                    "properties":{
+                        "idempotencyKey":{"type":"string","minLength":1,"maxLength":200},
+                        "title":{"type":"string","minLength":1,"maxLength":500},
+                        "content":{"type":"string","minLength":1,"maxLength":12000},
+                        "tags":{"type":"array","items":{"type":"string"},"maxItems":100}
+                    },
+                    "required":["idempotencyKey","title","content"],
+                    "additionalProperties":false
+                }
+            }
+        }""",
+    ),
+)
+
 internal suspend fun MockWebServer.s318Request(
     model: ChatGenerationModel,
-    assertTools: (JsonValue?) -> Unit = { assertEquals(expectedAdvertisedTools(), it) },
+    assertTools: (JsonValue?) -> Unit = { assertEquals(JsonValue.array(expectedFormalChatTools()), it) },
 ): JsonValue.Object = withContext(Dispatchers.IO) {
     val received = checkNotNull(takeRequest(10, TimeUnit.SECONDS)) { "expected a loopback chat request" }
     assertEquals("POST", received.method)

@@ -5,7 +5,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.deepstudent.app.DstuApplication
 import com.deepstudent.app.runtime.tools.S318FormalChatToolLoopFixture
 import com.deepstudent.app.runtime.tools.S318LoopFrames
-import com.deepstudent.app.runtime.tools.expectedAdvertisedTools
+import com.deepstudent.app.runtime.tools.expectedFormalChatTools
 import com.deepstudent.app.runtime.tools.s318Request
 import com.deepstudent.app.runtime.tools.s318Sse
 import com.deepstudent.app.runtime.tools.withS318FormalChat
@@ -281,8 +281,10 @@ class S319FormalWorkspaceDeviceTest {
 
         fun assertWorkspaceAdvertisement(tools: JsonValue?) {
             val advertised = (tools as JsonValue.Array).values
-            assertEquals((expectedAdvertisedTools() as JsonValue.Array).values, advertised.dropLast(1))
-            val function = (advertised.last() as JsonValue.Object)["function"] as JsonValue.Object
+            assertEquals(expectedFormalChatTools(), advertised.filterIndexed { index, _ -> index != 1 })
+            val workspace = advertised[1] as JsonValue.Object
+            assertEquals("function", workspace.text("type"))
+            val function = workspace["function"] as JsonValue.Object
             assertEquals(TOOL, function.text("name"))
             val schema = function["parameters"] as JsonValue.Object
             assertEquals("object", schema.text("type"))

@@ -1,5 +1,6 @@
 package com.deepstudent.app.runtime.goal
 
+import com.deepstudent.app.runtime.MainChatCompactionService
 import com.deepstudent.app.runtime.MainChatConversationRuntime
 import com.deepstudent.app.runtime.MainChatGenerationTransport
 import com.deepstudent.app.runtime.MainChatModelPolicy
@@ -7,11 +8,15 @@ import com.deepstudent.app.runtime.MainCompiledChatContext
 import com.deepstudent.app.runtime.MainGenerationAttachments
 import com.deepstudent.app.runtime.ProviderReplayPeer
 import com.deepstudent.app.runtime.ProviderReplayReply
+import com.deepstudent.app.runtime.agent.MainChatTurnFeatures
+import com.deepstudent.app.runtime.agent.MainChatTurnSource
 import com.deepstudent.app.runtime.mainProviderAdapters
+import com.deepstudent.app.runtime.tools.MainMemoryTurnSource
 import com.deepstudent.app.runtime.tools.MainProviderToolRound
 import com.deepstudent.app.runtime.tools.MainRuntimeTools
 import com.deepstudent.app.runtime.tools.S318ProviderToolLoop
 import com.deepstudent.app.runtime.tools.S318RejectingArtifacts
+import com.deepstudent.core.common.error.DstuException
 import com.deepstudent.core.common.id.TaskId
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.core.common.logging.NoopLogger
@@ -28,21 +33,28 @@ import com.deepstudent.features.chat.backend.application.ChatGenerationTask
 import com.deepstudent.features.chat.backend.context.ContextCompiler
 import com.deepstudent.features.chat.data.SqlChatContextHistoryReader
 import com.deepstudent.features.chat.data.SqlChatRepository
+import com.deepstudent.features.memory.backend.MemorySearchService
+import com.deepstudent.features.memory.data.NotesMemorySearchAdapter
+import com.deepstudent.features.notes.api.MemoryNotes
 import com.deepstudent.platform.database.DatabaseFactory
 import com.deepstudent.platform.database.MigrationSource
 import com.deepstudent.platform.database.SharedDatabase
 import com.deepstudent.platform.database.SqlDatabase
+import com.deepstudent.platform.database.SqlValue
 import com.deepstudent.platform.network.HttpLimits
 import com.deepstudent.platform.network.NetworkRequest
 import com.deepstudent.platform.network.NetworkTransport
 import com.deepstudent.platform.network.OkHttpNetworkTransport
 import com.deepstudent.platform.network.ResponseHead
+import com.deepstudent.platform.network.SseEnd
 import com.deepstudent.platform.network.SseEvent
 import com.deepstudent.platform.network.SseLimits
 import com.deepstudent.services.providers.api.ProviderCallAccess
+import com.deepstudent.services.providers.api.ProviderException
 import com.deepstudent.services.providers.backend.FrozenModelCapabilityDirectory
 import com.deepstudent.services.providers.backend.ProviderConfigResolver
 import com.deepstudent.services.providers.backend.TiktokenTokenizer
+import com.deepstudent.services.runtime.api.RuntimeTaskHandler
 import com.deepstudent.services.runtime.backend.CapabilityBroker
 import com.deepstudent.services.runtime.backend.HandlerRegistry
 import com.deepstudent.services.runtime.backend.LeaseManager
@@ -64,6 +76,7 @@ import java.time.Duration
 import java.time.Instant
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
 
 internal class S323GoalFixture(
     val chat: SqlDatabase,
@@ -73,7 +86,10 @@ internal class S323GoalFixture(
     val broker: CapabilityBroker,
     val network: S323GoalNetwork,
     private val scope: CoroutineScope,
+    private val generationFailure: AtomicReference<String?>,
 ) {
+    val generationFailureCode: String? get() = generationFailure.get()
+
     suspend fun drain() = withTimeout(10_000) {
         while (scope.coroutineContext[Job]!!.children.any { it.isActive }) delay(10)
     }
@@ -85,6 +101,10 @@ internal suspend fun <T> withS323GoalRuntime(
     completionWrapper: (com.deepstudent.services.runtime.api.BusinessCompletionSource) ->
     com.deepstudent.services.runtime.api.BusinessCompletionSource = { it },
     attachments: MainGenerationAttachments = MainGenerationAttachments { _, _ -> null },
+    memoryNotes: MemoryNotes? = null,
+    enableCompaction: Boolean = false,
+    seedIfEmpty: Boolean = true,
+    beforeProviderResponse: suspend (Int) -> Unit = {},
     run: suspend (S323GoalFixture, List<ProviderReplayPeer>) -> T,
 ): T {
     check(root.isDirectory || root.mkdirs()) { "fixture database directory unavailable" }
@@ -96,18 +116,33 @@ internal suspend fun <T> withS323GoalRuntime(
         return DatabaseFactory.openShared(root.resolve("chat.db"), SharedDatabase.CHAT_V2, migrations).use { chat ->
             DatabaseFactory.openShared(root.resolve("usage.db"), SharedDatabase.LLM_USAGE, migrations).use { usage ->
                 DatabaseFactory.openLocal(root.resolve("runtime.db")).use { runtime ->
-                    S323GoalNetwork(peers).use { network ->
+                    S323GoalNetwork(peers, beforeProviderResponse).use { network ->
                         val config = ProviderConfigResolver()
                         val access =
                             ProviderCallAccess({ error("unexpected credential read") }, mainProviderAdapters(network, NoopLogger, false))
-                        val context = MainCompiledChatContext(SqlChatContextHistoryReader { chat }, ContextCompiler())
+                        val history = SqlChatContextHistoryReader { chat }
+                        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+                        val compaction = if (enableCompaction) {
+                            MainChatCompactionService(history, { chat }, config, access, checkNotNull(memoryNotes), scope, NoopLogger)
+                        } else {
+                            null
+                        }
+                        val context = MainCompiledChatContext(
+                            history,
+                            ContextCompiler(),
+                            memoryNotes?.let { MemorySearchService(NotesMemorySearchAdapter(it)) },
+                            compaction,
+                        )
                         val policy = MainChatModelPolicy(FrozenModelCapabilityDirectory(), TiktokenTokenizer())
                         val ledger = SqlTaskLedger(runtime)
                         val clock = SystemWallClock
                         val broker = CapabilityBroker(ledger, ledger, SqlCapabilityEpochStore(chat), clock)
                         val tools = MainRuntimeTools(broker, 19_323, NoopLogger)
                         val loop = S318ProviderToolLoop(config, access, tools.catalog, tools.dispatcher, S318RejectingArtifacts())
-                        val round = MainProviderToolRound(loop, tools)
+                        val source = memoryNotes?.let { notes ->
+                            MainMemoryTurnSource(MainChatTurnSource { _, _ -> MainChatTurnFeatures.EMPTY }, notes)
+                        } ?: MainChatTurnSource { _, _ -> MainChatTurnFeatures.EMPTY }
+                        val round = MainProviderToolRound(loop, tools, source)
                         val transport = MainChatGenerationTransport(
                             config,
                             access,
@@ -117,9 +152,20 @@ internal suspend fun <T> withS323GoalRuntime(
                             round,
                         )
                         val wiring = MainChatConversationRuntime.create({ chat }, { usage }, transport, NoopLogger)
-                        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+                        val failureCode = AtomicReference<String?>()
+                        val handler = RuntimeTaskHandler { task, payload ->
+                            try {
+                                wiring.handler.execute(task, payload)
+                            } catch (failure: DstuException) {
+                                failureCode.set(failure.error.code)
+                                throw failure
+                            } catch (failure: ProviderException) {
+                                failureCode.set(failure.failure.code.name)
+                                throw failure
+                            }
+                        }
                         val registry = HandlerRegistry(
-                            mapOf(ChatGenerationTask.KIND to wiring.handler),
+                            mapOf(ChatGenerationTask.KIND to handler),
                             mapOf(ChatGenerationTask.KIND to completionWrapper(wiring.completion)),
                         )
                         val supervisor = TaskSupervisor(
@@ -133,7 +179,13 @@ internal suspend fun <T> withS323GoalRuntime(
                         val controller =
                             RuntimeController(ledger, supervisor, TaskIdSource { TaskId.parse("task_${UUID.randomUUID()}") }, clock)
                         try {
-                            seedS323(chat)
+                            if (seedIfEmpty && chat.query(
+                                    "SELECT 1 FROM chat_v2_sessions WHERE id=?",
+                                    listOf(SqlValue.Text(S323_SESSION)),
+                                ) { it.long(0) }.isEmpty()
+                            ) {
+                                seedS323(chat)
+                            }
                             run(
                                 S323GoalFixture(
                                     chat,
@@ -143,6 +195,7 @@ internal suspend fun <T> withS323GoalRuntime(
                                     broker,
                                     network,
                                     scope,
+                                    failureCode,
                                 ),
                                 peers,
                             )
@@ -158,7 +211,8 @@ internal suspend fun <T> withS323GoalRuntime(
     }
 }
 
-internal class S323GoalNetwork(private val peers: List<ProviderReplayPeer>) : NetworkTransport {
+internal class S323GoalNetwork(private val peers: List<ProviderReplayPeer>, private val beforeResponse: suspend (Int) -> Unit) :
+    NetworkTransport {
     private val delegate = OkHttpNetworkTransport()
     private val counter = AtomicInteger()
     val requests: Int get() = counter.get()
@@ -170,11 +224,22 @@ internal class S323GoalNetwork(private val peers: List<ProviderReplayPeer>) : Ne
         limits: SseLimits,
         onResponse: suspend (ResponseHead) -> Unit,
         onEvent: suspend (SseEvent) -> Unit,
-    ) = delegate.streamSse(route(request), limits, onResponse, onEvent)
+    ): SseEnd {
+        val index = counter.getAndIncrement()
+        return delegate.streamSse(
+            route(request, index),
+            limits,
+            { head ->
+                onResponse(head)
+                beforeResponse(index)
+            },
+            onEvent,
+        )
+    }
 
-    private fun route(request: NetworkRequest): NetworkRequest {
+    private fun route(request: NetworkRequest, index: Int = counter.getAndIncrement()): NetworkRequest {
         check(request.url == S323_ENDPOINT) { "unexpected provider route" }
-        val peer = checkNotNull(peers.getOrNull(counter.getAndIncrement())) { "unexpected extra provider request" }
+        val peer = checkNotNull(peers.getOrNull(index)) { "unexpected extra provider request" }
         return NetworkRequest(peer.origin + URI(request.url).rawPath, request.method, request.headers, request.body)
     }
 
@@ -191,7 +256,8 @@ internal fun s323Model(): ChatGenerationModel {
           "authMode":"none","protocol":"openai_chat_completions","headers":{}},
         "profile":{"id":"cfg_goal","vendorId":"vendor","model":"gpt-5.6","providerScope":"openai",
           "label":"goal fixture","adapter":"general","protocol":"openai_chat_completions",
-          "parameters":{"maxOutputTokens":512,"temperature":0,"extraBody":{}},"reasoning":{},"enabled":true,"status":"active","isBuiltin":false,
+          "parameters":{"maxOutputTokens":512,"temperature":0,"extraBody":{}},
+          "reasoning":{},"enabled":true,"status":"active","isBuiltin":false,
           "capabilities":{"text":true,"streaming":true,"tools":true,"images":false,"audio":false,"video":false},
           "features":{"reasoning":false,"embeddings":false,"imageGeneration":false,"reranking":false,"favorite":false}}}
         """.trimIndent(),
@@ -201,8 +267,8 @@ internal fun s323Model(): ChatGenerationModel {
 
 internal fun s323Text(text: String, input: Long = 3, output: Long = 4) = ProviderReplayReply.sse(
     listOf(
-        """{"choices":[{"delta":{"content":"$text"}}]}""",
-        """{"choices":[{"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":$input,"completion_tokens":$output,"total_tokens":${input + output}}}""",
+        """{"choices":[{"delta":{"content":${JsonValue.text(text).literal()}}}]}""",
+        s323Finish("stop", input, output),
         "[DONE]",
     ),
 )
@@ -212,11 +278,14 @@ internal fun s323Tool(name: String, arguments: String, input: Long = 5, output: 
     return ProviderReplayReply.sse(
         listOf(
             """{"choices":[{"delta":{"tool_calls":[{"index":0,"id":"call_goal","type":"function","function":$call}]}}]}""",
-            """{"choices":[{"delta":{},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":$input,"completion_tokens":$output,"total_tokens":${input + output}}}""",
+            s323Finish("tool_calls", input, output),
             "[DONE]",
         ),
     )
 }
+
+private fun s323Finish(reason: String, input: Long, output: Long): String = """{"choices":[{"delta":{},"finish_reason":"$reason"}],""" +
+    """"usage":{"prompt_tokens":$input,"completion_tokens":$output,"total_tokens":${input + output}}}"""
 
 private suspend fun seedS323(chat: SqlDatabase) {
     val at = Instant.parse("2026-12-03T00:00:00Z").toString()

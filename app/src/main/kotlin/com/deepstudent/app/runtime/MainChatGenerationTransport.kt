@@ -3,6 +3,8 @@ package com.deepstudent.app.runtime
 import com.deepstudent.app.runtime.agent.MainChatTurnFeatures
 import com.deepstudent.app.runtime.tools.MainProviderToolRound
 import com.deepstudent.core.common.json.JsonValue
+import com.deepstudent.features.chat.api.ChatCompactionReceipt
+import com.deepstudent.features.chat.api.ChatGenerationIntent
 import com.deepstudent.features.chat.api.ChatTurnEvent
 import com.deepstudent.features.chat.api.ChatTurnEventSink
 import com.deepstudent.features.chat.api.ChatTurnUsage
@@ -52,7 +54,22 @@ internal class MainChatGenerationTransport(
         goals = com.deepstudent.app.runtime.goal.MainGoalTurnSource(owner)
     }
 
-    override suspend fun prepare(plan: ChatGenerationPlan, slot: ChatGenerationSlot): ChatVariantCall {
+    override suspend fun prepare(plan: ChatGenerationPlan, slot: ChatGenerationSlot): ChatVariantCall = prepareSlot(plan, slot, null)
+
+    override suspend fun prepareWithCompaction(
+        plan: ChatGenerationPlan,
+        slot: ChatGenerationSlot,
+        acceptCommittedHistory: (ChatCompactionReceipt) -> Unit,
+    ): ChatVariantCall {
+        val canCompact = plan.request.intent is ChatGenerationIntent.Send && plan.history?.revision == plan.attempt.revision
+        return prepareSlot(plan, slot, acceptCommittedHistory.takeIf { canCompact })
+    }
+
+    private suspend fun prepareSlot(
+        plan: ChatGenerationPlan,
+        slot: ChatGenerationSlot,
+        acceptCommittedHistory: ((ChatCompactionReceipt) -> Unit)?,
+    ): ChatVariantCall {
         val model = slot.model
         val decoded = ProviderRawConfigDecoder.decodeSelection(
             ProviderRawConfig(model.route.literal()),
@@ -76,7 +93,15 @@ internal class MainChatGenerationTransport(
             context = MainTurnContext(references = durable?.text.orEmpty(), features = features),
         )
         val current = ContextTurn(plan.request.sessionId, plan.prompt, plan.user.id, plan.assistantId)
-        val compiled = context.compileCaptured(turn, plan.attempt.taskId.value, current, approved, durable?.inlineMedia, plan.history)
+        val compiled = context.compileCaptured(
+            turn,
+            plan.attempt.taskId.value,
+            current,
+            approved,
+            durable?.inlineMedia,
+            plan.history,
+            acceptCommittedHistory,
+        )
         if (!compiled.fits) reject(ProviderFailureCode.CONTEXT_WINDOW_EXCEEDED)
         val usage = ChatTurnUsageMetadata(target.providerType, model.modelId, target.profile.id, target.adapterId)
         val collect = PreparedChatGeneration { scope, sink ->

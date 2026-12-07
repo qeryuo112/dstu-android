@@ -6,6 +6,8 @@ import com.deepstudent.features.chat.api.ChatContextHistoryReader
 import com.deepstudent.features.chat.api.ChatRepository
 import com.deepstudent.features.chat.api.ModelPlaygroundPorts
 import com.deepstudent.features.chat.backend.context.ContextCompiler
+import com.deepstudent.features.memory.backend.MemorySearchService
+import com.deepstudent.features.memory.data.NotesMemorySearchAdapter
 import com.deepstudent.platform.network.NetworkTransport
 import com.deepstudent.platform.security.CredentialStore
 import com.deepstudent.services.providers.api.ProviderCallAccess
@@ -14,6 +16,12 @@ import com.deepstudent.services.providers.backend.ProviderConfigResolver
 import com.deepstudent.services.providers.data.codex.CodexAuthSettingsPort
 import com.deepstudent.services.providers.data.codex.CodexOAuthService
 import com.deepstudent.services.providers.data.vendorModelListPort
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.runBlocking
 
 /** Provider and account ports for the main process; no UI or other process owns credentials. */
 internal class MainProviderRuntime private constructor(
@@ -22,16 +30,13 @@ internal class MainProviderRuntime private constructor(
     val conversations: MainProviderConversations,
     val context: MainCompiledChatContext,
     val modelPolicy: MainChatModelPolicy,
-    private val codexService: CodexOAuthService,
+    private val lifetime: MainProviderLifetime,
     val playground: ModelPlaygroundPorts?,
 ) : AutoCloseable {
-    val codex: CodexAuthSettingsPort get() = codexService
-    val codexBrowser = MainCodexBrowserLogin(codex)
+    val codex: CodexAuthSettingsPort get() = lifetime.codex
+    val codexBrowser: MainCodexBrowserLogin get() = lifetime.codexBrowser
 
-    override fun close() {
-        codexBrowser.close()
-        codexService.close()
-    }
+    override fun close() = lifetime.close()
 
     companion object {
         fun create(
@@ -45,7 +50,21 @@ internal class MainProviderRuntime private constructor(
             val adapters = mainProviderAdapters(network, AndroidOperationLogger, BuildConfig.DEBUG, auth)
             val config = ProviderConfigResolver(allowLoopback = BuildConfig.DEBUG)
             val access = ProviderCallAccess(mainProviderCredentials(credentials), adapters)
-            val context = MainCompiledChatContext(contextHistory, ContextCompiler(logger = AndroidOperationLogger))
+            val lifetime = MainProviderLifetime(auth)
+            val compaction = MainChatCompactionService(
+                contextHistory,
+                storage::chatDatabase,
+                config,
+                access,
+                storage.memoryNotes,
+                lifetime.compactionScope,
+            )
+            val context = MainCompiledChatContext(
+                contextHistory,
+                ContextCompiler(logger = AndroidOperationLogger),
+                MemorySearchService(NotesMemorySearchAdapter(storage.memoryNotes)),
+                compaction,
+            )
             val policy = MainChatModelPolicy(
                 com.deepstudent.services.providers.backend.FrozenModelCapabilityDirectory(),
                 com.deepstudent.services.providers.backend.TiktokenTokenizer(),
@@ -57,7 +76,19 @@ internal class MainProviderRuntime private constructor(
             } else {
                 null
             }
-            return MainProviderRuntime(config, access, chat, context, policy, auth, playground)
+            return MainProviderRuntime(config, access, chat, context, policy, lifetime, playground)
         }
+    }
+}
+
+private class MainProviderLifetime(private val service: CodexOAuthService) : AutoCloseable {
+    val compactionScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    val codex: CodexAuthSettingsPort get() = service
+    val codexBrowser = MainCodexBrowserLogin(codex)
+
+    override fun close() {
+        runBlocking { compactionScope.coroutineContext[Job]?.cancelAndJoin() }
+        codexBrowser.close()
+        service.close()
     }
 }

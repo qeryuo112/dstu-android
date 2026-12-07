@@ -5,11 +5,9 @@ import com.deepstudent.core.common.error.DstuException
 import com.deepstudent.core.common.id.TaskId
 import com.deepstudent.features.chat.api.ChatAttachmentRecord
 import com.deepstudent.features.chat.api.ChatBudgetPolicy
-import com.deepstudent.features.chat.api.ChatContextHistory
 import com.deepstudent.features.chat.api.ChatTurnBlock
 import com.deepstudent.features.chat.api.ChatTurnIds
 import com.deepstudent.features.chat.api.ChatTurnUsage
-import com.deepstudent.features.chat.api.TurnSnapshot
 import com.deepstudent.features.chat.api.chatConflict
 import com.deepstudent.features.chat.backend.application.ChatGenerationPlan
 import com.deepstudent.features.chat.backend.application.ChatGenerationSlot
@@ -47,10 +45,9 @@ class SqlChatGenerationStore(private val database: () -> SqlDatabase, budgetPoli
     override suspend fun source(sessionId: String): ChatGenerationSource = withContext(Dispatchers.IO) {
         database().readSnapshot {
             requireIdleChatGeneration(sessionId)
-            val chat = readChat(sessionId)
-            chat?.session?.requireWritable()
-            val history = chat?.let { ChatContextHistory(TurnSnapshot.freeze(it), activeChatCompaction(it.session)) }
-            ChatGenerationSource(history, chatHistoryRevision(sessionId))
+            val history = readChatContextHistory(sessionId)
+            history?.turn?.conversation?.session?.requireWritable()
+            ChatGenerationSource(history, history?.revision ?: chatHistoryRevision(sessionId))
         }
     }
 

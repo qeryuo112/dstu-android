@@ -16,6 +16,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
 internal class PreparedGenerationSlot(val slot: ChatGenerationSlot, val call: ChatVariantCall?)
+internal class PreparedGeneration(val plan: ChatGenerationPlan, val slots: List<PreparedGenerationSlot>)
 
 internal class ChatGenerationExecution(
     private val store: ChatGenerationStore,
@@ -25,24 +26,28 @@ internal class ChatGenerationExecution(
 ) {
     private val normalizer = ChatUsageNormalizer(logger)
 
-    suspend fun prepare(plan: ChatGenerationPlan): List<PreparedGenerationSlot> {
+    suspend fun prepare(plan: ChatGenerationPlan): PreparedGeneration {
         val slots = mutableListOf<PreparedGenerationSlot>()
+        var effective = plan
         var firstError: Exception? = null
         for (slot in plan.slots) {
             currentCoroutineContext().ensureActive()
             val started = System.nanoTime()
             try {
-                slots.add(PreparedGenerationSlot(slot, transport.prepare(plan, slot)))
+                val call = transport.prepareWithCompaction(effective, slot) { receipt ->
+                    effective = effective.afterCompaction(receipt)
+                }
+                slots.add(PreparedGenerationSlot(slot, call))
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (failure: Exception) {
                 if (firstError == null) firstError = failure
                 slots.add(PreparedGenerationSlot(slot, null))
-                trace(plan, slot, "prepare", "rejected", started)
+                trace(effective, slot, "prepare", "rejected", started)
             }
         }
         if (slots.all { it.call == null }) throw checkNotNull(firstError)
-        return slots
+        return PreparedGeneration(effective, slots)
     }
 
     suspend fun run(plan: ChatGenerationPlan, item: PreparedGenerationSlot, owner: ChatGenerationOwner) {
