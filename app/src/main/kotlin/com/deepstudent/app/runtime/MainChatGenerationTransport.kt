@@ -1,6 +1,7 @@
 package com.deepstudent.app.runtime
 
 import com.deepstudent.app.runtime.agent.MainChatTurnFeatures
+import com.deepstudent.app.runtime.automation.AutomationSessions
 import com.deepstudent.app.runtime.tools.MainProviderToolRound
 import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.features.chat.api.ChatCompactionReceipt
@@ -80,17 +81,18 @@ internal class MainChatGenerationTransport(
         ) {
             reject(ProviderFailureCode.INVALID_CONFIGURATION)
         }
+        val sandboxed = AutomationSessions.isAutomationSession(plan.request.sessionId)
+        if (sandboxed && plan.request.attachments != null) reject(ProviderFailureCode.INVALID_CONFIGURATION)
         val approved = modelPolicy.requireModel(decoded, model.confirmation, plan.request.attachments)
         val target = config.resolve(approved.selection).orThrow()
-        val durable = attachments.prepare(plan, target)
-        val baseFeatures = toolRounds?.captureFeatures(plan, slot, approved) ?: MainChatTurnFeatures.EMPTY
-        val features = goals?.append(baseFeatures, plan, slot) ?: baseFeatures
+        val durable = if (sandboxed) null else attachments.prepare(plan, target)
+        val features = sandboxedFeatures(plan, slot, approved, sandboxed)
         val turn = MainProviderTurn(
             approved.selection,
             plan.request.sessionId,
             ProviderMessage(ProviderRole.USER, plan.prompt),
             tools = toolRounds?.advertisedTools(approved, features.scopedTools).orEmpty(),
-            context = MainTurnContext(references = durable?.text.orEmpty(), features = features),
+            context = MainTurnContext(references = durable?.text.orEmpty(), features = features, allowMemory = !sandboxed),
         )
         val current = ContextTurn(plan.request.sessionId, plan.prompt, plan.user.id, plan.assistantId)
         val compiled = context.compileCaptured(
@@ -113,6 +115,21 @@ internal class MainChatGenerationTransport(
             }
         }
         return ChatVariantCall(usage, collect, compiled.estimatedInputTokens, durable?.records.orEmpty())
+    }
+
+    /**
+     * Automation turns never read user features (project, skills, subagents, PTC) or append goal context; a user
+     * session keeps the exact previous capture/append path.
+     */
+    private suspend fun sandboxedFeatures(
+        plan: ChatGenerationPlan,
+        slot: ChatGenerationSlot,
+        approved: MainChatModel,
+        sandboxed: Boolean,
+    ): MainChatTurnFeatures {
+        if (sandboxed) return MainChatTurnFeatures.EMPTY
+        val base = toolRounds?.captureFeatures(plan, slot, approved) ?: MainChatTurnFeatures.EMPTY
+        return goals?.append(base, plan, slot) ?: base
     }
 
     private suspend fun stream(

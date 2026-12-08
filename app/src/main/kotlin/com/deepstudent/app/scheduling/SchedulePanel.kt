@@ -39,7 +39,10 @@ import java.time.format.FormatStyle
 
 @Suppress("ktlint:standard:function-naming") // Compose entry points use PascalCase.
 @Composable
-internal fun SchedulePanel(schedules: MainSchedules) {
+internal fun SchedulePanel(
+    schedules: MainSchedules,
+    automation: com.deepstudent.app.scheduling.automation.ui.AutomationWorkspacePort? = null,
+) {
     val rows by schedules.rows.collectAsState(emptyList())
     val scope = rememberCoroutineScope()
     var failed by remember { mutableStateOf(false) }
@@ -65,6 +68,7 @@ internal fun SchedulePanel(schedules: MainSchedules) {
         for (row in rows) {
             ScheduleRow(row, { dispatch { schedules.runNow(row.id) } }, { dispatch { schedules.cancel(row.id) } })
         }
+        if (automation != null) com.deepstudent.app.scheduling.automation.ui.AutomationSection(automation)
     }
 }
 

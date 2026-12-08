@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import com.deepstudent.app.graph.MainProcessResources
 import com.deepstudent.app.storage.agentworkspace.SqlAgentWorkspace
+import com.deepstudent.core.common.id.Digests
 import com.deepstudent.core.common.id.ResourceId
 import com.deepstudent.core.common.logging.Logger
 import com.deepstudent.core.common.time.SystemWallClock
@@ -45,6 +46,7 @@ internal class MainStorageResources private constructor(
     val network: NetworkTransport,
     private val syncDatabases: MainSyncDatabases,
     private val slot: StorageSlot,
+    private val syncContext: Context,
 ) : MainProcessResources {
     override val description: String = "main-storage"
     private val chatStorage = SqlChatRepository(
@@ -73,6 +75,47 @@ internal class MainStorageResources private constructor(
     internal fun chatDatabase(): SqlDatabase = syncDatabases.get(SharedDatabase.CHAT_V2)
     internal fun chatUsageDatabase(): SqlDatabase = syncDatabases.get(SharedDatabase.LLM_USAGE)
     internal fun databaseForSync(): SqlDatabase = database
+    internal fun automationDatabase(): SqlDatabase = syncDatabases.get(SharedDatabase.MISTAKES)
+
+    /** One a325 scheduler bound to this main-process owner and its existing WorkManager. */
+    internal fun automationOwner(
+        resources: com.deepstudent.app.runtime.MainRuntimeResources,
+        reminders: com.deepstudent.platform.background.scheduling.RuntimeReminderScheduler,
+        logger: Logger,
+        actors: com.deepstudent.app.runtime.automation.MainAutomationActors,
+    ): com.deepstudent.app.scheduling.automation.MainAutomationSchedules =
+        com.deepstudent.app.scheduling.automation.MainAutomationSchedules(
+            store = com.deepstudent.features.workflow.data.automation.SqlAutomationStore(
+                { automationDatabase() },
+                { java.time.ZoneId.systemDefault() },
+                logger,
+            ),
+            wake = com.deepstudent.app.scheduling.automation.RuntimeAutomationWakeups(
+                com.deepstudent.platform.background.scheduling.RuntimeWorkScheduler(syncContext),
+            ),
+            actions = com.deepstudent.app.scheduling.automation.MainAutomationActions(
+                reminders,
+                { databaseForSync() },
+                logger,
+                actors.actions,
+            ),
+            clock = SystemWallClock,
+            zone = { java.time.ZoneId.systemDefault() },
+            owner = resources.ownerId,
+            scope = resources.scope,
+        )
+
+    /**
+     * Per active-slot local model allowance under the app's no-backup root. The file name hashes the
+     * canonical active slot, so a restored or switched slot never inherits another slot's allowance.
+     */
+    internal fun automationModelsFile(noBackupRoot: File): File {
+        val slot = Digests.sha256HexUtf8(activeRoot.canonicalPath)
+        return File(noBackupRoot, "automation-models/$slot.json")
+    }
+
+    internal fun vfsDatabase(): SqlDatabase = databaseForSync()
+
     internal fun incomingDecksDatabaseForSync(): SqlDatabase = syncDatabases.get(SharedDatabase.MISTAKES)
     internal fun allDatabasesForSync(): Map<SharedDatabase, SqlDatabase> = syncDatabases.all()
 
@@ -147,6 +190,7 @@ internal class MainStorageResources private constructor(
                         )
                     },
                     slot,
+                    context.applicationContext,
                 )
             } catch (failure: Exception) {
                 database.close()

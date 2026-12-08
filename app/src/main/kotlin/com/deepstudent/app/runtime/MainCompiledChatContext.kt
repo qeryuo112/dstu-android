@@ -40,6 +40,7 @@ internal data class MainTurnContext(
     val references: List<InjectedContext.FormattedBlock> = emptyList(),
     val memorySources: List<String> = emptyList(),
     val features: MainChatTurnFeatures = MainChatTurnFeatures.EMPTY,
+    val allowMemory: Boolean = true,
 ) {
     override fun toString(): String = "MainTurnContext(redacted)"
 }
@@ -68,12 +69,14 @@ internal class MainCompiledChatContext(
         acceptCommittedHistory: ((ChatCompactionReceipt) -> Unit)? = null,
     ): MainCompiledTurn = withContext(Dispatchers.Default) {
         val now = Instant.now()
-        val memoryEnabled = captured?.memoryEnabled != false
+        val memoryEnabled = turn.context.allowMemory && captured?.memoryEnabled != false
         if (memoryEnabled && model != null) compaction?.recoverPending(model.selection)
         val inputs = compilerInputs(turn, turnId, current, model, media, now, memoryEnabled)
         val preparation = MainContextPreparation(model?.let { compiler.using(it.counter) } ?: compiler, inputs, now)
         val first = preparation.compile(captured)
         if (first.fits) return@withContext first
+        // Sandbox turns without the user memory flag must never auto-compact or flush context.
+        if (!turn.context.allowMemory) return@withContext first
         val committed = compactOverflow(captured, model, acceptCommittedHistory) ?: return@withContext first
         preparation.compile(committed)
     }

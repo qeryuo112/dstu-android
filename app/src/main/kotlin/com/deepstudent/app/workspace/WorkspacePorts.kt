@@ -1,5 +1,6 @@
 package com.deepstudent.app.workspace
 
+import com.deepstudent.app.scheduling.automation.ui.AutomationWorkspacePort
 import com.deepstudent.app.storage.documents.WorkspaceDocumentPrivacy
 import com.deepstudent.features.chat.api.ChatStreams
 import com.deepstudent.features.documents.api.PdfPages
@@ -55,10 +56,23 @@ internal class WorkspaceToolPorts(
     val playground: com.deepstudent.features.chat.api.ModelPlaygroundPorts? = null,
 )
 
+/**
+ * The immutable group of workflow-surface tools the workspace panels consume. It exists so
+ * [WorkspaceRuntimeTools] keeps a bounded constructor while the two real consumers still receive
+ * the same instances through one named parameter.
+ */
+internal class WorkspaceWorkflowTools(
+    val operations: com.deepstudent.features.workflow.api.WorkflowOperations? = null,
+    val planning: com.deepstudent.features.workflow.api.WorkflowPlanningOperations? = null,
+    val automation: AutomationWorkspacePort? = null,
+)
+
 internal class WorkspaceRuntimeTools(
     val noteImport: com.deepstudent.app.runtime.NoteImportActions? = null,
     val backgroundPower: com.deepstudent.app.terminal.TerminalResidency? = null,
     val schedules: com.deepstudent.app.scheduling.MainSchedules? = null,
     val approvals: CapabilityApprovals? = null,
     val shell: com.deepstudent.services.execution.api.ShellConsole? = null,
+    /** Workflow surface: graph operations, graph planning and the automation panel port. */
+    val workflow: WorkspaceWorkflowTools = WorkspaceWorkflowTools(),
 )

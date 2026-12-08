@@ -12,6 +12,7 @@ import androidx.compose.runtime.setValue
 import com.deepstudent.app.diagnostics.S231Host
 import com.deepstudent.app.scheduling.refreshVisibleSchedules
 import com.deepstudent.app.ui.MainScreen
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     private var scheduleLaunch by mutableIntStateOf(0)
@@ -49,6 +50,10 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         val app = DstuApplication.from(this)
         app.schedulingScope.refreshVisibleSchedules { app.schedules }
+        app.schedulingScope.launch {
+            runCatching { app.workflowReplanVisible() }
+                .onFailure { Log.i("DstuBootstrap", "{\"owner\":\"app\",\"event\":\"workflow.replan.visible.failed\"}") }
+        }
     }
 
     companion object {

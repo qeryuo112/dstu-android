@@ -68,7 +68,7 @@ internal fun nativePanelContents(ports: WorkspacePorts): Map<PanelKey, NativePan
                     }
                 }
             },
-        ) + backgroundPanels(ports.tools.runtime) + sharingPanels(ports.tools) + playgroundContent(ports)
+        ) + backgroundPanels(ports.tools.runtime) + sharingPanels(ports.tools) + playgroundContent(ports) + workflowPanels(ports, scope)
     }
 }
 
@@ -94,7 +94,9 @@ private fun backgroundPanels(tools: WorkspaceRuntimeTools): Map<PanelKey, Native
         val approvals = tools.approvals
         if (approvals == null) Text("审批未配置") else com.deepstudent.app.execution.CapabilityApprovalPanel(approvals)
     },
-    PanelKey.parse("schedules") to { _, _ -> tools.schedules?.let { com.deepstudent.app.scheduling.SchedulePanel(it) } },
+    PanelKey.parse("schedules") to { _, _ ->
+        tools.schedules?.let { com.deepstudent.app.scheduling.SchedulePanel(it, tools.workflow.automation) }
+    },
     PanelKey.parse("background-power") to { _, _ -> tools.backgroundPower?.let { com.deepstudent.app.power.BackgroundPowerEntry(it) } },
     PanelKey.parse("note-import") to { _, _ ->
         val actions = tools.noteImport
@@ -104,4 +106,19 @@ private fun backgroundPanels(tools: WorkspaceRuntimeTools): Map<PanelKey, Native
 
 private fun sharingPanels(tools: WorkspaceToolPorts): Map<PanelKey, NativePanelContent> = mapOf(
     WorkspaceSharingPanelKey to { _, _ -> tools.files.documents?.let { WorkspaceSharingPanel(it) } },
+)
+
+private fun workflowPanels(ports: WorkspacePorts, scope: kotlinx.coroutines.CoroutineScope): Map<PanelKey, NativePanelContent> = mapOf(
+    PanelKey.parse("workflows") to { _, _ ->
+        val operations = ports.tools.runtime.workflow.operations
+        if (operations == null) {
+            Text("工作流未配置")
+        } else {
+            com.deepstudent.features.workflow.ui.WorkflowWorkspacePanel(
+                operations = operations,
+                onOpenApprovals = { scope.launch { openApprovals(ports.workspace) } },
+                planning = ports.tools.runtime.workflow.planning,
+            )
+        }
+    },
 )

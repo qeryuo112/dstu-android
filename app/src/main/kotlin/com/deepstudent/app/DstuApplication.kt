@@ -25,8 +25,10 @@ import com.deepstudent.app.runtime.ForegroundRuntimePorts
 import com.deepstudent.app.runtime.MainRuntimeResources
 import com.deepstudent.app.runtime.NoteImportActions
 import com.deepstudent.app.runtime.skills.runtimeSkills
+import com.deepstudent.app.scheduling.automation.MainAutomationSchedules
 import com.deepstudent.app.scheduling.mainWorkManagerConfiguration
 import com.deepstudent.app.scheduling.schedulePanelIntent
+import com.deepstudent.app.scheduling.workflow.MainWorkflowSchedules
 import com.deepstudent.app.security.MainSecurityResources
 import com.deepstudent.app.storage.AndroidOperationLogger
 import com.deepstudent.app.storage.MainDataSpaceAccess
@@ -187,21 +189,31 @@ class DstuApplication :
         check(processIdentity.role == ProcessRole.MAIN)
         com.deepstudent.app.scheduling.MainSchedules(this, ::runtime)
     }
+    internal val automationHolder = com.deepstudent.app.scheduling.automation.AutomationHostHolder()
     override val workManagerConfiguration: androidx.work.Configuration
         get() = mainWorkManagerConfiguration(processIdentity.role == ProcessRole.MAIN)
     override val schedulingScope: CoroutineScope get() = foregroundScope
     override val schedulingLogger: Logger get() = AndroidOperationLogger
 
-    override suspend fun runScheduledWork(request: com.deepstudent.platform.background.scheduling.ScheduledWorkRequest) =
-        schedules.runWorker(request)
+    override suspend fun runScheduledWork(
+        request: com.deepstudent.platform.background.scheduling.ScheduledWorkRequest,
+    ): com.deepstudent.platform.background.scheduling.ScheduledWorkOutcome {
+        if (MainAutomationSchedules.isAutomationSchedule(request.scheduleId)) return automationSchedules().runWorker(request)
+        if (!MainWorkflowSchedules.isGraphSchedule(request.scheduleId)) return schedules.runWorker(request)
+        return workflowSchedules(runtime()).runWorker(request) ?: schedules.runWorker(request)
+    }
 
     override suspend fun dispatchReminder(
         fire: com.deepstudent.platform.background.scheduling.ReminderFire,
         deliver: (com.deepstudent.platform.background.scheduling.ReminderDispatch) -> Boolean,
     ) = schedules.dispatchReminder(fire, deliver)
 
-    override suspend fun replanSchedules(reason: com.deepstudent.platform.background.scheduling.ReplanReason) =
+    override suspend fun replanSchedules(reason: com.deepstudent.platform.background.scheduling.ReplanReason) {
         schedules.replanAll(reason.name.lowercase())
+        automationSchedules().replanAll()
+        val resources = runtime()
+        workflowSchedules(resources).replan(reason.name.lowercase())
+    }
 
     override fun reminderActivityIntent(fire: com.deepstudent.platform.background.scheduling.ReminderFire) = schedulePanelIntent()
 
@@ -302,21 +314,7 @@ class DstuApplication :
             this@DstuApplication,
             storage().notes,
             resources.chatStreams,
-            WorkspaceToolPorts(
-                terminal = terminal(),
-                environments = { environments() },
-                execution = { execution() },
-                sync = { sync() },
-                playground = resources.providers.playground,
-                files = com.deepstudent.app.workspace.WorkspaceFilePorts.create(this@DstuApplication, storage()),
-                runtime = WorkspaceRuntimeTools(
-                    noteImport = noteImport,
-                    backgroundPower = terminalResidency,
-                    schedules = schedules,
-                    approvals = resources.capabilities,
-                    shell = resources.shell,
-                ),
-            ),
+            workspaceToolPorts(resources),
         )
     }
 
@@ -359,31 +357,25 @@ class DstuApplication :
         if (terminalOwner.isInitialized()) terminalOwner.value.shutdown()
     }
 
+    private suspend fun openRuntimeResources(): MainRuntimeResources = storage().let {
+        MainRuntimeResources.open(
+            it.activeRoot,
+            it,
+            mainShellRouter(this, environmentOwner::console, ::execution),
+            runtimeSkills(it),
+            credentials = { security().credentials },
+            automationModels = it.automationModelsFile(noBackupFilesDir),
+        )
+    }
+
     internal suspend fun runtime(): MainRuntimeResources = withContext(Dispatchers.IO) {
         runtimeLock.withLock {
             runtimeResources ?: openRuntimeResources().prepare().also { runtimeResources = it }
         }
     }
 
-    private suspend fun openRuntimeResources(): MainRuntimeResources = storage().let {
-        MainRuntimeResources.open(it.activeRoot, it, mainShellRouter(this, environmentOwner::console, ::execution), runtimeSkills(it)) {
-            security().credentials
-        }
-    }
-
     private fun startRuntimeRecovery() {
-        startupScope = CoroutineScope(SupervisorJob() + Dispatchers.IO).also { scope ->
-            scope.launch {
-                try {
-                    runtime()
-                    AndroidGraphLogger.info("runtime.startup", mapOf("state" to "reconciled"))
-                } catch (cancelled: kotlinx.coroutines.CancellationException) {
-                    throw cancelled
-                } catch (failure: Exception) {
-                    AndroidGraphLogger.warn("runtime.startup.failed", failure)
-                }
-            }
-        }
+        startupScope = CoroutineScope(SupervisorJob() + Dispatchers.IO).also { scope -> launchRecovery(scope) }
     }
 
     internal val engineGraph: EngineGraph
@@ -422,3 +414,86 @@ class DstuApplication :
             )
     }
 }
+
+/** Startup reconciliation runs on its own Application scope, never on an Activity or caller. */
+private fun DstuApplication.launchRecovery(scope: CoroutineScope) {
+    scope.launch {
+        try {
+            automationSchedules()
+            val resources = runtime()
+            workflowSchedules(resources).replan("startup")
+            AndroidGraphLogger.info("runtime.startup", mapOf("state" to "reconciled"))
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (failure: Exception) {
+            AndroidGraphLogger.warn("runtime.startup.failed", failure)
+        }
+    }
+}
+
+/** Main-process composition root: one runtime per Application, opened under the caller's lock. */
+
+internal suspend fun DstuApplication.automationSchedules(): com.deepstudent.app.scheduling.automation.MainAutomationSchedules =
+    this.automationHolder.get {
+        check(processIdentity.role == ProcessRole.MAIN)
+        val resources = runtime()
+        storage().automationOwner(resources, schedules.reminders, AndroidOperationLogger, resources.automationActors)
+    }
+
+internal suspend fun DstuApplication.workflowPlanning(): com.deepstudent.features.workflow.api.WorkflowPlanningOperations {
+    val resources = runtime()
+    return workflowSchedules(resources).planning
+}
+
+internal suspend fun DstuApplication.workflowReplanVisible() {
+    val resources = runtime()
+    workflowSchedules(resources).replan("visible_open")
+}
+
+private val workflowScheduleLock = Any()
+private var workflowScheduleOwner: com.deepstudent.app.scheduling.workflow.MainWorkflowSchedules? = null
+
+internal fun DstuApplication.workflowSchedules(
+    resources: MainRuntimeResources,
+): com.deepstudent.app.scheduling.workflow.MainWorkflowSchedules = synchronized(workflowScheduleLock) {
+    workflowScheduleOwner ?: com.deepstudent.app.scheduling.workflow.MainWorkflowSchedules(
+        this,
+        resources.workflowPlans,
+        resources.workflowRuns,
+        com.deepstudent.platform.background.scheduling.RuntimeWorkScheduler(this),
+    ).also { workflowScheduleOwner = it }
+}
+
+private suspend fun DstuApplication.workspaceToolPorts(resources: MainRuntimeResources): WorkspaceToolPorts = WorkspaceToolPorts(
+    terminal = terminal(),
+    environments = { environments() },
+    execution = { execution() },
+    sync = { sync() },
+    playground = resources.providers.playground,
+    files = com.deepstudent.app.workspace.WorkspaceFilePorts.create(this, storage()),
+    runtime = WorkspaceRuntimeTools(
+        noteImport = noteImport,
+        backgroundPower = terminalResidency,
+        schedules = schedules,
+        approvals = resources.capabilities,
+        shell = resources.shell,
+        workflow = com.deepstudent.app.workspace.WorkspaceWorkflowTools(
+            operations = workflowSchedules(resources).workflows,
+            planning = workflowSchedules(resources).planning,
+            automation = automationWorkspacePort(resources),
+        ),
+    ),
+)
+
+/**
+ * The panel's adapter over the same a325 owner and the same per-slot model store the host already runs.
+ * Both are read lazily: a process without a bound model keeps notify plans and the panel itself usable.
+ */
+private fun DstuApplication.automationWorkspacePort(
+    resources: MainRuntimeResources,
+): com.deepstudent.app.scheduling.automation.ui.AutomationWorkspacePort =
+    com.deepstudent.app.scheduling.automation.ui.MainAutomationWorkspacePort(
+        schedules = { automationSchedules() },
+        models = { resources.automationModels },
+        logger = AndroidOperationLogger,
+    )

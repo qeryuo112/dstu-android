@@ -52,6 +52,7 @@ internal suspend fun createWorkspacePorts(
             ReadOnlyPanelAdapter(PanelKey.parse("note-import"), "流式导入", "note-import"),
             ReadOnlyPanelAdapter(PanelKey.parse("background-power"), "后台与电池", "background-power"),
             ReadOnlyPanelAdapter(PanelKey.parse("schedules"), "计划与提醒", "schedules"),
+            ReadOnlyPanelAdapter(PanelKey.parse("workflows"), "工作流", "workflows"),
         ) + playgroundHosts(tools),
     )
     val session = WorkspaceSession(registry, store, store, logger = AndroidOperationLogger)

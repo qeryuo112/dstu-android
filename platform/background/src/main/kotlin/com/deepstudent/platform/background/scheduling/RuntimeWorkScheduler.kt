@@ -97,6 +97,11 @@ class RuntimeWorkScheduler(context: Context) {
         workManager.cancelUniqueWork(SchedulingNames.oneTime(scheduleId, occurrence)).await()
     }
 
+    /** Cancels every work item tagged with this host schedule id; used when a definition is closed. */
+    suspend fun cancelAll(scheduleId: ScheduleId) {
+        workManager.cancelAllWorkByTag(SchedulingNames.tag(scheduleId)).await()
+    }
+
     /** Cancels the single periodic unique name for this schedule. */
     suspend fun cancelPeriodic(scheduleId: ScheduleId) {
         workManager.cancelUniqueWork(SchedulingNames.periodic(scheduleId)).await()

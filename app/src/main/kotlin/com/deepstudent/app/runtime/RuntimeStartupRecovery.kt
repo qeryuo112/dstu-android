@@ -3,6 +3,7 @@ package com.deepstudent.app.runtime
 import com.deepstudent.app.execution.MainShellTasks
 import com.deepstudent.app.runtime.script.MainScriptResources
 import com.deepstudent.app.runtime.tools.MainPtcChildTasks
+import com.deepstudent.app.runtime.workflow.MainWorkflowRuntime
 import com.deepstudent.app.storage.AndroidOperationLogger
 import com.deepstudent.core.common.id.TaskId
 import com.deepstudent.core.common.time.SystemMonotonicClock
@@ -41,6 +42,7 @@ internal class RuntimeStartupRecovery(private val runtime: MainRuntimeResources)
                 if (snapshot.execution.cancelRequested) RecoveryDecision.Interrupted else RecoveryDecision.KeepPaused
             },
             RecoveryRegistration(MainPtcChildTasks.KIND, runtime.script.completionSource, handler),
+            RecoveryRegistration(MainWorkflowRuntime.KIND, runtime.workflowCompletionSource, handler),
         )
         val actions = RecoveryActions(
             runtime.ledger,

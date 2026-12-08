@@ -13,6 +13,7 @@ private val launchers = listOf(
     PanelLauncher(PanelKey.parse("note-import"), "流式导入"),
     PanelLauncher(PanelKey.parse("background-power"), "后台与电池"),
     PanelLauncher(PanelKey.parse("schedules"), "计划与提醒"),
+    PanelLauncher(PanelKey.parse("workflows"), "工作流"),
     PanelLauncher(WorkspacePanelKeys.Pdf, "PDF"),
     PanelLauncher(WorkspacePanelKeys.Chat, "聊天"),
     PanelLauncher(WorkspacePanelKeys.Browser, "浏览器"),

@@ -1,0 +1,344 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-08T13:38:35.532Z",
+  "source": {
+    "repository": "dstu-android",
+    "ref": "dd4128835af9c81d1e14280db1d46b449f04ff68",
+    "revision": "dd4128835af9c81d1e14280db1d46b449f04ff68",
+    "selection": "worktree",
+    "entryCount": 38,
+    "trackedCount": 0,
+    "presentCount": 38,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "logs-s3-25-local/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/logs-s3-25-local/evidence.tar.gz",
+    "size": 195781,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "129e4ae55050ae7972ab8191082c437bd2077b7e956a843d33496e74f70fd50c"
+    },
+    "manifest": {
+      "relativeLocation": "logs-s3-25-local/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/logs-s3-25-local/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "1009cb09bf0d060540405ac9f76eef54cbcb6c09560887668b830ee592d190ba"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s3-25-desktop-android-command.txt",
+      "size": 513,
+      "sha256": "7fa471a4245dd395c2db30ebf4bd920f41a2f8ca479c4be83950e4ba70fa28cc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-desktop-android-host.log",
+      "size": 18471,
+      "sha256": "76fa03de98d18146bb09267d12328c4628723207095da4bf1565750946906558",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-desktop-android-junit.xml",
+      "size": 549,
+      "sha256": "5986d5154ab988eb67552d4250c3164f7aaeaec8b574e42972221fe7c3158852",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-desktop-desktop-readback.log",
+      "size": 247,
+      "sha256": "6ac0d1dda32ed9f9a91177a07d76369caca1a8fae53c11434978a1b3650edea3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-desktop-oracle-inputs.sha256",
+      "size": 953,
+      "sha256": "a57afc2784a36052d5772267fa47b60205cefebb9495fc680c8beb3bd17a8b0f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-desktop-roundtrip-provenance.sha256",
+      "size": 383,
+      "sha256": "349f3687166e391ebfea40e2e9b7b2bbaa696cc46b2b07fdcb5a1fd61c6bc6f1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-emulator-apks.sha256",
+      "size": 376,
+      "sha256": "d2774f3a94784e4053f32f6cc023b0181d89fbccc3fdda717141b3d9f83108c5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-emulator-build-command.txt",
+      "size": 254,
+      "sha256": "0d31847ab2a731e7fd79f3a7a8aff3813ebc6b758de151d190e3248c55fe1498",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-emulator-build.log",
+      "size": 112712,
+      "sha256": "f528d27ec11ae96327100c7463cbfd80ac65f9f29f3c1c14ca698a81dcbfea34",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-emulator-host-provenance.sha256",
+      "size": 350,
+      "sha256": "284af8d1d64c8b37efe7c49a37cbc33ba8bd9717137017a7db3497d2b8fd2890",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-emulator-instrumentation-matrix.json",
+      "size": 1085,
+      "sha256": "cd07e48124ae32f197f6ad419c3a0c3f95854864a07fc8f30805b650ebf65694",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-emulator-instrumentation.log",
+      "size": 5890,
+      "sha256": "bfb86ceb160470d880b3adef84e34c2c0a3450e6cbb81538eea1dce86b751775",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-emulator-run.exit",
+      "size": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-emulator-run.log",
+      "size": 7038,
+      "sha256": "0e4e853c1204705ce24e581974464c67bc0ff9233ed31f0a5618d505b1c2135a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-emulator-selected-classes.txt",
+      "size": 238,
+      "sha256": "450376888ccaad02689666d4bd8a35da97a6233c508905f18b0ecfe5c3b3959d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-host-frozen-inputs.log",
+      "size": 260,
+      "sha256": "64a6727fe5875c856b3bfaccb41958c55df8ab31b9fc56d4f25cb30e9e6e46aa",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-host-repository-tests.log",
+      "size": 22170,
+      "sha256": "2280b9d76ddd0762e73f5c3d8048a4862142f2bf02b27e4a0541e4c951dcd153",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-host-repository.log",
+      "size": 18364,
+      "sha256": "3d27e1d71c77646ea41d8a5f5b246c873f7a825cbbb40596346997ce8de99ccb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-host-s214-fixtures.sha256",
+      "size": 1692,
+      "sha256": "198b26fc04eb0129591ef188b658d0fd876518108ac3df8bbe0198e95d6f4206",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-host-s214-node.version",
+      "size": 9,
+      "sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-host-source-after.json",
+      "size": 439550,
+      "sha256": "70e8510f0a03b87ffc822f8acd50bce1bf29d7b08fff05ca07d2d4fc0019d322",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-host-standard-apk.log",
+      "size": 1602,
+      "sha256": "ea90257d626630ff23381a1903a3674e7b86a204edb26107ab9e0b005058db14",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-host-standard-apk.sha256",
+      "size": 186,
+      "sha256": "ea9bb712ea7446e2efbc418d5ea6fd6907fde616b2b9b088e15cb23331021377",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-host-standard-build.log",
+      "size": 153808,
+      "sha256": "200b762b31e211d20d9331d1f1cb134cc5b05c1a5dc99ed434556168c4074395",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-host-supplemental-format.log",
+      "size": 15245,
+      "sha256": "b7b6469548f431e2f4b9572a105eeb333c6d8e711bef59151844d059b3ee3061",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-host-TEST-com.deepstudent.app.runtime.automation.S325AutomationAgentRetryReceiptTest.xml",
+      "size": 563,
+      "sha256": "b3e3e5e86a66917a2310cafd391dd7111f45af820d1371c49ae7318b647e469f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-host-TEST-com.deepstudent.app.runtime.automation.S325AutomationReceiptRecoveryTest.xml",
+      "size": 554,
+      "sha256": "5cfe8f327e0332a8ed7145b31bd5d16709bd65b348489437f0eed8f5ddfb9af0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-host-TEST-com.deepstudent.app.runtime.automation.S325AutomationReceiptWorkerTest.xml",
+      "size": 540,
+      "sha256": "48ef37c8bf18d57993a4616f3d9b60eacd7caafc09e0a31c27eb60d9419810eb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-host-TEST-com.deepstudent.app.runtime.automation.S325AutomationWorkspaceAdapterTest.xml",
+      "size": 2165,
+      "sha256": "c718a216d61a18198d10ef7d4ebd0d24fc08cb5c3b2f35af452ac09eb09a1663",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-host-unit-summary.json",
+      "size": 7535,
+      "sha256": "24089e813b144dbba01234d5bee0c02307267b571de455d79e5d6a2c9221c06b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-host-unit-tasks.txt",
+      "size": 2144,
+      "sha256": "f955a84f525921a7c3a62e3b39196265c36f2e983d7c7a3be6518a20b4090c1c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-host-unit-tests.log",
+      "size": 113437,
+      "sha256": "eb35150535f0e51e73920a87e8e6251623cac7d49f5048a6524fbdc07206b0e9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-regression-agent-retry-red.junit.xml",
+      "size": 6632,
+      "sha256": "e5baaec4dd552a13ba7a148f39164315ed7be1e9e97ff738886b7d951ff36008",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-regression-manual-owner-red.junit.xml",
+      "size": 5818,
+      "sha256": "99e133a087c70c67f34e722a9602261b8117b9712e792d5031ea3366d11e1e69",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-regression-manual-queued-red.junit.xml",
+      "size": 5817,
+      "sha256": "bc1ca0338e55792cc0605fbd9221f320cc719b49b1793c67ac2b4f289abbb8a1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-regression-receipt-worker-red.junit.xml",
+      "size": 6490,
+      "sha256": "c98a0922a53e5944f61faaf7dc220d78d0c69f26862ed0cf15b37b29d05115b2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-regression-workspace-cold-green.log",
+      "size": 1993,
+      "sha256": "36a8d4fcdf324a666dec1e7ef097fd0bb5ace3870abe1020611f4bd6bea580e2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-25-regression-workspace-cold-red.log",
+      "size": 7931,
+      "sha256": "d601a1ab1694de296832ac0fd97d8cf3d1e375c06455c7b6e62bfe1cc3cdcf27",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

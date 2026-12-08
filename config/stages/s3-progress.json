@@ -1739,6 +1739,109 @@
         "crossDeviceSyncTested": false,
         "liveVendorsTested": false
       }
+    },
+    {
+      "id": "S3.25",
+      "card": "S3.25/common-setup",
+      "cards": [
+        "S3.25/common-setup",
+        "S3.25/operit-workflow/graph-model",
+        "S3.25/operit-workflow/node-execution",
+        "S3.25/operit-workflow/schedule-agent",
+        "S3.25/operit-workflow/ui-roundtrip"
+      ],
+      "status": "accepted",
+      "acceptedAt": "2026-12-09T02:47:20+08:00",
+      "dependsOn": [
+        "S3.23",
+        "S2.25",
+        "S3.24",
+        "S2.G"
+      ],
+      "implementationCommit": "6ac8e984a348f77c35c4efbbb13cd543686034a6",
+      "sourceCommit": "6ac8e984a348f77c35c4efbbb13cd543686034a6",
+      "testedSourceCommit": "6ac8e984a348f77c35c4efbbb13cd543686034a6",
+      "testedSourceTree": "38b7fbae3ac7ff211af8d1a2a73e70d9bfce1008",
+      "buildHeadBaseline": "dd4128835af9c81d1e14280db1d46b449f04ff68",
+      "testedInputsSha256": "3a5f52999f6430db91f142a66ffafa53ea9cf228d0e0a3403714c883c988cd38",
+      "review": "docs/handoff-s3.md",
+      "testLimitations": "docs/test-limitations.md",
+      "evidenceIndex": "docs/evidence/logs-index-s3-25-phone-v2232a-20261209.json",
+      "archiveSha256": "b6cd88a051f76e39e5fc369ac72d291fc3efe44aa52f55e88c983477a30b4881",
+      "verification": {
+        "scope": "host-emulator-and-dual-isolated-physical-device-workflow-with-frozen-desktop-roundtrip",
+        "formalApplicationWiring": "passed",
+        "qualityGate": "passed",
+        "appReleaseKotlin": "compiled",
+        "repositoryTestsPassed": 120,
+        "frozenInputsVerified": 286,
+        "jvmAndAndroidHostUnitTestsPassed": 2428,
+        "jvmAndAndroidHostUnitTestsFailed": 0,
+        "jvmAndAndroidHostUnitTestsSkipped": 0,
+        "hostTestedInputsSha256": "70e8510f0a03b87ffc822f8acd50bce1bf29d7b08fff05ca07d2d4fc0019d322",
+        "hostEvidenceIndex": "docs/evidence/logs-index-s3-25-local-20261208.json",
+        "hostArchiveSha256": "129e4ae55050ae7972ab8191082c437bd2077b7e956a843d33496e74f70fd50c",
+        "emulatorTestsPassed": 8,
+        "physicalDeviceTestsPassed": 184,
+        "s3_25MethodsPerDevice": 8,
+        "identicalApplicationApks": true,
+        "identicalInstrumentationApks": false,
+        "identicalPassedMethods": true,
+        "appApkSha256": "9bd288867c6aac25d25cfb104b1362d01fcc2aa9d31f2be62dd2c22e4b45df44",
+        "caseMatrixSha256": "d904761aa32d540d1fae25ba226457b230ba8d4d37f94a61913f6731e2e0fa65",
+        "candidatePackageSha256": "518f81dc39183b97f92506f5648df83b3e7a2b7d9cde9a8036082b3bda9ce6f0",
+        "devices": [
+          {
+            "model": "iPA2475",
+            "api": 36,
+            "abi": "arm64-v8a",
+            "adbUid": 0,
+            "verifiedAt": "2026-12-09T01:50:11+08:00",
+            "testedInputsSha256": "d9e199f5536cebd6740efedd471484f64db662c0d9c70255f2471bf0ceb18e2b",
+            "apkSetSha256": "2ea374f2e60103ca93f3915a94c870ee7d1b1d12eadfd5f397a0d63e4acd06d6",
+            "testApkSha256": "864bef2ff5c8402f627df839f8d01ad6974807de2b559d81e5881c8748703f1a",
+            "passed": 92,
+            "failed": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrun": 0,
+            "isolatedPackagesRemoved": true,
+            "normalAppAndAdbReverseUnchanged": true,
+            "evidenceIndex": "docs/evidence/logs-index-s3-25-tablet-ipa2475-20261209.json",
+            "archiveSha256": "255ea17d92e60299917860ea68e8c677ae76c335ae9f02e47081795fc0590ac0"
+          },
+          {
+            "model": "V2232A",
+            "api": 36,
+            "abi": "arm64-v8a",
+            "adbUid": 2000,
+            "verifiedAt": "2026-12-09T02:36:19+08:00",
+            "testedInputsSha256": "3a5f52999f6430db91f142a66ffafa53ea9cf228d0e0a3403714c883c988cd38",
+            "apkSetSha256": "1ac5770e3e5a515697ec749fb398f41391ec31d610dfb3d3ac3014a4fd7efdf8",
+            "testApkSha256": "a014a81eb03209242d3e1ad0716aaba05f4ec069d604c2156c27712c34b359a7",
+            "passed": 92,
+            "failed": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrun": 0,
+            "isolatedPackagesRemoved": true,
+            "normalAppAndAdbReverseUnchanged": true,
+            "evidenceIndex": "docs/evidence/logs-index-s3-25-phone-v2232a-20261209.json",
+            "archiveSha256": "b6cd88a051f76e39e5fc369ac72d291fc3efe44aa52f55e88c983477a30b4881"
+          }
+        ],
+        "desktopRoundTrip": {
+          "status": "passed",
+          "revision": "e6b2657fd59014a73f5bbb1d14c2db732cf23e87",
+          "database": "mistakes",
+          "schema": 20261006,
+          "definitionVersion": 2,
+          "runs": 2,
+          "writebackSha256": "9da8e823c2d52852c13e8bc28cbd1a2022b4d254b22f45b21478615f1cb6bb4a"
+        },
+        "crossDeviceSyncTested": false,
+        "liveVendorsTested": false
+      }
     }
   ],
   "dualDeviceSignoff": {
@@ -1761,8 +1864,8 @@
     "tabletEvidenceIndex": "docs/evidence/logs-index-s3-01-03-ipa2475-20261126.json",
     "phoneEvidenceIndex": "docs/evidence/logs-index-s3-01-03-v2232a-20261126.json"
   },
-  "next": "S3.25",
-  "nextName": "移植工作流并接入自动化Agent轮",
+  "next": "S3.26",
+  "nextName": "接入终端与依赖工具",
   "providerDualDeviceSignoff": {
     "status": "accepted",
     "acceptedAt": "2026-11-28T20:15:10+08:00",
