@@ -619,3 +619,41 @@
 - V2232A 原平板包首轮 90 通过、2 失败。手机软键盘遮住「添加节点」，定向复现后让仪器正常收键盘、滚动至可见再点击。改期测试原包定向可通过；改用 App 自身计划所有者执行创建、改期、删除，不再让测试实例与启动重排并发登记；虚拟时钟仅供旧唤醒重放，保留实装 WorkInfo、旧任务取消、新任务登记、同一计划不消费错时点及不产生运行／审批的判据。一次修正包专项被 vivo 冻结中断，后来只调整回放的进程退出确认与前台宿主交接，未改手机策略。脚本通过 `LC_ALL=C` 固定外部 Git 的诊断语言。
 - [iPA2475 平板](evidence/logs-index-s3-25-tablet-ipa2475-20261209.json)和[V2232A 手机](evidence/logs-index-s3-25-phone-v2232a-20261209.json)分别完成 **92/92**：S3.25 专项 8 项与 S3.16–S3.24 回归 84 项，每机零失败、跳过、未完成或漏跑。两机使用逐字节相同的隔离 App 和同一用例清单；手机仅换修正后的测试 APK，签收不声称仪器包也相同。本机构建重打包出现一个原生库字节差异，重打包 App 未装机；采用原平板 App。装入与卸载均读回核对，正式 App、用户数据及 ADB reverse 未动。首轮红项、OEM 未完成与定向结果未拼入通过数。
 - 实现提交 `6ac8e984a348f77c35c4efbbb13cd543686034a6`（树 `38b7fbae3ac7ff211af8d1a2a73e70d9bfce1008`）逐文件绑定手机最新版受测清单；扣除四份过程文档／证据索引后 2,924 个输入字节一致。APK 清单记录的旧 HEAD 仅是构建基线，不是实现提交。手机证据归档已独立校验 61 项，最终复验包 `s325-final-phone-replay.tar.gz` 和原平板包仅留仓外。受测来源、摘要和验收结论以 [S3 回执](../config/stages/s3-progress.json) 为准。下一单元 `S3.26`，S3.G 未签；签收范围见[测试局限](test-limitations.md)。
+
+
+## 2026-12-09T14:04:44+08:00 — S3.26 开工：终端与依赖工具（仅本机）
+
+- 现行卡 `S3.26/implementation` 前置 S3.17、S1.20–S1.22、S2.27、S3.25、S2.G 已签收。隔离分支 `s3-26/terminal-tools` 从 `5aee49a63f7950982545b38dd887cb6783373dee` 起步，不携带主工作区未提交内容。用户只授权本机验证，不操作实体设备或线上服务；不推进签收、主线或远端。
+- 只读冻结桌面 `e6b2657fd59014a73f5bbb1d14c2db732cf23e87`：`host/plugins/agent-workspace/src/approval-scope/keys.ts` 将批准范围与实际参数绑定，`host/plugins/agent-skills/src/tools/skill-install-chat-executor.ts` 对缺少的 Python 依赖要求另走用户确认，`host/plugins/browser/src/browser-service.ts` 以显式用户接管阻止自动重夺；Android PRoot/Shizuku 无对应桌面平台实现。Operit `7a39941bad80209973c535046a18195c5da9e647` 的 `core/tools/ToolRegistration.kt`、`StandardTerminalCommandExecutor.kt` 区分会话归属、执行结果、超时与取消；锁定 terminal `e4646680663789002b43bbfffa6e69e65c35e614` 的 `SessionInputRouter.kt` 和测试验证明确指定会话不回落。
+- 实施选择：交互聊天的窄工具直接复用现有 ShellRouter、统一 Broker、环境配方和 PTY 所有者。批准绑定实际命令、UID 与平台代次；安装只接受现有 recipe，用同一环境任务回执；用户接管后 Agent 不得再访问原会话。合成本机流程覆盖拒绝/越界/换代零执行、精确任务取消、回执/产物读回与工作台接管。基线 `verify:repository`、仓库测试 120/120 和工具/终端/环境/平台既有端口单测通过；不是 S3.26 候选验收。未改变冻结数据合同。
+
+
+## 2026-12-10T03:38:57+08:00 — S3.26 同一候选本机验证通过（未签收）
+
+- 交互聊天已接通终端创建、读屏、关闭及工作台「接管终端」，复用同一 PTY 所有者。LINUX/SHIZUKU 命令使用已签收的 ShellRouter 与统一 Broker；审批绑定本任务代次、命令、目标、UID 和平台代次。待批被拒绝、过期、撤权或发现换代时不启动、不回落；运行中撤权会取消本次执行。环境工具只可查看和提交现有 `git`、`project-venv` 配方，审批前冻结计划，安装走原 EnvironmentService，取消只结束本次作业；不自动下载 rootfs、不复制安装器。无头自动化不暴露这些设备工具；未改共享 schema、同步 wire 或冻结输入。
+- 主审对同一份 **2,948 个候选输入**独立复验。仓库检查与 Node 测试 **120/120**、286 个冻结输入、42 份实际变更 Kotlin 的补充格式检查、标准 `qualityGate`、普通 Release Kotlin 编译通过；66 个登记 Gradle 测试任务 **2,467/2,467**，其中 S3.26 专项 **39/39**，零失败、错误或跳过。主机覆盖正式 Chat/Broker 与文件型 SQLite 上的合成回放、拒绝、运行中撤权和平台换代、环境作业精确取消和安装回执、VFS 大结果重开逐字节读回。普通 ARM64 Debug APK 身份、签名和 16 KiB ZIP/ELF 对齐校验通过（`4c2d2afd06cbd9ee969d02035b8d99f91510e944dc4d95bfbfc8d875ada8ff10`）。
+- API 36 x86_64 隔离模拟器最终 **9/9**：真实工作台把指定 PTY 交给用户后，Agent 不可读/关，用户仍能在同一 ID 得到新输出；已有普通 PTY 的退出码、撤权停进程、Activity 重建后拒绝与正式聊天审批/取消回归同时通过。首轮红项是 Compose 读取早于专用宿主就绪、以及旧仪器的完整工具目录未计入本卡新增项。修正后仍对新旧目录做逐项精确断言，原审批、取消、预算和持久化断言不变。最终模拟器 App 与首轮逐字节一致，仅更换仪器 APK；安装前后读回两包摘要，并完成隔离包卸载。通过数不拼入预检或失败轮。
+- [本机证据索引](evidence/logs-index-s3-26-local-20261210.json)的 39 个归档成员逐项校验；候选清单 SHA-256 `1b145ea95b289cc01b130eac56d5e95184f3e085a40a6f7eba999f2ae6ea3c96`。仓外 `s3-26-host-ajd140UH/sealed-local-XVRfpFfD/tested-source-changes.tar.gz` 保全该候选改动可逐文件恢复；`5aee49a63f7950982545b38dd887cb6783373dee` 仅是基线，不是实现提交。本条、索引和追加的[测试局限](test-limitations.md)为验证后记录。实现保留在 `s3-26/terminal-tools` 工作树，未提交、未正式签收、未合入或推送；主工作区原有变更保留，S3 回执仍为 `next=S3.26`。
+
+
+## 2026-12-10T04:38:36+08:00 — S3.26 平板实测通过，封存手机复验原包（未签收）
+
+- iPA2475 首轮完整回归实证 S3.20 懒加载退化：普通技能聊天的工具探测意外初始化环境所有者。修复让 Linux 命令与依赖计划共用冷探测：无环境时不初始化 PRoot；有原始 journal 与 active 指针时经原所有者恢复，最终仍由现有平台端口判断可用性和代次；显式打开环境行为不变。主审将所有者装配放回既有工厂，解除 `DstuApplication` 301/300 门禁，不改门槛；原 S3.20 断言保留且最终平板 6/6。早期撤权终态和 venv 来源的仪器误判已按既有 `INTERRUPTED`、`venv` 合同纠正，保留停进程、禁止回填、完整回执及版本断言。S3.25 厂商 `single-cleaner` 中止和审批页可见性超时保留为早期证据；最终从干净状态先测审批重建，未将前轮或定向结果拼入最终计数。
+- 过 `qualityGate`、普通 Release Kotlin 编译、构建和静态校验（双 APK debug 签名、ARM64、ZIP/ELF 16 KiB）、仓库检查及受影响 App/环境数据层 JVM **57/57**，零失败或跳过。最终候选 **2,952** 个输入在构建、主机验证与真机前后逐字节一致，摘要 `bd06c322e4d6e379f998964f65508b287b0df4847f5386d816f5ec394becc65a`；`5aee49a63f7950982545b38dd887cb6783373dee` 是构建基线，不是 S3.26 实现提交。
+- 同一 ARM64 隔离包在 **iPA2475 / Android 16 / API 36** 完成 **105/105**（S3.16–S3.25 回归 92、S3.26 验证 13），另有冻结镜像预置 **1/1**，0 失败、跳过、未完成或未运行。真实 PTY 接管保留同一进程与新输出且 Agent 失去访问；正式聊天与 Broker 下，App owner UID `10283`、PRoot guest UID `0`、Shizuku backend 和实际命令 UID `0` 均分别记录，命令退出码 `7`，Linux 长结果按 SHA-256 从 VFS 完整读回。拒绝无副作用，撤权后父子进程均退出且无后续工具输出。真实 apt Git 回执 `1:2.43.0-1ubuntu7.5`、项目 venv 的 `requests 2.32.3` 与环境任务及聊天记录对得上。系统只对该隔离包给本次 Shizuku 授权，两 APK 装后读回核验、测试后卸载；正式 App、用户数据及 ADB reverse 未变。
+- [平板证据索引](evidence/logs-index-s3-26-tablet-ipa2475-20261210.json) 校验了 53 个归档成员，归档 SHA-256 `0b56f834df37a5e7ace023f8384011e5660d29c118aa77e529db2f382eef3d00`。手机包 `/home/xutao/deepstudent/artifacts/android-evidence/s3-26-tablet-Ojs6ouOm/s326-phone-replay.tar.gz`，SHA-256 `b1cb89618e413e69706df7636502ca58ba2d29b99227c0af5d4b94c049c6f7cf`。已解包核对 15 个成员，包含这次实际装机的 APK、仪器包、复验脚本、用例清单与 `PHONE-REPLAY.txt`；源清单与 APK 对应，不重建或换签。V2232A 仍待验证；无提交、合入、推送或发布，回执保持 `next=S3.26`、S3.G 未签。覆盖边界见[测试局限](test-limitations.md)。
+
+
+## 2026-12-10T05:10:35+08:00 — S3.26 手机复验：双 Shizuku 服务阻塞（未签收）
+
+- V2232A / Android 16 / API 36 / ARM64 从平板封存件解出原 APK；归档、15 个成员、安装前后 App/仪器摘要以及同一用例清单均一致。两轮都完成隔离包卸载，正式应用包状态及 ADB reverse 未变。首轮 102/106：另有 S3.18 一个双变体先进入错误终态、缺一条回环请求；未改源码或断言，用原包连跑该组 5 次，每次 17/17，第二个完整轮也 17/17。该首轮异常未复现，不声称已修复。
+- 第二轮 23/24 组、103/106 次检查通过（102 项测试、1 次冻结镜像预置）。失败的 3 项都处于 Shizuku 授权前置，未执行目标命令。手机两个同为 UID `2000` 的 `shizuku_server` 同时向 `com.deepstudent.app.s2device` 发送 Binder；两轮在已核对的授权窗确认后，系统服务均记录 `allowed=true` 后紧接 `no client for uid ... was found`，相应应用一直是 `PERMISSION_REQUIRED`。独立定向轮原包实跑 3/3，有 `READY`、实际 UID `2000`、退出码 `7`、拒绝无落盘、撤权停父子进程，仅用于诊断，未拼入任何完整轮次。
+- 两次整轮和相关定向证据仓外索引 `s3-26-phone-6pFweu02/phone-blocked-index.json` 对应 46 个校验成员，归档 SHA-256 `e6e6649ecab1c52c5124d549968a9a85ed1427efe9ca82ffb196573be35230c1`。未停止或重配手机共享权限服务。解除条件：手机恢复单个正常的 Shizuku shell 服务，再安装原封存包，从干净状态跑全矩阵并独立校验。同包、同判据不变。未签收、提交、合入、推送或发布；`next=S3.26`、S3.G 未签。
+
+
+## 2026-12-10T05:52:48+08:00 — S3.26 终端与依赖工具双机签收
+
+- 前置 S3.17、S1.20–S1.22、S2.27、S3.25 与 S2.G 已签。续上条暂停记录：在 V2232A 通过管理器停止活动服务，只结束核对过的残留 Shizuku 进程，再用原无线调试配对启动一次，复核仅一个 UID `2000` 后端。宿主从已实装的两份摘要、活动仪器进程和当前授权窗确定对象，只授权测试包，未重启设备或改配对。原包定向 3/3 仅用来复核授权链，不计入整轮。
+- 最终 V2232A / Android 16 / API 36 与 iPA2475 同用封存的 ARM64 App、仪器 APK 与测试清单，**各 105/105 测试（92 回归、13 专项）和 1 次冻结镜像预置**；零失败、跳过、未完成或漏跑。实际手机 App UID `10560`、Linux guest UID `0`、Shizuku 服务与命令 UID `2000`；Linux 和 Shizuku 非零退出 `7`，拒绝无落盘，撤权停父子进程，不再回填；Linux 大结果由 VFS 逐字节读回，同一 PTY 接管后仍运行。装后读回两包摘要，测试后卸载，正式 App、用户数据、ADB reverse 未变。
+- 手机原产品源码、APK 和用例没有改动。两轮全部 JUnit 通过但原脚本末端读取 logcat 间歇缺诊断行；结果和原验证器的非零退出均保留。正式手机证据保留实时/分组日志，并在同一次运行卸载前以隔离 App UID 读回安装账本与 `.venv` 实装元数据。拒绝前后账本逐字节一致，批准后同一镜像 generation 读到 `git 1:2.43.0-1ubuntu7.5` 与 `requests 2.32.3`，分别核对 apt/venv 来源与独立安装任务。原矩阵、调用/回执断言不变；原封存验证器仍因缺拒绝诊断行退出，补充验证器用同轮持久化实证校验这三项，未伪造或混用日志。[手机证据索引](evidence/logs-index-s3-26-phone-v2232a-20261210.json)归档逐项校验 77 个成员，SHA-256 `4dce9016fba6095983ab90bfcac45a1316c1ca9140890be01976cf0a4c8fc5ac`。
+- 46 路径实现已提交 `09e952d42bca809288bfb85a172354bb15e3e19c`（树 `9f155852de619b63bed79f36fb1569de7ca8e4dc`）；扣除证据与过程文档，2,949 个受测输入逐文件读回一致。构建基线 `5aee49a63f7950982545b38dd887cb6783373dee` 不是实现提交。最终候选 `qualityGate`、普通 Release Kotlin、受影响 JVM 57/57、仓库 120/120 与冻结输入 286 项通过。签收登记见[阶段回执](../config/stages/s3-progress.json)，下一项 `S3.27`，S3.G 未签；覆盖边界见[测试局限](test-limitations.md)。

@@ -30,7 +30,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 
 /** Process-owned tool assembly; only trusted App code gets the loader and dispatch ports. */
-internal class MainRuntimeTools(val broker: CapabilityBroker, appUid: Int, logger: Logger = AndroidOperationLogger) {
+internal class MainRuntimeTools(val broker: CapabilityBroker, appUid: Int, private val logger: Logger = AndroidOperationLogger) {
     private val registry = S316BuiltinToolCatalog.registry()
     private val builtins = registry.snapshot().associateBy { it.name }
     private val appBinding = ToolBinding(
@@ -51,19 +51,18 @@ internal class MainRuntimeTools(val broker: CapabilityBroker, appUid: Int, logge
     }
 
     fun chatTurn(context: RuntimeTaskContext, approvalLane: Mutex = Mutex()): MainToolTurn =
-        MainToolTurn(dispatcher, broker, context, approvalLane)
+        MainToolTurn(dispatcher, broker, context, approvalLane, logger)
 
     fun registerChatTools(session: ToolSession, scope: ChatGenerationRunScope, tools: List<MainScopedChatTool>): AutoCloseable? {
         if (tools.isEmpty()) return null
         return registry.registerScoped(
             session,
             tools.map { tool ->
-                val binding = appBinding.copy(
+                val binding = tool.trustedBinding ?: appBinding.copy(
                     resourceKey = tool.resourceKey,
-                    durationMillis =
-                    tool.durationMillis ?: appBinding.durationMillis,
+                    durationMillis = tool.durationMillis ?: appBinding.durationMillis,
                 )
-                ToolRegistry.ScopedTool(tool.descriptor, tool.handler(scope), binding)
+                ToolRegistry.ScopedTool(tool.descriptor, tool.handler(scope), binding, tool.review)
             },
         )
     }
@@ -135,8 +134,14 @@ internal class MainRuntimeTools(val broker: CapabilityBroker, appUid: Int, logge
 }
 
 /** One turn on its real parent task; plugin sessions share the chat session's gate and taint. */
-internal class MainToolTurn(val dispatcher: ToolDispatchPort, broker: CapabilityBroker, context: RuntimeTaskContext, approvalLane: Mutex) {
-    private val gate = S317CapabilityGate(broker, context, approvalLane)
+internal class MainToolTurn(
+    val dispatcher: ToolDispatchPort,
+    broker: CapabilityBroker,
+    context: RuntimeTaskContext,
+    approvalLane: Mutex,
+    logger: Logger,
+) {
+    private val gate = S317CapabilityGate(broker, context, approvalLane, logger)
     private val turn = ToolTurnState()
     val chat: ToolSession = ToolSession(
         ToolCaller(ToolOrigin.CHAT, "chat." + Digests.sha256HexUtf8("${context.taskId.value}\u0000${context.generation}")),

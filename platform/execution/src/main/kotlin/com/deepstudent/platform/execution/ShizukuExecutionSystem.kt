@@ -72,6 +72,8 @@ class ShizukuExecutionSystem internal constructor(private val authorizer: Shizuk
         val scope = ShellScope(ShellTarget.SHIZUKU, original.backendUid, "shizuku.uid${original.backendUid}", directory)
         return object : PreparedShell {
             override val scope = scope
+            override val authorizationVersion = original.bindingId
+
             override suspend fun run(taskId: String): ShellResult = runApproved(taskId, command.text, scope, original.bindingId)
         }
     }

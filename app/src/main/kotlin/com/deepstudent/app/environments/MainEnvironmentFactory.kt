@@ -11,6 +11,13 @@ import java.io.File
 internal object MainEnvironmentFactory {
     fun baseDirectory(context: Context): File = File(context.filesDir, "environments")
 
+    fun owner(context: Context, isMainProcess: () -> Boolean): LazyEnvironmentOwner = LazyEnvironmentOwner(
+        hasStoredEnvironment = { AndroidEnvironmentPlatform.hasStoredEnvironmentCandidate(baseDirectory(context)) },
+    ) {
+        check(isMainProcess()) { "Environment owner requires the main process" }
+        open(context)
+    }
+
     fun open(context: Context): OpenedEnvironment {
         val nativeDirectory = File(context.applicationInfo.nativeLibraryDir)
         val connectivity = requireNotNull(context.getSystemService(ConnectivityManager::class.java)) {
@@ -29,6 +36,6 @@ internal object MainEnvironmentFactory {
             artifact = artifact,
         )
         Log.i("DstuEnvironmentEntry", "event=owner-opened dnsCount=${dns.size} source=packaged-native")
-        return OpenedEnvironment(platform.manager(), platform.console(), platform::close)
+        return OpenedEnvironment(platform.manager(), platform.console(), platform.packagePlans(), platform::close)
     }
 }

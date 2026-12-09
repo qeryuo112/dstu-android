@@ -69,11 +69,12 @@ class ToolDispatcher(
             caller = call.session.caller,
             descriptor = call.descriptor,
             binding = call.binding,
-            fingerprint = call.fingerprint,
+            fingerprint = call.authorization.fingerprint,
             // Read at execution time: a HIGH call prepared before an external reply still repeats
             // authentication once the turn is tainted.
             externalReapproval = call.session.turn.isExternal() &&
                 call.descriptor.policy.sensitivity == ToolSensitivity.HIGH,
+            reviewText = call.authorization.reviewText,
         )
         return try {
             call.session.gate.authorize(approval) { recheckAndRun(call) }
@@ -88,25 +89,36 @@ class ToolDispatcher(
         guidanceFailure(session, invocation)?.let { return ToolPreparation.Rejected(it) }
         val entry = registry.find(session, invocation.name) ?: return ToolPreparation.Rejected(ToolDispatchCodes.TOOL_NOT_FOUND)
         val descriptor = entry.descriptor
-        ToolDispatchLimits.argumentFailure(invocation.arguments)?.let { return ToolPreparation.Rejected(it) }
-        if (!descriptor.input.accepts(invocation.arguments)) {
-            return ToolPreparation.Rejected(ToolDispatchCodes.ARGUMENTS_INVALID)
-        }
+        argumentFailure(descriptor, invocation.arguments)?.let { return ToolPreparation.Rejected(it) }
         val binding = bindingFor(session.caller, entry, invocation.arguments)
             ?: return ToolPreparation.Rejected(ToolDispatchCodes.TARGET_UNAVAILABLE)
         bindingFailure(descriptor, binding)?.let { return ToolPreparation.Rejected(it) }
+        val authorization = authorizationFor(session.caller, entry, invocation, binding)
+            ?: return ToolPreparation.Rejected(ToolDispatchCodes.EXECUTION_FAILED)
         reserve(session.turn, session.caller.origin, invocation.callId)?.let { return ToolPreparation.Rejected(it) }
         return ToolPreparation.Ready(
-            BoundCall(
-                owner = identity,
-                entry = entry,
-                session = session,
-                invocation = invocation,
-                binding = binding,
-                fingerprint = fingerprint(session.caller, descriptor, invocation, binding),
-                parallelSafe = parallelSafe(descriptor, session.gate.parallelSafe),
-            ),
+            BoundCall(identity, entry, session, invocation, authorization, parallelSafe(descriptor, session.gate.parallelSafe)),
         )
+    }
+
+    private fun argumentFailure(descriptor: ToolDescriptor, arguments: JsonValue): String? = ToolDispatchLimits.argumentFailure(arguments)
+        ?: if (descriptor.input.accepts(arguments)) null else ToolDispatchCodes.ARGUMENTS_INVALID
+
+    private fun authorizationFor(
+        caller: ToolCaller,
+        entry: ToolRegistry.Entry,
+        invocation: ToolInvocation,
+        binding: ToolBinding,
+    ): CallAuthorization? = try {
+        CallAuthorization(
+            binding,
+            fingerprint(caller, entry.descriptor, invocation, binding),
+            entry.review?.invoke(invocation.arguments),
+        )
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        null
     }
 
     private fun guidanceFailure(session: ToolSession, invocation: ToolInvocation): String? = when {
@@ -251,16 +263,19 @@ class ToolDispatcher(
         }
     }
 
+    private class CallAuthorization(val binding: ToolBinding, val fingerprint: String, val reviewText: String?)
+
     /** Internal execution token: holds the registry identity, never a public handler reference. */
     private class BoundCall(
         val owner: Any,
         val entry: ToolRegistry.Entry,
         val session: ToolSession,
         val invocation: ToolInvocation,
-        val binding: ToolBinding,
-        val fingerprint: String,
+        val authorization: CallAuthorization,
         override val parallelSafe: Boolean,
     ) : PreparedToolCall {
+        val binding get() = authorization.binding
+
         val consumed = AtomicBoolean(false)
         val started = AtomicBoolean(false)
 

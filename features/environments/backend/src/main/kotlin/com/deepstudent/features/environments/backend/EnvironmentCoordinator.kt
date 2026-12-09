@@ -6,8 +6,11 @@ import com.deepstudent.features.environments.api.EnvironmentCatalog
 import com.deepstudent.features.environments.api.EnvironmentCommandException
 import com.deepstudent.features.environments.api.EnvironmentFailure
 import com.deepstudent.features.environments.api.EnvironmentFailureCode
+import com.deepstudent.features.environments.api.EnvironmentPackagePlan
+import com.deepstudent.features.environments.api.EnvironmentPackageTarget
 import com.deepstudent.features.environments.api.EnvironmentPhase
 import com.deepstudent.features.environments.api.EnvironmentProgress
+import com.deepstudent.features.environments.api.EnvironmentSnapshot
 import com.deepstudent.features.environments.api.EnvironmentTaskId
 import com.deepstudent.features.environments.api.RootfsArchiveSource
 import com.deepstudent.features.environments.api.RootfsManifest
@@ -18,10 +21,7 @@ typealias EnvironmentUpdate = (
     progress: EnvironmentProgress,
 ) -> Unit
 
-class EnvironmentCoordinator(
-    private val ports: EnvironmentPorts,
-    private val clock: WallClock = SystemWallClock,
-) {
+class EnvironmentCoordinator(private val ports: EnvironmentPorts, private val clock: WallClock = SystemWallClock) {
     suspend fun installRootfs(
         taskId: EnvironmentTaskId,
         manifest: RootfsManifest,
@@ -54,12 +54,19 @@ class EnvironmentCoordinator(
         return provision(previous.copy(lastTaskId = taskId.value, failure = null), resolved, source, update)
     }
 
+    internal fun packagePlan(recipeId: String, snapshot: EnvironmentSnapshot): EnvironmentPackagePlan {
+        val recipe = EnvironmentPackagePlanning.recipe(recipeId)
+        return EnvironmentPackagePlanning.create(recipe, snapshot, ports.journalStore.load())
+    }
+
     suspend fun installRecipe(
         taskId: EnvironmentTaskId,
         recipeId: String,
         update: EnvironmentUpdate,
+        expectedTarget: EnvironmentPackageTarget? = null,
     ): EnvironmentJournal {
         val current = ports.journalStore.load() ?: reject(EnvironmentFailureCode.CORRUPT_STATE)
+        expectedTarget?.let { EnvironmentPackagePlanning.requireTarget(current, it) }
         // A failed replacement must be resumed before mutating its previous active generation.
         if (current.checkpoint != EnvironmentCheckpoint.DONE) reject(EnvironmentFailureCode.CORRUPT_STATE)
         val recipe = PackageRecipeCatalog.all.firstOrNull { it.id == recipeId }

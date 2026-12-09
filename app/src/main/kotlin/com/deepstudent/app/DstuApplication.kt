@@ -5,7 +5,6 @@ import android.content.Context
 import android.os.Process
 import android.os.SystemClock
 import com.deepstudent.app.backup.BackupRestoreCoordinator
-import com.deepstudent.app.environments.LazyEnvironmentOwner
 import com.deepstudent.app.environments.MainEnvironmentFactory
 import com.deepstudent.app.execution.LazyExecutionOwner
 import com.deepstudent.app.execution.mainShellRouter
@@ -25,6 +24,8 @@ import com.deepstudent.app.runtime.ForegroundRuntimePorts
 import com.deepstudent.app.runtime.MainRuntimeResources
 import com.deepstudent.app.runtime.NoteImportActions
 import com.deepstudent.app.runtime.skills.runtimeSkills
+import com.deepstudent.app.runtime.terminal.MainAgentDevicePorts
+import com.deepstudent.app.runtime.terminal.MainAgentTerminalPort
 import com.deepstudent.app.scheduling.automation.MainAutomationSchedules
 import com.deepstudent.app.scheduling.mainWorkManagerConfiguration
 import com.deepstudent.app.scheduling.schedulePanelIntent
@@ -37,6 +38,7 @@ import com.deepstudent.app.sync.LazySyncOwner
 import com.deepstudent.app.sync.MainSyncDatabaseSources
 import com.deepstudent.app.sync.MainSyncFactory
 import com.deepstudent.app.sync.MainSyncResources
+import com.deepstudent.app.terminal.MainAgentTerminalSessions
 import com.deepstudent.app.terminal.MainTerminalResources
 import com.deepstudent.app.workspace.MainWorkspaceOwner
 import com.deepstudent.app.workspace.WorkspacePorts
@@ -128,17 +130,14 @@ class DstuApplication :
         )
     }
     internal val terminalResidency get() = terminalResidencyOwner.value
-    private val residentTerminal by lazy { terminalResidency.attach(terminalOwner.value.sessions) }
+    private val residentTerminal by lazy { MainAgentTerminalSessions(terminalResidency.attach(terminalOwner.value.sessions)) }
     private val terminalOwner = lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
         check(processIdentity.role == ProcessRole.MAIN) {
             "Terminal owner requested in ${processIdentity.role} process"
         }
         MainTerminalResources.open(this)
     }
-    private val environmentOwner = LazyEnvironmentOwner {
-        check(processIdentity.role == ProcessRole.MAIN) { "Environment owner requires the main process" }
-        MainEnvironmentFactory.open(this)
-    }
+    private val environmentOwner = MainEnvironmentFactory.owner(this) { processIdentity.role == ProcessRole.MAIN }
     internal val environmentResourcesInitialized: Boolean get() = environmentOwner.isInitialized
     private val executionOwner = LazyExecutionOwner(
         processRole = { processIdentity.role },
@@ -346,7 +345,9 @@ class DstuApplication :
         syncOwner.get().controller
     }
 
-    internal suspend fun terminal(): TerminalSessions = withContext(Dispatchers.IO) {
+    internal suspend fun terminal(): TerminalSessions = agentTerminal()
+
+    private suspend fun agentTerminal(): MainAgentTerminalSessions = withContext(Dispatchers.IO) {
         check(processIdentity.role == ProcessRole.MAIN) {
             "Terminal requested in ${processIdentity.role} process"
         }
@@ -365,8 +366,15 @@ class DstuApplication :
             runtimeSkills(it),
             credentials = { security().credentials },
             automationModels = it.automationModelsFile(noBackupFilesDir),
+            devicePorts = agentDevicePorts(),
         )
     }
+
+    private fun agentDevicePorts() = MainAgentDevicePorts(
+        ownerUid = Process.myUid(),
+        terminal = MainAgentTerminalPort(::agentTerminal),
+        packagePlans = environmentOwner::packagePlans,
+    )
 
     internal suspend fun runtime(): MainRuntimeResources = withContext(Dispatchers.IO) {
         runtimeLock.withLock {

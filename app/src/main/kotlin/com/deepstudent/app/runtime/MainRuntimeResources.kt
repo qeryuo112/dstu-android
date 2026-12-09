@@ -10,6 +10,7 @@ import com.deepstudent.app.runtime.automation.WorkflowAgentInvoker
 import com.deepstudent.app.runtime.script.MainScriptResources
 import com.deepstudent.app.runtime.skills.MainLocalSkills
 import com.deepstudent.app.runtime.subagent.MainSubagentAuthority
+import com.deepstudent.app.runtime.terminal.MainAgentDevicePorts
 import com.deepstudent.app.runtime.tools.MainPtcAuthority
 import com.deepstudent.app.runtime.tools.MainPtcChildTasks
 import com.deepstudent.app.runtime.tools.MainRuntimeTools
@@ -168,6 +169,7 @@ internal class MainRuntimeResources private constructor(
             skills: MainLocalSkills? = null,
             credentials: suspend () -> CredentialStore? = { null },
             automationModels: File? = null,
+            devicePorts: MainAgentDevicePorts? = null,
         ): MainRuntimeResources {
             val parent = File(activeRoot, "databases")
             check(parent.isDirectory || parent.mkdirs()) { "private runtime directory unavailable" }
@@ -196,10 +198,10 @@ internal class MainRuntimeResources private constructor(
                     storage,
                     openedProviders,
                     chat.completion,
-                    authority.tools,
-                    authority.ptc,
-                    authority.subagents,
+                    authority,
                     skills,
+                    shellRouter,
+                    devicePorts,
                 )
                 return assemble(
                     MainRuntimeOpenings(database, authority, processLock, openedScript, openedProviders, chat, conversation),
@@ -221,7 +223,7 @@ internal class MainRuntimeResources private constructor(
     }
 }
 
-private class MainRuntimeAuthority(
+internal class MainRuntimeAuthority(
     val ledger: SqlTaskLedger,
     val tools: MainRuntimeTools,
     val ptc: MainPtcAuthority,

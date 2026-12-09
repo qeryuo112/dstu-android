@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -14,6 +16,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.platform.app.InstrumentationRegistry
 import com.deepstudent.app.DstuApplication
@@ -25,13 +28,13 @@ import com.deepstudent.features.terminal.api.TerminalPhase
 import com.deepstudent.features.terminal.api.TerminalSessionId
 import com.deepstudent.features.terminal.api.TerminalSessionSnapshot
 import com.deepstudent.features.workspace.api.PanelKey
-import java.io.File
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import java.io.File
 
 class TerminalEntryDeviceTest {
     @get:Rule val compose = createEmptyComposeRule()
@@ -44,7 +47,9 @@ class TerminalEntryDeviceTest {
     fun realTerminalRouteSurvivesPanelCloseAndActivityRecreate(): Unit = runBlocking {
         val application = DstuApplication.from(context)
         val root = File(context.cacheDir, "s1-20-entry-isolated-${System.nanoTime()}")
-        val sandbox = object : android.content.ContextWrapper(context) { override fun getFilesDir(): File = root }
+        val sandbox = object : android.content.ContextWrapper(context) {
+            override fun getFilesDir(): File = root
+        }
         val owner = MainTerminalResources.open(sandbox)
         val notes = WorkspaceTestPorts(context, root)
         val sessions = owner.sessions
@@ -62,7 +67,7 @@ class TerminalEntryDeviceTest {
                 }
             }
             awaitTag("workspace-open-terminal")
-            compose.onNodeWithTag("workspace-open-terminal").performClick()
+            compose.onNodeWithTag("workspace-open-terminal").performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
             awaitTag("terminal-screen")
             compose.onNodeWithContentDescription("新建会话").performClick()
             compose.waitUntil(15_000) { sessions.sessions.value.size == 1 }
@@ -95,7 +100,7 @@ class TerminalEntryDeviceTest {
                 }
             }
             awaitTag("workspace-open-terminal")
-            compose.onNodeWithTag("workspace-open-terminal").performClick()
+            compose.onNodeWithTag("workspace-open-terminal").performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
             awaitTag("terminal-screen")
 
             assertSame(state, sessions.observe(id))
@@ -112,9 +117,12 @@ class TerminalEntryDeviceTest {
 
             compose.onNodeWithContentDescription("关闭会话").performClick()
             compose.waitUntil(10_000) { sessions.sessions.value.none { it.id == id } }
-            instrumentation.sendStatus(2, Bundle().apply {
-                putString("stage", "terminal.real-entry.recreate-reuse-exit0")
-            })
+            instrumentation.sendStatus(
+                2,
+                Bundle().apply {
+                    putString("stage", "terminal.real-entry.recreate-reuse-exit0")
+                },
+            )
         } finally {
             created?.let { id ->
                 try {
@@ -143,10 +151,9 @@ class TerminalEntryDeviceTest {
         }
     }
 
-    private fun screenText(snapshot: TerminalSessionSnapshot): String =
-        snapshot.screen.lines.joinToString("\n") { row ->
-            row.joinToString("") { it.text }.trimEnd()
-        }
+    private fun screenText(snapshot: TerminalSessionSnapshot): String = snapshot.screen.lines.joinToString("\n") { row ->
+        row.joinToString("") { it.text }.trimEnd()
+    }
 
     private fun captureToCache() {
         compose.waitForIdle()

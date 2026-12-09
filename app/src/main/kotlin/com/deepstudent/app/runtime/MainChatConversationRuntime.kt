@@ -2,17 +2,17 @@ package com.deepstudent.app.runtime
 
 import com.deepstudent.app.BuildConfig
 import com.deepstudent.app.DstuApplication
+import com.deepstudent.app.execution.ShellRouter
 import com.deepstudent.app.runtime.agent.MainWorkspaceTurnSource
 import com.deepstudent.app.runtime.skills.MainLocalSkills
 import com.deepstudent.app.runtime.skills.MainSkillChatSource
 import com.deepstudent.app.runtime.skills.MainSkillHost
-import com.deepstudent.app.runtime.subagent.MainSubagentAuthority
 import com.deepstudent.app.runtime.subagent.MainSubagentTurnSource
+import com.deepstudent.app.runtime.terminal.MainAgentDevicePorts
+import com.deepstudent.app.runtime.terminal.MainShellTurnSource
 import com.deepstudent.app.runtime.tools.MainMemoryTurnSource
 import com.deepstudent.app.runtime.tools.MainProviderToolRound
-import com.deepstudent.app.runtime.tools.MainPtcAuthority
 import com.deepstudent.app.runtime.tools.MainPtcTurnSource
-import com.deepstudent.app.runtime.tools.MainRuntimeTools
 import com.deepstudent.app.runtime.tools.S318AttachmentArtifacts
 import com.deepstudent.app.runtime.tools.S318ProviderToolLoop
 import com.deepstudent.app.storage.AndroidOperationLogger
@@ -55,11 +55,12 @@ internal class MainChatConversationRuntime private constructor(
             storage: MainStorageResources,
             provider: MainProviderRuntime,
             completion: BusinessCompletionSource,
-            tools: MainRuntimeTools,
-            ptc: MainPtcAuthority,
-            subagents: MainSubagentAuthority,
-            skills: MainLocalSkills? = null,
+            authority: MainRuntimeAuthority,
+            skills: MainLocalSkills?,
+            shellRouter: ShellRouter,
+            devicePorts: MainAgentDevicePorts? = null,
         ): MainChatConversationRuntime {
+            val tools = authority.tools
             val attachments = MainChatAttachments(storage, MainDeepSeekFiles(storage.network, provider.access.credentials))
             val replay = MainGenerationAttachmentReplay(storage.attachments, attachments)
             val loop = S318ProviderToolLoop(
@@ -73,8 +74,10 @@ internal class MainChatConversationRuntime private constructor(
             val workspace = MainWorkspaceTurnSource(storage.agentWorkspace)
             val source = skills?.let { MainSkillChatSource(workspace, it, AndroidOperationLogger) } ?: workspace
             val memorySource = MainMemoryTurnSource(source, storage.memoryNotes)
-            val scoped = MainPtcTurnSource(memorySource, ptc, AndroidOperationLogger)
-            val subagentSource = MainSubagentTurnSource(subagents, provider.config, provider.access)
+            val ptcSource = MainPtcTurnSource(memorySource, authority.ptc, AndroidOperationLogger)
+            val shell = MainShellTurnSource(ptcSource, shellRouter, AndroidOperationLogger)
+            val scoped = devicePorts?.appendTo(shell, AndroidOperationLogger) ?: shell
+            val subagentSource = MainSubagentTurnSource(authority.subagents, provider.config, provider.access)
             val transport = MainChatGenerationTransport(
                 provider.config,
                 provider.access,

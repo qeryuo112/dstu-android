@@ -1,9 +1,11 @@
 package com.deepstudent.app.runtime.agent
 
+import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.features.chat.backend.application.ChatGenerationPlan
 import com.deepstudent.features.chat.backend.application.ChatGenerationRunScope
 import com.deepstudent.features.chat.backend.application.ChatGenerationSlot
 import com.deepstudent.features.chat.backend.context.InjectedContext
+import com.deepstudent.services.tools.api.ToolBinding
 import com.deepstudent.services.tools.api.ToolDescriptor
 import com.deepstudent.services.tools.api.ToolHandler
 
@@ -34,9 +36,25 @@ internal class MainChatTurnFeatures(
     }
 }
 
-internal class MainScopedChatTool(
+internal class MainScopedChatTool private constructor(
     val descriptor: ToolDescriptor,
-    val resourceKey: String,
-    val durationMillis: Long? = null,
+    val resourceKey: String?,
+    val durationMillis: Long?,
+    val trustedBinding: ToolBinding?,
+    val review: ((JsonValue) -> String)?,
     val handler: (ChatGenerationRunScope) -> ToolHandler,
-)
+) {
+    constructor(
+        descriptor: ToolDescriptor,
+        resourceKey: String,
+        durationMillis: Long? = null,
+        handler: (ChatGenerationRunScope) -> ToolHandler,
+    ) : this(descriptor, resourceKey, durationMillis, null, null, handler)
+
+    constructor(
+        descriptor: ToolDescriptor,
+        binding: ToolBinding,
+        review: ((JsonValue) -> String)? = null,
+        handler: (ChatGenerationRunScope) -> ToolHandler,
+    ) : this(descriptor, binding.resourceKey, binding.durationMillis, binding, review, handler)
+}

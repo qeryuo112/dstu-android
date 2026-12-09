@@ -1,0 +1,464 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-09T20:38:14.394Z",
+  "source": {
+    "repository": "dstu-android",
+    "ref": "HEAD",
+    "revision": "5aee49a63f7950982545b38dd887cb6783373dee",
+    "selection": "worktree",
+    "entryCount": 53,
+    "trackedCount": 0,
+    "presentCount": 53,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "logs-s3-26-tablet/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/logs-s3-26-tablet/evidence.tar.gz",
+    "size": 614028,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "0b56f834df37a5e7ace023f8384011e5660d29c118aa77e529db2f382eef3d00"
+    },
+    "manifest": {
+      "relativeLocation": "logs-s3-26-tablet/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/logs-s3-26-tablet/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "aa807b2f8ce72393a69ed360d47b13c331373b725596e7a29e513a0206d7a068"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-case-matrix.json",
+      "size": 15609,
+      "sha256": "0cff4a0b914dc863605de88b4e6bd019434f8edfae6eeb79a0f2b71406171aa1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-group-status.json",
+      "size": 5107,
+      "sha256": "83d5abd323bbfa5bfe5af5431683bdf9f3035f95f58495c8e953e73519842675",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-isolated-proof.log",
+      "size": 1676,
+      "sha256": "1ccacd0ad9794082b9d8b3c2dcbe4739b1232fc76fe379e0072c99349e2e1758",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-receipt.json",
+      "size": 1165,
+      "sha256": "9937a9529dc2608b3c88ac0d920519ec863623382d8f54b01f508765bf0f1d42",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.16.log",
+      "size": 2261,
+      "sha256": "c45c49dad785bc8e2046108f0172bdb25d35b4cf5a0ffffe9f2d26f0636cfec0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.17.log",
+      "size": 17916,
+      "sha256": "c8c7a2d30df3068c76473c83873f90a51812cf834984f3e93bd49a5a80a9da56",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.18.log",
+      "size": 12296,
+      "sha256": "bd9b6e33a2ad8fc0a1d82e2d5ed2392e77c1d95a7747b962c66003278be42219",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.19.log",
+      "size": 5005,
+      "sha256": "c9f32a9e4275fe1cdc93e41aa71af3ca3d43e2162fd913d80a8cd83c0ae46d14",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.20.log",
+      "size": 4273,
+      "sha256": "835cdbdc62885f44e040dea953ba62dff52098f5b99fa6225a6e0ea1f858c94a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.21.log",
+      "size": 4315,
+      "sha256": "759441b4f10cdac662a7e358da85fc5f392fb5870e9de58aef8547ce377fc74c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.22.log",
+      "size": 4481,
+      "sha256": "d7d77243edb0602c8e4e97012939df6c032188cae64e74c772ec76cdb4ec82f2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.23.log",
+      "size": 6438,
+      "sha256": "f3752185a7c5cffc91422f111cf0c2650d6cc543e3d46857fb515b07b67910b4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.24-reopen.log",
+      "size": 778,
+      "sha256": "b5e926283eecd612aec72cee81645565d723711802b4b0ad7251c0cd03a7eb1c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.24.log",
+      "size": 2765,
+      "sha256": "9fdb665a4cadfb9b098b9b24b26056492aa8f514516c2bc77c25f2818131a7e6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.25-S325AutomationNotifyDeviceTest-worker.log",
+      "size": 865,
+      "sha256": "64b93b9696e4cdca186eec4066724f0bc1491544760b37b8a8e8a1b93d9420dd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.25-S325AutomationWorkspaceDeviceTest-compose.log",
+      "size": 836,
+      "sha256": "df828351db4ba40f05ad488fee8e647502faaab0a5f9f4c068e6588a59f04b61",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.25-S325GraphScheduledDeviceTest-compose.log",
+      "size": 848,
+      "sha256": "1c9bacbc6075f3110f484e2a9ebba0e5f82f397be94324d3216afdf258fcfe8f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.25-S325GraphScheduledDeviceTest-worker.log",
+      "size": 2222,
+      "sha256": "3c9a7d2dd1cf43306d9a50260505fce6a51510a5f812c32a9416a6ee5508d968",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.25-S325WorkflowWorkspaceTest-compose.log",
+      "size": 1522,
+      "sha256": "de14b56186953f97291c8e2c58a3449fb32a638cb6a88c860b800ebf73eb8216",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.26-app-command.log",
+      "size": 829,
+      "sha256": "f92bb919a42466c0b27f965e87c01d0f0cfe93f94f868583d0d2cce3b6dea5ca",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.26-approval-ui.log",
+      "size": 815,
+      "sha256": "37e17a8773ef0c583dfd318aa77a3858a49242a1a84ea322648c9833c09a9fb8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.26-deny-install.log",
+      "size": 832,
+      "sha256": "02fa3517707d6b8fab145fd011bead75564e4d583059d2f0660705a98bc857c3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.26-git.log",
+      "size": 832,
+      "sha256": "cc156aa43a89aca72fb8e8394afb9a92232345a86afbf97835b040ade549ece9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.26-linux.log",
+      "size": 2199,
+      "sha256": "23e2cec9b0bd8f3f6a50c480ff0b19940cf4af41c67d05f6ee468983b1ad01a6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.26-provision.log",
+      "size": 793,
+      "sha256": "452834bca0cdf79e297885d6a7262be81f4c57ecde6006fd6be79cb4ed790efc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.26-pty.log",
+      "size": 1757,
+      "sha256": "7e576841231fa6ec8eca075f1d7eb8a6313a2c62aea39007e709dbd2713af6fe",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.26-shizuku.log",
+      "size": 2199,
+      "sha256": "a9fcd25c39c9e770fc0402933a875c2320318577c1632e46ae452683ff42dc47",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-device-S3.26-venv.log",
+      "size": 842,
+      "sha256": "8e0378bd6ac7eeb42a05c3239b1c89bdd4ff2d31e3e965f4541e64afd0ec82ca",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-host-affected-unit-gated.log",
+      "size": 90818,
+      "sha256": "6b4f3fc45996af269bcc2b1b23a1815d7986e3c13d1bfe9e050120ca9170ed10",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-host-affected-unit-summary-gated.json",
+      "size": 198,
+      "sha256": "043a794cb382ed1a952095fdcea3e29b619ec6eb24280787c873eebdab397db8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-host-build-gated.log",
+      "size": 157970,
+      "sha256": "62005a8da219097dba7fcfe891ba8656d1b2fcfd762249b17871ecce026216e9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-host-format-gated.log",
+      "size": 15036,
+      "sha256": "647aec1531915c56f44b73fa0a1c4d60bfb84292c57b8850e390ff506da7d78a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-host-frozen-cold-fix.log",
+      "size": 260,
+      "sha256": "47cc28fe8ef9068b8fccc9a18d29341ae12e9eb44639a84b67d3f0928193e68d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-host-package-preflight-gated.json",
+      "size": 3903,
+      "sha256": "9ec3b5995ea204b7c9bad83a428d1f268c707171758072b813c68e61b586b852",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-host-repository-post-fix.log",
+      "size": 16893,
+      "sha256": "7da619c8a32687c8ae238b9f8b981f14c802eaf356961216526d3918fa95431e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-host-repository-tests-post-fix.log",
+      "size": 22178,
+      "sha256": "d0eaf0330cd5559ca51036916ffb873f47c4804ad2c8bfe921afd48f4593f200",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-host-source-gated-after-host.json",
+      "size": 443606,
+      "sha256": "bd06c322e4d6e379f998964f65508b287b0df4847f5386d816f5ec394becc65a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-host-source-gated.json",
+      "size": 443606,
+      "sha256": "bd06c322e4d6e379f998964f65508b287b0df4847f5386d816f5ec394becc65a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-host-tested-source.json",
+      "size": 542,
+      "sha256": "cc79a4b25010705b57f83c2f188bbfb93f2e46040da99ecc039868a77489c272",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-prior-oem-s3-25-abort.log",
+      "size": 147,
+      "sha256": "b8b71be2e5b9f6c07edaf014d03156e2bbc2e77ad7bfbc598a9cbf209ff2f7ee",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-prior-package-preflight-device-verified.json",
+      "size": 3817,
+      "sha256": "2dbc8a588c54eb10270ce034817806b8b457ce2bfd1d24ecc07ce514ddb4e1c4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-prior-quality-verified.log",
+      "size": 23454,
+      "sha256": "4a0a06d47d309fb74d22269febfeea3219f565608d534ce3aeac4ca99bcdbff9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-prior-S3.20.log",
+      "size": 8566,
+      "sha256": "318289f47016cb5fc89e6e2115b2dc8ad8025baceadd87c724b306205cf28dbe",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-prior-S3.25-S325GraphScheduledDeviceTest-compose.log",
+      "size": 485,
+      "sha256": "35e2fc4f81c291dbe8af54d679289c3b89ab1859854ddaf38568b355649c741e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-prior-S3.26-approval.log",
+      "size": 3303,
+      "sha256": "89798ce8a73262403ee80d8d3ede4b066d8eddaf735eb5c1e32125e17d6f43ca",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-prior-source-device-verified.json",
+      "size": 443606,
+      "sha256": "a6d463a76881710d95ac70936d7bd502a06117ca38bb2162035de3b9e2e17855",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-prior-tablet-verified.run.log",
+      "size": 2945,
+      "sha256": "3c18535c8fc6a6b715e83c15da7beab6fb5da4c28c134ee0df437e1b895ae25a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-REPLAY_FILES.sha256",
+      "size": 1315,
+      "sha256": "6180a1568b5d4847e19a67ebb52bf592a2c5a82e7c04c5c10db93b51bda1fccf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-s326-phone-replay.tar.gz.sha256",
+      "size": 91,
+      "sha256": "080d4abe9fe6f54ed5dbaf632aba9b981777a6a3a8ade2728206ef5999727172",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-seal-phone.log",
+      "size": 2805,
+      "sha256": "29fdba962c473167c3be2dd7e3bec17a2116eb2c7c985672ea43d782972af6ea",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-source-gated-after-tablet.json",
+      "size": 443606,
+      "sha256": "bd06c322e4d6e379f998964f65508b287b0df4847f5386d816f5ec394becc65a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-tablet-gated.run.log",
+      "size": 2945,
+      "sha256": "124d8e06c2c7550b7f59ce76a1a00c7e795a38f68334906230a21f07cd36d29d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-tablet-ipa2475-TABLET-VERIFIED.json",
+      "size": 1051,
+      "sha256": "1cb1cfbf29a4bb073df178d4f38848d347386a2f71d41c6a9179ef48ff106f33",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

@@ -7,9 +7,19 @@ enum class ShellTarget { APP, LINUX, SHIZUKU, ROOT }
 
 data class ShellCommand(val target: ShellTarget, val text: String) {
     init {
-        require(text.isNotBlank() && text.toByteArray(Charsets.UTF_8).size <= 8192) { "invalid command length" }
-        require(text.none { (it.isISOControl() && it != '\n' && it != '\t') || Character.getType(it) == Character.FORMAT.toInt() }) {
-            "command contains hidden controls"
+        require(text.length <= MAX_TEXT_BYTES && text.isNotBlank()) { "invalid command length" }
+        require(text.codePoints().noneMatch(::unsafeCodePoint)) { "command contains invalid characters" }
+        require(text.toByteArray(Charsets.UTF_8).size <= MAX_TEXT_BYTES) { "invalid command length" }
+    }
+
+    companion object {
+        const val MAX_TEXT_BYTES = 8192
+
+        private fun unsafeCodePoint(codePoint: Int): Boolean = when (codePoint) {
+            '\n'.code, '\t'.code -> false
+
+            else -> Character.isISOControl(codePoint) ||
+                Character.getType(codePoint) == Character.FORMAT.toInt() || codePoint in 0xd800..0xdfff
         }
     }
 }
@@ -34,6 +44,10 @@ sealed interface ShellResult {
 /** Trusted platform prepared a fixed scope and an immutable command; preparing never spawns it. */
 interface PreparedShell {
     val scope: ShellScope
+
+    /** Opaque platform authority identity, if not already represented by [scope]. */
+    val authorizationVersion: String get() = ""
+
     suspend fun run(taskId: String): ShellResult
 }
 

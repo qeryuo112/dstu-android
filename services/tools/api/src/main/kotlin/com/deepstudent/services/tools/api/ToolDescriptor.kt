@@ -7,7 +7,7 @@ import java.util.Objects
 private const val MAX_TOKEN_LENGTH = 128
 
 /** Pure contract for versioned tool descriptors. Nothing here grants authorization. */
-enum class ToolTarget { APP, }
+enum class ToolTarget { APP, LINUX, SHIZUKU }
 
 enum class ToolAccess { NONE, READ, WRITE }
 

@@ -10,6 +10,7 @@ import com.deepstudent.features.environments.api.EnvironmentCommandException
 import com.deepstudent.features.environments.api.EnvironmentFailure
 import com.deepstudent.features.environments.api.EnvironmentFailureCode
 import com.deepstudent.features.environments.api.EnvironmentManager
+import com.deepstudent.features.environments.api.EnvironmentPackagePlans
 import com.deepstudent.features.environments.api.EnvironmentSnapshot
 import com.deepstudent.features.environments.backend.EnvironmentCoordinator
 import com.deepstudent.features.environments.backend.EnvironmentJournal
@@ -20,6 +21,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import java.io.File
+import java.nio.file.Files
+import java.nio.file.LinkOption
 import java.time.Instant
 
 /**
@@ -60,7 +63,24 @@ class AndroidEnvironmentPlatform(
 
     fun manager(): EnvironmentManager = service
 
+    fun packagePlans(): EnvironmentPackagePlans = service
+
     fun console(): EnvironmentConsole = EnvironmentConsole(paths, runtime, service)
+
+    companion object {
+        /**
+         * Read-only disk candidate: a stored environment exists only when the journal and the active rootfs
+         * pointer are both regular files. This never parses their contents, creates directories, prepares
+         * PRoot or calls an installer, and a candidate is not a READY environment; availability and
+         * generation stay with the existing ports.
+         */
+        fun hasStoredEnvironmentCandidate(baseDirectory: File): Boolean {
+            val paths = EnvironmentPaths(baseDirectory)
+            return listOf(paths.journal, paths.activePointer).all {
+                Files.isRegularFile(it.toPath(), LinkOption.NOFOLLOW_LINKS)
+            }
+        }
+    }
 
     override fun close() {
         scope.cancel()

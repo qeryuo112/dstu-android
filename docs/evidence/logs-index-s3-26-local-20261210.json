@@ -1,0 +1,352 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-09T19:38:56.875Z",
+  "source": {
+    "repository": "dstu-android",
+    "ref": "5aee49a63f7950982545b38dd887cb6783373dee",
+    "revision": "5aee49a63f7950982545b38dd887cb6783373dee",
+    "selection": "worktree",
+    "entryCount": 39,
+    "trackedCount": 0,
+    "presentCount": 39,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "logs-s3-26-local/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/logs-s3-26-local/evidence.tar.gz",
+    "size": 204289,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "bd74ae2f31f8a6bf2e44fe2a3e64f81ad1225c6362f3bd3fff1e9e34421c39ba"
+    },
+    "manifest": {
+      "relativeLocation": "logs-s3-26-local/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/logs-s3-26-local/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "b90f76ff46738fd36bd8fadb0fb88068ac71bf23328a19e1162d3329b08da9f1"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s3-26-emulator-apks.sha256",
+      "size": 376,
+      "sha256": "c88acdbb16c8fd895b1d33d71f552904212a179dde5449103195b8a0eb96a9cd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-emulator-build-command.txt",
+      "size": 243,
+      "sha256": "1b4531b98d25c5f3b507d3fc6962c591a531d2b2e5c996f7538837454a105963",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-emulator-build.log",
+      "size": 112295,
+      "sha256": "4049a869f6b9bb2bf5b35935791b43352eb910bbbc266e42777ff6ef2ea15a55",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-emulator-host-provenance.sha256",
+      "size": 529,
+      "sha256": "4f492d22b0236b5c8606a5121e06222c150a1fbec764f8b35cb30cb2c60fd438",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-emulator-instrumentation.log",
+      "size": 6744,
+      "sha256": "a58fa6c3f54a899e145e14431360cc96d29e2553f83eac519bc4f00d55ebf7dd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-emulator-packaged-pty.sha256",
+      "size": 87,
+      "sha256": "e1c5684613921261f4d8ab0afda3eb617ee877527645849e3e95e25e925dcd58",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-emulator-results.json",
+      "size": 1106,
+      "sha256": "96e8e022b0766742785c2091fc55603b963584b6c2f0872056dca3a4c145c038",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-emulator-run.log",
+      "size": 7560,
+      "sha256": "c9571d5521ba7ce00766fa85d7a3805a0014e4d6482904aab578e5eeffb41fa2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-emulator-selectors.txt",
+      "size": 975,
+      "sha256": "9fc723c89e2dd9f8a9c22fd8a7acda316f091b87158e1e4fdc52abf3d801ef71",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-harness-build-test-pty.sh",
+      "size": 1889,
+      "sha256": "eedb1751f83c25db23d201f4ac2dbbad0518cc3c18239eb9d3a9a65411aabfa5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-harness-inventory.py",
+      "size": 3379,
+      "sha256": "e277df298cd86e9a2442e78711f5ab1efe63c79c396aaa58dd074e903503927a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-harness-pty-abi.log",
+      "size": 4088,
+      "sha256": "3520bfd539149eda3432e1023a9a2ebd7c61106d8223056441ed3bedc14f1638",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-harness-run-final-emulator.sh",
+      "size": 2633,
+      "sha256": "e982e4bdbf71a70d7458cc7da0bc83f29a1bd6b2d7ce995308a4cf795cbdfc8b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-harness-run-host-matrix.sh",
+      "size": 4548,
+      "sha256": "30563374091cb0afb6d0bf40dfb7385278e5839e4e9703c90c65b9ecfbfa3d8d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-harness-run-local-instrumentation.sh",
+      "size": 4794,
+      "sha256": "58ba35e73df067b4ac1f730c86190b4af94225a35f163b6cc5f1539bf778d2ab",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-harness-s326-emulator-abi.gradle",
+      "size": 1215,
+      "sha256": "a0206225a4ebbb3106d66421f72a055b52d3a0b6e5f7be6055f081dc6fdf226e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-host-changed-format.log",
+      "size": 15139,
+      "sha256": "93825b766261225008f724729aa477d2153e5380d023f022ee7baee39a63325c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-host-driver.log",
+      "size": 3619,
+      "sha256": "443e2409452fc7d18fa12502600b90fa665bc6fa69efcbeaf1f099ea356579c7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-host-fixtures.sha256",
+      "size": 1692,
+      "sha256": "198b26fc04eb0129591ef188b658d0fd876518108ac3df8bbe0198e95d6f4206",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-host-format-inputs.txt",
+      "size": 3632,
+      "sha256": "3a12230c99a7fafc3c31af53b04d0de28f6a91433992417bb33433bfcaef04ce",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-host-frozen-inputs.log",
+      "size": 260,
+      "sha256": "65ebd8aa5f6ce1d2bb0796583abb9b630052550de7918ada4a49cc3fb6e8db81",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-host-ordinary-apk.log",
+      "size": 1577,
+      "sha256": "c3f89fd1c996cea284d64e67bc43c73feda0c3ecd5aaea4c2e4d84c659002c26",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-host-ordinary-apk.sha256",
+      "size": 186,
+      "sha256": "c2736f6945c6ec717c2fb82b3ee5bbdfb0a360c5406f4618836c7d4faf96d781",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-host-ordinary-build.log",
+      "size": 151212,
+      "sha256": "a930e47051eb2d1498fadd074199d054f684602f3d13cb7d6c10ed3b832e6c3a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-host-repository-tests.log",
+      "size": 22162,
+      "sha256": "500f95896f4e6f3ab83f1d77a32cbd85ba7e26309aad1165d7248f8d3377fb36",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-host-repository.log",
+      "size": 16736,
+      "sha256": "38dacf9b3446061c4cc146f97629594a26041942257f0816ade1c0e1b7445017",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-host-source-after.json",
+      "size": 442988,
+      "sha256": "1b145ea95b289cc01b130eac56d5e95184f3e085a40a6f7eba999f2ae6ea3c96",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-host-unit-summary.json",
+      "size": 9684,
+      "sha256": "a6a9c666e7d4a99021cf7b40a95cba03e2cb55b2aeaa3d6e9614a75bbc619656",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-host-unit-tasks.txt",
+      "size": 2144,
+      "sha256": "f955a84f525921a7c3a62e3b39196265c36f2e983d7c7a3be6518a20b4090c1c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-host-unit-tests.log",
+      "size": 113103,
+      "sha256": "d021ba54cba286a55d29bf5494bf6959dd723ac6f2195c915df65fbf077f369f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-junit-TEST-com.deepstudent.app.runtime.terminal.S326DeviceToolsTest.xml",
+      "size": 997,
+      "sha256": "93a308a712e26694792fb1bcd7b1ec5c3924239ee582bbbd508ac13c1ea60708",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-junit-TEST-com.deepstudent.app.runtime.terminal.S326EnvironmentChatTest.xml",
+      "size": 1198,
+      "sha256": "98c82edc9a3e10a15ce340527848fcc38be9e16a86397ccf33f73335dbfb6bbb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-junit-TEST-com.deepstudent.app.runtime.terminal.S326ShellArtifactsTest.xml",
+      "size": 525,
+      "sha256": "efaa3270307cb7735bab91d3a20a8f6e0bc58c544ea95cbe492addae04ac0089",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-junit-TEST-com.deepstudent.app.runtime.terminal.S326ShellChatTest.xml",
+      "size": 1573,
+      "sha256": "4811bd6f959ede32edb4cfe7048a54221e64e3be2c5e3a847f3eed8d6fef9a32",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-junit-TEST-com.deepstudent.app.runtime.terminal.S326ShellLoggingTest.xml",
+      "size": 826,
+      "sha256": "ffe7ac6290d82f4efe28a3fcc55a2238311f54ec4d8cd0d85a0187ea84c3a820",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-junit-TEST-com.deepstudent.app.runtime.terminal.S326ShellValidationTest.xml",
+      "size": 692,
+      "sha256": "d552f7a3335591bd1daabecc4091149b5ef5cd11a64801978aaa23405a33e646",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-junit-TEST-com.deepstudent.app.terminal.S326TerminalOwnerTest.xml",
+      "size": 15994,
+      "sha256": "69100247b426d2afeca935a493759f09f978750913221408d963842c6435b9f7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-junit-TEST-com.deepstudent.features.environments.backend.S326EnvironmentPackagePlansTest.xml",
+      "size": 9905,
+      "sha256": "138c3a280af6fc7018439c7b17cee8c94d83a947d8d4ae1f3f1295e525c4ba03",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-26-source-sealed-source.json",
+      "size": 7167,
+      "sha256": "cc9db6c7d49d4654d286269caa3a9db0f2f77b3b5b1ff40fdfc04ea92b45ea2a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

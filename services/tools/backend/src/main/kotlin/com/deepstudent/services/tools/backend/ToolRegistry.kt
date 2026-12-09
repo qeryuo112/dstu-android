@@ -1,5 +1,6 @@
 package com.deepstudent.services.tools.backend
 
+import com.deepstudent.core.common.json.JsonValue
 import com.deepstudent.services.tools.api.ToolBinding
 import com.deepstudent.services.tools.api.ToolCatalog
 import com.deepstudent.services.tools.api.ToolDescriptor
@@ -47,13 +48,18 @@ class ToolRegistry : ToolCatalog {
         entries.values.any { it.handle === handle }
     }
 
-    class ScopedTool(val descriptor: ToolDescriptor, val handler: ToolHandler, val binding: ToolBinding)
+    class ScopedTool(
+        val descriptor: ToolDescriptor,
+        val handler: ToolHandler,
+        val binding: ToolBinding,
+        val review: ((JsonValue) -> String)? = null,
+    )
 
     /** The registration is visible only to this exact chat session, until the handle is closed. */
     fun registerScoped(session: ToolSession, tools: List<ScopedTool>): AutoCloseable {
         require(session.caller.origin == ToolOrigin.CHAT) { "scoped tools require a chat session" }
         val registration = tools.associate { tool ->
-            tool.descriptor.name to Entry(ToolHandle(), tool.descriptor, tool.handler, tool.binding)
+            tool.descriptor.name to Entry(ToolHandle(), tool.descriptor, tool.handler, tool.binding, tool.review)
         }
         require(registration.size == tools.size) { "duplicate scoped tool name" }
         synchronized(lock) {
@@ -78,5 +84,6 @@ class ToolRegistry : ToolCatalog {
         val descriptor: ToolDescriptor,
         val handler: ToolHandler,
         val trustedBinding: ToolBinding? = null,
+        val review: ((JsonValue) -> String)? = null,
     )
 }

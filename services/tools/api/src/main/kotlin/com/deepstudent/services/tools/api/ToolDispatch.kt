@@ -105,10 +105,14 @@ data class ToolApproval(
     val binding: ToolBinding,
     val fingerprint: String,
     val externalReapproval: Boolean,
+    /** Live approval UI only; not part of the machine binding or audit. */
+    val reviewText: String? = null,
 ) {
     init {
         require(fingerprint.isNotBlank()) { "tool approval fingerprint must not be blank" }
     }
+
+    override fun toString(): String = "ToolApproval(redacted)"
 }
 
 /**

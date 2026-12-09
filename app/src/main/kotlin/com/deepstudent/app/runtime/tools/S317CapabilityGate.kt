@@ -2,6 +2,11 @@ package com.deepstudent.app.runtime.tools
 
 import com.deepstudent.core.common.id.Digests
 import com.deepstudent.core.common.json.JsonValue
+import com.deepstudent.core.common.logging.LogLevel
+import com.deepstudent.core.common.logging.LogRecord
+import com.deepstudent.core.common.logging.Logger
+import com.deepstudent.core.common.logging.NoopLogger
+import com.deepstudent.core.common.time.ClockChecks
 import com.deepstudent.services.runtime.api.CapabilityBinding
 import com.deepstudent.services.runtime.api.CapabilityBlock
 import com.deepstudent.services.runtime.api.CapabilityBudget
@@ -29,16 +34,45 @@ internal class S317CapabilityGate(
     private val broker: CapabilityBroker,
     private val context: RuntimeTaskContext,
     private val approvalLane: Mutex = Mutex(),
+    private val logger: Logger = NoopLogger,
 ) : ToolExecutionGate {
-    override suspend fun authorize(approval: ToolApproval, run: suspend () -> ToolDispatchResult): ToolDispatchResult =
-        approvalLane.withLock {
-            requireLive()
-            val outcome = broker.execute(context, operation(approval), binding(approval), review(approval)) { run() }
-            when (outcome) {
-                is CapabilityOutcome.Performed -> outcome.result
-                is CapabilityOutcome.Blocked -> blocked(outcome.reason)
+    override suspend fun authorize(approval: ToolApproval, run: suspend () -> ToolDispatchResult): ToolDispatchResult {
+        val started = System.nanoTime()
+        var result = "FAILED"
+        try {
+            return approvalLane.withLock {
+                requireLive()
+                when (val outcome = broker.execute(context, operation(approval), binding(approval), review(approval)) { run() }) {
+                    is CapabilityOutcome.Performed -> outcome.result.also { result = "AUTHORIZED" }
+
+                    is CapabilityOutcome.Blocked -> {
+                        result = outcome.reason.name
+                        blocked(outcome.reason)
+                    }
+                }
             }
+        } catch (cancelled: CancellationException) {
+            result = "CANCELLED"
+            throw cancelled
+        } finally {
+            if (approval.reviewText != null) traceDecision(approval, result, started)
         }
+    }
+
+    private fun traceDecision(approval: ToolApproval, result: String, started: Long) {
+        val fields = JsonValue.Object.Builder()
+            .put("target", approval.binding.target.name)
+            .put("uid", approval.binding.uid)
+            .put("phase", "approval")
+            .put("result", result)
+            .put("duration_ms", ClockChecks.monotonicElapsedMillis(started, System.nanoTime()) ?: 0L)
+            .build()
+        try {
+            logger.log(LogRecord(LogLevel.INFO, "tools.scoped.approval", taskId = context.taskId, fields = fields))
+        } catch (_: Exception) {
+            // Diagnostics cannot change the decision or suppress cancellation.
+        }
+    }
 
     /** Fenced pre-check: the current coroutine, durable cancellation, and the real lease. */
     private suspend fun requireLive() {
@@ -106,7 +140,8 @@ internal class S317CapabilityGate(
 
     private fun review(approval: ToolApproval): String {
         val base = "tool ${approval.descriptor.name} for ${approval.binding.target.name}"
-        return if (approval.externalReapproval) "$base (external data re-approval)" else base
+        val heading = if (approval.externalReapproval) "$base (external data re-approval)" else base
+        return approval.reviewText?.let { "$heading\n\n$it" } ?: heading
     }
 
     private companion object {

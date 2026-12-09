@@ -144,15 +144,16 @@ internal class S318FormalChatToolLoopFixture(
         assertTrue(ports.generation.cancelVariant(taskId, sessionId, id))
     }
 
-    suspend fun ticket(after: CapabilityAddress? = null): CapabilityTicket = awaitToolTicket(runtime, taskId, after).also { ticket ->
-        val task = checkNotNull(runtime.controller.snapshot(taskId))
-        assertEquals(RuntimeState.WAITING_APPROVAL, task.state)
-        assertEquals(RuntimeTaskGeneration(taskId, task.ownership.generation), ticket.address.task)
-        assertEquals("APP", ticket.binding.target.value)
-        assertEquals(Process.myUid(), ticket.binding.uid)
-        assertTrue(ticket.binding.caller.value.startsWith("caller.chat."))
-        assertTrue(ticket.operation.value.startsWith("tools.invoke."))
-    }
+    suspend fun ticket(after: CapabilityAddress? = null, target: String = "APP", uid: Int = Process.myUid()): CapabilityTicket =
+        awaitToolTicket(runtime, taskId, after).also { ticket ->
+            val task = checkNotNull(runtime.controller.snapshot(taskId))
+            assertEquals(RuntimeState.WAITING_APPROVAL, task.state)
+            assertEquals(RuntimeTaskGeneration(taskId, task.ownership.generation), ticket.address.task)
+            assertEquals(target, ticket.binding.target.value)
+            assertEquals(uid, ticket.binding.uid)
+            assertTrue(ticket.binding.caller.value.startsWith("caller.chat."))
+            assertTrue(ticket.operation.value.startsWith("tools.invoke."))
+        }
 
     suspend fun approve(ticket: CapabilityTicket): Boolean = runtime.capabilities.decide(ticket.address, allow = true)
 
@@ -301,6 +302,47 @@ internal fun expectedFormalChatTools(): List<JsonValue> = (expectedAdvertisedToo
                 }
             }
         }""",
+    ),
+) + expectedUnpreparedDeviceTools()
+
+internal fun expectedUnpreparedDeviceTools(): List<JsonValue> = listOf(
+    expectedDeviceTool(
+        "builtin-terminal_session_open",
+        "Open a named App terminal session for this conversation.",
+        "session_name",
+        """{"type":"string","minLength":1,"maxLength":40}""",
+    ),
+    expectedDeviceTool(
+        "builtin-terminal_session_screen",
+        "Read the visible screen and status of this conversation's Agent-owned terminal.",
+        "session_id",
+        """{"type":"string","minLength":1,"maxLength":64}""",
+    ),
+    expectedDeviceTool(
+        "builtin-terminal_session_close",
+        "Close this conversation's Agent-owned terminal session.",
+        "session_id",
+        """{"type":"string","minLength":1,"maxLength":64}""",
+    ),
+    expectedDeviceTool(
+        "builtin-environment_package_plan",
+        "Read the declared Linux package plan. On TARGET_UNAVAILABLE: 请在工作台的「环境安装」准备 Linux 环境后重试。",
+        "recipe_id",
+        """{"type":"string","enum":["git","project-venv"]}""",
+    ),
+)
+
+private fun expectedDeviceTool(name: String, description: String, argument: String, schema: String): JsonValue = JsonValue.obj(
+    "type" to JsonValue.text("function"),
+    "function" to JsonValue.obj(
+        "name" to JsonValue.text(name),
+        "description" to JsonValue.text(description),
+        "parameters" to JsonValue.obj(
+            "type" to JsonValue.text("object"),
+            "properties" to JsonValue.obj(argument to JsonValue.parseObject(schema)),
+            "required" to JsonValue.array(listOf(JsonValue.text(argument))),
+            "additionalProperties" to JsonValue.bool(false),
+        ),
     ),
 )
 
