@@ -15,7 +15,7 @@ function text(root, ...args) { return git(root, args).toString('utf8').trim(); }
 
 export function assertPublicPath(path) {
   assert.ok(typeof path === 'string' && path.length > 0 && !path.startsWith('/') && !path.includes('\\') && !path.split('/').includes('..'), `unsafe export path: ${path}`);
-  assert.ok(!/(^|\/)(?:logs|artifacts|\.git|\.gradle|\.kotlin|node_modules|build)(\/|$)/u.test(path), `private/generated path: ${path}`);
+  assert.ok(!/(^|\/)(?:logs|artifacts|\.agent-memory|\.workspace-recovery|\.git|\.gradle|\.kotlin|node_modules|build)(\/|$)/u.test(path), `private/generated path: ${path}`);
   assert.ok(!/\.(?:log|png|jpe?g|gif|webp|mp4|apk|aab|jks|keystore|p12|pem|key|tar|gz)$/iu.test(path), `non-source artifact: ${path}`);
   if (/\.zip$/iu.test(path)) assert.ok(/^fixtures\/legacy-mobile\/legacy-mobile-(?:standard-standard|continuity-continuity)-v1\.zip$/u.test(path), `unreviewed archive: ${path}`);
 }

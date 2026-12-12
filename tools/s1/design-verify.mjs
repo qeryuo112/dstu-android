@@ -1,5 +1,8 @@
 import { execFileSync } from 'node:child_process';
-import { resolve } from 'node:path';
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, resolve } from 'node:path';
+import { FROZEN_PLAN, FROZEN_REF, readFrozenPlanningFile } from '../publication/frozen-inputs.mjs';
 import { pathToFileURL } from 'node:url';
 import { baselinePath, desktop, frozenCommit, readJson, scenarioTokens, validateBaseline } from './design-data.mjs';
 import { sourceDifferences, sourceHashDifferences } from './design-source.mjs';
@@ -32,6 +35,27 @@ export function semanticSnapshot(snapshot) {
   return semantic;
 }
 
+async function collectWithFrozenSource() {
+  const temp = mkdtempSync(resolve(tmpdir(), 'dstu-design-snapshot-'));
+  try {
+    const root = resolve(temp, 'dstu-android');
+    const plan = resolve(root, FROZEN_PLAN);
+    mkdirSync(dirname(plan), { recursive: true });
+    writeFileSync(plan, readFrozenPlanningFile(FROZEN_REF, FROZEN_PLAN));
+    const tools = resolve(root, 'tools/baseline');
+    mkdirSync(tools, { recursive: true });
+    copyFileSync(resolve(import.meta.dirname, '../baseline/design.mjs'), resolve(tools, 'design.mjs'));
+    // The frozen collector slices resolved package paths by the real desktop root length.
+    const library = new URL('../baseline/lib.mjs', import.meta.url);
+    writeFileSync(resolve(tools, 'lib.mjs'),
+      `export * from ${JSON.stringify(library.href)};\nexport const root = ${JSON.stringify(root)};\n`);
+    const collector = await import(pathToFileURL(resolve(tools, 'design.mjs')).href);
+    return await collector.collect();
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+}
+
 export async function verify() {
   const baseline = readJson(baselinePath);
   validateBaseline(baseline);
@@ -41,8 +65,7 @@ export async function verify() {
   const hashes = sourceHashDifferences(baseline);
   let actual;
   try {
-    const collector = await import('../baseline/design.mjs');
-    actual = await collector.collect();
+    actual = await collectWithFrozenSource();
   } catch (error) {
     for (const entry of source) console.error(JSON.stringify({ event: 's1.design.source-drift', ...entry }));
     for (const entry of hashes) console.error(JSON.stringify({ event: 's1.design.source-hash-drift', ...entry }));

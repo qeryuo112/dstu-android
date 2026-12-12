@@ -1,4 +1,4 @@
-import { readFrozenPlanningFile } from '../publication/frozen-inputs.mjs';
+import { FROZEN_PLAN, readFrozenPlanningFile } from '../publication/frozen-inputs.mjs';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -7,7 +7,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const CONFIG_FILE = 'config/planning/active-plan.json';
 export const ACTIVE_PLAN = 'docs/plans/2026-11-16-native-modular-execution-plan.md';
-export const FUNCTIONAL_PLAN = 'docs/plans/2026-11-15-mobile-full-feature-refactor.md';
+export const UNIT_CONTRACTS = 'docs/unit-contracts.md';
+const PARALLEL_FROM = 4;
 export const S0_REF = '36511a1ba27ef2db7c45636162575a2b1c6564e8';
 export const S2_PROGRESS = 'config/stages/s2-progress.json';
 export const OLD_HANDOFF = 'docs/handoff.md';
@@ -38,7 +39,7 @@ export const FROZEN_COUNTS = Object.freeze({
 export const CURRENT_COUNTS = Object.freeze({
   mainUnits: 305,
   stageExits: 10,
-  serialQueue: 315,
+  entries: 315,
   inheritedFrozenCards: 1774,
   inheritedFrozenScenarios: 3198,
   newImplementationCards: 3
@@ -409,7 +410,8 @@ function verifyFunctionalPlan(oldText, currentText, metadata) {
   if (!HASH_RE.test(metadata.frozenPlan?.sha256 ?? '')) fail('frozen plan sha256');
   if (sha256(oldBytes) !== metadata.frozenPlan.sha256) fail(`frozen-plan: sha256 drift for ${metadata.frozenPlan.file}`);
   if (metadata.frozenPlan?.gitRef !== S0_REF) fail('frozen plan gitRef');
-  if (metadata.functionalPlan?.file !== metadata.frozenPlan.file) fail('functional plan path');
+  if (metadata.frozenPlan.file !== FROZEN_PLAN || metadata.functionalPlan?.file !== UNIT_CONTRACTS) fail('functional plan path');
+  if (metadata.activePlan?.parallelFrom !== `S${PARALLEL_FROM}`) fail('parallel execution must begin at S4');
   const currentBytes = Buffer.from(asText(currentText));
   if (!HASH_RE.test(metadata.functionalPlan?.sha256 ?? '')) fail('functional plan sha256 missing');
   if (metadata.functionalPlan?.hashStatus !== 'sealed') fail('functional plan hashStatus is not sealed');
@@ -424,8 +426,8 @@ function verifyFunctionalPlan(oldText, currentText, metadata) {
   if (currentPlan.units.length !== CURRENT_COUNTS.mainUnits) {
     fail(`functional plan units: ${currentPlan.units.length} !== ${CURRENT_COUNTS.mainUnits}`);
   }
-  if (currentPlan.units.length + currentPlan.exits.length !== CURRENT_COUNTS.serialQueue) {
-    fail(`functional plan serial queue: ${currentPlan.units.length + currentPlan.exits.length} !== ${CURRENT_COUNTS.serialQueue}`);
+  if (currentPlan.units.length + currentPlan.exits.length !== CURRENT_COUNTS.entries) {
+    fail(`functional plan entry count: ${currentPlan.units.length + currentPlan.exits.length} !== ${CURRENT_COUNTS.entries}`);
   }
   const revision = revisionInfo(metadata);
   const oldIds = new Set(oldPlan.units);
@@ -659,11 +661,11 @@ function verifyCurrentCounts(metadata, currentPlan) {
   }
   if (metadata.expected?.functionalUnits !== CURRENT_COUNTS.mainUnits) fail('metadata functional unit count');
   if (metadata.expected?.functionalStageExits !== CURRENT_COUNTS.stageExits) fail('metadata functional exit count');
-  if (metadata.expected?.functionalSerialQueue !== CURRENT_COUNTS.serialQueue) fail('metadata functional serial queue');
+  if (metadata.expected?.functionalEntries !== CURRENT_COUNTS.entries) fail('metadata functional entry count');
   if (currentPlan.units.length !== CURRENT_COUNTS.mainUnits) fail('current functional unit count');
   if (currentPlan.exits.length !== CURRENT_COUNTS.stageExits) fail('current functional exit count');
-  if (currentPlan.units.length + currentPlan.exits.length !== CURRENT_COUNTS.serialQueue) {
-    fail('current functional serial queue');
+  if (currentPlan.units.length + currentPlan.exits.length !== CURRENT_COUNTS.entries) {
+    fail('current functional entry count');
   }
 }
 
@@ -778,8 +780,8 @@ export function verifyPlan(input) {
   if (metadata.formatVersion !== 1 || metadata.format !== 'dstu-active-plan/v1') fail('metadata format');
   if (metadata.activePlan?.file !== ACTIVE_PLAN) fail('active plan path');
   if (metadata.activePlan?.frozen !== false) fail('active plan must not be frozen');
-  if (metadata.frozenPlan?.file !== FUNCTIONAL_PLAN) fail('frozen functional plan path');
-  if (metadata.functionalPlan?.file !== FUNCTIONAL_PLAN) fail('live functional plan path');
+  if (metadata.frozenPlan?.file !== FROZEN_PLAN) fail('frozen functional plan path');
+  if (metadata.functionalPlan?.file !== UNIT_CONTRACTS) fail('live functional plan path');
   const oldPlanText = input.oldPlanText ?? readRequiredGit(
     readGitFile,
     metadata.frozenPlan.gitRef,
@@ -813,7 +815,7 @@ export function verifyPlan(input) {
     activeStageExits: parsed.exits.length,
     functionalUnits: functional.currentPlan.units.length,
     functionalStageExits: functional.currentPlan.exits.length,
-    functionalSerialQueue: functional.currentPlan.units.length + functional.currentPlan.exits.length,
+    functionalEntries: functional.currentPlan.units.length + functional.currentPlan.exits.length,
     revision: metadata.revision.id,
     next: progress.next,
     references: refs.size,
@@ -837,7 +839,7 @@ export function verifyAuthorizedPlanRevision(input) {
     functionalPlanSha256: sha256(Buffer.from(asText(liveBytes))),
     functionalUnits: functional.currentPlan.units.length,
     functionalStageExits: functional.currentPlan.exits.length,
-    functionalSerialQueue: functional.currentPlan.units.length + functional.currentPlan.exits.length,
+    functionalEntries: functional.currentPlan.units.length + functional.currentPlan.exits.length,
     revision: metadata.revision.id,
     next: progress.next
   };
@@ -872,13 +874,18 @@ export function queryCurrentQueue(id, input) {
     if (!card.startsWith(prefix)) fail(`current queue ${id}: unexpected historical card ${card}`);
     return `${id}/${card.slice(prefix.length)}`;
   });
-  const previous = functional.currentPlan.rows[functional.currentPlan.rows.indexOf(row) - 1];
-  const previousStage = Number(UNIT_RE.exec(id)[1]) - 1;
-  const inherited = [...row.dependencies, ...(previous ? [previous.id] : []), ...(previousStage >= 0 ? [`S${previousStage}.G`] : [])];
+  const stage = Number(UNIT_RE.exec(id)[1]);
+  const inherited = new Set(row.dependencies);
+  if (stage < PARALLEL_FROM) {
+    const { rows } = functional.currentPlan;
+    const previous = rows[rows.indexOf(row) - 1];
+    if (previous) inherited.add(previous.id);
+  }
+  if (stage > 0) inherited.add(`S${stage - 1}.G`);
   return {
     id,
     name: row.name,
-    dependencies: [...new Set(inherited)],
+    dependencies: [...inherited],
     declaredDependencies: row.dependencies,
     currentCardRefs,
     sourceUnits,

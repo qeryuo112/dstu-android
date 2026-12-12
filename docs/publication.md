@@ -9,7 +9,7 @@
 它不是私有旧提交的后代。公开目录可正常 clone、开发和提交，新代码继续受固定格式基线约束。
 
 排除 `logs/`、artifact、缓存、截图、签名密钥和发布二进制；只允许两份已审阅的 synthetic legacy
-ZIP 测试夹具，不包含旧验收日志或截图。Git 中的证据索引仅提供路径/大小/摘要，不公开归档正文。
+ZIP 测试夹具。`.agent-memory/` 和 `.workspace-recovery/` 只供本机使用，即使误加入 Git，导出和仓库检查也会拒绝。Git 中的证据索引仅提供路径/大小/摘要，不公开归档正文。
 索引中的私有绝对存储路径在导出时替换为 `PRIVATE_ARTIFACT_ROOT`；需要原始证据时由持有者自行设置
 `DSTU_EVIDENCE_ROOT`，不从公开仓库获取它们。
 

@@ -12,6 +12,7 @@ import {
   S1_ARCHIVE_HANDOFF,
   S2_ARCHIVE_HANDOFF,
   S2_PROGRESS,
+  loadContext,
   parseDependencyPlan,
   parsePlanDocument,
   queryCurrentQueue,
@@ -278,7 +279,7 @@ function makeFixture(options = {}) {
     OLD_S2_HANDOFF,
     S2_PROGRESS
   ].forEach(file => put(file, `frozen bytes for ${file}`));
-  put(PATHS.plan, functionalPlanText);
+  put('docs/unit-contracts.md', functionalPlanText);
   put(PATHS.queue, JSON.stringify(queue));
   put(ARCHIVE_HANDOFF, 'archived handoff bytes');
   put(S1_ARCHIVE_HANDOFF, 'archived S1 handoff bytes');
@@ -289,10 +290,10 @@ function makeFixture(options = {}) {
   const metadata = {
     formatVersion: 1,
     format: 'dstu-active-plan/v1',
-    activePlan: { file: ACTIVE_PLAN, frozen: false },
+    activePlan: { file: ACTIVE_PLAN, frozen: false, parallelFrom: 'S4' },
     frozenPlan: { file: PATHS.plan, gitRef: S0_REF, sha256: createHash('sha256').update(oldPlanText).digest('hex') },
     functionalPlan: {
-      file: PATHS.plan,
+      file: 'docs/unit-contracts.md',
       sha256: createHash('sha256').update(functionalPlanText).digest('hex'),
       hashStatus: 'sealed'
     },
@@ -337,7 +338,7 @@ function makeFixture(options = {}) {
       activeStageExits: 9,
       functionalUnits: 305,
       functionalStageExits: 10,
-      functionalSerialQueue: 315,
+      functionalEntries: 315,
       stages: ACTIVE_STAGES,
       firstUnit: 'S1.01',
       lastUnit: 'S9.19',
@@ -346,7 +347,7 @@ function makeFixture(options = {}) {
       currentQueue: {
         mainUnits: 305,
         stageExits: 10,
-        serialQueue: 315,
+        entries: 315,
         inheritedFrozenCards: 1774,
         inheritedFrozenScenarios: 3198,
         newImplementationCards: 3
@@ -381,7 +382,7 @@ test('accepts 305 functional units, 280 active units and nine ordered exits', ()
   assert.equal(result.activeStageExits, 9);
   assert.equal(result.functionalUnits, 305);
   assert.equal(result.functionalStageExits, 10);
-  assert.equal(result.functionalSerialQueue, 315);
+  assert.equal(result.functionalEntries, 315);
   assert.equal(result.currentQueue.inheritedFrozenCards, 1774);
   assert.equal(result.currentQueue.inheritedFrozenScenarios, 3198);
   assert.equal(result.currentQueue.newImplementationCards, 3);
@@ -723,6 +724,46 @@ test('query maps S2.16 to the S2.15 source card and S2.19 to old S2.16', () => {
   assert.deepEqual(shifted.sourceUnits, ['S2.16']);
   assert.deepEqual(shifted.currentCardRefs, ['S2.19/implementation']);
   assert.deepEqual(shifted.sourceCardRefs, ['S2.16/implementation']);
+});
+
+test('parallel queries retain the S3 sequence and use only declared inputs plus the previous gate from S4', () => {
+  const context = loadContext();
+  const query = id => queryCurrentQueue(id, context);
+  assert.ok(query('S3.27').dependencies.includes('S3.26'));
+  for (const id of ['S4.01', 'S4.23', 'S4.28', 'S5.26', 'S6.28', 'S7.25', 'S8.18', 'S9.13']) {
+    const card = query(id);
+    const gate = `S${Number(id[1]) - 1}.G`;
+    assert.deepEqual(card.dependencies, [...new Set([...card.declaredDependencies, gate])], id);
+    assert.ok(!card.dependencies.some(dep => dep.startsWith(id.slice(0, 3))), id);
+  }
+  assert.deepEqual(query('S4.23').dependencies, ['S1.13', 'S3.G']);
+  assert.deepEqual(query('S8.22').dependencies, ['S2.15', 'S8.13', 'S8.17', 'S8.20', 'S7.G']);
+  assert.equal(query('S7.38').dependencies.filter(id => id.startsWith('S7.')).length, 37);
+  assert.equal(query('S9.17').dependencies.filter(id => id.startsWith('S9.')).length, 15);
+});
+
+test('parallel contracts carry the inputs previously hidden by numeric order', () => {
+  const { functionalPlanText } = loadContext();
+  const { byId } = parseDependencyPlan(functionalPlanText);
+  for (const [id, input] of [['S4.05', 'S4.03'], ['S4.14', 'S4.03'], ['S5.14', 'S5.12'],
+    ['S6.16', 'S6.15'], ['S6.43', 'S6.27'], ['S6.44', 'S6.35'], ['S8.26', 'S8.11']]) {
+    assert.ok(byId.get(id).dependencies.includes(input), `${id} needs ${input}`);
+  }
+});
+
+test('changing the parallel cutover cannot silently re-serialize future units', () => {
+  const fixture = makeFixture();
+  fixture.metadata.activePlan.parallelFrom = 'S5';
+  assert.throws(() => verifyPlan(fixture), /parallel execution must begin at S4/u);
+});
+
+test('live contracts and the immutable historical source resolve independently', () => {
+  const context = loadContext();
+  const { functionalPlan, frozenPlan } = context.metadata;
+  assert.equal(functionalPlan.file, 'docs/unit-contracts.md');
+  assert.equal(frozenPlan.file, PATHS.plan);
+  assert.equal(context.exists(frozenPlan.file), false);
+  assert.equal(verifyPlan(context).functionalEntries, 315);
 });
 
 test('rejects unauthorized frozen file modification', () => {

@@ -1,0 +1,192 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-07T08:09:59.419Z",
+  "source": {
+    "repository": "dstu-android",
+    "ref": "HEAD",
+    "revision": "310df7e0fb68286be94b07b2b324a78d2c71f31b",
+    "selection": "worktree",
+    "entryCount": 19,
+    "trackedCount": 0,
+    "presentCount": 19,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-24-host-candidate-20261207/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-24-host-candidate-20261207/evidence.tar.gz",
+    "size": 30355,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "11c3bfb16ebba718edb5d8cb04477d6da2c5e632d0acd56b5f73c2c96b1a6aa5"
+    },
+    "manifest": {
+      "relativeLocation": "s3-24-host-candidate-20261207/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-24-host-candidate-20261207/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "d9eb0ed244aa31a218519e9e891dc304d40005c78c2c8e10e00291fc36d58a49"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s3-24-candidate-recovery.sha256",
+      "size": 165,
+      "sha256": "65704443d4f28bfa679a6615f61186b91f21c44ca43795d6ae396742a6edaaab",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-24-complexity-psi.json",
+      "size": 968,
+      "sha256": "71a2882fbc9a1a227986fd7c760b163035f52d9f045d7d411cf57f306f90dc17",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-24-final-base.txt",
+      "size": 41,
+      "sha256": "df2d3b29e8cdd9d9638564904b57b1fbd42bdd3c4d4c42a57091f3d10e5d98f6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-24-final-files.sha256",
+      "size": 6009,
+      "sha256": "614b7c9ece41fb69240b1fbd691318abbb511d6d52aa105adda41be612b74816",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-24-final-frozen-inputs.log",
+      "size": 260,
+      "sha256": "21129edc50901a4bfd0d4431d60bc15f53b38aae024f0c0b2781acbb9fcdcc42",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-24-final-repository-tests.log",
+      "size": 22170,
+      "sha256": "5cdd59504b56ca2e051757bc58197a1ed091ad9a2d31ab991334a1f6d609265c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-24-final-repository-verify.log",
+      "size": 14731,
+      "sha256": "19c12d7e41029cb7cdc9bf27a3e1dada9583eaee2cd6d523117cf4f8302e07de",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-24-independent-quality-release-jvm.log",
+      "size": 127070,
+      "sha256": "038821078f1e912d42d89fbf666edbc5615091e3b49541e0c9406e8276335565",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-24-independent-tests-summary.txt",
+      "size": 2087,
+      "sha256": "cbdcce726b4ca191a0f1d421e6216c0500080eef25555df09b0cecbe4c0e3661",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-24-initial-design-complexity.log",
+      "size": 28165,
+      "sha256": "d5880580393fdc02ebc5c05cec98ea76d76c9816f051bde4cc25dcbe9b690131",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-24-red-conversation-history-conflict.xml",
+      "size": 6003,
+      "sha256": "bf8e49fc8d4f2cbdef34abf3620fc5063dca01a2958b792b1f065ac5dd66a7b2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-24-scoped-storage-gate.log",
+      "size": 17780,
+      "sha256": "db9fe0e2dd809d4c0dd2e0b016b1e0aac47e0521183af61949eaf2b51e49c23d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-24-TEST-com.deepstudent.app.runtime.MainChatCompactionServiceTest.xml",
+      "size": 877,
+      "sha256": "c05a606f576174d15a94adbd7080bd60dd1f547e66a86d9872be446bd2335e3f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-24-TEST-com.deepstudent.app.runtime.S324CompactionConversationTest.xml",
+      "size": 856,
+      "sha256": "9d1c0094417facc314e2a141e1d7421f6e40129cc4f330bfc2f02de9adefc061",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-24-TEST-com.deepstudent.app.runtime.S324MemoryConversationTest.xml",
+      "size": 537,
+      "sha256": "1cec331a942b1a7c04598c363614de6968f050f14151ae0951bcfea774a0c471",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-24-TEST-com.deepstudent.app.runtime.S324MemoryFlushRecoveryTest.xml",
+      "size": 846,
+      "sha256": "6b6f920cfaddceb1ca18fa0454d06e7706668ab77622c0cac361faff61e6a871",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-24-TEST-com.deepstudent.features.chat.data.SqlChatCompactionStoreTest.xml",
+      "size": 1212,
+      "sha256": "7e026c6bbd3e3c7ae452e5de10f2ef4530008b2d062179cff0d4026b9896504d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-24-TEST-com.deepstudent.features.memory.backend.MemorySearchServiceTest.xml",
+      "size": 531,
+      "sha256": "0e5686efe1ffc4660361d06b3f95bc9c9eeac23dfce9cc94a132e5b307e21444",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-24-TEST-com.deepstudent.features.notes.data.SqlNoteMemoryStoreTest.xml",
+      "size": 972,
+      "sha256": "ca94f39829af0cc4de531b5f1f335f7b21bcb0bf1766bf3c9a25ab36365fe03e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

@@ -5,7 +5,7 @@
 在仓库根执行：
 
 ```bash
-npm run verify:repository       # 79 项显式登记、禁止原始 logs 入 Git、计划引用
+npm run verify:repository       # 模块登记、证据索引、计划引用和公开导出边界
 npm run test:repository         # 仓库、归档、CI 合同与工具回归
 npm run quality                # 格式、模块、架构/复杂度、build-logic 测试、覆盖率
 node tools/ci/unit-tests.mjs jvm
@@ -32,8 +32,7 @@ PR 不使用 `pull_request_target`，不获取私有基线或签名密钥；默�
 所有 job 有超时；PR 新提交取消旧 CI，主线和发布不自动取消。
 
 JUnit4 保留；同步流水线的新回归测试使用 Truth 1.4.5，避免整仓测试框架迁移。
-单测分片从显式登记模块生成，新插件类型若无法分类会报错，不能默默漏测。
-当前有 32 个 JVM 测试模块和 23 个 Android 测试模块。
+单测分片从显式登记模块生成，实际模块数以当次分片清单为准。新插件类型无法分类时检查失败。
 独立桌面备份 oracle 依赖 `S214_DESKTOP_FIXTURES`/Node 24，现有 3 个可选互操作用例
 缺少该输入时仍会按原合同跳过；CI 报告会显示 skipped，不代表桌面整体验收。
 
@@ -52,8 +51,7 @@ JUnit4 保留；同步流水线的新回归测试使用 Truth 1.4.5，避免整�
   拒绝漏登记、无构建文件的登记以及重复登记。可选 `:benchmark:startup` 仍只由
   `-Pdstu.benchmarkApp=true` 启用；校验并不擅自启用它。
 - **仪器测试**：API 26 和 36，x86_64 default 镜像，自动执行平台测试并上传 JUnit/XML、设备属性、logcat。
-  通过执行条目计数检查拒绝空套件或全部 skipped。整包原生引擎只支持 ARM64，
-  不把平台模拟器结果冒充整包真机、性能、死亡恢复或 S1/S2 验收签收。
+  通过执行条目计数检查拒绝空套件或全部 skipped。平台套件覆盖上述三个测试类。各单元按[设备测试规则](device-acceptance-prerequisites.md)复用公共清单、参数化窗口和运行方式，只为独有能力增加专项。整包 ARM64 真机、性能和进程恢复按各自验收要求单独取证。
 
 ## 原生构建输入与证据
 

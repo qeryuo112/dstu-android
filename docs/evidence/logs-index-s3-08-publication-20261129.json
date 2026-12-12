@@ -1,0 +1,80 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-11-28T18:26:26.741Z",
+  "source": {
+    "repository": "public",
+    "ref": "HEAD",
+    "revision": "6fef9b3dba97b937fa73366bfef0a116e2b6f223",
+    "selection": "worktree",
+    "entryCount": 5,
+    "trackedCount": 0,
+    "presentCount": 5,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-08-publication-20261129/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-08-publication-20261129/evidence.tar.gz",
+    "size": 28124,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "d0e7afc289ce28eb89175d23d5e94f26eeb9be1e5633b780e07789af8133c5f9"
+    },
+    "manifest": {
+      "relativeLocation": "s3-08-publication-20261129/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-08-publication-20261129/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "d08ff4a1366c8094e54763d2ba840f5ae6f6a569eb7099243f41e9efec96d62e"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s308-publish-git.log",
+      "size": 115,
+      "sha256": "124cdc6941b8e858fdcc05522e19684a39f857af7cd1aadc8cd41537c61f4728",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s308-publish-quality.log",
+      "size": 128935,
+      "sha256": "c5a5944a1a1381c33b33f0fcb70f0bba8d6bcdbf1de51c53e7ef6a27b30b5a56",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s308-publish-replay.log",
+      "size": 83163,
+      "sha256": "fe1b5fb8a17d8c0d9788975c2d0b34fbca2f074605f9b684c131766fdb9cae12",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s308-publish-repository.log",
+      "size": 26584,
+      "sha256": "a868224edbb05692df3deb4083912d931f27637fa0aff00f0fa00504781d6434",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s308-publish-source-revision.txt",
+      "size": 270,
+      "sha256": "f5e8873bd5fc9b4591749ba04693277081b74a87af46722165a2ce7dbca738dc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

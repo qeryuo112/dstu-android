@@ -1,0 +1,64 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-11-28T18:47:57.448Z",
+  "source": {
+    "repository": "dstu-android",
+    "ref": "HEAD",
+    "revision": "0a367cde96a54baae24af9ae40d04113289d2aa0",
+    "selection": "worktree",
+    "entryCount": 3,
+    "trackedCount": 0,
+    "presentCount": 3,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-11-kickoff-20261129/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-11-kickoff-20261129/evidence.tar.gz",
+    "size": 1437,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "bdc354f20df34a28157708424c2b1728dcecd340340d6aa4515856256aaed397"
+    },
+    "manifest": {
+      "relativeLocation": "s3-11-kickoff-20261129/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-11-kickoff-20261129/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "9c0fd8041fcfef16defa21783737a2bc448dc3d9605551c5c3b2ba8e2a84ebfd"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s311-android-schema-oracle.log",
+      "size": 357,
+      "sha256": "99329937db1b5b2ebb6c36778a2731f80844fc71de38c712658e94dc86b01af2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s311-frozen-usage-budget.log",
+      "size": 2101,
+      "sha256": "324df32a7604db54f4e315162ad7473ea5eab0ce815316f568074b689432195e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s311-frozen-usage-storage.log",
+      "size": 821,
+      "sha256": "0b73025af3ccfb1acaa475d67884cce0d4efaa3b8c5dd3938fe2b76c545782f8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

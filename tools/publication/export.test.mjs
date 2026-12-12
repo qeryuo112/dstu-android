@@ -12,6 +12,11 @@ test('public path policy rejects evidence, archives and credentials; retains rev
   }
   for (const path of ['app/src/main/Main.kt', 'docs/evidence/logs-index.json', 'gradle/wrapper/gradle-wrapper.jar', 'fixtures/legacy-mobile/legacy-mobile-standard-standard-v1.zip']) assert.doesNotThrow(() => assertPublicPath(path));
 });
+test('public path policy rejects local agent memory and workspace recovery', () => {
+  for (const path of ['.agent-memory/round-1/index.md', '.workspace-recovery/snapshot/manifest.json', 'nested/.agent-memory/round-2/fact.md']) {
+    assert.throws(() => assertPublicPath(path), /private\/generated path/u);
+  }
+});
 test('export imports no private ancestors and keeps a fixed public formatting base on update', t => {
   const base = mkdtempSync(resolve(tmpdir(), 'dstu-public-export-'));
   t.after(() => rmSync(base, { recursive: true, force: true }));

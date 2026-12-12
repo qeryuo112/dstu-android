@@ -4,20 +4,20 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { readFrozenManifest, hasFrozenHistory, readFrozenPlanningFile, verifyManifestInputs, verifyPrivateEvidenceIndex } from '../publication/frozen-inputs.mjs';
+import { FROZEN_PLAN, readFrozenManifest, hasFrozenHistory, readFrozenPlanningFile, verifyManifestInputs, verifyPrivateEvidenceIndex } from '../publication/frozen-inputs.mjs';
 import { readIndex } from '../evidence/evidence-store.mjs';
 import {
   CONFIG_FILE,
-  FUNCTIONAL_PLAN,
+  UNIT_CONTRACTS,
   verifyAuthorizedPlanRevision
 } from '../planning/verify-plan.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const S0_REF = '36511a1ba27ef2db7c45636162575a2b1c6564e8';
 export const EXPECTED_FROZEN_INPUTS = 286;
-export const AUTHORIZED_REVISION_PATH = FUNCTIONAL_PLAN;
+export const AUTHORIZED_REVISION_PATH = FROZEN_PLAN;
 export const frozenInputScopes = ['config', 'fixtures', 'desktop-increment', 'tools/baseline',
-  'NOTICE', FUNCTIONAL_PLAN];
+  'NOTICE', FROZEN_PLAN];
 const git = (...args) => execFileSync('git', args, { cwd: root, maxBuffer: 64 * 1024 * 1024 });
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -70,11 +70,11 @@ export function verifyFrozenInputs() {
     authorizedPath: AUTHORIZED_REVISION_PATH,
     expectedCount: EXPECTED_FROZEN_INPUTS,
     readOld: path => git('show', `${S0_REF}:${path}`),
-    readLive: path => readFileSync(resolve(root, path)),
+    readLive: path => readFileSync(resolve(root, path === AUTHORIZED_REVISION_PATH ? UNIT_CONTRACTS : path)),
     revisionVerifier: input => verifyAuthorizedPlanRevision({ ...input, metadata, queue, progress })
   };
   const result = privateHistory ? verifyHistoricalInputs(paths, historicalOptions) : verifyManifestInputs(manifest, {
-    ...historicalOptions, readPlan: () => readFrozenPlanningFile(S0_REF, FUNCTIONAL_PLAN),
+    ...historicalOptions, readPlan: () => readFrozenPlanningFile(S0_REF, FROZEN_PLAN),
   });
   const archivedPaths = privateHistory ? git('ls-tree', '-r', '--name-only', S0_REF, '--', 'logs')
     .toString('utf8').trim().split('\n') : manifest.privateEvidence.map(entry => entry.path);

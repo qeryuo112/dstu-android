@@ -1,0 +1,152 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-11-28T16:23:28.541Z",
+  "source": {
+    "repository": "evidence",
+    "ref": "HEAD",
+    "revision": "0a367cde96a54baae24af9ae40d04113289d2aa0",
+    "selection": "worktree",
+    "entryCount": 14,
+    "trackedCount": 0,
+    "presentCount": 14,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-09-10-local-20261129/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-09-10-local-20261129/evidence.tar.gz",
+    "size": 42116,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "03a26dff0f9c7f11093b57c1b63735a4b0161f41acba253744d4e9a561e40b8a"
+    },
+    "manifest": {
+      "relativeLocation": "s3-09-10-local-20261129/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-09-10-local-20261129/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "79e87b7fdbfbd4a8206c7c09a31c361326952e7f103597d6916e0b2ce265a70b"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s309-10-frozen-desktop-vitest.log",
+      "size": 935,
+      "sha256": "cae0badffac14d8313a45f53e1ff4d7f9b18d0f03353aa580b79d4707722ec25",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-10-gradle-final.log",
+      "size": 126283,
+      "sha256": "d042d27e8f1bbf3a54c6cee25dc15cc9a75d495db8d237f433efd55cc65e8f80",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-10-jvm-summary.json",
+      "size": 2327,
+      "sha256": "4a149c653af0542805eb0ce0cb942117a13e56c30e37ba8f3fef4ed706b997d9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-10-provider-oracles.log",
+      "size": 7874,
+      "sha256": "57f01dcaff02ff30b5d383a5272ebe7e121c0299a4bf0fb4261004c1e6e264d7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-10-repository-final.log",
+      "size": 26780,
+      "sha256": "83971018569f0f730ea9561c9f8d87ae26302a1fb88fa6545f647068edcd98ca",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-10-tested-worktree-files.sha256",
+      "size": 28288,
+      "sha256": "72c9c5cc7c35f9a3c1ed337667882a75c6ef97f34221a4a1f50016d59833c428",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-android-before.log",
+      "size": 11508,
+      "sha256": "ae7ee1ecfc9be9e4798208909246068577c11ff40c7def802056639d79bb84cd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-android-build-final.log",
+      "size": 24236,
+      "sha256": "591fe943eccfab538d9927e2e1d48b4be1a4357ff2bb21f1f33f7ab3bc58f997",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-android-chat-final.log",
+      "size": 7085,
+      "sha256": "79f95685a140d001064b1e9980e4b0cde36c55a0aa7d98279a7d606dce824d2e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-android-network-final.log",
+      "size": 1445,
+      "sha256": "6a3ede4edb34211d5dd8956b2caf58d8ee25baf733e4dd1424afb135a9eaeae2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-android-properties.txt",
+      "size": 12,
+      "sha256": "f0bc36c6cdd3d53a10418ba67fa89a215850ad9895b72a11c5cd998803c68184",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-android-run-final.log",
+      "size": 8899,
+      "sha256": "69a18a8ef458a05983211f6480f565a600293310b4451f4567f97c6d5a42d2f4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-app-before.log",
+      "size": 81922,
+      "sha256": "5a7574282598d4c193c11d90dee94196c762b377df25ff87e7c33ed12283e3d5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s309-isolated-android-test.init.gradle",
+      "size": 407,
+      "sha256": "459908dfd5d5d504a44ff87a6dd7bf931b75d0acb7950cc4bdf589159c793c16",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

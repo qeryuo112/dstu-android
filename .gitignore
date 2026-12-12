@@ -10,3 +10,7 @@ local.properties
 
 # Evidence logs are local-only. The portable index lives in docs/evidence/.
 /logs/
+
+# Per-round agent handoffs and reversible local workspace recovery.
+/.agent-memory/
+/.workspace-recovery/

@@ -97,11 +97,14 @@ test('browser verification fails with a localized report when frozen CSS changes
     const clone = resolve(tmp, 'dstu-node');
     mkdirSync(resolve(android, 'tools'), { recursive: true });
     mkdirSync(resolve(android, 'config/design'), { recursive: true });
-    mkdirSync(resolve(android, 'docs/plans'), { recursive: true });
+    mkdirSync(resolve(android, 'config/publication'), { recursive: true });
+    mkdirSync(resolve(android, 'tools/publication'), { recursive: true });
     cpSync(resolve(import.meta.dirname, '../baseline'), resolve(android, 'tools/baseline'), { recursive: true });
     cpSync(import.meta.dirname, resolve(android, 'tools/s1'), { recursive: true, filter: source => source === import.meta.dirname || /design-(data|source|verify)\.mjs$/.test(source) });
     cpSync(baselinePath, resolve(android, 'config/design/tokens.baseline.json'));
-    cpSync(resolve(import.meta.dirname, '../../docs/plans/2026-11-15-mobile-full-feature-refactor.md'), resolve(android, 'docs/plans/2026-11-15-mobile-full-feature-refactor.md'));
+    for (const file of ['tools/publication/frozen-inputs.mjs', 'config/publication/s0-inputs.json', 'config/publication/s0-functional-plan.md']) {
+      cpSync(resolve(import.meta.dirname, '../..', file), resolve(android, file));
+    }
     execFileSync('git', ['clone', '--quiet', '--shared', '--no-hardlinks', desktop, clone]);
     symlinkSync(resolve(desktop, 'node_modules'), resolve(clone, 'node_modules'), 'dir');
     const css = resolve(clone, 'src/styles/shadcn-variables.css');

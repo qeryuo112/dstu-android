@@ -1,0 +1,440 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-11-29T10:18:46.528Z",
+  "source": {
+    "repository": "dstu-s30914-phone-archive.GiunBmeO",
+    "ref": "HEAD",
+    "revision": "0a367cde96a54baae24af9ae40d04113289d2aa0",
+    "selection": "worktree",
+    "entryCount": 50,
+    "trackedCount": 0,
+    "presentCount": 50,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-09-14-v2232a-20261129/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-09-14-v2232a-20261129/evidence.tar.gz",
+    "size": 27633,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "685d514dd31398c97510476690aa675b70a7b92e846af7edd9190cff74cc00dd"
+    },
+    "manifest": {
+      "relativeLocation": "s3-09-14-v2232a-20261129/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-09-14-v2232a-20261129/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "aefe352ff0acf1bcf9466b866f70cdaafc3eb7808a59d63e12152ea024ef46cb"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s30914-apk-sha256sums.txt",
+      "size": 172,
+      "sha256": "80979c6b958bae3998b1eb642fa66aec683bc534a41d0aca0120f8624bb14ea1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-candidate.json",
+      "size": 1698,
+      "sha256": "a63ab4de9f4c21fd4922fb82502427a4b3bf8e32f652517f36bde5211c552a9b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-case-matrix.json",
+      "size": 23377,
+      "sha256": "9f2f333a1806e0f98c54c76b07add57d6a14fa41eb0a66a9428932640f0bec9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-dual-verification.json",
+      "size": 1311,
+      "sha256": "3e2184776cc75bdb3cbaeb6b6726fed72586c36f5ffedf4c37890b51f5f8beb2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-cleanup-independent.log",
+      "size": 49,
+      "sha256": "80e2b26c57278154385225f3b0b29a7ebe611506eed99d609efdc13af3c5e179",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-device-baseline.log",
+      "size": 126,
+      "sha256": "d346452c5548a8c38f6a3b3c4659e8624dcd49a28bf4168ce348e9096ee70697",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-foreground.log",
+      "size": 68,
+      "sha256": "649ca34f4e8fd1f0f259dc94e94ef6e04c30c446270e2b07936f1b94401af51e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-matrix-receipt.json",
+      "size": 1290,
+      "sha256": "236ff0279e36e163ca831adb4fee8007ab6bbf9f5901d312153240ff2462ee63",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-matrix-run.log",
+      "size": 1422,
+      "sha256": "f76ee4b3dc7eb6dc28a96111604b44c3f7479d0e9256fbd0cf6beef8e896588d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-repository-before-handoff.log",
+      "size": 7594,
+      "sha256": "4121eb34daedebf37addb5c619a972ee2fe2ae2dd0f0381dcfd451032705f4d5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-restart-receipt.json",
+      "size": 1716,
+      "sha256": "64578603d16def7d95a6218ef9f8bab0254421bd8399407615e1dfc0c765ae18",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-restart-run.log",
+      "size": 449,
+      "sha256": "4400bf6fe33901082313066aa59deead9e56efc79c07bd56072f11c3c2e122bf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-restart-s309-force-stop.json",
+      "size": 184,
+      "sha256": "3fa8be34f3c36f4a263ddc79fc8bdd57893875ea647f88e6e14f9a36b93436b9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-restart-s309-reopen.log",
+      "size": 774,
+      "sha256": "7e00d0a127a711ebafd6daf957a8a32365d032a387615fcc32ef3431769effd9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-restart-s309-restart-events.log",
+      "size": 199,
+      "sha256": "b189cdaa587bc48b5b5b5f3d9d201c8ca064bd2cfc02f989a539d6c7a4012070",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-restart-s309-writer.log",
+      "size": 447,
+      "sha256": "9af3040c886a60f6d9517759b06383f0c84b69be299448edd673f302ac90d2cc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.09-S303TurnDeviceTest.log",
+      "size": 3483,
+      "sha256": "aaa99ff01c1bc4fb9fed1ccecc295c3bfbf4898fe2eed7d0de4121281ae55345",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.09-S309SseBoundaryTest.log",
+      "size": 8309,
+      "sha256": "9e73130eacc163712800815dcbc4393a3746e943febccfc3bc1cfb1906334f96",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.09-S309StreamBoundaryAndroidTest.log",
+      "size": 3002,
+      "sha256": "fc7709b32a69c281964499f01dfb1ad62a9a424907225e812594f39831a4a8d1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.09-S309TurnSupervisorIntegrationTest.log",
+      "size": 1515,
+      "sha256": "d517e0955ad752d46b3954809b4a28fbb59b994542c1a55484f0bf1253906248",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.10-AssistantBlockReducerTest.log",
+      "size": 33513,
+      "sha256": "73bf4d77eb4219161af8f22092487eef9be94e69fc81c23c84d1c2e528a9e9c2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.10-S310ProviderFrameReopenTest.log",
+      "size": 3548,
+      "sha256": "59e6a58bd4e181227d5acf3b16af51ed4e07ad82e09b47bc12311bb35598c48c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.10-S310ProviderFrameReplayTest.log",
+      "size": 4305,
+      "sha256": "da3f87721fe51801d6046c2319b14b0eb706faae3bec7fb3269aeb2c185b4c2c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.11-ChatUsageNormalizerTest.log",
+      "size": 7771,
+      "sha256": "c91d0c9cd154d98690edf3d5922dc49048ba0fc310c108d2aaad37439b3b0ec2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.11-S311UsageLedgerDeviceTest.log",
+      "size": 6288,
+      "sha256": "23bd083b789b7ff7dc2582d0ba66d83caeeb219b65490afd012d4aff7fc097c1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.11-S311UsageProjectionAndroidTest.log",
+      "size": 872,
+      "sha256": "8a4924b6a6800ef7ccc5f001b93af4ba672256887eaf7aa74e49cd96519aaa65",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.11-SqlChatUsageDailyReaderTest.log",
+      "size": 5037,
+      "sha256": "e5cc7162fcd802ce1d961a139069d2935fdc0f95ac2c803e426b9f7c96aa7c84",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.12-ContextCompilerTest.log",
+      "size": 5783,
+      "sha256": "9920cff4e83ea9847e94d81c94778314cfcc96d3687b3e3ae7f55719c010329a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.12-S312ContextReopenDeviceTest.log",
+      "size": 2917,
+      "sha256": "790fe5d071e200f9d78bf881f8be05992aea64fd732d393d8fc10abfd5ffd014",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.13-BoundedAttachmentReaderTest.log",
+      "size": 7856,
+      "sha256": "9fbd770fd2fc8dd391520b8747cc46319b95305345ee6d2715debdf579bba108",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.13-ChatAttachmentBudgetsTest.log",
+      "size": 1616,
+      "sha256": "0f129d0ce0ec5ce2990dc6d341fc20c3f579e95622fd64fc0f391e52261d8ac5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.13-DeepSeekDocumentUploaderTest.log",
+      "size": 2376,
+      "sha256": "9b5a228ff8695fa1a9bbeb3183325ea41791a237ee45d131f68d6a6517a5d364",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.13-PdfTextExtractorTest.log",
+      "size": 1563,
+      "sha256": "cdf9801edf2ee6f52eb683845f019f8ac6b91dc9dbf861be8049ab3053721e89",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.13-PrepareChatAttachmentsTest.log",
+      "size": 1601,
+      "sha256": "50ec672557286416de4f636a175e26d5114b5bae450e7ae15d2d42c22ccc3574",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.13-ProviderMediaPartEncoderTest.log",
+      "size": 7962,
+      "sha256": "27cd539ce4ca7a5aa5c846cd97325a1f18c8f2fb07caabf6e2a50e95ab4dc1c3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.13-ProviderMediaPartsTest.log",
+      "size": 4864,
+      "sha256": "fed2b202d9a20df612273c65591d9525908732a079e77b72ea3b62a22a79f3e5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.13-S313AttachmentCandidateAndroidTest.log",
+      "size": 2402,
+      "sha256": "46c1df2b540e52a2bf3b84335f33e681a2d88e295264ef089eb5b6a8c7325da8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.13-S313AttachmentUploadLoopbackTest.log",
+      "size": 842,
+      "sha256": "edff984fa1562b5c9090fb841e164b89efc6ff5e63dbd5aa0615199308a880d7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.13-S313NativePdfCandidateAndroidTest.log",
+      "size": 2360,
+      "sha256": "86771b30a1d4b415c3ed14bd090dc997ad68453ae531dc8f7bb3ae79f81a266e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.13-S313PdfCancelDeviceTest.log",
+      "size": 899,
+      "sha256": "ae965bf398ab11756fc8b757b09f63dac64506fc457896320b7ef5d15b9b1696",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.13-S313PdfPrepareSupplementDeviceTest.log",
+      "size": 3040,
+      "sha256": "e5f8940e971a2f8a69a8e1ababd665bab27d36dc63236cd80a5c010886027f9a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.13-S313UploadLoopbackDeviceTest.log",
+      "size": 3054,
+      "sha256": "357fb33c8c8c2018dc7ec5b7756bf3c12f869c6c04872d0430adcf748d8c92db",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.14-S314CapabilityDirectoryTest.log",
+      "size": 3118,
+      "sha256": "cbafe60d4f43e16ac7c4a5b466ae7b59678c63268ecfde56c418b510f5525c8d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.14-S314TokenizerCancellationTest.log",
+      "size": 2363,
+      "sha256": "41eda45d924ecaa5e6182f0c79a62852c66f314f92467ea9acc353acb3496e07",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.14-S314TokenizerCandidateAndroidTest.log",
+      "size": 1591,
+      "sha256": "8d87d7f8f322364a8d610d7241213caf65eb0ea11c20d79cd617920afc11f73d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-S3.14-S314TokenizerTest.log",
+      "size": 8395,
+      "sha256": "08dcdb61333be847527786fbdc04b89141e02edae01015319c0c9250d9dd01df",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-seal-verify.log",
+      "size": 205,
+      "sha256": "2c86a9b9ad998c04f50016880be95b99242953e6f073e2afb7a5c6d63ec58ad5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-phone-test-summary.json",
+      "size": 53082,
+      "sha256": "38c4ef4c41f19c16a6bc3a22a3ecd87f33b8db2108b530bce31103b376c838b7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-tablet-raw-manifest-check.log",
+      "size": 63,
+      "sha256": "981ec28f1b41580cb2b7234ade4ab2a7b4c9d6366caafabdc35476d59a8e0e47",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s30914-verify-dual.mjs",
+      "size": 6935,
+      "sha256": "4bf393bc51f028d03191c72d05de9cf3fd222b282f9834b9d991f649f0206652",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

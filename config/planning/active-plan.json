@@ -1,12 +1,13 @@
 {
   "formatVersion": 1,
   "format": "dstu-active-plan/v1",
-  "generatedAt": "2026-11-23T01:26:09+08:00",
+  "generatedAt": "2026-12-12T18:10:17+08:00",
   "unit": "planning.active-plan-integrity",
   "activePlan": {
     "file": "docs/plans/2026-11-16-native-modular-execution-plan.md",
     "role": "effective-execution-plan",
-    "frozen": false
+    "frozen": false,
+    "parallelFrom": "S4"
   },
   "frozenPlan": {
     "file": "docs/plans/2026-11-15-mobile-full-feature-refactor.md",
@@ -15,10 +16,10 @@
     "role": "frozen-functional-acceptance-source"
   },
   "functionalPlan": {
-    "file": "docs/plans/2026-11-15-mobile-full-feature-refactor.md",
-    "sha256": "4a56463ee935f16218f5d9a1b5ca05c30f2eb5163976cd3e27cb7fe0261524ca",
+    "file": "docs/unit-contracts.md",
+    "sha256": "2629540f1539b51c9169c4d58f6f582ee83113f3a97ebffcec895cf98f9fb67d",
     "hashStatus": "sealed",
-    "role": "live-functional-plan"
+    "role": "unit-acceptance-contracts"
   },
   "frozenQueue": {
     "file": "config/execution-plan.json",
@@ -120,6 +121,87 @@
         ],
         "additionalDependencies": []
       },
+      "S4.05": {
+        "fields": [],
+        "additionalDependencies": [
+          "S4.03"
+        ]
+      },
+      "S4.07": {
+        "fields": [],
+        "additionalDependencies": [
+          "S4.03"
+        ]
+      },
+      "S4.10": {
+        "fields": [],
+        "additionalDependencies": [
+          "S4.03"
+        ]
+      },
+      "S4.14": {
+        "fields": [],
+        "additionalDependencies": [
+          "S4.03"
+        ]
+      },
+      "S4.17": {
+        "fields": [],
+        "additionalDependencies": [
+          "S4.03"
+        ]
+      },
+      "S4.21": {
+        "fields": [],
+        "additionalDependencies": [
+          "S4.03"
+        ]
+      },
+      "S5.14": {
+        "fields": [],
+        "additionalDependencies": [
+          "S5.12"
+        ]
+      },
+      "S5.15": {
+        "fields": [],
+        "additionalDependencies": [
+          "S5.12"
+        ]
+      },
+      "S5.16": {
+        "fields": [],
+        "additionalDependencies": [
+          "S5.12"
+        ]
+      },
+      "S6.16": {
+        "fields": [],
+        "additionalDependencies": [
+          "S6.13",
+          "S6.14",
+          "S6.15"
+        ]
+      },
+      "S6.27": {
+        "fields": [],
+        "additionalDependencies": [
+          "S6.04"
+        ]
+      },
+      "S6.43": {
+        "fields": [],
+        "additionalDependencies": [
+          "S6.03",
+          "S6.27"
+        ]
+      },
+      "S6.44": {
+        "fields": [],
+        "additionalDependencies": [
+          "S6.35"
+        ]
+      },
       "S8.02": {
         "fields": [
           "deliverable",
@@ -198,6 +280,12 @@
           "acceptance"
         ],
         "additionalDependencies": []
+      },
+      "S8.26": {
+        "fields": [],
+        "additionalDependencies": [
+          "S8.11"
+        ]
       }
     },
     "startsAt": "S2.16",
@@ -286,7 +374,7 @@
     "activeStageExits": 9,
     "functionalUnits": 305,
     "functionalStageExits": 10,
-    "functionalSerialQueue": 315,
+    "functionalEntries": 315,
     "stages": [
       "S1",
       "S2",
@@ -322,7 +410,7 @@
     "currentQueue": {
       "mainUnits": 305,
       "stageExits": 10,
-      "serialQueue": 315,
+      "entries": 315,
       "inheritedFrozenCards": 1774,
       "inheritedFrozenScenarios": 3198,
       "newImplementationCards": 3
@@ -343,6 +431,6 @@
       "Gradle project creation, build or device runtime",
       "functional acceptance execution or implementation"
     ],
-    "note": "The frozen queue and S0 receipt remain historical bytes. The current functional plan is validated as a revision against S0_REF; the active plan is validated separately as the S1-S9 responsibility view. currentQueue.inheritedFrozenCards and inheritedFrozenScenarios are inherited historical counts, not current totals; the three remediation units use separate current implementation card IDs and retain their historical source cards/scenarios for provenance only."
+    "note": "The active plan governs execution. From S4 each unit needs its declared inputs and the preceding stage gate. The live contract catalogue preserves acceptance and the S2 mapping. Only the historical S0 snapshot carries a serial schedule; inherited cards and scenarios are provenance for the three separate remediation cards."
   }
 }
