@@ -1,14 +1,21 @@
 # S3 交接：对话、模型与 Agent
 
-**当前阶段：S3.27 聊天 Compose 纵切。** [主线回执](../config/stages/s3-progress.json)已签至 S3.26，`next=S3.27`，S3.G 待签。
+**当前阶段：S3.28 聊天跨端同步。** [主线回执](../config/stages/s3-progress.json)已签至 [S3.27 聊天 Compose 纵切](#s3-27)，`next=S3.28`，S3.G 待签。
 
 ## 开工检查
 
-1. 按[开工清单](../AGENTS.md)核对[活动计划](../config/planning/active-plan.json)、[S3 单元合同](unit-contracts.md#s3)及[分层与并行执行计划](plans/2026-11-16-native-modular-execution-plan.md)。用 `node tools/planning/verify-plan.mjs --query S3.27` 查询当前卡和依赖。正式进度读取集成基线的回执；隔离分支的结论按受测版本和范围使用。
+1. 按[开工清单](../AGENTS.md)核对[活动计划](../config/planning/active-plan.json)、[S3 单元合同](unit-contracts.md#s3)及[分层与并行执行计划](plans/2026-11-16-native-modular-execution-plan.md)。用 `node tools/planning/verify-plan.mjs --query S3.28` 查询当前卡和依赖。正式进度读取集成基线的回执；隔离分支的结论按受测版本和范围使用。
 2. [S2.G 回执](../config/stages/s2-progress.json)与[出口证据](evidence/logs-index-s2-g-20261125.json)确认阶段入口。查阅[核验教训](archive/handoff-s2.md#s2-verification-lessons)、[后续验收](archive/handoff-s2.md#s2-follow-up-acceptance)、[来源锁](../config/source-lock.json)与[共享 schema 锁](../config/schema/final-lock.json)。下文桌面路径来自 `dstu-node@e6b2657`，Android 参考来自 `Operit@7a39941`，终端子模块为 `e464668`。
 3. 涉及 UI 或系统能力，先确定[代码分支](plans/2026-11-16-native-modular-execution-plan.md#device-design)和[共用清单、环境参数与专项](device-acceptance-prerequisites.md)。[测试局限](test-limitations.md)记录验证范围及缺口。设备数字按单元、候选和每台设备分别读，累计回归存在重叠。
 
-本页按[规则第 2 条](rules/rules.txt)归并，核对时间 `2026-12-12T20:07:31+08:00`，主线 `4cc5403`。每个单元保留合同与关键实现、验证与接续两条。时间均为 Asia/Shanghai；完整提交、时间、受测输入和摘要查阶段回执及对应索引。早期失败、定向复跑与最终整组结果分开。
+本页按[规则第 2 条](rules/rules.txt)归并，核对时间 `2026-12-12T22:52:03+08:00`。每个单元保留合同与关键实现、验证与接续两条。时间均为 Asia/Shanghai；完整提交、时间、受测输入和摘要查阶段回执及对应索引。早期失败、定向复跑与最终整组结果分开。
+
+<a id="s3-27"></a>
+
+## S3.27 聊天 Compose 纵切 · 已签收
+
+- **合同与关键实现（12-10 至 12-12）**：`S3.27/implementation` 前置 S3.10、S3.15、S3.17、S1.11、S1.12、S3.26、S2.G 均已签。由 `WorkspaceChatEntry` 接入既有聊天、变体、工具审批与账本端口。桌面 `BlockingApprovalBar.tsx:175–251` 提供摘要、详情与一次性决策语义；Operit `ChatScreenContent.kt` 参考分区布局。早期[正式发送缺票、输入不可见](evidence/logs-index-s3-27-local-reverify-20261210.json)与[短横屏审批不可见](evidence/logs-index-s3-27-completion-checkpoint-20261210.json)在[续验](evidence/logs-index-s3-27-local-reverify-20261211.json)后收敛：`2355d4f` 固定输入、发送/停止和票据操作；`5e7c358` 显式启动测试宿主；`9afa6ed` 保持软键盘切换中的输入区；`6756c65` 在 UI 审批用例替换原值。[共享输入夹具](evidence/logs-index-s3-27-ime-047f16c4-20261212.json) `047f16c41523` 落在 `e3bcae4`。12-12 20:52，按用户反馈在 V2232A 截图确认：紧凑面板给设置区只留 16 dp，服务地址仅露 48/195 px，原交集判据漏检。新断言在旧 App 两处复现。`16b08d3` 按实际余高分配展开视口，获焦字段随视口变化自动滚入，收起后保留固定消息与审批操作。两条正式路径共用[六项用例与完整可见判据](s3-27-test-package.md)。
+- **验证与接续（2026-12-12T22:52:03+08:00）**：12-11 的[本机通过](evidence/logs-index-s3-27-final-local-20261211.json)属于 `2355d4f`，[平板两组各 6/6](evidence/logs-index-s3-27-tablet-ipa2475-20261211.json)属于 `5e7c358`。12-12 13:01 已更正隔离分支的局部 `next=S3.28` 与回执草稿混用旧结果的问题，正式状态看主线。`6756c65` 的[模拟器四组和 V2232A 两组](evidence/logs-index-s3-27-6756c65-phone-v2232a-20261212.json)各 6/6，iPA2475 同包默认三轮均 4/6，`S327FormalChatDeviceTest.kt:157`、`S327FormalChatUiApprovalDeviceTest.kt:192` 等待 15 秒超时。仓外 `s3-27-phone-verify-20261212-092002-0hZU1S/tablet-default-6756c65{,-r2,-r3}/` 存 `default.log` 和 `receipt.json`，同级 `tablet-ime-diagnose-6756c65` 为诊断。高窗同 App 改正强制缩高假设后 4/6 → 6/6；`047f16c4` 双机旧用例虽通过，地址栏缺陷另按截图修正。中间候选 `9847dedd` 的平板宿主和旋转采集异常已保留，稳定配置后两组通过；收敛布局参数后以[最终候选 `2a11b5bb9fdb` 与归档](evidence/logs-index-s3-27-2a11b5bb-20261212.json)为准。构建基线 `e3bcae4` 加四文件补丁与实现提交 `16b08d3` 一致。质量门禁、902 项单测、模拟器五组 30/30 通过；同一对 ARM64 APK 在手机和平板各重建、外部旋转 6/6，32 次输入均回读。手机首组缺 UID 日志，按同包整组复跑计入。审批前后同票据、授权与执行各一次、拒绝和取消无工具副作用，返回后会话和 SQLite 账本一致。双机隔离包已清理，方向、输入法与 ADB reverse 已复核。[回执](../config/stages/s3-progress.json)接续 S3.28 聊天跨端同步。
 
 ## 已签单元的证据口径
 

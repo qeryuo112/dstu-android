@@ -1,0 +1,400 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-11T02:43:49.910Z",
+  "source": {
+    "repository": "dstu-android",
+    "ref": "HEAD",
+    "revision": "819b3502b1131157f7afeb31a5898f282b80270a",
+    "selection": "worktree",
+    "entryCount": 45,
+    "trackedCount": 0,
+    "presentCount": 45,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-27-local-reverify-20261211-SI1gO7qn/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-27-local-reverify-20261211-SI1gO7qn/evidence.tar.gz",
+    "size": 1935342,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "16480e0530d8e7892fc7c61996f4966f7d0482aee296bb1f6a75dba84b7ce16c"
+    },
+    "manifest": {
+      "relativeLocation": "s3-27-local-reverify-20261211-SI1gO7qn/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-27-local-reverify-20261211-SI1gO7qn/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "d3abb683528be2ac293b8afbca505a5906b3ddaa357e05c679817617f18ef349"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s3-27-local-20261211-commands.txt",
+      "size": 2325,
+      "sha256": "3ec6117d4de713bcb7ae5637fa238243dd515f13b018435900807096267383d5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-phone-siy4Wyx2--apks.sha256",
+      "size": 358,
+      "sha256": "1afd2e1f6dc39009f7c8566f8a35b0a30d6516e764198b079eb7d7ae23ebb49f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-phone-siy4Wyx2--app-badging.txt",
+      "size": 5678,
+      "sha256": "afb883dc5257a447fef2af2452e774d64ede53403b791f327c656a0d072466dc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-phone-siy4Wyx2--emulator.log",
+      "size": 8898,
+      "sha256": "799bae3cb2a68a32e9b80653df8b7d20e8264698a1af255e732c8c108912028b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-phone-siy4Wyx2--host.log",
+      "size": 9097,
+      "sha256": "f9b822ec15ae6da36db7b3a68cf55b82c3b40619fb42f07755353aff10f85de0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-phone-siy4Wyx2--instrumentation.log",
+      "size": 8306,
+      "sha256": "acacec1484fbf8ae76b1c4dd525913674d8c9754a3c337d37867759ad838887e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-phone-siy4Wyx2--logcat.txt",
+      "size": 3523242,
+      "sha256": "3adafb2b6442a3a532dfe4c34776eb4f16654c2c35736dc4ee1d6370e434bfde",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-phone-siy4Wyx2--rotation-driver.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-phone-siy4Wyx2--selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-phone-YeX4YdtO--apks.sha256",
+      "size": 358,
+      "sha256": "1afd2e1f6dc39009f7c8566f8a35b0a30d6516e764198b079eb7d7ae23ebb49f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-phone-YeX4YdtO--app-badging.txt",
+      "size": 5678,
+      "sha256": "afb883dc5257a447fef2af2452e774d64ede53403b791f327c656a0d072466dc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-phone-YeX4YdtO--emulator.log",
+      "size": 8898,
+      "sha256": "9f9c3499b32a31d374b9d643c32939517f24eb18fef8bb8cf683ff45334f3dc8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-phone-YeX4YdtO--host.log",
+      "size": 9978,
+      "sha256": "466c4c941209e41b9281ae664305373c10d543ce50774b1e0cc4d879fada90bc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-phone-YeX4YdtO--instrumentation.log",
+      "size": 8306,
+      "sha256": "52275b691eff165a45215379712c49368a3bcae87f3af2666533c18bfdfa446f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-phone-YeX4YdtO--logcat.txt",
+      "size": 3673263,
+      "sha256": "1658b1bd69cb0d08e3ac11d7a310ea879516693b7fa738a0974da5271637b71c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-phone-YeX4YdtO--selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-wide-ao6rTXSw--apks.sha256",
+      "size": 358,
+      "sha256": "1afd2e1f6dc39009f7c8566f8a35b0a30d6516e764198b079eb7d7ae23ebb49f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-wide-ao6rTXSw--app-badging.txt",
+      "size": 5678,
+      "sha256": "afb883dc5257a447fef2af2452e774d64ede53403b791f327c656a0d072466dc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-wide-ao6rTXSw--emulator.log",
+      "size": 8898,
+      "sha256": "860b339d92792bd192871ca626d386732257193781efa5d61e8f88c5069f00cc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-wide-ao6rTXSw--host.log",
+      "size": 10028,
+      "sha256": "45727b9e36f7915e61404123fa88c6111f04ed0701b79d8576f4d470aca11ed4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-wide-ao6rTXSw--instrumentation.log",
+      "size": 8306,
+      "sha256": "8acc71e52aa39ab4005657e34870bc5ae5c7ae530a8b9057af2206071a82da96",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-wide-ao6rTXSw--logcat.txt",
+      "size": 3717472,
+      "sha256": "1d3769a2dfd7aa1cf585c3d911ec8222e7664731afe6b0833c54f48857b7252b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-wide-ao6rTXSw--selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-wide-jYmByY3v--apks.sha256",
+      "size": 358,
+      "sha256": "1afd2e1f6dc39009f7c8566f8a35b0a30d6516e764198b079eb7d7ae23ebb49f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-wide-jYmByY3v--app-badging.txt",
+      "size": 5678,
+      "sha256": "afb883dc5257a447fef2af2452e774d64ede53403b791f327c656a0d072466dc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-wide-jYmByY3v--emulator.log",
+      "size": 8898,
+      "sha256": "56fdde2ddf2140c3b4c5ce71ecc605cb1104d8deb8b0fba2bffb3c8cc316284a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-wide-jYmByY3v--host.log",
+      "size": 9147,
+      "sha256": "ff3339ec3c25775d5fcb1e41ec558f2217736f0e035407bf07fc25f12cecab3f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-wide-jYmByY3v--instrumentation.log",
+      "size": 8306,
+      "sha256": "f8057359b0914143152f7f5995d8865c1cb9795a510bd318373a350d47fd2c69",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-wide-jYmByY3v--logcat.txt",
+      "size": 3592739,
+      "sha256": "f567972c773ee2065a90c2c1c25df355921fa2e0480be7c81bd7777bf0c5b2f4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-wide-jYmByY3v--rotation-driver.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-emulator--emulator-wide-jYmByY3v--selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-frozen-inputs.log",
+      "size": 260,
+      "sha256": "595abed00c629a2df6ab7d568cd672234dc70a0d94e4ab16d7108fe144c9ed8a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-gradle-host.log",
+      "size": 49537,
+      "sha256": "053523927db18c5f5930cedd06493ad0e4567a0c65074f9c200401ae2ca0f2e3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-gradle-jvm-compile.log",
+      "size": 143964,
+      "sha256": "4b74328523b98cce705379bb1e6c88a995df7258a580e87be9a8b12fc924cede",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-gradle-x86-assemble.log",
+      "size": 112256,
+      "sha256": "fc513130e8e95f4b4ce97d7e61d080eecc4d30740c4ec1af7967455a2522e095",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-local-results.json",
+      "size": 2476,
+      "sha256": "4b583b89044c2a8cc46ef9baf9cb098a634ae5fc7a6c6e33b891d6f53990c00a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-phone-default-run.log",
+      "size": 10107,
+      "sha256": "1ad71c68fe3e9cefaffaa8fe2fec3cede3b0d6dff6f5618a91b3d341e98db8e1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-phone-rotation-run.log",
+      "size": 9226,
+      "sha256": "a351a769e4c98bcca3c4afedc7ee2bbddcda8ea1b8bd4b31fcd2b84c35cf534d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-repository-tests.log",
+      "size": 22164,
+      "sha256": "67a1b131790ed2fa69ac7fd73155ddbd0910455e5638d43d69dd1ce2050a6bab",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-repository-verify.log",
+      "size": 15492,
+      "sha256": "095fbe89ab386524d147c877d12c0183df4309b2dff9a4b2c146575c4b814bfd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-SHA256SUMS",
+      "size": 358,
+      "sha256": "1afd2e1f6dc39009f7c8566f8a35b0a30d6516e764198b079eb7d7ae23ebb49f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-source-lock.log",
+      "size": 2682,
+      "sha256": "8b4bf7fa2c97e363716d39d502d283a17e99006976f4355e4c251524da83556d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-wide-default-run.log",
+      "size": 10156,
+      "sha256": "f84f30603c9ea203220824952502673fdede36e54e6a67b5adcd28d5caa2191e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-27-local-20261211-wide-rotation-run.log",
+      "size": 9275,
+      "sha256": "22ea620d2590798f73c54064824a8e1bf4499ee14c9cca285b4d592a800add5f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

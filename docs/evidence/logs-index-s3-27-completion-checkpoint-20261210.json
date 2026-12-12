@@ -1,0 +1,2736 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-10T15:26:45.425Z",
+  "source": {
+    "repository": "dstu-android",
+    "ref": "HEAD",
+    "revision": "63e35ca5ed8cc609af84ce152157b52e1d5786ab",
+    "selection": "worktree",
+    "entryCount": 337,
+    "trackedCount": 0,
+    "presentCount": 337,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-27-completion-checkpoint-20261210/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-27-completion-checkpoint-20261210/evidence.tar.gz",
+    "size": 6430939,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "36448c7a06e4d8b4833983fd98cfdd544b3c288699210567a6d09e03eba81c22"
+    },
+    "manifest": {
+      "relativeLocation": "s3-27-completion-checkpoint-20261210/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-27-completion-checkpoint-20261210/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "ae1d69ae27cb7650941a808ab487e78894003aff0564e75eea84544c8011beeb"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s327-completion-0001-all-candidate-apks.sha256",
+      "size": 1244,
+      "sha256": "40c175bdeb90770075632612c150ae815ef478a9b988484b1dbc53b718e2cb7e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0002-avd-create.log",
+      "size": 267,
+      "sha256": "b3019eeb5c6a4095a3af95da81a9fc84f7892640070774ceb281b4abf62c69ea",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0003-continuation-source.txt",
+      "size": 203,
+      "sha256": "1636dcc01f7df2adf0106b06648ae723a686a071fff3efe677dde09458d5c603",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0004-continuation-status.json",
+      "size": 2338,
+      "sha256": "80720cf89849f4047e255f401dbb483ecd014d4010e25e1ca94b26ee95581d6b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0006-apks.sha256",
+      "size": 336,
+      "sha256": "c9ae0020cb8516fe30b296bce6481b63ea6efd8f20da0f07753960e2dfe305dc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0007-app-badging.txt",
+      "size": 5678,
+      "sha256": "afb883dc5257a447fef2af2452e774d64ede53403b791f327c656a0d072466dc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0008-emulator.log",
+      "size": 8898,
+      "sha256": "87b836f8f58e087e1d7a0c12c5d3608abf91de8835b6ff848534bd6b74f24c23",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0009-host.log",
+      "size": 9978,
+      "sha256": "4da006edc35f4adab6c22aaaff3bc28fa484cf965b3da7c5d665281714550b9b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0010-instrumentation.log",
+      "size": 8306,
+      "sha256": "652c78189af86ec2a44bba12114119f67fa6bda12376af5e6251db561d715155",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0011-logcat.txt",
+      "size": 3601604,
+      "sha256": "60d803961a55b1d8cdd7a273be1b38829769818875dad9efaa6c29739efe775b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0012-selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0014-apks.sha256",
+      "size": 346,
+      "sha256": "9619bb985711dfd6ee670bd8c58d463d5b7b256193e13fe69a2d226644a3aac6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0015-emulator.log",
+      "size": 8898,
+      "sha256": "445d91ebd8a366cf8fc24ae2b3e3398b60f6c7d0694f842336118ea0d3a8198f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0016-host.log",
+      "size": 5627,
+      "sha256": "9428ba5c210f579f45ca510cc9b1c93ee3220ccb76081d248fa5bf5a1f7de860",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0017-instrumentation.log",
+      "size": 4542,
+      "sha256": "41f42000f196522b84894b049165cd2d8c0139d8c1883cf7e049e6a42f5179c9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0018-logcat.txt",
+      "size": 3299642,
+      "sha256": "f30a23b926cce7904b5ccb846e738711ceb0c17783b0c467f87a6afbfc002449",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0019-results.json",
+      "size": 791,
+      "sha256": "346441681d351e15ed46df1fb3e09c80721e31c473ea901f1bb9cfc49715afc1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0020-selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0022-apks.sha256",
+      "size": 368,
+      "sha256": "67137493f54f73bce11bef11adfd871e5e6518dbffc2994cdce3339c7a099cac",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0023-emulator.log",
+      "size": 8898,
+      "sha256": "6ec5345a8f99d1596b93cba39d9254fde76da750383e052a64191b23f1b3b6d9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0024-host.log",
+      "size": 10167,
+      "sha256": "9d8103a5326882ba2485ead95fcc8435fff41b6204bfeec5026e8e331c1812f0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0025-instrumentation.log",
+      "size": 8330,
+      "sha256": "4ca94a3f40c12487bde2ade5f5018861427e5ce87e4cdeba979bf386f42030c5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0026-logcat.txt",
+      "size": 3768431,
+      "sha256": "428f4d832e6268767aabfcbf2896c0338df5e84ff96150461f3c0ff52c4782d7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0027-rotation-driver.log",
+      "size": 80,
+      "sha256": "0ece45a9c8f3a7c2f764bfcbf2ff81c0580be98246e7a4c4a334f7921beff78d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0028-rotation-evidence.txt",
+      "size": 165,
+      "sha256": "7a3b680164708bf7163c263b161853a84a708e74db6ebbc843db067349944c89",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0029-selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0031-apks.sha256",
+      "size": 370,
+      "sha256": "c8d881cbf07cc4c8ef0b386f7cfc102df52ebccd3bd3bd874d36ababf676cf70",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0032-emulator.log",
+      "size": 8898,
+      "sha256": "f33253fdd1ed2d4212c587ddfdcbfa51a12c4d2e90bef7f09002adf14729073b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0033-host.log",
+      "size": 9408,
+      "sha256": "547040ef803a34d2e8e7a9140a60241a5e36b79c716566fb8b366abcfda46104",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0034-instrumentation.log",
+      "size": 7970,
+      "sha256": "177eb4b738c2e2e45cb4a79706ef35977a88cf82a1866ff09cbcb6b45c7ee99b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0035-logcat.txt",
+      "size": 3491333,
+      "sha256": "88b3fb530f50f5665a0e910ef4f1e341a2dc26abf119ef1f4b17d507b1744b5a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0036-selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0038-apks.sha256",
+      "size": 368,
+      "sha256": "c76ab883011e15b098b39fa98b95fe7a63e817f49c3bdf5b4f8d0dea90f141f0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0039-emulator.log",
+      "size": 8898,
+      "sha256": "133de14a06890a27a9b7e24c40adac2cc9ed795ac3e8817f606ba4943ba46f25",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0040-host.log",
+      "size": 490,
+      "sha256": "378680dc816f0901795e9ed52804f7ae720602eb487faec96d2b429e616b433c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0041-selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0043-apks.sha256",
+      "size": 366,
+      "sha256": "6ed0db8839a21a6b64f5d64c0f82a275de9683cc59fc3bb2c332ce52097c6e85",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0044-emulator.log",
+      "size": 8898,
+      "sha256": "d09d926dd55f8be160dfb1be89e880b3cb21194f6decc5e98774f5a42397f47b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0045-host.log",
+      "size": 10402,
+      "sha256": "64627d6e92d65c3a8124a76f7a814656c7f58ade88b465b2ba8a827d56697a66",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0046-instrumentation.log",
+      "size": 8565,
+      "sha256": "de93c89d6efb0cea00ce54403fc9e9501f80c5138d6c2c67193ddade1905dd46",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0047-logcat.txt",
+      "size": 3871274,
+      "sha256": "b19228ad26b67798d609dfe94e23cf6f2d90d9b56bd6cbde7d61e9bf469b7221",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0048-rotation-driver.log",
+      "size": 80,
+      "sha256": "a27e22faa84a70683ca46832aab303f6d0d2b22b82f464dd0ea546c80d009f6f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0049-rotation-evidence.txt",
+      "size": 165,
+      "sha256": "ff46fd0699bfc3abad80a888dcd05b0beacf8de75f25148636a3df21f06cc3cc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0050-selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0052-apks.sha256",
+      "size": 370,
+      "sha256": "c8d881cbf07cc4c8ef0b386f7cfc102df52ebccd3bd3bd874d36ababf676cf70",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0053-emulator.log",
+      "size": 8898,
+      "sha256": "9d8099b93025e0f4207e92b2df586cd9b355a324f766ab7de865f1443ce88566",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0054-host.log",
+      "size": 5627,
+      "sha256": "9d73dc7d5c80fe28285130f29af4c86dab98d15565a997506c8dea874a9c7a2e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0055-instrumentation.log",
+      "size": 4542,
+      "sha256": "7181f81aef2e264b72536577920d333559718b516b04f347240200b37342ac72",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0056-logcat.txt",
+      "size": 3329942,
+      "sha256": "c1ae8638c6918531736b158c49456111890a0915cd24fef1cdc1ff519ea195c7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0057-results.json",
+      "size": 791,
+      "sha256": "346441681d351e15ed46df1fb3e09c80721e31c473ea901f1bb9cfc49715afc1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0058-selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0060-apks.sha256",
+      "size": 368,
+      "sha256": "c76ab883011e15b098b39fa98b95fe7a63e817f49c3bdf5b4f8d0dea90f141f0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0061-emulator.log",
+      "size": 8898,
+      "sha256": "8aeb1247624346f39b01ee3120ec8344c2097cb6e2b8ba7e9fd7b2966648317b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0062-host.log",
+      "size": 536,
+      "sha256": "995e2ea3cc8cfa0ef01fa1ed47a7c25a11de3dc8f900cefc19294047c5f51d39",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0063-selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0065-apks.sha256",
+      "size": 370,
+      "sha256": "c8d881cbf07cc4c8ef0b386f7cfc102df52ebccd3bd3bd874d36ababf676cf70",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0066-emulator.log",
+      "size": 8898,
+      "sha256": "36c0a6850e7adcab8debec1bdf3cb28e12741e58c16f8d4d9aebd122cda29bbe",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0067-host.log",
+      "size": 5676,
+      "sha256": "4d723ab1440b20645bd3c2d87fb026c7cd577d8fe31693c7cf85ca95d96a9c46",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0068-instrumentation.log",
+      "size": 4541,
+      "sha256": "7b2fca8b8842382ca1efc9402df6147559ecdee6a94723e945a0f7926cf9b8b1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0069-logcat.txt",
+      "size": 3633795,
+      "sha256": "d1bfa1e647c6e948384847cb24689e91b1dc87239b59eb441aad5d9c1fda36eb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0070-results.json",
+      "size": 791,
+      "sha256": "346441681d351e15ed46df1fb3e09c80721e31c473ea901f1bb9cfc49715afc1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0071-selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0073-apks.sha256",
+      "size": 346,
+      "sha256": "9619bb985711dfd6ee670bd8c58d463d5b7b256193e13fe69a2d226644a3aac6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0074-emulator.log",
+      "size": 8898,
+      "sha256": "b20e297cf092d95135c5eede14e0be52798c46c11ab0e3788720f2a303047eb2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0075-host.log",
+      "size": 5677,
+      "sha256": "c3a2c3d170b9c2e08735f1198a54d698d5c774d84fdc528ebc849a8496358560",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0076-instrumentation.log",
+      "size": 4542,
+      "sha256": "2b6b616067176be0e019b7d10e03416e85a40e88e8b8b086573008898f49793a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0077-logcat.txt",
+      "size": 3771479,
+      "sha256": "d6b8d25c59c276f5589333a1ed6dc781dea7357ec9a4972cd6e2d1062d2c8aba",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0078-results.json",
+      "size": 791,
+      "sha256": "346441681d351e15ed46df1fb3e09c80721e31c473ea901f1bb9cfc49715afc1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0079-selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0081-apks.sha256",
+      "size": 368,
+      "sha256": "67137493f54f73bce11bef11adfd871e5e6518dbffc2994cdce3339c7a099cac",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0082-emulator.log",
+      "size": 8898,
+      "sha256": "0ec33a1bd977a91f56ed478c8f69f3226769edd2c1f04ce4604e0222abde8968",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0083-host.log",
+      "size": 5842,
+      "sha256": "bc9821998dea4b9f66fc32101f1b81a0fe7d1e4b6cd9e839259f27e24fcb310f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0084-instrumentation.log",
+      "size": 4542,
+      "sha256": "81bbc1f4437474c696e4e01c991d231b926329a360dab53912c981a3035c7a82",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0085-logcat.txt",
+      "size": 3732479,
+      "sha256": "1c09ecd277ed25bd4c3e671de48dfcd3a7dc391d02dfe7743c44d78853cb24fd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0086-results.json",
+      "size": 791,
+      "sha256": "346441681d351e15ed46df1fb3e09c80721e31c473ea901f1bb9cfc49715afc1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0087-rotation-driver.log",
+      "size": 80,
+      "sha256": "6745ecd1abfd51d11ee4c48ada6f5840fee06dd96b85757eb1f9aae240e085ce",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0088-rotation-evidence.txt",
+      "size": 165,
+      "sha256": "e4351cf4383c4faeb5c5ef9fb53547e6167c59268a2b13518004c5e8b0b00abb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0089-selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0091-apks.sha256",
+      "size": 362,
+      "sha256": "aeed747a306ddf2f8c2c5f18f79ef77ed7f7b97017c09b681258711c974958cc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0092-emulator.log",
+      "size": 8808,
+      "sha256": "c9b1b5362604474cca7e45127c73549e32e9bb050600b028a18df1b64cc4fc94",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0093-host.log",
+      "size": 1773,
+      "sha256": "5767c1069775e844fdb6e3fd157e4cdc925dd21fe7d892df1c8bd0644669afb9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0094-instrumentation.log",
+      "size": 876,
+      "sha256": "876c73df0326bb6915f961b43e3a2df9e6f01541e05bf44c3a515bb2aca7949e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0095-logcat.txt",
+      "size": 3317774,
+      "sha256": "82daf4c7195898314920412bcb43ace5494b63a88d7cf7db792109c6f3249852",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0096-results.json",
+      "size": 200,
+      "sha256": "06303275ae8af18babb0660de258b272e6f86928209b57854750e97e86059520",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0097-selectors.txt",
+      "size": 125,
+      "sha256": "2ba25fd10cf2cda16f755575fb05025d8aa67665457f7a1eb714c97db9e0aa75",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0099-apks.sha256",
+      "size": 366,
+      "sha256": "6ed0db8839a21a6b64f5d64c0f82a275de9683cc59fc3bb2c332ce52097c6e85",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0100-emulator.log",
+      "size": 8898,
+      "sha256": "fbde8116343dee0e0a3b3f76192f67bc12b28159372646d0acb095348f2769c9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0101-host.log",
+      "size": 5842,
+      "sha256": "1554e3f409a25c730668154c79c863beaa7d7bf12b63f4b295e2efe9fe18454b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0102-instrumentation.log",
+      "size": 4542,
+      "sha256": "5515c116eb301b70ea78dcdda7ce2f6276e1e4f535b005231c136e7bd49cbeb7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0103-logcat.txt",
+      "size": 3754876,
+      "sha256": "6916c809b0f27f7c0d5a19d3da3426f7ca67361aad2e4e516e74142641ab11aa",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0104-results.json",
+      "size": 791,
+      "sha256": "346441681d351e15ed46df1fb3e09c80721e31c473ea901f1bb9cfc49715afc1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0105-rotation-driver.log",
+      "size": 80,
+      "sha256": "388a981b4a621281d72f50d3455648c32959b2af288f7512123148ef82efd010",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0106-rotation-evidence.txt",
+      "size": 165,
+      "sha256": "1b28b3b6bd9f06193f344c7812406bda5818f6eb68878a73c97c03c491604d38",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0107-selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0109-apks.sha256",
+      "size": 362,
+      "sha256": "aeed747a306ddf2f8c2c5f18f79ef77ed7f7b97017c09b681258711c974958cc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0110-emulator.log",
+      "size": 8896,
+      "sha256": "2851cac28028c17dd8de004e16f32b0eccb1b1304d3125eaf4be58efa68911e2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0111-host.log",
+      "size": 7930,
+      "sha256": "c506d6c764f941b329e174c08239776dbd4e22af0ef40dd114dadf34fb625a24",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0112-instrumentation.log",
+      "size": 6446,
+      "sha256": "65b90eb2737e4d7b4bbdcda842b103a3d7a48726da66450b294810888a8456d0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0113-logcat.txt",
+      "size": 3565727,
+      "sha256": "a2c067e367f9dfc80461b73ecb9b82aa11d4118ebfb46ca6de5a26a5c1dce15f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0114-selectors.txt",
+      "size": 235,
+      "sha256": "ea51ed174285781d9bf3ff8f8d1f6e983759efaefdf072e1b0e6045e8881c4e9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0116-apks.sha256",
+      "size": 370,
+      "sha256": "c8d881cbf07cc4c8ef0b386f7cfc102df52ebccd3bd3bd874d36ababf676cf70",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0117-emulator.log",
+      "size": 8898,
+      "sha256": "51abe151ea9a26e1999aaaaad1fd0bcc4c31cd763f5b60e792f603539e2670ad",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0118-host.log",
+      "size": 9454,
+      "sha256": "9479779212b842ad97d02de6999972bd1a09b38a549b5b11cf00f6f9964e2e32",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0119-instrumentation.log",
+      "size": 7970,
+      "sha256": "6f5393360b6557b49c865f6df7c0ca2cbdcbc1fa645895263fc22d0f74528701",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0120-logcat.txt",
+      "size": 3651672,
+      "sha256": "132db479752825d59a0e3f0328ac72fe6af17c8a6ad159e83452a52edcb170fe",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0121-selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0123-apks.sha256",
+      "size": 388,
+      "sha256": "1f642dabaa60ac446fce46dfe09e8eed2f966242ecd89a67cbae776187676ee1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0124-candidate.txt",
+      "size": 3434,
+      "sha256": "0d43ab1260aa0cfc29c16b61aba463b1bf3335240a09f6e319c7d64e91fd4eae",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0125-frozen-inputs.log",
+      "size": 375,
+      "sha256": "1ea7400d40529d74ba079893c7645e28cb5e7a08a3e9311a33a6a187fa6059f6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0126-gradle-arm64.log",
+      "size": 112367,
+      "sha256": "3667dae7fea618d14e3a731fa4bd7672272a498988a2dbbd7f47e548a9a79725",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0127-gradle-main.log",
+      "size": 138880,
+      "sha256": "c1eac1a8d1957adffff49a4deb76ca74f61fd3c5441cabc3d71266272150fa37",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0128-gradle-x86.log",
+      "size": 112604,
+      "sha256": "e09147f92be8c845e88a27fc20a335de42b615332df677ecb86edf1a4edac014",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0131-TEST-com.deepstudent.app.backup.ContinuityRestoreJournalTest.xml",
+      "size": 854,
+      "sha256": "775039efd913f94ee815045a3ced54a1a03054ac7ede9128e8e6cfb638213429",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0132-TEST-com.deepstudent.app.backup.EncryptedBackupFilesTest.xml",
+      "size": 1395,
+      "sha256": "138bd05bc04d9b020af3b8fd67defe9c20ca48dea1961376d805e6266273db98",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0133-TEST-com.deepstudent.app.backup.EncryptedBackupModelTest.xml",
+      "size": 1573,
+      "sha256": "0e73dde1ebf923a396b559a0d454ce6d1fe73cb1d32300461a900dbb8d3f89dc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0134-TEST-com.deepstudent.app.backup.OrdinaryRestoreBaselineTest.xml",
+      "size": 692,
+      "sha256": "9b77fdf996bac59354bd237c1a94f0a526b7602f87b5fea9a93902965b3fe0e8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0135-TEST-com.deepstudent.app.backup.PortableBackupFilesTest.xml",
+      "size": 2451,
+      "sha256": "de4fca57f472dd648742a4e6f3e0455cabf074dca86902ee9f29a1211564513a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0136-TEST-com.deepstudent.app.backup.RestoreBlobReferencesTest.xml",
+      "size": 1147,
+      "sha256": "dc16772eaaf59d144ee1815c89d58ff8d8bd09fbce57b9391c965b0e86c6b8e2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0137-TEST-com.deepstudent.app.diagnostics.S231ApplyContractTest.xml",
+      "size": 662,
+      "sha256": "15187ed3fc9263dc4fb0da1ea47e93fc3bc0f291af80c7f6fef98530a96fc485",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0138-TEST-com.deepstudent.app.diagnostics.S231HistoryTest.xml",
+      "size": 652,
+      "sha256": "f4bd80e21d4acf58946b1c370286f89e3525a6df12fe559cd4e5ac8bbae0e8de",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0139-TEST-com.deepstudent.app.diagnostics.S231ProductionTest.xml",
+      "size": 1236,
+      "sha256": "36f69f8b9fed4ff309036c60f69c4ccca606ef25fd61608b2ea3fce8e1292cbf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0140-TEST-com.deepstudent.app.diagnostics.S231RealDomainsTest.xml",
+      "size": 1106,
+      "sha256": "46ea24d59a6d4efdc6935d0082e95df4698c1a157d29dc3abcfcb56f4f1bde99",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0141-TEST-com.deepstudent.app.diagnostics.S231SnapshotTest.xml",
+      "size": 1351,
+      "sha256": "a625cc2e453ee616ec2127ef7c023ccfa081b0402744612a1587c7f5a02cde1f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0142-TEST-com.deepstudent.app.environments.LazyEnvironmentOwnerTest.xml",
+      "size": 834,
+      "sha256": "2b17d941ac74fadec10e9ec4008b59b67516acf6ea8ed9e091e28222698925e0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0143-TEST-com.deepstudent.app.execution.LazyExecutionOwnerTest.xml",
+      "size": 1075,
+      "sha256": "92d0dafd132e5beb5e822a548b57b43971def6d272f99aa9e7a89a0767ebcae3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0144-TEST-com.deepstudent.app.graph.AppGraphFactoryTest.xml",
+      "size": 1343,
+      "sha256": "5dc81a3bed4c5c517b3b8ad1f510b84cf17564d9448b0221bc5f66892a05f10b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0145-TEST-com.deepstudent.app.graph.GraphLogFormatterTest.xml",
+      "size": 777,
+      "sha256": "8c9eae52e5d806fb529e29b336c708f16d1f1da228ef7908bbd7124673608456",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0146-TEST-com.deepstudent.app.graph.GraphReportTest.xml",
+      "size": 475,
+      "sha256": "123c8b3898d890d04c9cae00131b56163aed107bdbab5bd895e40f9c7d324311",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0147-TEST-com.deepstudent.app.graph.LazyProcessOwnerTest.xml",
+      "size": 874,
+      "sha256": "ada179b76ce15477bfdffe9216b070bada1ada97896a24c7023251168e868989",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0148-TEST-com.deepstudent.app.graph.MigrationRetryOwnerTest.xml",
+      "size": 655,
+      "sha256": "58310df5fe9709e33319def27a279077296e7a6fb12dfd10cabf0129683d167e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0149-TEST-com.deepstudent.app.graph.ProcCmdlineReaderTest.xml",
+      "size": 992,
+      "sha256": "6d2113be530571f141ecbcc556dc9dfe26c40c67f8a9c96f151cbe04a76a2494",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0150-TEST-com.deepstudent.app.graph.ProcessClassifierTest.xml",
+      "size": 900,
+      "sha256": "677e8aa27d43e0d8351b1a194fc363c3c9865c0823d4d55cd982ab27b4d07d69",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0151-TEST-com.deepstudent.app.graph.ProcessIdentityResolverTest.xml",
+      "size": 1731,
+      "sha256": "e42a252e20c8af65d96c32c4232e6d5b47e3459488ee76c80c439d3b6a704f56",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0152-TEST-com.deepstudent.app.power.BackgroundPreferencesTest.xml",
+      "size": 497,
+      "sha256": "c91f98210164b5914af0586dee74e9172d5e6f3a98c252f03c4a4b6abcbb4e4d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0153-TEST-com.deepstudent.app.runtime.AppRecoverySqliteTest.xml",
+      "size": 1527,
+      "sha256": "1c88dbc02a467b38365d257b6f02bffe2684d05e0d0dfac0d0bda0fa177cc5ea",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0154-TEST-com.deepstudent.app.runtime.ChatTurnRecoveryIntegrationTest.xml",
+      "size": 537,
+      "sha256": "0864f5dae19f44314eb1646a077f66a1b72e1f7ecaf2f00350715e002bb38834",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0155-TEST-com.deepstudent.app.runtime.MainChatCompactionServiceTest.xml",
+      "size": 876,
+      "sha256": "58ef0c4e69a101165fd0b86437207868aaca666506e4a529104e300437c26d6c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0156-TEST-com.deepstudent.app.runtime.NoteImportInputTest.xml",
+      "size": 621,
+      "sha256": "11b132d583c4db68dafaf0be1397faa04ac2174dfe6c11e44d0b1794e76d1948",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0157-TEST-com.deepstudent.app.runtime.RuntimeProcessLockTest.xml",
+      "size": 491,
+      "sha256": "63cc0c60f57f7f0e63212bd6836905d63bc11d62f400b8423524f6b49b0ad037",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0158-TEST-com.deepstudent.app.runtime.S304DirectChatRegressionTest.xml",
+      "size": 779,
+      "sha256": "762a67d9269072ff1cc46abe75e4c2298d5d91407de283481524d16c05d9b665",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0159-TEST-com.deepstudent.app.runtime.S304FrozenRequestTest.xml",
+      "size": 2950,
+      "sha256": "2a95688642979cd0cd8b3a979c083f0b3917bcd24acceacd49678edd69f57311",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0160-TEST-com.deepstudent.app.runtime.S304FrozenStreamTest.xml",
+      "size": 1450,
+      "sha256": "81c282acd09514ed59a70d04971eb01c9a81082b0891e1e99ebe856ee659521a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0161-TEST-com.deepstudent.app.runtime.S304ProviderFailureTest.xml",
+      "size": 1558,
+      "sha256": "4f8f903712fd0825e88b6f1b8e1511aca03bcc2371ae4a0e236b52f2a9113188",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0162-TEST-com.deepstudent.app.runtime.S304TerminalEdgeTest.xml",
+      "size": 904,
+      "sha256": "9e098416abb4fa10c48578b79ed537152717a524c8cfadea0ae5c2dd81e82d81",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0163-TEST-com.deepstudent.app.runtime.S305CodexAccountIntegrationTest.xml",
+      "size": 534,
+      "sha256": "a51d7420516acff3f23911f1b21e9d110dd1793c2e9a4b46846dab37c2a30e1c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0164-TEST-com.deepstudent.app.runtime.S305CodexLoopbackTest.xml",
+      "size": 650,
+      "sha256": "74cf021831527d50ffe66a455fad6d0230765f3eca6e39959be46b33fa388bf1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0165-TEST-com.deepstudent.app.runtime.S305CodexSessionVaultTest.xml",
+      "size": 649,
+      "sha256": "56fbe0322a68249f6a542592113c4dac08693bfd8ccb14bf40696383c3f95008",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0166-TEST-com.deepstudent.app.runtime.S305CodexTransportTest.xml",
+      "size": 1139,
+      "sha256": "2ce506bddfafa806f7afc83f5cd1cfb1686ccebca2cfd1fc514b79f1850d879c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0167-TEST-com.deepstudent.app.runtime.S305ErrorCancelTest.xml",
+      "size": 1102,
+      "sha256": "b60e25abb78dbe8e8f32c4fece6431cf6d5260046474eb04c8df5727c2401083",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0168-TEST-com.deepstudent.app.runtime.S305FrozenRequestTest.xml",
+      "size": 2145,
+      "sha256": "c7dba92a277468cea6b1a1e65d9f75b26e4364c40293728378fd0097596f7c22",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0169-TEST-com.deepstudent.app.runtime.S305FrozenStreamTest.xml",
+      "size": 1099,
+      "sha256": "fb7ee1e92cf330a5c45b0b09332cdb23f7e8c8f84853dd6afbd8649b4adf51b2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0170-TEST-com.deepstudent.app.runtime.S305ProviderConversationFailureTest.xml",
+      "size": 675,
+      "sha256": "7059c59ec6c889358ffeaac44eea7b717dbf837dbc04ef1198da256d337cc1ce",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0171-TEST-com.deepstudent.app.runtime.S305ProviderConversationTest.xml",
+      "size": 525,
+      "sha256": "9958f3d4352b8a9eacffd671347bf4446e0960fe4fa4a476629b7031404d20fa",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0172-TEST-com.deepstudent.app.runtime.S305ResponsesBoundaryTest.xml",
+      "size": 1419,
+      "sha256": "01daab3c10f8fb853ef708cde1c1d01a490f4d2f26e029b04183606c26664b61",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0173-TEST-com.deepstudent.app.runtime.S306ErrorCancelTest.xml",
+      "size": 685,
+      "sha256": "df376f40a57211c7719da220675b42c90c49b3ffc00b2e791b82a666bd781e89",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0174-TEST-com.deepstudent.app.runtime.S306FrozenRequestTest.xml",
+      "size": 1966,
+      "sha256": "8cc20778e37b3efe8aa29f155db23c603b2b1aeb21af03d937d38872b2e5abcb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0175-TEST-com.deepstudent.app.runtime.S306FrozenStreamTest.xml",
+      "size": 1561,
+      "sha256": "8a2392fb123719f3cef9e6067b383e23da67227d2ca11fd7f852e97d4bd1698e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0176-TEST-com.deepstudent.app.runtime.S306ReplayBoundaryTest.xml",
+      "size": 631,
+      "sha256": "e49adb37d42b3276b6da2073595cbe1959b1f9ed7ec75c74e752a19da36209cb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0177-TEST-com.deepstudent.app.runtime.S307FrozenRequestTest.xml",
+      "size": 3176,
+      "sha256": "cea44039b731f3c9c3ca222396f1b8d0dfe64afba7dc0620aa92bb441a01f892",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0178-TEST-com.deepstudent.app.runtime.S307FrozenStreamTest.xml",
+      "size": 1843,
+      "sha256": "a171922923964f9d04a087e766f47540e713e00ede844720c8d28938f024791c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0179-TEST-com.deepstudent.app.runtime.S307GeminiErrorCancelTest.xml",
+      "size": 1181,
+      "sha256": "51ef0ee7d79b97a0aa6dfe1b8055bd11a0efcf6a1c27655730a59c036ac94a5c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0180-TEST-com.deepstudent.app.runtime.S307GeminiSetupTest.xml",
+      "size": 758,
+      "sha256": "80f8071f08bd96bc8f16746f57993013c82b4bf32ac111c6b1a04ba6dd033c48",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0181-TEST-com.deepstudent.app.runtime.S307GeminiSignatureScopeTest.xml",
+      "size": 508,
+      "sha256": "6c82eb14065b4e07856c9d3dc17b3f52fc7d9deede9c977aa9d2df7e44d7bccd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0182-TEST-com.deepstudent.app.runtime.S307StoredToolHistoryTest.xml",
+      "size": 514,
+      "sha256": "f43c780b3b3423df864f269da997be2b7631145afc9a06a135455f48bf2ca67f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0183-TEST-com.deepstudent.app.runtime.S308FrozenRequestTest.xml",
+      "size": 1449,
+      "sha256": "6717afb23a9817d5983b4344073c0f77c1a1e380e351afe4271c2d2fe0974eb1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0184-TEST-com.deepstudent.app.runtime.S308FrozenResponsesTest.xml",
+      "size": 457,
+      "sha256": "e7bebbf7fb40338b6c7007be7f229309867a7bab402bf7e8cdef88d7eaabf384",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0185-TEST-com.deepstudent.app.runtime.S308FrozenRouteTest.xml",
+      "size": 446,
+      "sha256": "015f4deac9f9c743b456b6e81a56f09bdfcf1b2ed0780f2c6c6543d87545e9af",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0186-TEST-com.deepstudent.app.runtime.S308FrozenStreamTest.xml",
+      "size": 1430,
+      "sha256": "f96674177ecfb1a474d0077fc3655b125f2cd867ff0b778b4eeed53391a90c9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0187-TEST-com.deepstudent.app.runtime.S308ModelListCanaryTest.xml",
+      "size": 597,
+      "sha256": "740dca19d3782f877ab92c342dc212ba77ea1ee172a579248d61ad881180d24c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0188-TEST-com.deepstudent.app.runtime.S308ProviderFailureTest.xml",
+      "size": 1532,
+      "sha256": "a4fda0211776975b47453fa5c0c37b3e0b7bed80e3e557c56934534dfed51149",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0189-TEST-com.deepstudent.app.runtime.S309TurnSupervisorIntegrationTest.xml",
+      "size": 659,
+      "sha256": "096aceb28f4114db82604b26689fc139d8173f834a41a4d0fb2abaee956dce16",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0190-TEST-com.deepstudent.app.runtime.S310ProviderFrameReopenTest.xml",
+      "size": 1098,
+      "sha256": "c96dd26d1fda37280f4d0d903586b5e797eae54590f24d4b33c2ce39475e4c5b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0191-TEST-com.deepstudent.app.runtime.S310ProviderFrameReplayTest.xml",
+      "size": 1285,
+      "sha256": "ceb34e788636333cf39b633673f79a5c30e05927a6297adfa1295638e02750c3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0192-TEST-com.deepstudent.app.runtime.S313AttachmentUploadLoopbackTest.xml",
+      "size": 685,
+      "sha256": "3fe4d94cea30edbfa0e7a6d7c2b706da65775367079e8e0e1527527fbf5c448a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0193-TEST-com.deepstudent.app.runtime.S315ChatConversationRuntimeTest.xml",
+      "size": 1538,
+      "sha256": "b77baa8f0ed4ec7e7b18969a53c0c8d7a64481b27444bd15804b8b6a0e282970",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0194-TEST-com.deepstudent.app.runtime.S316RuntimeCatalogWiringTest.xml",
+      "size": 494,
+      "sha256": "e8567b607c99b4608d7571c7f058c3d9e0279e4b14a8caf87318a866748db994",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0195-TEST-com.deepstudent.app.runtime.S324CompactionConversationTest.xml",
+      "size": 856,
+      "sha256": "417a5178b6fe6da3e6b3cfa7f40fd12a761b02a9875072c91445feb7cc9c2283",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0196-TEST-com.deepstudent.app.runtime.S324MemoryConversationTest.xml",
+      "size": 537,
+      "sha256": "777d9f08031b606473c9fd90aa2b98d134c90caae4f48d1243835045a6eb5a32",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0197-TEST-com.deepstudent.app.runtime.S324MemoryFlushRecoveryTest.xml",
+      "size": 1167,
+      "sha256": "ef271a5f54bd4424bfbea9f04663920f292560ab8a0a6d79de700b2df023a4a1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0198-TEST-com.deepstudent.app.runtime.automation.S325AutomationAgentHandoffTest.xml",
+      "size": 547,
+      "sha256": "b25a71b030665c350ab574af0fdcfa06f2d72ab527dce49c7a0f88023ff00986",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0199-TEST-com.deepstudent.app.runtime.automation.S325AutomationAgentNoticeTest.xml",
+      "size": 2177,
+      "sha256": "68db13fe13cd3a1f66d76611feee60ac1e721464e20bc26839881b1a740e7227",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0200-TEST-com.deepstudent.app.runtime.automation.S325AutomationAgentRetryReceiptTest.xml",
+      "size": 561,
+      "sha256": "b8cc2f814faa275990312a662ac7224995e992485f589e6239cd8ef093f567f8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0201-TEST-com.deepstudent.app.runtime.automation.S325AutomationAgentSettlementTest.xml",
+      "size": 1062,
+      "sha256": "c98610868109214027b5dd3d9c415612b40a00a56275d18dcc460056c8a5e23b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0202-TEST-com.deepstudent.app.runtime.automation.S325AutomationAgentWiringTest.xml",
+      "size": 1048,
+      "sha256": "aa6a0dd5106864a0d9fa622047876de9113a8f02e57a73926368fa3b261bafbf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0203-TEST-com.deepstudent.app.runtime.automation.S325AutomationModelsTest.xml",
+      "size": 2315,
+      "sha256": "c444d8a7f3815a443d6dd11e65f06ccece3823d3dccea169064d6e5148e8ced0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0204-TEST-com.deepstudent.app.runtime.automation.S325AutomationReceiptRecoveryTest.xml",
+      "size": 554,
+      "sha256": "2c407a8822041efaa77d81ec2b47cf20b6011af996718f9d32cba04ad272250b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0205-TEST-com.deepstudent.app.runtime.automation.S325AutomationReceiptWorkerTest.xml",
+      "size": 540,
+      "sha256": "ff9fff42658d7a8034d11fea875c6b5db69300e378bfc2103e6f0bdf17976623",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0206-TEST-com.deepstudent.app.runtime.automation.S325AutomationWorkspaceAdapterTest.xml",
+      "size": 2164,
+      "sha256": "09bcfb46d9ec8142aa7fc64695aac730a63cbbd01f4f1771c3439006a20cc963",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0207-TEST-com.deepstudent.app.runtime.automation.S325HeadlessAgentTurnTest.xml",
+      "size": 542,
+      "sha256": "dca02cf16d31d167733a6da32e2cf4a9591f1445550288c655184faffeedc088",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0208-TEST-com.deepstudent.app.runtime.automation.S325HeadlessCancelTest.xml",
+      "size": 1211,
+      "sha256": "a8f92f6d12a69e12715320bb1d776f98bef9836c3528454856a66b42540f63e0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0209-TEST-com.deepstudent.app.runtime.automation.S325HeadlessIsolationTest.xml",
+      "size": 848,
+      "sha256": "69fb9e69eb108e34d8919594c4022cd245eab2ce39fb007e733df05ce969bd35",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0210-TEST-com.deepstudent.app.runtime.automation.S325WorkflowAgentNodeTest.xml",
+      "size": 686,
+      "sha256": "0fb6a3a5fd0b29c492da5d9729a5066e95d6d269f94fbc1386d4fcbb10eb021f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0211-TEST-com.deepstudent.app.runtime.goal.S323GoalModelConfirmationTest.xml",
+      "size": 841,
+      "sha256": "4deff5b920c70099f8ceb5eb143d38a4952b63cf4fe916cfcf418da4e675b8fb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0212-TEST-com.deepstudent.app.runtime.goal.S323GoalOwnershipTest.xml",
+      "size": 511,
+      "sha256": "908f557e02dd3350952fc8a4faedef12e2cf491e1bda3a5b2f68712deca353a2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0213-TEST-com.deepstudent.app.runtime.goal.S323GoalPolicyTest.xml",
+      "size": 1143,
+      "sha256": "418264cdec04c847351569e5d26c2e815fd41d4315c757de5446644853028ef2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0214-TEST-com.deepstudent.app.runtime.goal.S323GoalReviewFollowupTest.xml",
+      "size": 1704,
+      "sha256": "354c4bd0096796de42e50c655785f7f7c81da393ffc067a2194232a6cf2cd079",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0215-TEST-com.deepstudent.app.runtime.goal.S323GoalRuntimeTest.xml",
+      "size": 730,
+      "sha256": "b49ca8587356256f32be719e73bc9627230584d749761198b36c91aa861d1b38",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0216-TEST-com.deepstudent.app.runtime.goal.S323GoalStopsTest.xml",
+      "size": 1448,
+      "sha256": "d80237b996c4721644b47841a189e4844cc161df2f68bd4555b0086c40e92bd7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0217-TEST-com.deepstudent.app.runtime.goal.S323GoalSyncTest.xml",
+      "size": 527,
+      "sha256": "93908d1063f32272e7eeabf345b81a7a82d4d23b2aad003b0486aff1dd9cf873",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0218-TEST-com.deepstudent.app.runtime.script.ScriptOutboxCompletionSourceTest.xml",
+      "size": 837,
+      "sha256": "72a167c1a1a0efcd7d7e78e044597e4fe5dda6b381427e16d01e560a8e69cacf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0219-TEST-com.deepstudent.app.runtime.script.ScriptRecoveryAcrossLedgersTest.xml",
+      "size": 704,
+      "sha256": "43ac765de362b5ef2a3018578ee3ecc0bdbc8283eac8992cfc65a7b5d222ba4e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0220-TEST-com.deepstudent.app.runtime.skills.S320MainLocalSkillsTest.xml",
+      "size": 1071,
+      "sha256": "360901d6d7f97f5d7aabcc6e69ba5794fa6eecafef2d2fa6f9754ba2b7a6bf8c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0221-TEST-com.deepstudent.app.runtime.skills.S320SkillChatJvmTest.xml",
+      "size": 1010,
+      "sha256": "160379e867d7e3052fd1ba4b431d1a49cc6634b2dd3cc1826338e6a001ec3128",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0222-TEST-com.deepstudent.app.runtime.subagent.S322SubagentBridgeTest.xml",
+      "size": 662,
+      "sha256": "2ce341d848a79ddb97e184cde20840e7a851a6f3cea517dc1dbf3afb6406e88b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0223-TEST-com.deepstudent.app.runtime.subagent.S322SubagentModelWorkerTest.xml",
+      "size": 849,
+      "sha256": "6db5eea1ef54111f996189081cda997a053b37ba24ce4b19ece923d1092c1341",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0224-TEST-com.deepstudent.app.runtime.terminal.S326DeviceToolsTest.xml",
+      "size": 997,
+      "sha256": "ae9d53b242054872d77eca44c458a003e9f90df85a4649a54c7a620c51e86b4f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0225-TEST-com.deepstudent.app.runtime.terminal.S326EnvironmentChatTest.xml",
+      "size": 1198,
+      "sha256": "dad314b545ae2610e143482a775f71725e0c3c9a6aa6db7a9cd767fe12dba70b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0226-TEST-com.deepstudent.app.runtime.terminal.S326ShellArtifactsTest.xml",
+      "size": 525,
+      "sha256": "e0c2daf8503e346cf6077ac89b0620db19ba3d775e7b78694463974ddccb0191",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0227-TEST-com.deepstudent.app.runtime.terminal.S326ShellChatTest.xml",
+      "size": 1571,
+      "sha256": "bfa32fb91e4cdee9a4922e18512fadbddb11bb5d15b0b7635a705b75d66ce5c8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0228-TEST-com.deepstudent.app.runtime.terminal.S326ShellLoggingTest.xml",
+      "size": 830,
+      "sha256": "a4aa66de1cf93b35c39602533636a38d07cfe98d411b1f30e54d12e863acfd62",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0229-TEST-com.deepstudent.app.runtime.terminal.S326ShellValidationTest.xml",
+      "size": 692,
+      "sha256": "fbbf5ca86b1300cc5bbd4c3f4b48e7c89b20c09d292c8ca704cf439344ca19ad",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0230-TEST-com.deepstudent.app.runtime.tools.S316BuiltinToolCatalogTest.xml",
+      "size": 1402,
+      "sha256": "054584f2512cd9475a114a7665e9eb53581d7f00fc663b6ec1a8d4f56a5bf408",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0231-TEST-com.deepstudent.app.runtime.tools.S317CapabilityGateTest.xml",
+      "size": 959,
+      "sha256": "461166b819fcaf4cab1c52e1c6cdf97fe5c3ef9f97dfe1b5353344e1c902f7ec",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0232-TEST-com.deepstudent.app.runtime.tools.S317ConnectorDispatchTest.xml",
+      "size": 983,
+      "sha256": "441e0ed74595f99660a91628e9baf829fb0a55a852d8c7daf30fba1a218c6cdb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0233-TEST-com.deepstudent.app.runtime.tools.S317PluginDispatchTest.xml",
+      "size": 833,
+      "sha256": "5f4806d7cb2abaeb87357a226ac4f9987989237be26e2a581f09cd8dcd3ff7e0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0234-TEST-com.deepstudent.app.runtime.tools.S317RuntimeToolsWiringTest.xml",
+      "size": 500,
+      "sha256": "0a59249267af0ce767bfd7a647324322461bd759967ece2990cbadcbeed617af",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0235-TEST-com.deepstudent.app.runtime.tools.S317ScriptRuntimeHandlerTest.xml",
+      "size": 1134,
+      "sha256": "c4bb8dad01e85b228d3c4a2a5a2b2746b0068fe92e69cb53c40e944b31c3185a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0236-TEST-com.deepstudent.app.runtime.tools.S318ArtifactLoopReplayTest.xml",
+      "size": 688,
+      "sha256": "e54ee36d798e549fe9e7553d31ca04a77d99f742675b02db54399d440e77cee7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0237-TEST-com.deepstudent.app.runtime.tools.S318AttachmentArtifactsTest.xml",
+      "size": 964,
+      "sha256": "d558279d1f32d89631b3fbcb3947d6eabe22939b11fa9207e6a8066ce01dea05",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0238-TEST-com.deepstudent.app.runtime.tools.S318DispatcherRoundTest.xml",
+      "size": 514,
+      "sha256": "eeccdbb1607d78e295a022d6c596c4cbfd400f67a687602bb52c415d261a21fd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0239-TEST-com.deepstudent.app.runtime.tools.S318FormalWiringTest.xml",
+      "size": 660,
+      "sha256": "34f876aaa3eee47bee5b9245dd101c44a0f5caa8a2d7c3af59ef196d6a584ec3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0240-TEST-com.deepstudent.app.runtime.tools.S318ProviderToolLoopTest.xml",
+      "size": 965,
+      "sha256": "6c1668cb048e2fa693aa027008317eb72e11a3c0065fd375a552ded87f5df0ce",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0241-TEST-com.deepstudent.app.runtime.tools.S321PtcBridgeTest.xml",
+      "size": 1103,
+      "sha256": "6e2e2eb6471109e245fc5315961a087fcf51909bd9fb18334af5484115755dc1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0242-TEST-com.deepstudent.app.runtime.tools.S321PtcChildTasksTest.xml",
+      "size": 805,
+      "sha256": "a87d1f87c4f71221c194ea3d80badaab8c1769e1296b4fe9f3798ab74a6faae7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0243-TEST-com.deepstudent.app.runtime.tools.S321PtcRunTest.xml",
+      "size": 941,
+      "sha256": "51e269b3ef2b5487de9ac248401b54924a819c1f6ea0ebecfbef9d0d38ac251e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0244-TEST-com.deepstudent.app.runtime.workflow.S325WorkflowRuntimeA2Test.xml",
+      "size": 829,
+      "sha256": "10339a0c3862bac5e4ecb142363a2847171c77b1cd008ab81c72ec9543d066eb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0245-TEST-com.deepstudent.app.runtime.workflow.S325WorkflowRuntimeTest.xml",
+      "size": 796,
+      "sha256": "6b965da1f20b03b7379512c1121e7b7e33da4a5cbfcc60073802c78f96b26954",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0246-TEST-com.deepstudent.app.scheduling.automation.S325AutomationNotifyTest.xml",
+      "size": 698,
+      "sha256": "a8f165bc7a3eb90c8e25430fa1e6de6f814dd5737d39df18e8237c033de919de",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0247-TEST-com.deepstudent.app.scheduling.automation.S325AutomationSchedulerTest.xml",
+      "size": 1359,
+      "sha256": "582f78f21a78841a057e300d364e1511fb65ef375bef3549f438f5ba5a1b9028",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0248-TEST-com.deepstudent.app.scheduling.automation.ui.S325AutomationWorkspaceTest.xml",
+      "size": 6143,
+      "sha256": "aee43a42e56f8cfcdfe4ef1fa627309e79701ec4b0aea8b4f22d3400f8f92478",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0249-TEST-com.deepstudent.app.security.MainSecurityResourcesTest.xml",
+      "size": 1066,
+      "sha256": "5e63495834cc8ac9e60e534b06ba981477a6ffa07a2369f46871806f17975f59",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0250-TEST-com.deepstudent.app.storage.AssetLedgerCompositionTest.xml",
+      "size": 949,
+      "sha256": "dcb1b147ca5254e7e24c1e730fda117a92b538d125345611f09f867f59cc3b2a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0251-TEST-com.deepstudent.app.storage.DocumentResourceCompositionTest.xml",
+      "size": 1586,
+      "sha256": "61a74db4e9b1ad5530fa56de61746b1a6eec36c59677d047cf16b4a79c4d488d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0252-TEST-com.deepstudent.app.storage.documents.WorkspaceSharePolicyTest.xml",
+      "size": 502,
+      "sha256": "a7b803805ff47fe9d0069be7075e46d1a86f5561e3167426ed2e7f0902748e68",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0253-TEST-com.deepstudent.app.sync.LazySyncOwnerTest.xml",
+      "size": 723,
+      "sha256": "3b5e2b9ba0bf6579200388a40284f4494120b1ecbee57a76439f786726604b77",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0254-TEST-com.deepstudent.app.sync.ProductionApplyHostTest.xml",
+      "size": 620,
+      "sha256": "8d016d150a0b01e9b19b1f6725223a962c7838089aff5bb86bce671a1eede225",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0255-TEST-com.deepstudent.app.terminal.S326TerminalOwnerTest.xml",
+      "size": 15993,
+      "sha256": "d7ba77dec1d7ddd26f1cd89f44132b9d494bc2ce06ccbfeaf23f6cc2611d1b5e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0256-TEST-com.deepstudent.app.workspace.S327ChatControllerTest.xml",
+      "size": 957,
+      "sha256": "d544ed2b2d7c573a27c6d443bbcabb9375da8dbc899453364fd3d509a75c6b66",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0260-TEST-com.deepstudent.features.chat.api.ChatModelConfirmationTest.xml",
+      "size": 673,
+      "sha256": "330fc3306025d877a1790327c4c4f0a2eaf206c515ff310e3b88752fdbb54aa2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0261-TEST-com.deepstudent.features.chat.api.ChatRunBudgetPayloadTest.xml",
+      "size": 788,
+      "sha256": "6e9e5aa97d26d3219035069fc4f828647c82b0a0e94e481ca9667111a57aaca4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0262-TEST-com.deepstudent.features.chat.api.ChatTurnContractTest.xml",
+      "size": 1220,
+      "sha256": "76ed5301c7141b5190426e62cbefd5699d88679543ec24891cdea73239f73fc2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0263-TEST-com.deepstudent.features.chat.api.subagent.S322SubagentRequestTest.xml",
+      "size": 521,
+      "sha256": "adf85543732f87bbf3c313098b6f59fe8a8ba91ac46c247d9893945e1d6e5375",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0265-TEST-com.deepstudent.features.chat.backend.AndroidRuntimeFactsTest.xml",
+      "size": 674,
+      "sha256": "1bd3c4959506584f6b2d40c3f701ef56c4f7cb9ec391651ea81cae0c5ed7abca",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0266-TEST-com.deepstudent.features.chat.backend.AssistantBlockReducerTest.xml",
+      "size": 7694,
+      "sha256": "01e1f19e38770c7e152e92c990f0d72b86a624ab58f46c0eb867afe08dc69e8a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0267-TEST-com.deepstudent.features.chat.backend.ChatRunBudgetPolicyTest.xml",
+      "size": 951,
+      "sha256": "a7fee7f5004b7b5be6ff1d29801ad181fa5102d039022c45b69243dc845f8191",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0268-TEST-com.deepstudent.features.chat.backend.ChatStreamHandlerTest.xml",
+      "size": 951,
+      "sha256": "84a8fe7df36f69860042f14e64534bbde030c57ae7ac14f16551e1e79cbf5278",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0269-TEST-com.deepstudent.features.chat.backend.ChatTurnPipelineTest.xml",
+      "size": 3056,
+      "sha256": "ba22c083ddf8c360c20b3bcbdd5325937a14db9b11a88bbb00f7ec9e489c28e6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0270-TEST-com.deepstudent.features.chat.backend.ChatUsageHeuristicsTest.xml",
+      "size": 1247,
+      "sha256": "eb0ef204ebfe020c6f75bd7b735c2bde6c6c8cd98f9a36b6756767e5c0582eb5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0271-TEST-com.deepstudent.features.chat.backend.ChatUsageNormalizerTest.xml",
+      "size": 2033,
+      "sha256": "2e883aa4d2883ebc0b6bb18fb50e31067ccad3d8ec72efa2e7733e68d3be2a65",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0272-TEST-com.deepstudent.features.chat.backend.ContextCompilerTest.xml",
+      "size": 1801,
+      "sha256": "e3661c56b0d741e68dccc126c2570bf7ef09fad77deac3e58f4aa60ac6db8271",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0273-TEST-com.deepstudent.features.chat.backend.TurnSnapshotTest.xml",
+      "size": 657,
+      "sha256": "5c10f8c20cc2d7120e51700094bc7d471c2b82c9ab63dcc9fdb3c50e34fce9fd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0274-TEST-com.deepstudent.features.chat.backend.application.ChatGenerationPayloadTest.xml",
+      "size": 708,
+      "sha256": "a979a806bcf36c9f9df98569643bd88795b41930d983f996ed435c9ebb8830a6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0275-TEST-com.deepstudent.features.chat.backend.application.ChatGenerationPlanTest.xml",
+      "size": 871,
+      "sha256": "bed417fae7ddf51443f0154cc1bf1b353cae06a7c4f3ad453839be9a0b5548ca",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0276-TEST-com.deepstudent.features.chat.backend.application.ChatHistoryRewindTest.xml",
+      "size": 890,
+      "sha256": "bffa5d3773195fb866fb814ec54f2cb3c16cae87e16ea5da4a50be4cbd5f8bf8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0277-TEST-com.deepstudent.features.chat.backend.application.ChatVariantLifecycleTest.xml",
+      "size": 737,
+      "sha256": "ba4a5166ba62c5deddc54d7ab4c62b6297fbceca921481eb1b043815d28e0b8a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0278-TEST-com.deepstudent.features.chat.backend.application.S322ObservedSubagentUsageTest.xml",
+      "size": 551,
+      "sha256": "60ef284f4d63265d22f34f58ad462cb4decaa55131d2e911dd91af9b31defe91",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0279-TEST-com.deepstudent.features.chat.backend.application.tools.OrderedToolRoundTest.xml",
+      "size": 2579,
+      "sha256": "0d1ceba7590b1edb79a9e8c2b8c673ec9f4b849a7cd64de0eb575fa96ef450ba",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0280-TEST-com.deepstudent.features.chat.backend.application.tools.S318RoundHooksTest.xml",
+      "size": 911,
+      "sha256": "3a10a44069c376d23bf7fef29654d7d9dcc348ffe2438f2e1c78bbe46251a831",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0281-TEST-com.deepstudent.features.chat.backend.application.tools.ToolLoopArtifactTest.xml",
+      "size": 1159,
+      "sha256": "f2037cde420aec72b98bd8107cfea94add0143c7658fbdfb95a80b7c2ddf271b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0282-TEST-com.deepstudent.features.chat.backend.application.tools.ToolLoopCoreTest.xml",
+      "size": 2099,
+      "sha256": "20afbe77b987024dc0929ff391ac438c3c51b226bcd05690eac643ea06684b46",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0283-TEST-com.deepstudent.features.chat.backend.application.tools.ToolModelRoundCollectorTest.xml",
+      "size": 2678,
+      "sha256": "4556a7f71ef790272b266ff7522a07017155417ac204c8a437674428d1a0dd57",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0284-TEST-com.deepstudent.features.chat.backend.attachment.BoundedAttachmentReaderTest.xml",
+      "size": 2140,
+      "sha256": "c63ab261e153b17e891ae6977c87d75f5c03751014be32fb5192c877123be6fd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0285-TEST-com.deepstudent.features.chat.backend.attachment.ChatAttachmentBudgetsTest.xml",
+      "size": 714,
+      "sha256": "84601c43642e1e51257ac2b9f650f9473c3a42c2ba3cba907d3d05eceec97bb6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0286-TEST-com.deepstudent.features.chat.backend.attachment.DeepSeekDocumentUploaderTest.xml",
+      "size": 906,
+      "sha256": "618a2825eba0ea741880cbdbdd243f2913055809d27fa75bb0cee69cdfc01691",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0287-TEST-com.deepstudent.features.chat.backend.attachment.PdfTextExtractorTest.xml",
+      "size": 685,
+      "sha256": "d0d2b54d909b35e6c11e2e6c60b8ebba2a07976236ffa0fde37ef3425974f2ce",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0288-TEST-com.deepstudent.features.chat.backend.attachment.PrepareChatAttachmentsPdfFailureTest.xml",
+      "size": 1301,
+      "sha256": "44b72e971813bdfd15674c44d4cad0993d353876254b27f994dd8b34aec9c02e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0289-TEST-com.deepstudent.features.chat.backend.attachment.PrepareChatAttachmentsTest.xml",
+      "size": 707,
+      "sha256": "4cebfff8676e69116530745e8c0a04cfc373edbc81ab4650639e3f385f064755",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0290-TEST-com.deepstudent.features.chat.backend.context.ProjectAgentPromptTest.xml",
+      "size": 730,
+      "sha256": "fcb3a90c9c31869b2f2137ade368ce4d2bea5a82ba91cf32fdff942df2482982",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0292-TEST-com.deepstudent.features.chat.data.NetworkChatStreamTest.xml",
+      "size": 1420,
+      "sha256": "c10b093d0c24bca9917216f5922698424e322e43b15579dd4151949dfc26c154",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0293-TEST-com.deepstudent.features.chat.data.S318SqlChatRoundsTest.xml",
+      "size": 1984,
+      "sha256": "7aad6406467eab9c63d55db5afbcc8f49289e25cefe3ee23c9452ac5d0e90d32",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0294-TEST-com.deepstudent.features.chat.data.S327ChatSessionListTest.xml",
+      "size": 659,
+      "sha256": "d3a3542b635c20a838cd746b7279eb42f94db3ff6be57bca28db64aeea7fbf89",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0295-TEST-com.deepstudent.features.chat.data.SqlChatBudgetTest.xml",
+      "size": 508,
+      "sha256": "e56f236e8da8daba255333fbeeb02d86dc897dd8b6490c83cdf7c0537969a9a5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0296-TEST-com.deepstudent.features.chat.data.SqlChatCompactionStoreTest.xml",
+      "size": 1212,
+      "sha256": "196e1a8fd9f2aaaf2713ee34bfd9ff5f04b9b2f3bf6566bcd9e76c9f413744ca",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0297-TEST-com.deepstudent.features.chat.data.SqlChatContextHistoryTest.xml",
+      "size": 710,
+      "sha256": "4fc94ba8a1f6160cc79a9cc0ccbc049b4c9fbbf3fe17c6b7c6c6fe5a1b5d17ea",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0298-TEST-com.deepstudent.features.chat.data.SqlChatConversationMutationsTest.xml",
+      "size": 1201,
+      "sha256": "898d04ab7b0450183a12302d169fee4bd32674a069222bd7d5d6d1358eb23ed4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0299-TEST-com.deepstudent.features.chat.data.SqlChatGenerationStoreTest.xml",
+      "size": 1176,
+      "sha256": "80edeac12147b420367ff5127efe817c04e86219a5d3416cd629e8ef5a4ef067",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0300-TEST-com.deepstudent.features.chat.data.SqlChatRepositoryTest.xml",
+      "size": 992,
+      "sha256": "78ef3d43b3b10967730ab4f3489d475ca886479c01f841be19b2a88603086498",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0301-TEST-com.deepstudent.features.chat.data.SqlChatTurnStoreTest.xml",
+      "size": 1954,
+      "sha256": "4c6b764f3e1774337ac565220f9fb20d5765a71dfb67dd470b3443b28d924581",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0302-TEST-com.deepstudent.features.chat.data.SqlChatTurnUsageMigrationTest.xml",
+      "size": 535,
+      "sha256": "15d490a9bbe06149b5251b2334593e6dbad757cd8b100a97d57e642f86c5bb6b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0303-TEST-com.deepstudent.features.chat.data.SqlChatUsageDailyReaderTest.xml",
+      "size": 1300,
+      "sha256": "6765087b9cab1639a3e37b04b526d24592b3dd479c766ac5c80b8729ee2bd9bd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0304-TEST-com.deepstudent.features.chat.data.SqlConnectorOperationLedgerTest.xml",
+      "size": 3010,
+      "sha256": "16698d4d5bd6585fbd4702e8767d4182dc21c04ce3898e89b2e940ca58f62282",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0305-TEST-com.deepstudent.features.chat.data.goal.SqlChatGoalAdmissionTest.xml",
+      "size": 893,
+      "sha256": "55b030f82835a5b0268da9afa92482e951381aeb1bcfb9afafd373b97e49a68a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0306-TEST-com.deepstudent.features.chat.data.goal.SqlChatGoalGenerationTest.xml",
+      "size": 1083,
+      "sha256": "29c2011e6ba370157dfbcd7f5d6fef6f64513abca45e1e1a2d1041339f0dab6c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0307-TEST-com.deepstudent.features.chat.data.goal.SqlChatGoalReviewFollowupTest.xml",
+      "size": 1266,
+      "sha256": "119317e4bdecc8c60071c95522008ed790b3719d36932c79c6c1ef397f2c9426",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0308-TEST-com.deepstudent.features.chat.data.goal.SqlChatGoalStoreTest.xml",
+      "size": 1035,
+      "sha256": "edffb2254ce9e5d9476a8b107bea29d7839363a54d8ed8a5f1ba5cae9b8fbbb8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0309-TEST-com.deepstudent.features.chat.data.subagent.S322SubagentStoreTest.xml",
+      "size": 1221,
+      "sha256": "fce65483dec566bed1948067cf7906c9bc25bf7197442eca280114869804fead",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0310-TEST-com.deepstudent.features.chat.data.subagent.S322SubagentWorkspaceTest.xml",
+      "size": 867,
+      "sha256": "dd26dfb26d15883b43e9d355ccacfdc80ee5aeac5e8bd80eb8239d7b97c97b27",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0313-TEST-com.deepstudent.features.workspace.api.WorkspaceContractsTest.xml",
+      "size": 966,
+      "sha256": "3d0385d6719567c90367853f2383526ac8d5c8cb4de202c4270bd47eacc3106b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0315-TEST-com.deepstudent.features.workspace.backend.WorkspaceSessionTest.xml",
+      "size": 1783,
+      "sha256": "d9a049af9ff83d6f6224846b8e0ebd43a0a020738222dfee044d05fa0386ab9c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0316-TEST-com.deepstudent.features.workspace.backend.agent.AgentWorkspacePolicyTest.xml",
+      "size": 886,
+      "sha256": "ce09b1010967fcdfe06d9a2923c7be3e66fc49846f5143f31ace4c4fb16f742b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0318-TEST-com.deepstudent.features.workspace.data.AtomicWorkspaceStoreTest.xml",
+      "size": 821,
+      "sha256": "dad69520912aebb170d974beb61623916ba75c5da7dc4c09591fd19cb5d7b25a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0319-TEST-com.deepstudent.features.workspace.data.agent.WorkspaceProposalBytesTest.xml",
+      "size": 562,
+      "sha256": "2cfb0bb6e035cf2d68f9c972adc3690bbc682019e182e6c7e1b83a25f677b9f3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0320-phone.driver.log",
+      "size": 5752,
+      "sha256": "854d870221bcd33ed19c6431a9f14a84ea3c66e0f92cf73b90d29e45010fa951",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0321-repository-tests.log",
+      "size": 22277,
+      "sha256": "665e4aceefab82e96a890f43291be9ca419a672d5abd827a278dbdb6ae561a8a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0322-repository.log",
+      "size": 15429,
+      "sha256": "4e3094638439bfb095a505a74ac7d77fd2e918715a3b9922a1e2001dbf6e01b4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0323-results.tsv",
+      "size": 137,
+      "sha256": "c3c99bd4a7bb376ee17f1e89f613f4efd0f5740e22d85515e65a2407afcefe05",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0324-source-lock.log",
+      "size": 2788,
+      "sha256": "e2553895d079eb2567007d34676e9c38ece78dcf40d35431940e018695f78814",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0325-tracked-inputs.sha256",
+      "size": 426384,
+      "sha256": "db5dd0edefce6a07f6a879551f688d754fe3863ea066d2d3cd636491b9687f48",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0326-wide.driver.log",
+      "size": 5801,
+      "sha256": "0d9414d1eae44124e1f84e08c423005b1e98633d9fe39b77908c66d71b2afea9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0327-fixture-commit.log",
+      "size": 144,
+      "sha256": "e6a0222e21d05b2c97b9372538320c43f1af9b0289a59b2c6b20a649d6c72615",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0329-apks.sha256",
+      "size": 172,
+      "sha256": "687a8d97654f17990300eeec414bfcb41605c130f500ada495b6bb9ceab9960f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0330-build.log",
+      "size": 112275,
+      "sha256": "35634d98681246562434c80f90d8a318f0963b56d9ab6859d9dc6d62c4e9251f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0331-phone.driver.log",
+      "size": 9533,
+      "sha256": "0f9e18ec9e27f0beea46b8f9fa81ea990a45eaee6cfa9bf4ace6abb725533304",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0332-results.tsv",
+      "size": 15,
+      "sha256": "3d1fd334f47cea65acf8065d9773c7d481316f8f6749a8e521023f34dc3885ef",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0333-wide.driver.log",
+      "size": 9578,
+      "sha256": "002d88491dec06288f3608058f8ca55f0ab7fe488c99cb444ee4ce559facf4f9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0335-baseline-apks.sha256",
+      "size": 200,
+      "sha256": "e77a3ddced7321c4116428ef5376e94cf10ddf6c1e1e4866fc73957faea05c5e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0336-pair.driver.log",
+      "size": 8054,
+      "sha256": "139001a2ba408ded9c2993f188b9547acefd78c10dc672b0e10c8d13b36a8f8a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0337-pair.txt",
+      "size": 235,
+      "sha256": "ea51ed174285781d9bf3ff8f8d1f6e983759efaefdf072e1b0e6045e8881c4e9",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0338-results.tsv",
+      "size": 14,
+      "sha256": "20723967f01c65082e5de575a9e60af004b72d5c5ec7a332d63794c23eaa6b04",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0339-solo.driver.log",
+      "size": 1897,
+      "sha256": "107fff95ddbd716d6970fe71aa7cd5fa6bad0c2121ad420ab4207a16012b65c6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0340-solo.txt",
+      "size": 125,
+      "sha256": "2ba25fd10cf2cda16f755575fb05025d8aa67665457f7a1eb714c97db9e0aa75",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0341-reviewed-local-replay.sh",
+      "size": 7540,
+      "sha256": "e7d4a4c66b52ab721f97f0d6b07a41407f631c6110a393d1bb810e2794c56963",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0343-build-x86.log",
+      "size": 112257,
+      "sha256": "befcf4c2694288c4aad43cc74e87e744d2f90a3db05b838bbb24ccb86561927b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0344-compile.log",
+      "size": 85566,
+      "sha256": "9a73737b24da717492ae961c92b4603fe4569d33764e8a1e9aad56806ce0043c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0345-fixture.patch",
+      "size": 8662,
+      "sha256": "1160644853615e215f7eb696a651d6dab673c61e0adc0938978448a28218968f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0346-phone-recreate-driver.log",
+      "size": 10103,
+      "sha256": "7f0ef63233b77c7c8eddc0f7ab8d1c1a38829b12452147d7a4cad7ab93b42cc7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0347-production-status.txt",
+      "size": 101,
+      "sha256": "27f56c8ca43d4d2b6e7185d9c9adb4642bf0ee5b4aadd2478b09ed4f162801ec",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0348-worktree-status.txt",
+      "size": 141,
+      "sha256": "4e3624db59f04b2ec7b9eb3e08ef11397499348824f135ae67b4c70376076d85",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0350-build.log",
+      "size": 112275,
+      "sha256": "6d59b693c36c1d85568d66ce0dd1b7ee756e351d01cefc46aa976243891a9491",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0351-phone.driver.log",
+      "size": 10527,
+      "sha256": "06f78ab2bbde89be3b0a45dfad9211256ddea184dbd248fbdd17259bc04c076f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0352-results.tsv",
+      "size": 15,
+      "sha256": "f522b783a2fa2b0a37bfea09a8a87bbb3def6e223d4510353b33214c741419f0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0354-build.log",
+      "size": 112143,
+      "sha256": "ee3211992e077eeae29d7f14f20aa7e088547fcf1a5de2a708e723dd335de29c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0355-phone.driver.log",
+      "size": 615,
+      "sha256": "3a7ecf13d7b8c67c9f11f96bc3365ddb48438ec3cc5bd9e8651a27bebec61a74",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0356-results.tsv",
+      "size": 15,
+      "sha256": "3d1fd334f47cea65acf8065d9773c7d481316f8f6749a8e521023f34dc3885ef",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0357-wide.driver.log",
+      "size": 660,
+      "sha256": "193cc9bcbd5b75f6123834c77faead50cc9ef7c2e7e544c87214ec224f316d27",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0358-wide.driver.log",
+      "size": 5966,
+      "sha256": "fa32ae731252a840949a06a1deb04ffd3aa107b119f36c73a5b41cf6323eda61",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0360-badging.txt",
+      "size": 5678,
+      "sha256": "afb883dc5257a447fef2af2452e774d64ede53403b791f327c656a0d072466dc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0361-build.log",
+      "size": 112253,
+      "sha256": "b48af7e91c5a77317767bcfb10f381121373fb309ae2ba66f741f809504afa8d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0362-phone.driver.log",
+      "size": 10292,
+      "sha256": "2bb5b691e4db847c103f6a4c5d751c9913c50f1bfbe2f922d767fe1e474defcc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0363-results.tsv",
+      "size": 15,
+      "sha256": "f522b783a2fa2b0a37bfea09a8a87bbb3def6e223d4510353b33214c741419f0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0364-wide.driver.log",
+      "size": 5966,
+      "sha256": "a8e73e14090dde380a93774797dec121ce38c1b52a578ffe90f22256dfa774de",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0365-s327-x86_64.init.gradle",
+      "size": 673,
+      "sha256": "ae0a323934eda1508b183895c02515076a0cd9756326d9aeb22418eae234777b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0366-selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0368-phone.driver.log",
+      "size": 5752,
+      "sha256": "1719d1ff06190c406ab354ffb0ad9f3683af3896bf50c4659d53fe98a4ecb7c1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0369-results.tsv",
+      "size": 15,
+      "sha256": "e092c1a1b44440f13e86e2a4a593057d86fb53cccc4399c774443dc30c00d651",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-0370-wide.driver.log",
+      "size": 5800,
+      "sha256": "db55c9b945cfed39a1f516f496f7fe6ee007f67d1e773ac4800602b6407addc5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s327-completion-path-map.json",
+      "size": 94619,
+      "sha256": "a8fac060d1630d8535e82ea227a39e93b41c169adeee57d5768c1976e7ad6bbb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

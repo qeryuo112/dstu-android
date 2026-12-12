@@ -10,7 +10,7 @@
 | 本单元交付什么、代码放在哪里？ | [功能与单元验收合同](unit-contracts.md)、[分层与并行执行计划](plans/2026-11-16-native-modular-execution-plan.md)、[派工与收尾](plans/2026-11-16-native-modular-execution-plan.md#agent-workflow) |
 | S4 起哪些单元能一起做？ | 查[滚动派工与写入冲突](plans/2026-11-16-native-modular-execution-plan.md#parallel)，各阶段列出首派、补位和汇合点。按 `--query` 的 `dependencies` 对照主线签收记录，再核对文件和设备占用。 |
 | 模拟器、手机、平板有哪些差异？ | 开发前查[设备差异与代码分支](plans/2026-11-16-native-modular-execution-plan.md#device-design)，设计用例时查[公共清单、参数和设备专项](device-acceptance-prerequisites.md) |
-| 哪些结果能复用、还缺什么证据？ | [测试局限与复验条件](test-limitations.md)、[证据归档与索引](evidence/README.md) |
+| 哪些结果能复用、还缺什么证据？ | [测试局限与复验条件](test-limitations.md)、[S3.27 聊天回放说明](s3-27-test-package.md)、[证据归档与索引](evidence/README.md) |
 
 在仓库根用主线回执的 `next` 查询单元前置、现行卡与历史场景映射：
 

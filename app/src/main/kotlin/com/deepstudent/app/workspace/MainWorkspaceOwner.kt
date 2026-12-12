@@ -2,11 +2,17 @@ package com.deepstudent.app.workspace
 
 import android.content.Context
 import com.deepstudent.app.storage.AndroidOperationLogger
+import com.deepstudent.features.chat.api.ChatConversationPorts
+import com.deepstudent.features.chat.api.ChatSessionListPort
 import com.deepstudent.features.chat.api.ChatStreams
 import com.deepstudent.features.documents.data.AndroidPdfPages
 import com.deepstudent.features.notes.api.Notes
 import com.deepstudent.features.workspace.api.OpenPanel
+import com.deepstudent.features.workspace.api.PanelHost
 import com.deepstudent.features.workspace.api.PanelKey
+import com.deepstudent.features.workspace.api.PanelSaveContext
+import com.deepstudent.features.workspace.api.PanelSaveResult
+import com.deepstudent.features.workspace.api.ResourceKey
 import com.deepstudent.features.workspace.api.WorkspacePanelKeys
 import com.deepstudent.features.workspace.api.WorkspaceStatus
 import com.deepstudent.features.workspace.backend.application.PanelHostRegistry
@@ -21,10 +27,16 @@ internal class MainWorkspaceOwner {
     private val mutex = Mutex()
     private var ports: WorkspacePorts? = null
 
-    suspend fun open(context: Context, notes: Notes, chat: ChatStreams, tools: WorkspaceToolPorts = WorkspaceToolPorts()): WorkspacePorts =
-        mutex.withLock {
-            ports ?: createWorkspacePorts(context, notes, chat, tools).also { ports = it }
-        }
+    suspend fun open(
+        context: Context,
+        notes: Notes,
+        chat: ChatStreams,
+        tools: WorkspaceToolPorts = WorkspaceToolPorts(),
+        conversations: ChatConversationPorts? = null,
+        sessions: ChatSessionListPort? = null,
+    ): WorkspacePorts = mutex.withLock {
+        ports ?: createWorkspacePorts(context, notes, chat, tools, conversations, sessions).also { ports = it }
+    }
 }
 
 internal suspend fun createWorkspacePorts(
@@ -32,13 +44,15 @@ internal suspend fun createWorkspacePorts(
     notes: Notes,
     chat: ChatStreams,
     tools: WorkspaceToolPorts = WorkspaceToolPorts(),
+    conversations: ChatConversationPorts? = null,
+    sessions: ChatSessionListPort? = null,
 ): WorkspacePorts {
     val store = AtomicWorkspaceStore(File(context.filesDir, "local/workspace"))
     val registry = PanelHostRegistry(
         listOf(
             NotesPanelAdapter(notes),
             ReadOnlyPanelAdapter(WorkspacePanelKeys.Pdf, "PDF", "pdf"),
-            ReadOnlyPanelAdapter(WorkspacePanelKeys.Chat, "聊天", "chat-task"),
+            ChatPanelAdapter(),
             ReadOnlyPanelAdapter(WorkspacePanelKeys.Browser, "浏览器", "browser-url"),
             ReadOnlyPanelAdapter(PanelKey.parse("content"), "内容", "content"),
             ReadOnlyPanelAdapter(WorkspaceSharingPanelKey, "文件共享", "file-sharing"),
@@ -68,5 +82,16 @@ internal suspend fun createWorkspacePorts(
         AndroidPdfPages(context.contentResolver),
         bindings,
         tools = tools,
-    )
+    ).also { it.chatPorts = if (conversations == null) null else WorkspaceChatPorts(conversations, sessions) }
+}
+
+/** The chat panel keeps its legacy `chat-task` resource and the formal `chat-session` resource. */
+private class ChatPanelAdapter : PanelHost {
+    override val key: PanelKey = WorkspacePanelKeys.Chat
+    override val title: String = "聊天"
+
+    override fun accepts(resource: ResourceKey?): Boolean =
+        resource == null || resource.type == "chat-task" || resource.type == "chat-session"
+
+    override suspend fun save(context: PanelSaveContext): PanelSaveResult = PanelSaveResult.NoChanges
 }

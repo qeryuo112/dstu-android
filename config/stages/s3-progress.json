@@ -1732,8 +1732,24 @@
         "caseMatrixSha256": "6fdb626a587c29374de53c07e33291278e0737e8af9bba13ce5e152d9f4d0b3a",
         "candidatePackageSha256": "2878125f8b0898b5692e94a1849fbd7a5ee2e20d3af7357895692f7ef5048dc7",
         "devices": [
-          { "model": "iPA2475", "api": 36, "passed": 84, "failed": 0, "skipped": 0, "incomplete": 0, "unrun": 0 },
-          { "model": "V2232A", "api": 36, "passed": 84, "failed": 0, "skipped": 0, "incomplete": 0, "unrun": 0 }
+          {
+            "model": "iPA2475",
+            "api": 36,
+            "passed": 84,
+            "failed": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrun": 0
+          },
+          {
+            "model": "V2232A",
+            "api": 36,
+            "passed": 84,
+            "failed": 0,
+            "skipped": 0,
+            "incomplete": 0,
+            "unrun": 0
+          }
         ],
         "emulatorTested": false,
         "crossDeviceSyncTested": false,
@@ -1947,6 +1963,149 @@
         "evidenceIndex": "docs/evidence/logs-index-s3-26-phone-v2232a-20261210.json",
         "archiveSha256": "4dce9016fba6095983ab90bfcac45a1316c1ca9140890be01976cf0a4c8fc5ac"
       }
+    },
+    {
+      "id": "S3.27",
+      "card": "S3.27/implementation",
+      "status": "accepted",
+      "acceptedAt": "2026-12-12T22:52:03+08:00",
+      "dependsOn": [
+        "S3.10",
+        "S3.15",
+        "S3.17",
+        "S1.11",
+        "S1.12",
+        "S3.26",
+        "S2.G"
+      ],
+      "implementationCommit": "16b08d332179ea9fda5da9fa4026ccb69de4317a",
+      "sourceCommit": "16b08d332179ea9fda5da9fa4026ccb69de4317a",
+      "testedSourceCommit": "16b08d332179ea9fda5da9fa4026ccb69de4317a",
+      "testedSourceTree": "7563b91da726b1bbdc4ab2bea8ece37c861f51a5",
+      "buildHeadBaseline": "e3bcae47afe1caabc43769787105497a4253dcc3",
+      "testedInputsSha256": "35ae275ae58faa8252d29cce47825721dc7ee8ffb4befca902e0885e39208671",
+      "testedInputCount": 2858,
+      "testedCandidateId": "2a11b5bb9fdb83a25dffd471601ce3ef9520b5e36bd1263f5518895812298389",
+      "review": "docs/handoff-s3.md",
+      "testLimitations": "docs/test-limitations.md",
+      "evidenceIndex": "docs/evidence/logs-index-s3-27-2a11b5bb-20261212.json",
+      "archiveSha256": "b98d85b06e21812ad43fd27735cff38dcfa593489bfd946eb89490e46cfaa80f",
+      "verification": {
+        "scope": "formal-chat-compose-with-loopback-http-sse-and-android-sqlite",
+        "formalApplicationWiring": "passed",
+        "qualityGate": "passed",
+        "repositoryTestsPassed": 120,
+        "frozenInputsVerified": 286,
+        "affectedJvmTestsPassedOnFinalCandidate": 902,
+        "emulatorTestsPassedOnFinalCandidate": 30,
+        "emulatorProfiles": [
+          "phone-recreate",
+          "phone-rotation",
+          "wide-recreate",
+          "wide-rotation",
+          "tall-recreate"
+        ],
+        "physicalDeviceTestsPassed": 24,
+        "identicalApplicationApks": true,
+        "identicalInstrumentationApks": true,
+        "identicalCaseMatrix": true,
+        "caseMatrixSha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+        "appApkSha256": "895ae543496c4375bfb3408d46785edfbc04fabea1c91d075054b4f895cfa2c4",
+        "testApkSha256": "b923752c1dffde52a897371bb4bdf8c238f56e462820ae79731d786d986244f1",
+        "apkSetSha256": "aa183df5218fc12f2810e19f36cf1fe16192cf6cb7b96f009ad668f733ef1256",
+        "apkSetDigestSource": "SHA256SUMS",
+        "replayZipSha256": "d27cae775c104f72c6bdc93c5693412ce734ca88a73ac73ad8b876cdb0ca73d7",
+        "physicalImeCycles": 32,
+        "fullyVisiblePhysicalModelFieldEdits": 24,
+        "approvalAfterRecreateAndRotation": "same-ticket-single-execution-and-usage-receipt",
+        "deniedAndCancelled": "no-tool-side-effects",
+        "crossDeviceSyncTested": false,
+        "liveVendorsTested": false
+      },
+      "tabletVerification": {
+        "status": "passed",
+        "verifiedAt": "2026-12-12T22:30:18+08:00",
+        "model": "iPA2475",
+        "api": 36,
+        "abi": "arm64-v8a",
+        "testsPassed": 12,
+        "failed": 0,
+        "skipped": 0,
+        "unrun": 0,
+        "modes": [
+          {
+            "mode": "default",
+            "run": "iPA2475-f1",
+            "passed": 6,
+            "appUid": 10314,
+            "resultsSha256": "f69550aa7af83027724b02c79cabd214edbb928a8c88bc185d6d4aefe6e05c1a",
+            "inputEventsSha256": "51d161389804f11405577c0980e7359695d2d851bf2ab9b856351a1b69100b7f"
+          },
+          {
+            "mode": "rotation",
+            "run": "iPA2475-f1",
+            "passed": 6,
+            "appUid": 10314,
+            "resultsSha256": "c15238f07c293b99217122cbed5259743083769bec649519a35c279bc416fb99",
+            "inputEventsSha256": "6feea2d9bead0bee585ea2a187fdd0088f4aef9d1adb3c2ca626c04360aa709e"
+          }
+        ],
+        "rotation": {
+          "fromOrientation": 1,
+          "toOrientation": 2,
+          "widthDp": 1238,
+          "heightDp": 826
+        },
+        "imeCycles": 16,
+        "addressVisibleAndFullHeightPx": "174.0/174",
+        "isolatedPackagesRemoved": true,
+        "normalAppAndAdbReverseUnchanged": true,
+        "settingsRestored": true,
+        "evidenceIndex": "docs/evidence/logs-index-s3-27-2a11b5bb-20261212.json",
+        "archiveSha256": "b98d85b06e21812ad43fd27735cff38dcfa593489bfd946eb89490e46cfaa80f"
+      },
+      "phoneVerification": {
+        "status": "passed",
+        "verifiedAt": "2026-12-12T22:33:43+08:00",
+        "model": "V2232A",
+        "api": 36,
+        "abi": "arm64-v8a",
+        "testsPassed": 12,
+        "failed": 0,
+        "skipped": 0,
+        "unrun": 0,
+        "modes": [
+          {
+            "mode": "default",
+            "run": "V2232A-f2",
+            "passed": 6,
+            "appUid": 10599,
+            "resultsSha256": "bd8f711858d19ffa5b4cfdbd5eb30e05608de893b0da4c8e587d9ff7d55a8de0",
+            "inputEventsSha256": "44ad93bc1263912c03b4a0c9d23e4f219357226a1f6ad5ca3000efdd22b163c4"
+          },
+          {
+            "mode": "rotation",
+            "run": "V2232A-f1",
+            "passed": 6,
+            "appUid": 10597,
+            "resultsSha256": "e90eb25609780456f1bc51327ad233db10520f0b995c70f0e67bc434b1ca2348",
+            "inputEventsSha256": "a7dcdf912ada4b02261a54689a9d9a8e6f75db9a724d908f664d8c570c8ee13e"
+          }
+        ],
+        "rotation": {
+          "fromOrientation": 1,
+          "toOrientation": 2,
+          "widthDp": 800,
+          "heightDp": 360
+        },
+        "imeCycles": 16,
+        "addressVisibleAndFullHeightPx": "195.0/195",
+        "isolatedPackagesRemoved": true,
+        "normalAppAndAdbReverseUnchanged": true,
+        "settingsRestored": true,
+        "evidenceIndex": "docs/evidence/logs-index-s3-27-2a11b5bb-20261212.json",
+        "archiveSha256": "b98d85b06e21812ad43fd27735cff38dcfa593489bfd946eb89490e46cfaa80f"
+      }
     }
   ],
   "dualDeviceSignoff": {
@@ -1969,8 +2128,8 @@
     "tabletEvidenceIndex": "docs/evidence/logs-index-s3-01-03-ipa2475-20261126.json",
     "phoneEvidenceIndex": "docs/evidence/logs-index-s3-01-03-v2232a-20261126.json"
   },
-  "next": "S3.27",
-  "nextName": "交付聊天Compose纵切",
+  "next": "S3.28",
+  "nextName": "签收聊天跨端同步",
   "providerDualDeviceSignoff": {
     "status": "accepted",
     "acceptedAt": "2026-11-28T20:15:10+08:00",

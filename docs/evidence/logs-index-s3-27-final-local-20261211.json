@@ -1,0 +1,672 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-11T09:07:24.748Z",
+  "source": {
+    "repository": "dstu-android",
+    "ref": "HEAD",
+    "revision": "2355d4f08a0f206278f50c79ac30324f7671e055",
+    "selection": "worktree",
+    "entryCount": 79,
+    "trackedCount": 0,
+    "presentCount": 79,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-27-final-local-20261211-161943/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-27-final-local-20261211-161943/evidence.tar.gz",
+    "size": 1996801,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "af38b5eb6127f1f8a254bb890faa36bd1126d4b1575d5b620a1d95a8888ae82a"
+    },
+    "manifest": {
+      "relativeLocation": "s3-27-final-local-20261211-161943/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-27-final-local-20261211-161943/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "47b37eafaf1bd2f932b0509129c5dedb8a28086dc5cc537c813a7a2e2d238d73"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/arm64__arm64-tablet-package__app-signature.log",
+      "size": 955,
+      "sha256": "ba2a81ac3faf643e9cd4b8b631d1067f1613875a596c34bf0f77c3767efc4985",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/arm64__arm64-tablet-package__app-zipalign.log",
+      "size": 341861,
+      "sha256": "1a8c0672d15c06250285c0afeb594fffe0a49b3d7d6e263cf4ba0d28a6dfd672",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/arm64__arm64-tablet-package__build.command.txt",
+      "size": 247,
+      "sha256": "c677f0b28e5cc425748244990c325ae9ba89d2ce778b06ea2cb93a9cf7c0ab8b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/arm64__arm64-tablet-package__build.log",
+      "size": 123463,
+      "sha256": "76bb35ead56eee0c85595e4c4a5ec337a776d95d6b5eb38a28021f042c8850e6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/arm64__arm64-tablet-package__instrumentation-manifest.xmltree.txt",
+      "size": 4860,
+      "sha256": "fab222447a6b4a2e39007b29b983858a60af4717f65162b7cd5bfebb0c4178b4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/arm64__arm64-tablet-package__instrumentation-signature.log",
+      "size": 955,
+      "sha256": "ba2a81ac3faf643e9cd4b8b631d1067f1613875a596c34bf0f77c3767efc4985",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/arm64__arm64-tablet-package__instrumentation-zipalign.log",
+      "size": 6918,
+      "sha256": "072f4536653b4eacd0f2f1624310a9146309ddae9fa37a43c9c9c00b659b57bc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/arm64__arm64-tablet-package__local-results.json",
+      "size": 4793,
+      "sha256": "3bfb2076c294f1ab74338720b211cbd4a9ffe81055c60c4fdbd609c2d5082fef",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/arm64__arm64-tablet-package__package-identity.log",
+      "size": 11258,
+      "sha256": "811a2fa82118cc0d827f2a64c4866c9b5f72fc15050f73f51d2bcd07e425e0fa",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/arm64__arm64-tablet-package__package-preparation.txt",
+      "size": 107,
+      "sha256": "52d3fcb55e2b5122b7b14ce7242e6b853feb4793bc8a455a94c7e9a973874475",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/arm64__arm64-tablet-package__package-verified-facts.txt",
+      "size": 937,
+      "sha256": "92860057b974ce193e3a40f4ce74572bae3aff2f45f0b40fca0ad31e7784b39d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/arm64__arm64-tablet-package__s3-27-test-package.md",
+      "size": 2554,
+      "sha256": "317b0c225d70eb04ea583991efb0f36b44f1dbad71b55b06d68398bb4581bccc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/arm64__arm64-tablet-package__selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/arm64__arm64-tablet-package__sha256-check.log",
+      "size": 48,
+      "sha256": "a05884c8e1a40c8a02e2b5a16295a08489a80d3599ad2a7a875d7b60771ce349",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/arm64__arm64-tablet-package__SHA256SUMS",
+      "size": 172,
+      "sha256": "10ab42b36d73650ded95fa7ea35a65e59a1693cba38d7b4d78324ed9d0090eda",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/arm64__arm64-tablet-package__SOURCE_REVISION",
+      "size": 41,
+      "sha256": "b08affb98349581a71c30b9983b665beccce9155dd602c5d6b23fa4210e6b2a0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/arm64__arm64-tablet-package__validation-summary.txt",
+      "size": 658,
+      "sha256": "d369e7461942ea1cbf48db4cc252442b6ba4e20e98bbec373c89527709fbdbc4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/gradle__gradle__affected-jvm-and-compile.command.txt",
+      "size": 620,
+      "sha256": "4aef28e2e0b1a3283677bc4a5d50121855de14c55180c4811456f8dd3074780a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/gradle__gradle__affected-jvm-and-compile.log",
+      "size": 151094,
+      "sha256": "26364c7919433f2eb93af8b5315007d658e4444be9de9adb700f0115b66ccac4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/gradle__gradle__qualityGate.environment.txt",
+      "size": 51,
+      "sha256": "2e76acc18ebb5fb81b4b5102c17f7603560adc02f64ac4625bb34688b9286c46",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/gradle__gradle__qualityGate.log",
+      "size": 19887,
+      "sha256": "b4fcb04d25ab30869235fde1c3e98704d530f14ca0ec7f7badda16482b9c8f5e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/host__host__affected-jvm-counts.txt",
+      "size": 1073,
+      "sha256": "be5bd52137464a9cbf22d5eba7b28c6017e73afbb36083b91ef0af7629abd0d1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/host__host__environment.txt",
+      "size": 25,
+      "sha256": "560cda87a012e7dfc564fa81fd86998a5fb1afd816e15fd6fd6570064394f655",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/host__host__frozen-inputs.log",
+      "size": 290,
+      "sha256": "9dbe746eb36996a854504593b8bcad191270557e5bd1a5f6a127cf356b9fdbd8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/host__host__summary.txt",
+      "size": 15,
+      "sha256": "3f4c73bd646cd1cef4d5dc4084c82bee62f249b9a29f8cfeffc465fa2ad4fd59",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/host__host__test-repository.log",
+      "size": 22207,
+      "sha256": "609befa462084d83f694fa1b64bf54d2db3b968ceda82c4498033c8376a824a3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/host__host__verify-repository.log",
+      "size": 15693,
+      "sha256": "0be4ca673a3d57a154458379a8d9d4af0e0355ab295849e90fb85d51e50ebfbd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/host__host__verify-sources.log",
+      "size": 2713,
+      "sha256": "e0926f4c4f06aeecf4d9d481d348f7c6934690f1c42cf7a0908ea56a14edaa22",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/start-state.txt",
+      "size": 333,
+      "sha256": "10739b0ba2a176c34ad94d7e4a04cc8816d155d426e4cbbed90e138800ac1bca",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__apks.sha256",
+      "size": 382,
+      "sha256": "2f7816f1641cc0a46004611053d9a33e5327b06c127c3e6d66414ce84dffc2ee",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__build.command.txt",
+      "size": 259,
+      "sha256": "cbc24a7864af64cf3cb1cbb6beaea6930b2654e0f0b22da9e6560a6145f06ec1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__build.log",
+      "size": 123572,
+      "sha256": "4d799c74c6792b197ad1550a66acce702e7a15dcf00b53fc56d9be478d30bcf4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-phone-4MohBfaJ__apks.sha256",
+      "size": 382,
+      "sha256": "2f7816f1641cc0a46004611053d9a33e5327b06c127c3e6d66414ce84dffc2ee",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-phone-4MohBfaJ__app-badging.txt",
+      "size": 5678,
+      "sha256": "afb883dc5257a447fef2af2452e774d64ede53403b791f327c656a0d072466dc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-phone-4MohBfaJ__emulator.log",
+      "size": 8898,
+      "sha256": "a59378e8d4d79dec1840db4dffbef2fb1f701904b0041769436cdff26e4cf12c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-phone-4MohBfaJ__host.log",
+      "size": 5817,
+      "sha256": "8985adf853a726ede20ebd80431a85e2084a1aaf5af018c4688eb8f847cf0dff",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-phone-4MohBfaJ__instrumentation.log",
+      "size": 4542,
+      "sha256": "9496d68dfc304d70227849a92feba45a1dc41244a4f9898a661d3940aa6665f2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-phone-4MohBfaJ__logcat.txt",
+      "size": 3746392,
+      "sha256": "b6100b1714c4ed1402c94c5603e19f97badb0177cd967f4f63b87a9571d44556",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-phone-4MohBfaJ__results.json",
+      "size": 791,
+      "sha256": "346441681d351e15ed46df1fb3e09c80721e31c473ea901f1bb9cfc49715afc1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-phone-4MohBfaJ__rotation-driver.log",
+      "size": 80,
+      "sha256": "b9c50e710af52441d467a69051675eff65581beed18dfc7538cb0295192fcf34",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-phone-4MohBfaJ__rotation-evidence.txt",
+      "size": 190,
+      "sha256": "970b90f5e1c9c231f717c9a84a056d0a76ce25e734acdc2e47b5ca4495da6d16",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-phone-4MohBfaJ__selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-phone-QzY7XYTs__apks.sha256",
+      "size": 382,
+      "sha256": "2f7816f1641cc0a46004611053d9a33e5327b06c127c3e6d66414ce84dffc2ee",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-phone-QzY7XYTs__app-badging.txt",
+      "size": 5678,
+      "sha256": "afb883dc5257a447fef2af2452e774d64ede53403b791f327c656a0d072466dc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-phone-QzY7XYTs__emulator.log",
+      "size": 8898,
+      "sha256": "e0a3ab4d174cf99000fd80e648501942bd31e353237bb4902b059984932cfba6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-phone-QzY7XYTs__host.log",
+      "size": 5627,
+      "sha256": "0b672beb7a3fa4130576575d0f4734213c30ae43ab485206f7a039f24fe9b871",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-phone-QzY7XYTs__instrumentation.log",
+      "size": 4542,
+      "sha256": "f34637cde84caaaad2d5286644ac69c333e79f566aec9ed4a99ee13975d5e847",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-phone-QzY7XYTs__logcat.txt",
+      "size": 3534151,
+      "sha256": "7b20ed194514bcb1b1c43b573f703f91a134c194b2ca27df4899861606565591",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-phone-QzY7XYTs__results.json",
+      "size": 791,
+      "sha256": "346441681d351e15ed46df1fb3e09c80721e31c473ea901f1bb9cfc49715afc1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-phone-QzY7XYTs__selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-wide-7wBRmk3i__apks.sha256",
+      "size": 382,
+      "sha256": "2f7816f1641cc0a46004611053d9a33e5327b06c127c3e6d66414ce84dffc2ee",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-wide-7wBRmk3i__app-badging.txt",
+      "size": 5678,
+      "sha256": "afb883dc5257a447fef2af2452e774d64ede53403b791f327c656a0d072466dc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-wide-7wBRmk3i__emulator.log",
+      "size": 8898,
+      "sha256": "11c7aed2be62289af15d283f22c649712352967999d7c1937d6f0e9d4dda9089",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-wide-7wBRmk3i__host.log",
+      "size": 5677,
+      "sha256": "e61222cb33709e7e34bc4ac54b4c3754d381722ebce57a6d42acbf2a15bc46ee",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-wide-7wBRmk3i__instrumentation.log",
+      "size": 4542,
+      "sha256": "7756b56372f5ad14ce0616125e7a57ff82ca949df9d13dffbede74110651fa3c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-wide-7wBRmk3i__logcat.txt",
+      "size": 3597754,
+      "sha256": "e88af6ae83d297cf93ae8d526adfa975a83ca1f23f0b667d7d177cf9283de665",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-wide-7wBRmk3i__results.json",
+      "size": 791,
+      "sha256": "346441681d351e15ed46df1fb3e09c80721e31c473ea901f1bb9cfc49715afc1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-wide-7wBRmk3i__selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-wide-BEXtOAsa__apks.sha256",
+      "size": 382,
+      "sha256": "2f7816f1641cc0a46004611053d9a33e5327b06c127c3e6d66414ce84dffc2ee",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-wide-BEXtOAsa__app-badging.txt",
+      "size": 5678,
+      "sha256": "afb883dc5257a447fef2af2452e774d64ede53403b791f327c656a0d072466dc",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-wide-BEXtOAsa__emulator.log",
+      "size": 8898,
+      "sha256": "4280a3c9c7a9b6f3377a402b2236eb740b642b575f2ad7ffc4486b8aa165735a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-wide-BEXtOAsa__host.log",
+      "size": 5869,
+      "sha256": "30f5ec928b91fc03dc223debc059ab3f059a3cb7c02c2de13abfc48fa1af75e4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-wide-BEXtOAsa__instrumentation.log",
+      "size": 4542,
+      "sha256": "4feb7edfecdccf1219be825856597abb05e12410200154038c0a0fb2d18aaaa5",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-wide-BEXtOAsa__logcat.txt",
+      "size": 3501938,
+      "sha256": "510498aa0738684e21c0b074f417afe26f8c71f8357b833b5a286b03c4a22c6b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-wide-BEXtOAsa__results.json",
+      "size": 791,
+      "sha256": "346441681d351e15ed46df1fb3e09c80721e31c473ea901f1bb9cfc49715afc1",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-wide-BEXtOAsa__rotation-driver.log",
+      "size": 80,
+      "sha256": "60d525c30eda7dfc0be41a2d98b712d4c8167a491cc37c0ce9ed500f111e9d58",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-wide-BEXtOAsa__rotation-evidence.txt",
+      "size": 192,
+      "sha256": "86f1fe85d90e3235d2b7bebe75c8f397f4bdf8445fec0d8943369ca17ec11ffd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__emulator-wide-BEXtOAsa__selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__phone-recreate.console.log",
+      "size": 5773,
+      "sha256": "e3b502ee911645349e76c66c5359b7058490c0ab53f8ae0454a3c71323a3ea4a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__phone-rotation.console.log",
+      "size": 5963,
+      "sha256": "7d45e392cdf93959d06e620ebae81b8c62014c1e3de98ad232b02529793381b0",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__wide-recreate.console.log",
+      "size": 5822,
+      "sha256": "767cda86765eca5f684cf27cae1fb4bcdcd4ea81c1c0af37b41d9dfd4a505a8c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__logs__wide-rotation.console.log",
+      "size": 6014,
+      "sha256": "2b00612c6fe37b2d8629e9725f0d9254083c5209532180c2811c823a3d648171",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__matrix-inputs.txt",
+      "size": 383,
+      "sha256": "b867670672b96acc58a7f523835ad7e23a40dc5beab0caf9656df7b949973513",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__matrix-summary.log",
+      "size": 6337,
+      "sha256": "a0f01f700e5da6e469099d4f74c575f799574ec34943409cb6a8152f2b58fb87",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__preflight.txt",
+      "size": 549,
+      "sha256": "93fc11989d61d4f7dd4288322f09f226bb8818e6bf52e4b6940f234a53ea83c4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__run-s327-reviewed-local.sh",
+      "size": 7540,
+      "sha256": "e7d4a4c66b52ab721f97f0d6b07a41407f631c6110a393d1bb810e2794c56963",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__runner.sha256",
+      "size": 361,
+      "sha256": "1e4b6ff97dbff570978c353a02310dc830c31bb6e8e646045c41244b4328c823",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__selector-extraction-failure.log",
+      "size": 353,
+      "sha256": "8f602afd3f39b727bf571930da23a8bac40538fdf0d1367cb1371ec9fa7dd357",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/x86__x86__selectors.txt",
+      "size": 681,
+      "sha256": "b61065a052da6000539dcb4871dffc60905b3fc9447637c34632e881948b8d9f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

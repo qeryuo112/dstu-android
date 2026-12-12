@@ -1,8 +1,13 @@
 package com.deepstudent.app.workspace
 
 import com.deepstudent.app.scheduling.automation.ui.AutomationWorkspacePort
+import com.deepstudent.app.storage.AndroidOperationLogger
 import com.deepstudent.app.storage.documents.WorkspaceDocumentPrivacy
+import com.deepstudent.features.chat.api.ChatConversationPorts
+import com.deepstudent.features.chat.api.ChatPanelDrafts
+import com.deepstudent.features.chat.api.ChatSessionListPort
 import com.deepstudent.features.chat.api.ChatStreams
+import com.deepstudent.features.chat.ui.ChatWorkspaceController
 import com.deepstudent.features.documents.api.PdfPages
 import com.deepstudent.features.environments.api.EnvironmentManager
 import com.deepstudent.features.notes.api.Notes
@@ -22,16 +27,33 @@ internal class WorkspacePorts(
     val testLoopback: Boolean = false,
     val tools: WorkspaceToolPorts = WorkspaceToolPorts(),
 ) {
+    /** Formal conversation ports; the composition root attaches them, legacy fixtures leave them absent. */
+    var chatPorts: WorkspaceChatPorts? = null
+    val conversations: ChatConversationPorts? get() = chatPorts?.conversations
+    val sessions: ChatSessionListPort? get() = chatPorts?.sessions
     val terminal: TerminalSessions? get() = tools.terminal
     val environments: (suspend () -> EnvironmentManager)? get() = tools.environments
     val execution: (suspend () -> ExecutionSystem)? get() = tools.execution
     val sync: (suspend () -> com.deepstudent.features.sync.ui.SyncController)? get() = tools.sync
 
     private val chatDraftsByPanel = ConcurrentHashMap<PanelId, WorkspaceChatDrafts>()
+    private val chatControllers = ConcurrentHashMap<PanelId, ChatWorkspaceController>()
+
     fun chatDrafts(panel: PanelId): WorkspaceChatDrafts = chatDraftsByPanel.computeIfAbsent(panel) {
         WorkspaceChatDrafts(workspace, it, chat, tools.files.chatImporter)
     }
+
+    /** Process-scoped so rotation and panel switches never lose a submitted task handle. */
+    fun chatController(panel: PanelId, drafts: ChatPanelDrafts): ChatWorkspaceController? {
+        val conversationPorts = conversations ?: return null
+        return chatControllers.computeIfAbsent(panel) {
+            ChatWorkspaceController(conversationPorts, sessions, tools.runtime.approvals, drafts, AndroidOperationLogger)
+        }
+    }
 }
+
+/** The formal chat ports the panel needs; grouped so [WorkspacePorts] keeps a bounded constructor. */
+internal class WorkspaceChatPorts(val conversations: ChatConversationPorts, val sessions: ChatSessionListPort?)
 
 internal class WorkspaceFilePorts(
     val documents: WorkspaceDocumentPrivacy? = null,

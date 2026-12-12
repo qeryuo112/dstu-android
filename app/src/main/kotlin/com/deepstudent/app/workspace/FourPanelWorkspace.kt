@@ -15,7 +15,7 @@ private val launchers = listOf(
     PanelLauncher(PanelKey.parse("schedules"), "计划与提醒"),
     PanelLauncher(PanelKey.parse("workflows"), "工作流"),
     PanelLauncher(WorkspacePanelKeys.Pdf, "PDF"),
-    PanelLauncher(WorkspacePanelKeys.Chat, "聊天"),
+    PanelLauncher(WorkspacePanelKeys.Chat, "新会话"),
     PanelLauncher(WorkspacePanelKeys.Browser, "浏览器"),
     PanelLauncher(PanelKey.parse("content"), "内容"),
     PanelLauncher(WorkspaceSharingPanelKey, "文件共享"),

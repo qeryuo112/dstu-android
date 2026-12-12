@@ -23,6 +23,7 @@ import com.deepstudent.app.graph.ProcessRole
 import com.deepstudent.app.runtime.ForegroundRuntimePorts
 import com.deepstudent.app.runtime.MainRuntimeResources
 import com.deepstudent.app.runtime.NoteImportActions
+import com.deepstudent.app.runtime.chatConversation
 import com.deepstudent.app.runtime.skills.runtimeSkills
 import com.deepstudent.app.runtime.terminal.MainAgentDevicePorts
 import com.deepstudent.app.runtime.terminal.MainAgentTerminalPort
@@ -309,11 +310,14 @@ class DstuApplication :
     internal suspend fun workspace(): WorkspacePorts = withContext(Dispatchers.IO) {
         val resources = runtime()
         val runtime = resources.controller
+        val storage = storage()
         workspaceOwner.open(
             this@DstuApplication,
-            storage().notes,
+            storage.notes,
             resources.chatStreams,
             workspaceToolPorts(resources),
+            chatConversation(),
+            com.deepstudent.app.runtime.MainChatSessions.create(storage::chatDatabase),
         )
     }
 

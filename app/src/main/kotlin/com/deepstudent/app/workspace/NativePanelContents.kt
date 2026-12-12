@@ -25,11 +25,7 @@ internal fun nativePanelContents(ports: WorkspacePorts): Map<PanelKey, NativePan
             PanelKey.parse("content") to { _, _ -> ContentEntry() },
             WorkspacePanelKeys.Notes to { panel, active -> PanelViewModels(panel.id) { WorkspaceNotesEntry(ports, panel, active) } },
             WorkspacePanelKeys.Pdf to { panel, _ -> WorkspacePdfEntry(ports, panel) },
-            WorkspacePanelKeys.Chat to { panel, _ ->
-                WorkspaceChatEntry(ports, panel) { task ->
-                    scope.launch { ports.workspace.updateResource(panel.id, ResourceKey("chat-task", task.value)) }
-                }
-            },
+            WorkspacePanelKeys.Chat to { panel, active -> WorkspaceChatEntry(ports, panel, active) },
             WorkspacePanelKeys.Browser to { panel, active ->
                 BrowserEntry(
                     onClose = { scope.launch { ports.workspace.close(panel.id) } },
