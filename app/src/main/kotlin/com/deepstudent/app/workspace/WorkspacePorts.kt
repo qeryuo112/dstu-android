@@ -1,5 +1,6 @@
 package com.deepstudent.app.workspace
 
+import com.deepstudent.app.BuildConfig
 import com.deepstudent.app.scheduling.automation.ui.AutomationWorkspacePort
 import com.deepstudent.app.storage.AndroidOperationLogger
 import com.deepstudent.app.storage.documents.WorkspaceDocumentPrivacy
@@ -31,6 +32,8 @@ internal class WorkspacePorts(
     var chatPorts: WorkspaceChatPorts? = null
     val conversations: ChatConversationPorts? get() = chatPorts?.conversations
     val sessions: ChatSessionListPort? get() = chatPorts?.sessions
+    val chatDebugEnabled: Boolean
+        get() = chatDebugNavigationEnabled(BuildConfig.DEBUG, BuildConfig.S329_ISOLATED_DEBUG_NAVIGATION, conversations)
     val terminal: TerminalSessions? get() = tools.terminal
     val environments: (suspend () -> EnvironmentManager)? get() = tools.environments
     val execution: (suspend () -> ExecutionSystem)? get() = tools.execution
@@ -49,6 +52,11 @@ internal class WorkspacePorts(
         return chatControllers.computeIfAbsent(panel) {
             ChatWorkspaceController(conversationPorts, sessions, tools.runtime.approvals, drafts, AndroidOperationLogger)
         }
+    }
+
+    fun releaseChatPanel(panel: PanelId) {
+        chatControllers.remove(panel)
+        chatDraftsByPanel.remove(panel)
     }
 }
 

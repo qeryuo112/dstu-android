@@ -12,11 +12,14 @@
 | 模拟器、手机、平板有哪些差异？ | 开发前查[设备差异与代码分支](plans/2026-11-16-native-modular-execution-plan.md#device-design)，设计用例时查[公共清单、参数和设备专项](device-acceptance-prerequisites.md) |
 | 哪些结果能复用、还缺什么证据？ | [测试局限与复验条件](test-limitations.md)、[S3.27 聊天回放说明](s3-27-test-package.md)、[证据归档与索引](evidence/README.md) |
 
-在仓库根用主线回执的 `next` 查询单元前置、现行卡与历史场景映射：
+在仓库根用主线回执的 `next` 查询单元前置、现行卡与历史场景映射，或查看阶段出口的前置清单。出口签收状态以阶段回执为准：
 
 ```bash
 unit=$(node -p "require('./config/stages/s3-progress.json').next")
-node tools/planning/verify-plan.mjs --query "$unit"
+case "$unit" in
+  *.G) node -e 'console.log(require("./config/execution-plan.json").stageExits.find(x => x.id === process.argv[1]))' "$unit" ;;
+  *) node tools/planning/verify-plan.mjs --query "$unit" ;;
+esac
 ```
 
 在隔离分支上先核对 `git show main:config/stages/s3-progress.json`，再用主线的单元 ID 查询。计划校验器汇总中的 `next` 来自 [S2 出口](../config/stages/s2-progress.json)，只标识 S3 的起点。

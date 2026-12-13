@@ -2233,6 +2233,181 @@
         "evidenceIndex": "docs/evidence/logs-index-s3-28-333f48a36773-v2232a-20261213.json",
         "archiveSha256": "8ec8c7d082d64a0ffca5d796373f764b9344414e4f53ab161d656c4564d7b604"
       }
+    },
+    {
+      "id": "S3.29",
+      "card": "S3.29/implementation",
+      "status": "accepted",
+      "acceptedAt": "2026-12-13T21:37:24+08:00",
+      "dependsOn": [
+        "S3.27",
+        "S3.28",
+        "S1.27",
+        "S2.G"
+      ],
+      "implementationCommit": "2f869499ccb034822af950c4b6fafcf4d4848744",
+      "sourceCommit": "2f869499ccb034822af950c4b6fafcf4d4848744",
+      "testedSourceCommit": "2f869499ccb034822af950c4b6fafcf4d4848744",
+      "testedSourceTree": "409fd383d2e578f6a463829c541aa7c1938df97d",
+      "buildHeadBaseline": "893c5190b2b594272c2e914ba8be8cb6bd332b82",
+      "testedInputsSha256": "a59364be1e3375bfa6d864964cbee2660699dc295ff3db2a055379402d4e7af4",
+      "testedInputCount": 2888,
+      "testedCandidateId": "4845bd8ccc4271cda7bc84e17e326eb27d608aa85c8864e0714eb591802c3467",
+      "review": "docs/handoff-s3.md",
+      "testLimitations": "docs/test-limitations.md",
+      "evidenceIndex": "docs/evidence/logs-index-s3-29-4845bd8ccc42-v2232a-20261213.json",
+      "archiveSha256": "ca3a8dabc3090c4f5e394a7ef8f0d73143e53309ca6aa677002a22ebbadfb59e",
+      "verification": {
+        "scope": "512-message history, fixed SSE, real workspace, isolated chat navigation, disconnect, cancellation, rate limit, truncation and interrupted process recovery",
+        "formalApplicationWiring": "passed",
+        "qualityGate": "passed",
+        "repositoryTestsPassed": 125,
+        "frozenInputsVerified": 286,
+        "s328ToolTestsPassed": 14,
+        "hostTestsPassed": 2522,
+        "hostTestsSkipped": 0,
+        "hostTestTasks": 66,
+        "pairedCandidateId": "4845bd8ccc4271cda7bc84e17e326eb27d608aa85c8864e0714eb591802c3467",
+        "pairedCandidateFileCount": 44,
+        "identicalPairedApks": true,
+        "caseMatrixSha256": "ddd837cf64588bff8460ab555a4a55c5b4231c2f837fb678ee46bbf6adbdb00e",
+        "caseMatrixDigestSource": "UTF-8 mode + space + selector + LF per S3.29 method in manifest order",
+        "integrationCandidateFileCount": 14,
+        "integrationBaseline": "a2e32bfc73af31d4ecc9bcbd4824f816c2d7730a",
+        "rebuiltAppApkSha256": "68208f05527b78b659f019441b4da872532b226f92f1602891cbd943b2912bf5",
+        "rebuiltTestApkSha256": "a29af8d78c59ecdcc4c44cd033bf4560a76e8cd92c4d21d83224b0ac6777448d",
+        "rebuiltComparison": "Same v2 signer and identical contents for all 4760 app and 113 test entries. App ZIP entry order differs. Device records refer to the sealed pair.",
+        "measurementInput": "config/measurement-inputs.json",
+        "warmup": 3,
+        "iterations": 30,
+        "aggregation": "nearest-rank p50/p95 excluding warmup",
+        "absoluteChatLatencyLimitMs": null,
+        "duplicateEventsDeduplicated": true,
+        "partialReplyPersisted": true,
+        "cancelReleasesConnection": true,
+        "rateLimitAndTruncationStopWithoutRetry": true,
+        "interruptedWithBothBlocksAndNoReceipt": true
+      },
+      "tabletVerification": {
+        "status": "passed",
+        "verifiedAt": "2026-12-13T21:16:23+08:00",
+        "model": "iPA2475",
+        "api": 36,
+        "abi": "arm64-v8a",
+        "adbUid": 0,
+        "appUid": 10338,
+        "applicationId": "com.deepstudent.app.s2device",
+        "candidateId": "4845bd8ccc4271cda7bc84e17e326eb27d608aa85c8864e0714eb591802c3467",
+        "appApkSha256": "04b03f4109c13d9f98defc7a24479c0e012004faebd7afd2f9b8c98c1599af9c",
+        "testApkSha256": "a29af8d78c59ecdcc4c44cd033bf4560a76e8cd92c4d21d83224b0ac6777448d",
+        "caseMatrixSha256": "ddd837cf64588bff8460ab555a4a55c5b4231c2f837fb678ee46bbf6adbdb00e",
+        "methodsCovered": 10,
+        "standalonePassed": 8,
+        "pairedPhases": 2,
+        "pairedRunsPassed": 33,
+        "failed": 0,
+        "skipped": 0,
+        "blocked": 0,
+        "unrun": 0,
+        "restored": true,
+        "measurementSummaryMs": {
+          "firstTokenMs": {
+            "p50": 163.2557,
+            "p95": 246.7782
+          },
+          "updateFrameMs": {
+            "p50": 30.5338,
+            "p95": 42.6636
+          },
+          "openStateMs": {
+            "p50": 71.3081,
+            "p95": 82.9514
+          },
+          "openVisibleMs": {
+            "p50": 431.6745,
+            "p95": 545.5471
+          },
+          "scrollFirstMs": {
+            "p50": 116.1782,
+            "p95": 119.3382
+          },
+          "scrollMiddleMs": {
+            "p50": 116.3492,
+            "p95": 119.3945
+          },
+          "scrollLastMs": {
+            "p50": 114.7878,
+            "p95": 118.2039
+          },
+          "reopenMs": {
+            "p50": 1737.0134,
+            "p95": 1747.0478
+          }
+        },
+        "resultSha256": "8cf229c4a98b29d7df53f53e879b6afb6bba7ba31c4119a958946387f1d96b38",
+        "evidenceIndex": "docs/evidence/logs-index-s3-29-4845bd8ccc42-ipa2475-20261213.json",
+        "archiveSha256": "503eedc076354c089f46025f7246b8e4c7259b29b937cbc0c3dc9c1a4589e20f"
+      },
+      "phoneVerification": {
+        "status": "passed",
+        "verifiedAt": "2026-12-13T21:28:14+08:00",
+        "model": "V2232A",
+        "api": 36,
+        "abi": "arm64-v8a",
+        "adbUid": 2000,
+        "appUid": 10607,
+        "applicationId": "com.deepstudent.app.s2device",
+        "candidateId": "4845bd8ccc4271cda7bc84e17e326eb27d608aa85c8864e0714eb591802c3467",
+        "appApkSha256": "04b03f4109c13d9f98defc7a24479c0e012004faebd7afd2f9b8c98c1599af9c",
+        "testApkSha256": "a29af8d78c59ecdcc4c44cd033bf4560a76e8cd92c4d21d83224b0ac6777448d",
+        "caseMatrixSha256": "ddd837cf64588bff8460ab555a4a55c5b4231c2f837fb678ee46bbf6adbdb00e",
+        "methodsCovered": 10,
+        "standalonePassed": 8,
+        "pairedPhases": 2,
+        "pairedRunsPassed": 33,
+        "failed": 0,
+        "skipped": 0,
+        "blocked": 0,
+        "unrun": 0,
+        "restored": true,
+        "measurementSummaryMs": {
+          "firstTokenMs": {
+            "p50": 218.0008,
+            "p95": 253.9029
+          },
+          "updateFrameMs": {
+            "p50": 31.9641,
+            "p95": 59.0766
+          },
+          "openStateMs": {
+            "p50": 53.8409,
+            "p95": 71.3229
+          },
+          "openVisibleMs": {
+            "p50": 549.6226,
+            "p95": 716.3516
+          },
+          "scrollFirstMs": {
+            "p50": 100.4296,
+            "p95": 102.5387
+          },
+          "scrollMiddleMs": {
+            "p50": 100.3616,
+            "p95": 114.9672
+          },
+          "scrollLastMs": {
+            "p50": 100.2119,
+            "p95": 116.6331
+          },
+          "reopenMs": {
+            "p50": 2772.4024,
+            "p95": 2970.5301
+          }
+        },
+        "resultSha256": "f96b0aa96d6662794d8ce79812c63045e5b3c5bb219e2175fa6fb89af3164c09",
+        "evidenceIndex": "docs/evidence/logs-index-s3-29-4845bd8ccc42-v2232a-20261213.json",
+        "archiveSha256": "ca3a8dabc3090c4f5e394a7ef8f0d73143e53309ca6aa677002a22ebbadfb59e"
+      }
     }
   ],
   "dualDeviceSignoff": {
@@ -2255,8 +2430,8 @@
     "tabletEvidenceIndex": "docs/evidence/logs-index-s3-01-03-ipa2475-20261126.json",
     "phoneEvidenceIndex": "docs/evidence/logs-index-s3-01-03-v2232a-20261126.json"
   },
-  "next": "S3.29",
-  "nextName": "测量长对话与故障",
+  "next": "S3.G",
+  "nextName": "S3 阶段出口审查",
   "providerDualDeviceSignoff": {
     "status": "accepted",
     "acceptedAt": "2026-11-28T20:15:10+08:00",

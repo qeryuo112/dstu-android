@@ -44,6 +44,7 @@ android {
         applicationId = "com.deepstudent.app"
         versionName = releaseIdentity[0]
         versionCode = releaseIdentity[1].toInt()
+        buildConfigField("boolean", "S329_ISOLATED_DEBUG_NAVIGATION", remediationApp.toString())
     }
     if (benchmarkApp) {
         val sourceSha256 = providers.exec {

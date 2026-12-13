@@ -1,6 +1,7 @@
 package com.deepstudent.app.workspace
 
 import android.content.Context
+import com.deepstudent.app.BuildConfig
 import com.deepstudent.app.storage.AndroidOperationLogger
 import com.deepstudent.features.chat.api.ChatConversationPorts
 import com.deepstudent.features.chat.api.ChatSessionListPort
@@ -48,6 +49,11 @@ internal suspend fun createWorkspacePorts(
     sessions: ChatSessionListPort? = null,
 ): WorkspacePorts {
     val store = AtomicWorkspaceStore(File(context.filesDir, "local/workspace"))
+    val chatDebugEnabled = chatDebugNavigationEnabled(
+        BuildConfig.DEBUG,
+        BuildConfig.S329_ISOLATED_DEBUG_NAVIGATION,
+        conversations,
+    )
     val registry = PanelHostRegistry(
         listOf(
             NotesPanelAdapter(notes),
@@ -67,22 +73,32 @@ internal suspend fun createWorkspacePorts(
             ReadOnlyPanelAdapter(PanelKey.parse("background-power"), "后台与电池", "background-power"),
             ReadOnlyPanelAdapter(PanelKey.parse("schedules"), "计划与提醒", "schedules"),
             ReadOnlyPanelAdapter(PanelKey.parse("workflows"), "工作流", "workflows"),
-        ) + playgroundHosts(tools),
+        ) + playgroundHosts(tools) + chatDebugHosts(chatDebugEnabled),
     )
     val session = WorkspaceSession(registry, store, store, logger = AndroidOperationLogger)
     session.restore()
     check(session.state.value.status == WorkspaceStatus.Ready) { "workspace restore unavailable" }
     if (!tools.hasPlayground()) removeRestoredPlayground(session)
+    if (!chatDebugEnabled) removeRestoredChatDebugPanel(session)
     if (session.state.value.layout.panels.isEmpty()) session.open(OpenPanel(WorkspacePanelKeys.Notes))
     val bindings = PanelDraftBindings(session)
-    return WorkspacePorts(
-        DraftAwareWorkspace(session, bindings),
+    val baseWorkspace = DraftAwareWorkspace(session, bindings)
+    lateinit var ports: WorkspacePorts
+    val workspace = if (chatDebugEnabled) {
+        ChatDebugNavigationWorkspace(baseWorkspace) { panelId -> ports.releaseChatPanel(panelId) }
+    } else {
+        baseWorkspace
+    }
+    ports = WorkspacePorts(
+        workspace,
         notes,
         chat,
         AndroidPdfPages(context.contentResolver),
         bindings,
         tools = tools,
-    ).also { it.chatPorts = if (conversations == null) null else WorkspaceChatPorts(conversations, sessions) }
+    )
+    ports.chatPorts = if (conversations == null) null else WorkspaceChatPorts(conversations, sessions)
+    return ports
 }
 
 /** The chat panel keeps its legacy `chat-task` resource and the formal `chat-session` resource. */

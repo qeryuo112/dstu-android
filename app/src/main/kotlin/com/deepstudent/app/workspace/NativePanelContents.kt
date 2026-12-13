@@ -64,7 +64,8 @@ internal fun nativePanelContents(ports: WorkspacePorts): Map<PanelKey, NativePan
                     }
                 }
             },
-        ) + backgroundPanels(ports.tools.runtime) + sharingPanels(ports.tools) + playgroundContent(ports) + workflowPanels(ports, scope)
+        ) + backgroundPanels(ports.tools.runtime) + sharingPanels(ports.tools) + playgroundContent(ports) +
+            chatDebugContent(ports) + workflowPanels(ports, scope)
     }
 }
 

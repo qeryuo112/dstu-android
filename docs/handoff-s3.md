@@ -1,14 +1,21 @@
 # S3 交接：对话、模型与 Agent
 
-**当前阶段：S3.29 测量长对话与故障。** [主线回执](../config/stages/s3-progress.json)已签至 [S3.28 聊天跨端同步](#s3-28)，`next=S3.29`，S3.G 待签。
+**当前阶段：S3.G 阶段出口审查。** [主线回执](../config/stages/s3-progress.json)已签至 [S3.29 测量长对话与故障](#s3-29)。S3.01–S3.29 共 29 个单元已签收，阶段出口待审。
 
 ## 开工检查
 
-1. 按[开工清单](../AGENTS.md)核对[活动计划](../config/planning/active-plan.json)、[S3 单元合同](unit-contracts.md#s3)及[分层与并行执行计划](plans/2026-11-16-native-modular-execution-plan.md)。用 `node tools/planning/verify-plan.mjs --query S3.29` 查询当前卡和依赖。正式进度读取集成基线的回执；隔离分支的结论按受测版本和范围使用。
+1. 按[开工清单](../AGENTS.md)核对[活动计划](../config/planning/active-plan.json)、[S3 单元合同](unit-contracts.md#s3)及[分层与并行执行计划](plans/2026-11-16-native-modular-execution-plan.md)。按[阶段出口合同](unit-contracts.md#s3)和执行计划的 S3 段 核对提供方、工具轮、Agent、聊天同步及模块依赖；出口前置见 `config/execution-plan.json` 的 `stageExits`。正式进度读取集成基线的回执；隔离分支的结论按受测版本和范围使用。
 2. [S2.G 回执](../config/stages/s2-progress.json)与[出口证据](evidence/logs-index-s2-g-20261125.json)确认阶段入口。查阅[核验教训](archive/handoff-s2.md#s2-verification-lessons)、[后续验收](archive/handoff-s2.md#s2-follow-up-acceptance)、[来源锁](../config/source-lock.json)与[共享 schema 锁](../config/schema/final-lock.json)。下文桌面路径来自 `dstu-node@e6b2657`，Android 参考来自 `Operit@7a39941`，终端子模块为 `e464668`。
 3. 涉及 UI 或系统能力，先确定[代码分支](plans/2026-11-16-native-modular-execution-plan.md#device-design)和[共用清单、环境参数与专项](device-acceptance-prerequisites.md)。[测试局限](test-limitations.md)记录验证范围及缺口。设备数字按单元、候选和每台设备分别读，累计回归存在重叠。
 
 本页按[规则第 2 条](rules/rules.txt)归并，核对时间 `2026-12-12T22:52:03+08:00`。每个单元保留合同与关键实现、验证与接续两条。时间均为 Asia/Shanghai；完整提交、时间、受测输入和摘要查阶段回执及对应索引。早期失败、定向复跑与最终整组结果分开。
+
+<a id="s3-29"></a>
+
+## S3.29 测量长对话与故障 · 已签收
+
+- **合同与关键实现**：实现 `2f86949`，`S3.29/implementation` 与 `navigation.views:chat-v2-test`。冻结桌面 `host/plugins/chat/repository/messages.ts:289–305` 定义消息顺序，`src/features/chat/core/middleware/eventBridge.ts:1508–1564` 处理结束、中断与去重；Operit `services/core/MessageProcessingDelegate.kt:531–608` 在取消时保留快照、释放任务。隔离调试页 `debug/chat` 复用聊天面板，覆盖自检、草稿重建和返回。正式聊天链路用固定 343 字节 SSE、7 字节分片检查重复 ID 去重、不同 ID 同文保留及历史读回。长会话交替打开 512 条与 2 条消息，恢复测试在思考与正文块持久化且任务仍运行时强停应用。
+- **验证与接续（2026-12-13T21:16:23+08:00）**：[本机记录](evidence/logs-index-s3-28-29-404248338438-local-20261213.json)对应 `404248338438`。[iPA2475 实测](evidence/logs-index-s3-29-4845bd8ccc42-ipa2475-20261213.json)使用候选 `4845bd8ccc42`（`893c519` 加 44 项输入，其中 14 项为 S3.29），应用 `04b03f41…`、仪器 `a29af8d7…`。8 个独立方法全部通过；强停与重开配对 33/33，逐任务读回两个块、中断状态及空完成凭据。流式、长会话、重开各预热 3 次、正式 30 次。P50/P95（ms）：首个非空回复状态 163.26/246.78，每轮最长更新帧 30.53/42.66，末条自动可见 431.67/545.55，进程重开 1737.01/1747.05。另用同包复核 90 帧[系统期限与测量边界](test-limitations.md#s3-29)。2026-12-13T21:37:24+08:00 签收：[V2232A 与集成回归](evidence/logs-index-s3-29-4845bd8ccc42-v2232a-20261213.json)同包同清单，8/8 独立方法、33/33 强停重开通过。手机同口径 P50/P95（ms）：首个非空回复状态 218.00/253.90，每轮最长更新帧 31.96/59.08，末条自动可见 549.62/716.35，进程重开 2772.40/2970.53。集成回归通过质量门禁、2,522 项主机测试（零跳过）、125 项仓库测试、14 项跨端专项和 286 项冻结输入校验。
 
 <a id="s3-28"></a>
 
