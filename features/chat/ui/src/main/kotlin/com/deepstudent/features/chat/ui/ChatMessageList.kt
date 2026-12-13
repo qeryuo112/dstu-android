@@ -1,6 +1,7 @@
 package com.deepstudent.features.chat.ui
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -67,33 +68,35 @@ private fun blockLabel(block: ChatVisibleBlock, expanded: Boolean): String = whe
 private fun ChatVariantRow(controller: ChatWorkspaceController, message: ChatVisibleMessage) {
     if (message.variants.isEmpty()) return
     val scope = rememberCoroutineScope()
-    Row(Modifier.fillMaxWidth()) {
-        message.variants.forEach { variant ->
-            val active = variant.id == message.activeVariantId
+    message.variants.forEach { variant ->
+        val active = variant.id == message.activeVariantId
+        FlowRow(Modifier.fillMaxWidth()) {
             Text(
                 "${if (active) "●" else "○"} ${variant.modelId ?: "模型"} · ${variant.status ?: "未知"}",
                 Modifier.testTag("chat-variant-${variant.id}"),
             )
-            TextButton(
-                { scope.launch { controller.selectVariant(message.id, variant.id) } },
-                enabled = variant.selectable && !active,
-                modifier = Modifier.testTag("chat-variant-select-${variant.id}"),
-            ) { Text("选择") }
-            TextButton(
-                { scope.launch { controller.retry(message.id, variant.id) } },
-                enabled = variant.retryable,
-                modifier = Modifier.testTag("chat-variant-retry-${variant.id}"),
-            ) { Text("重试") }
-            TextButton(
-                { scope.launch { controller.deleteVariant(message.id, variant.id) } },
-                enabled = variant.deletable,
-                modifier = Modifier.testTag("chat-variant-delete-${variant.id}"),
-            ) { Text("删除") }
-            if (variant.status == "streaming") {
+            FlowRow {
                 TextButton(
-                    { scope.launch { controller.cancelVariant(variant.id) } },
-                    Modifier.testTag("chat-variant-cancel-${variant.id}"),
-                ) { Text("取消") }
+                    { scope.launch { controller.selectVariant(message.id, variant.id) } },
+                    enabled = variant.selectable && !active,
+                    modifier = Modifier.testTag("chat-variant-select-${variant.id}"),
+                ) { Text("选择") }
+                TextButton(
+                    { scope.launch { controller.retry(message.id, variant.id) } },
+                    enabled = variant.retryable,
+                    modifier = Modifier.testTag("chat-variant-retry-${variant.id}"),
+                ) { Text("重试") }
+                TextButton(
+                    { scope.launch { controller.deleteVariant(message.id, variant.id) } },
+                    enabled = variant.deletable,
+                    modifier = Modifier.testTag("chat-variant-delete-${variant.id}"),
+                ) { Text("删除") }
+                if (variant.status == "streaming") {
+                    TextButton(
+                        { scope.launch { controller.cancelVariant(variant.id) } },
+                        Modifier.testTag("chat-variant-cancel-${variant.id}"),
+                    ) { Text("取消") }
+                }
             }
         }
     }

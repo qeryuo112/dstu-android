@@ -25,22 +25,35 @@ import com.deepstudent.services.providers.api.ProviderMediaKind
 import com.deepstudent.services.providers.api.ProviderMediaPart
 import com.deepstudent.services.providers.api.ProviderMediaTurn
 import com.deepstudent.services.providers.api.ResolvedProviderConfig
+import com.deepstudent.services.resources.api.AttachmentMetadata
+import com.deepstudent.services.resources.api.AttachmentStreams
+import com.deepstudent.services.resources.api.Attachments
 import com.deepstudent.services.resources.api.ChatAttachmentId
 import com.deepstudent.services.resources.api.ChatAttachmentPath
+import com.deepstudent.services.resources.data.assets.ChatAttachmentAssetStore
 import com.deepstudent.services.resources.data.assets.ChatAttachmentAssetWriter
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.nio.file.Files
 import java.util.UUID
 
-internal class MainChatAttachments(private val storage: MainStorageResources, files: MainDeepSeekFiles) {
-    private val uploads = MainChatUploadPlan(storage.attachments, files)
-    private val reader = BoundedAttachmentReader.overStreams(storage.attachmentStreams)
-    private val asset = ChatAttachmentAssetWriter(storage.activeRoot, storage.attachmentStreams)
-    private val prepare = PrepareChatAttachments(reader, ::pdfText)
+internal class MainChatAttachments internal constructor(
+    private val attachments: Attachments,
+    private val streams: AttachmentStreams,
+    private val activeRoot: File,
+    files: MainDeepSeekFiles,
+) {
+    constructor(storage: MainStorageResources, files: MainDeepSeekFiles) :
+        this(storage.attachments, storage.attachmentStreams, storage.activeRoot, files)
+
+    private val uploads = MainChatUploadPlan(attachments, files)
+    private val reader = BoundedAttachmentReader.overStreams(streams)
+    private val asset = ChatAttachmentAssetWriter(activeRoot, streams)
+    private val assetStore = ChatAttachmentAssetStore(activeRoot)
 
     suspend fun prepare(options: ChatAttachmentOptions, target: ResolvedProviderConfig, taskId: TaskId): PreparedChatAttachments =
         stage(options, target, taskId, persistAssets = true).let { PreparedChatAttachments(it.text, it.sendMedia(), it.records) }
@@ -50,13 +63,15 @@ internal class MainChatAttachments(private val storage: MainStorageResources, fi
         target: ResolvedProviderConfig,
         taskId: TaskId,
         persistAssets: Boolean,
+        historyAttachments: List<MainChatHistoryAttachment> = emptyList(),
     ): StagedChatAttachments = withContext(Dispatchers.IO) {
         val started = System.nanoTime()
         try {
             val model = target.runtime.capabilities
             val upload = uploads.prepare(options, target, reader)
             val local = options.references.filterNot { it.attachmentId in upload?.sourceIds.orEmpty() }
-            val parts = when (val result = prepare.prepare(local, model, INLINE_LIMIT)) {
+            val requestReader = readerFor(historyAttachments)
+            val parts = when (val result = PrepareChatAttachments(requestReader, ::pdfText).prepare(local, model, INLINE_LIMIT)) {
                 is AttachmentPreparation.Ready -> local.map { it.attachmentId }.zip(result.parts).toMap()
                 is AttachmentPreparation.Rejected -> chatAttachmentFailure(result.code)
             }
@@ -78,6 +93,35 @@ internal class MainChatAttachments(private val storage: MainStorageResources, fi
         }
     }
 
+    private fun readerFor(history: List<MainChatHistoryAttachment>): BoundedAttachmentReader {
+        if (history.isEmpty()) return reader
+        val byId = history.associateBy { it.reference.attachmentId }
+        check(byId.size == history.size) { "duplicate historical attachment identity" }
+        return BoundedAttachmentReader { id, includeDeleted, output ->
+            val saved = byId[id]
+            if (saved == null) {
+                streams.copyTo(id, output, includeDeleted)
+            } else if (includeDeleted) {
+                null
+            } else {
+                val bytes = saved.bytes ?: readHistoryAsset(saved)
+                output.write(bytes)
+                saved.metadata
+            }
+        }
+    }
+
+    private suspend fun readHistoryAsset(saved: MainChatHistoryAttachment): ByteArray {
+        if (saved.metadata.size > INLINE_LIMIT) chatAttachmentFailure("ATTACHMENT_BUDGET")
+        return try {
+            assetStore.read(checkNotNull(saved.path), saved.metadata.size, INLINE_LIMIT)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            chatAttachmentFailure("ATTACHMENT_REFERENCE_CHANGED")
+        }
+    }
+
     private fun contextText(part: PreparedAttachmentPart.Text) =
         InjectedContext.FormattedBlock.Text("<attachment_text>\n${InjectedContext.escapeXmlContent(part.value)}\n</attachment_text>")
 
@@ -86,7 +130,7 @@ internal class MainChatAttachments(private val storage: MainStorageResources, fi
         part: PreparedAttachmentPart?,
         task: TaskId,
     ): ChatAttachmentRecord {
-        val source = storage.attachments.resolve(reference.resourceId) ?: chatAttachmentFailure("ATTACHMENT_NOT_FOUND")
+        val source = attachments.resolve(reference.resourceId) ?: chatAttachmentFailure("ATTACHMENT_NOT_FOUND")
         if (source.deletedAt != null || source.id != reference.attachmentId || source.sha256 != reference.sha256) {
             chatAttachmentFailure("ATTACHMENT_REFERENCE_CHANGED")
         }
@@ -99,7 +143,7 @@ internal class MainChatAttachments(private val storage: MainStorageResources, fi
 
     private suspend fun pdfText(value: ChatAttachmentRead.Loaded): String? {
         val active = currentCoroutineContext()
-        val temporary = Files.createTempFile(storage.activeRoot.toPath(), ".chat-pdf-", ".tmp").toFile()
+        val temporary = Files.createTempFile(activeRoot.toPath(), ".chat-pdf-", ".tmp").toFile()
         try {
             temporary.writeBytes(value.bytes)
             active.ensureActive()

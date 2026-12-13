@@ -19,6 +19,8 @@ import kotlinx.coroutines.ensureActive
 import java.time.Instant
 import java.util.UUID
 
+private data class PreparedPublication(val pending: PendingPublication, val changes: List<JsonValue.Object>)
+
 class ChangeTransfer(
     private val provider: ObjectProvider,
     private val compression: SyncCompression,
@@ -33,10 +35,12 @@ class ChangeTransfer(
         if (minReader !in 3..4) throw SyncFailure(SyncError.INCOMPATIBLE_FORMAT)
         val journal = state as? PublicationJournal
         val reserved = journal?.pending()
-        val pending = reserved ?: prepare(minReader) ?: return
+        val prepared = reserved?.let { PreparedPublication(it, publicationChanges(it)) } ?: prepare(minReader) ?: return
+        val pending = prepared.pending
         validateReservation(pending, journal)
-        if (reserved != null) authenticateReserved(pending)
-        journal?.reserve(pending)
+        publication.batchAssets.beforePublish(prepared.changes, correlationId)
+        currentCoroutineContext().ensureActive()
+        if (reserved == null) journal?.reserve(pending)
         report(if (reserved == null) "RESERVE" else "REPLAY", pending, correlationId, started)
         publishVerified(pending)
         report("READBACK", pending, correlationId, started)
@@ -51,10 +55,18 @@ class ChangeTransfer(
         if (pending.seed && (pending.sequence != 1L || journal == null)) invalid()
     }
 
-    private fun authenticateReserved(pending: PendingPublication) {
-        // A reserved batch already contains its exact wire bytes. Never re-encrypt on retry.
+    private fun publicationChanges(pending: PendingPublication): List<JsonValue.Object> {
         val decoded = codec.decode(pending.payload)
-        if (decoded !== pending.payload) decoded.fill(0)
+        var batchBytes: ByteArray? = null
+        try {
+            batchBytes = decodePayload(decoded)
+            val batch = SyncBatchCodec.decode(batchBytes)
+            if (batch.deviceId != deviceId || batch.sourceDeviceId != deviceId || batch.sourceSeq != pending.sequence.toULong()) invalid()
+            return batch.changes
+        } finally {
+            if (batchBytes !== decoded && batchBytes !== pending.payload) batchBytes?.fill(0)
+            if (decoded !== pending.payload) decoded.fill(0)
+        }
     }
 
     private suspend fun publishVerified(pending: PendingPublication) {
@@ -83,7 +95,7 @@ class ChangeTransfer(
         }
     }
 
-    private suspend fun prepare(minReader: Int): PendingPublication? {
+    private suspend fun prepare(minReader: Int): PreparedPublication? {
         val inventory = if (state.published() == 0L) publication.seed?.snapshot() else null
         val changes = inventory?.changes ?: adapter.pending()
         if (changes.isEmpty() && inventory == null) return null
@@ -93,9 +105,11 @@ class ChangeTransfer(
         val v4 = minReader >= 4
         val key = SyncWireCodec.changeKey(deviceId, sequence.toULong(), version.toULong(), operation, v4)
         val objects = normalizedChanges(changes)
+        val receipts = checkedReceipts(inventory, objects)
+        val publicationChanges = if (inventory == null) withoutDeletedNullRows(objects) else objects
         val payload = SyncBatchCodec.encode(
             SyncBatch(
-                objects,
+                publicationChanges,
                 deviceId,
                 if (v4) 4u else 3u,
                 sequence.toULong(),
@@ -104,9 +118,8 @@ class ChangeTransfer(
             ),
         )
         com.deepstudent.services.sync.backend.SyncObjectLimits.requirePayload(payload)
-        val receipts = inventory?.receipts ?: objects.mapNotNull(::receipt)
-        if (receipts.distinct().size != receipts.size) invalid()
-        return PendingPublication(key, sequence, version, codec.encode(compression.encode(payload)), receipts, inventory != null)
+        val pending = PendingPublication(key, sequence, version, codec.encode(compression.encode(payload)), receipts, inventory != null)
+        return PreparedPublication(pending, publicationChanges)
     }
 
     private suspend fun nextSequence(seeding: Boolean): Long {
@@ -118,6 +131,31 @@ class ChangeTransfer(
     private suspend fun normalizedChanges(changes: List<ByteArray>): List<JsonValue.Object> = changes.map {
         currentCoroutineContext().ensureActive()
         JsonValue.parseObject(SyncWireCodec.encodeChange(it).decodeToString())
+    }
+
+    private fun withoutDeletedNullRows(changes: List<JsonValue.Object>): List<JsonValue.Object> {
+        val lastOperations = mutableMapOf<Triple<String, String, String>, String>()
+        changes.forEach { change -> lastOperations[recordKey(change)] = operation(change) }
+        return changes.filterNot { change ->
+            val operation = operation(change)
+            (operation == "Insert" || operation == "Update") &&
+                change["data"] == JsonValue.Null &&
+                lastOperations[recordKey(change)] == "Delete"
+        }
+    }
+
+    private fun recordKey(change: JsonValue.Object): Triple<String, String, String> = Triple(
+        (change["database_name"] as? JsonValue.Text)?.value ?: SyncChangeReceipt.VFS,
+        (change["table_name"] as? JsonValue.Text)?.value ?: invalid(),
+        (change["record_id"] as? JsonValue.Text)?.value ?: invalid(),
+    )
+
+    private fun operation(change: JsonValue.Object): String = (change["operation"] as? JsonValue.Text)?.value ?: invalid()
+
+    private fun checkedReceipts(inventory: SeedPublication?, changes: List<JsonValue.Object>): List<SyncChangeReceipt> {
+        val receipts = inventory?.receipts ?: changes.mapNotNull(::receipt)
+        if (receipts.distinct().size != receipts.size) invalid()
+        return receipts
     }
 
     private fun receipt(change: JsonValue.Object): SyncChangeReceipt? {
@@ -166,6 +204,8 @@ class ChangeTransfer(
             val bytes = provider.get(file.key) ?: invalid()
             val batch = SyncBatchCodec.decode(decodePayload(codec.decode(bytes)))
             validateBatch(file, batch)
+            publication.batchAssets.beforeApply(batch.changes, correlationId)
+            currentCoroutineContext().ensureActive()
             val changes = batch.changes.map { change ->
                 JsonValue.Object.Builder().putAll(change)
                     .put("source_device_id", batch.sourceDeviceId)

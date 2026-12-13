@@ -1,14 +1,21 @@
 # S3 交接：对话、模型与 Agent
 
-**当前阶段：S3.28 聊天跨端同步。** [主线回执](../config/stages/s3-progress.json)已签至 [S3.27 聊天 Compose 纵切](#s3-27)，`next=S3.28`，S3.G 待签。
+**当前阶段：S3.29 测量长对话与故障。** [主线回执](../config/stages/s3-progress.json)已签至 [S3.28 聊天跨端同步](#s3-28)，`next=S3.29`，S3.G 待签。
 
 ## 开工检查
 
-1. 按[开工清单](../AGENTS.md)核对[活动计划](../config/planning/active-plan.json)、[S3 单元合同](unit-contracts.md#s3)及[分层与并行执行计划](plans/2026-11-16-native-modular-execution-plan.md)。用 `node tools/planning/verify-plan.mjs --query S3.28` 查询当前卡和依赖。正式进度读取集成基线的回执；隔离分支的结论按受测版本和范围使用。
+1. 按[开工清单](../AGENTS.md)核对[活动计划](../config/planning/active-plan.json)、[S3 单元合同](unit-contracts.md#s3)及[分层与并行执行计划](plans/2026-11-16-native-modular-execution-plan.md)。用 `node tools/planning/verify-plan.mjs --query S3.29` 查询当前卡和依赖。正式进度读取集成基线的回执；隔离分支的结论按受测版本和范围使用。
 2. [S2.G 回执](../config/stages/s2-progress.json)与[出口证据](evidence/logs-index-s2-g-20261125.json)确认阶段入口。查阅[核验教训](archive/handoff-s2.md#s2-verification-lessons)、[后续验收](archive/handoff-s2.md#s2-follow-up-acceptance)、[来源锁](../config/source-lock.json)与[共享 schema 锁](../config/schema/final-lock.json)。下文桌面路径来自 `dstu-node@e6b2657`，Android 参考来自 `Operit@7a39941`，终端子模块为 `e464668`。
 3. 涉及 UI 或系统能力，先确定[代码分支](plans/2026-11-16-native-modular-execution-plan.md#device-design)和[共用清单、环境参数与专项](device-acceptance-prerequisites.md)。[测试局限](test-limitations.md)记录验证范围及缺口。设备数字按单元、候选和每台设备分别读，累计回归存在重叠。
 
 本页按[规则第 2 条](rules/rules.txt)归并，核对时间 `2026-12-12T22:52:03+08:00`。每个单元保留合同与关键实现、验证与接续两条。时间均为 Asia/Shanghai；完整提交、时间、受测输入和摘要查阶段回执及对应索引。早期失败、定向复跑与最终整组结果分开。
+
+<a id="s3-28"></a>
+
+## S3.28 聊天跨端同步 · 已签收
+
+- **合同与关键实现（2026-12-12 至 12-13）**：`S3.28/implementation`，实现 `3f54b54`。冻结桌面 `host/plugins/chat/src/user-message-builder.ts:45–79` 的附件可缺 Android `resourceId`，`host/plugins/sync/src/asset-manifest.ts:24–90`、`asset-sync.ts:99–146` 单独传资产。Operit `data/model/MessageVariantEntity.kt:8–39` 按时间和索引存变体；跨端按桌面消息、块与变体 ID。`MainSyncFactory` 通过 `ChangeTransfer` 在应用行前安装校验附件，发布预留前校验本地字节与远端清单，重发沿用预留报文。仅过滤同批、同库表记录最终删除覆盖的空增改，保留全量回执。历史重试区分聊天、文件和资源 ID，按消息归属、大小和摘要读取；分支在事务外复制，事务内复核版本并改写 ID、路径，失败清理副本。`ChatVariantRow` 每个版本独立成组，按消息区宽度折行。
+- **验证与接续（2026-12-13T20:55:10+08:00）**：[本机过程](evidence/logs-index-s3-28-29-404248338438-local-20261213.json)先后修正沙箱硬链接、分支复用源路径、桌面收到空块和笔记摘要误判。19:51 [旧平板候选](evidence/logs-index-s3-28-404248338438-ipa2475-20261213.json) 在 400 dpi 横屏切回 B 三次超时。修复后 `4845bd8ccc42` 在 [iPA2475](evidence/logs-index-s3-28-4845bd8ccc42-ipa2475-20261213.json) 和 [V2232A](evidence/logs-index-s3-28-333f48a36773-v2232a-20261213.json) 同包通过。手机初次后台冻结超时，诊断轮恢复前台后完成。正式合入从 44 项提取逐字节相同的 30 项 S3.28 实现和测试，14 项 S3.29 调试及测量文件留在隔离工作树。独立候选 `333f48a36773` 在手机完整复跑 10 阶段，桌面读回 4 条消息、6 个块、2 个附件，重复接收稳定；质量门禁、2,518 项单测、125 项仓库测试、14 项跨端专项、286 项冻结输入通过。[回执](../config/stages/s3-progress.json)接续 S3.29；复验条件见[测试局限](test-limitations.md#s3-28)。
 
 <a id="s3-27"></a>
 

@@ -145,8 +145,23 @@ internal class MainSyncFactory(
                 capture.registry.checksumKeys(SharedDatabase.VFS),
                 storage.all?.map { (owner, db) -> DatabaseManifestScope(owner.id, db, capture.registry.rowSyncKeys(owner)) },
             )
+        val chatAssets = storage.all?.takeIf { it.containsKey(SharedDatabase.CHAT_V2) }?.let {
+            ChatAssetTransfer(provider, codec, config.deviceId, storage.activeRoot, logger = logger)
+        }
         return SyncPipeline(
-            ChangeTransfer(provider, compression(), journal, adapter, config.deviceId, codec, PublicationOptions(seed, logger)),
+            ChangeTransfer(
+                provider,
+                compression(),
+                journal,
+                adapter,
+                config.deviceId,
+                codec,
+                PublicationOptions(
+                    seed,
+                    logger,
+                    chatAssets ?: com.deepstudent.services.sync.backend.transfer.NoBatchAssets,
+                ),
+            ),
             BlobTransfer(provider, DatabaseSyncBlobs(database, files), codec, storage.stage),
             {
                 val reader = RemoteGate(provider, config.instanceId).minimumReader()
@@ -306,7 +321,9 @@ private data class RunSyncStorage(
     val stage: File,
     val incomingDecks: () -> SqlDatabase,
     val all: Map<SharedDatabase, SqlDatabase>?,
-)
+) {
+    val activeRoot: File get() = requireNotNull(blobsDirectory.parentFile)
+}
 
 internal class DatabaseSyncBlobs(private val database: SqlDatabase, private val files: SyncBlobStore) : SyncBlobs {
     override fun list(): List<SyncBlob> = database.readSnapshot {

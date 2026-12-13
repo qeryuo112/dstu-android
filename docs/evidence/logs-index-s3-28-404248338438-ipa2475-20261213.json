@@ -1,0 +1,240 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-13T11:51:45.555Z",
+  "source": {
+    "repository": "s3-28-29-tablet",
+    "ref": "HEAD",
+    "revision": "893c5190b2b594272c2e914ba8be8cb6bd332b82",
+    "selection": "worktree",
+    "entryCount": 25,
+    "trackedCount": 0,
+    "presentCount": 25,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-28-404248338438-ipa2475-20261213/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-28-404248338438-ipa2475-20261213/evidence.tar.gz",
+    "size": 161983,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "43f61aac577135a8bfe0b6a08f2c47174870f6111ad7e3522a6c966e1ac0ce62"
+    },
+    "manifest": {
+      "relativeLocation": "s3-28-404248338438-ipa2475-20261213/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-28-404248338438-ipa2475-20261213/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "f2371656a6973938581a2592e6d9229833bfae60f7defb60741bda8ee07ef494"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-CANDIDATE.json",
+      "size": 4384,
+      "sha256": "7601c5799bf30ba28921addc0b7013a7b331092c3345c6cf45d613b8ca96856f",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-default-probe-device.json",
+      "size": 4436,
+      "sha256": "3256259ed6b41351b6a7367f0b2e1c163fba98286d77aa1df91dfc8fa8d7a194",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-default-probe-roundtrip-result.json",
+      "size": 3808,
+      "sha256": "f1d8f7fd19e674cf65a1a3a25b5781f027936478dc647e3bdb03f9576232a66d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-default-probe-roundtrip-stages.ndjson",
+      "size": 3243,
+      "sha256": "63bef3a55bd61196d8df2a8ad27b1726f3e1e0ca7007c86cf9b6371c7fabc6a6",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-default-probe-runner.log",
+      "size": 185,
+      "sha256": "664bdabd9a30e9c857a85eb7eb96c4cd41817591a1a2da76010074657886a909",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-device.json",
+      "size": 3899,
+      "sha256": "78b10307a52acd2ed094cf52a913d68b24e5e1ebb2f7ab0ad6571a567940d5b8",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-node24-device.json",
+      "size": 4210,
+      "sha256": "ce6068a4d7bfd7434c8000ee6e0ff8aae0bc78362847476cd3c24fd84beab626",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-node24-roundtrip-result.json",
+      "size": 3808,
+      "sha256": "d2ee3ba361b1c921269ee6d4cbd96b6aa2d0a394e9a447f314c90af9a16bfd00",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-node24-roundtrip-stages.ndjson",
+      "size": 3243,
+      "sha256": "eead1983f08e9b457b247c612050b13f196e9c14aaf5ee990778ac030288a4ee",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-node24-runner.log",
+      "size": 178,
+      "sha256": "efa833790ebabf62de537b34451f0fa75bdc71419c4b380bb45045f6cafb2ff7",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-roundtrip-result.json",
+      "size": 636,
+      "sha256": "20c3a36484004bc0e866342eff2b15ff5cb3c558f83318038cff9664370836de",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-roundtrip-stages.ndjson",
+      "size": 329,
+      "sha256": "51bca0f75a8f5440fed428e49755c9607ac3e1d09c9835e9b8bab1e739322979",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-runner.log",
+      "size": 174,
+      "sha256": "08ca31d0e814d27197a2daaa14c1a4c3394c61c8e549588c607675dca73bff6b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-SHA256SUMS",
+      "size": 752,
+      "sha256": "4bd3235ba45cbc407c640dcd6c7b187a95a19e2975601e82e429f46b68dc4565",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-SOURCE_FILES.sha256",
+      "size": 6213,
+      "sha256": "82f20ab3d59a6b9c83dfbfc20488f6c7ef588637ce45de5d3610c320c2a80470",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-verification.json",
+      "size": 5387,
+      "sha256": "d18424f4158487c39902ed48d413f8e6f2a25520dc7396eacbe0497cb8c64b65",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-viewport-device.json",
+      "size": 4581,
+      "sha256": "c66f5b1f17d0694b11c1bfbb54b9b785cc86690f623500c817bffb22f38548dd",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-viewport-roundtrip-result.json",
+      "size": 3808,
+      "sha256": "658508c72db7c4bde47440e54618df1b9eac160cafcb94b9419d8c009418039a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-viewport-roundtrip-stages.ndjson",
+      "size": 3243,
+      "sha256": "35bdfc2f40be4737279077f2e1101b9896540e33818daa7cca80049749572a20",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-viewport-runner.log",
+      "size": 180,
+      "sha256": "a5160dc76190f2d1eaba097916172cd34d975c6a04d459854cafb43d6c34644b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-viewport-workspace.png",
+      "size": 159098,
+      "sha256": "4c40d870d6190dfb239e69fe73fc00070cdc9262fddf9192d51915f826e5847c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-wide-control-device.json",
+      "size": 4126,
+      "sha256": "92b632a49212053716f53c0937feb770162d4e569949468fb524ddcfb9316d71",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-wide-control-roundtrip-result.json",
+      "size": 5941,
+      "sha256": "361e99ae0c2770c3e1c94e0173362da4d17cfabf544666e45598c76680ec94de",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-wide-control-roundtrip-stages.ndjson",
+      "size": 4621,
+      "sha256": "f256f8d807d7a3f9e51de3251f8295367008fedc1a1b8bde2194abd23303b413",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3-28-ipa2475-404248338438-wide-control-runner.log",
+      "size": 174,
+      "sha256": "6a693d672b7de1fa07dd8c7be164d704990b17b8831176f5df36eaa76b5bcd6e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

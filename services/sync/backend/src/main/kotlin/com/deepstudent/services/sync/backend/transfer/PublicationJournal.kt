@@ -4,7 +4,7 @@ import com.deepstudent.core.common.logging.Logger
 import com.deepstudent.core.common.logging.NoopLogger
 import com.deepstudent.services.sync.api.SyncChangeReceipt
 
-class PublicationOptions(val seed: RepositorySeed? = null, val logger: Logger = NoopLogger)
+class PublicationOptions(val seed: RepositorySeed? = null, val logger: Logger = NoopLogger, val batchAssets: BatchAssets = NoBatchAssets)
 
 /** Separate full-inventory input. A pending log fragment is never a seed. */
 fun interface RepositorySeed {

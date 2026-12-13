@@ -6,25 +6,58 @@ import com.deepstudent.features.chat.backend.application.ChatBranchPlan
 import com.deepstudent.features.chat.backend.application.ChatSessionSkillProjection
 import com.deepstudent.features.chat.backend.application.ChatSkillProjection
 import com.deepstudent.platform.database.SqlOperations
+import com.deepstudent.platform.database.SqlReadOperations
 import com.deepstudent.platform.database.SqlRow
 import java.util.UUID
 
-internal fun SqlOperations.writeBranch(plan: ChatBranchPlan): Map<String, String> {
+internal fun SqlReadOperations.branchAttachmentIds(messageIds: Set<String>): Map<String, Map<String, String>> =
+    messageIds.associateWith { messageId ->
+        query("SELECT id FROM chat_v2_attachments WHERE message_id=? AND deleted_at IS NULL ORDER BY id", listOf(text(messageId))) {
+            it.text(0)
+        }.associateWith { "att_${UUID.randomUUID()}" }
+    }
+
+internal fun SqlReadOperations.branchAttachmentRows(messageIds: Set<String>): List<ChatBranchAttachmentRow> =
+    messageIds.flatMap { messageId ->
+        query(
+            """SELECT id,message_id,size,status,storage_path,content_hash,deleted_at FROM chat_v2_attachments
+            WHERE message_id=? AND deleted_at IS NULL ORDER BY id
+            """.trimIndent(),
+            listOf(text(messageId)),
+        ) { row ->
+            ChatBranchAttachmentRow(
+                id = row.text(0),
+                messageId = row.text(1),
+                size = row.long(2),
+                status = row.text(3),
+                storagePath = row.nullableText(4),
+                contentHash = row.nullableText(5),
+                deletedAt = row.nullableText(6),
+            )
+        }
+    }
+
+internal fun SqlOperations.writeBranch(
+    plan: ChatBranchPlan,
+    attachmentIds: Map<String, Map<String, String>>,
+    paths: Map<String, String>,
+): Map<String, String> {
     val conversation = plan.conversation
-    val attachments = plan.ids.messages.mapValues { (oldId, _) -> branchAttachmentIds(oldId) }
     putSession(conversation.session)
     val byId = conversation.messages.associateBy { it.id }
     for ((old, new) in plan.ids.messages) {
-        val mapped = attachments.getValue(old)
+        val mapped = attachmentIds.getValue(old)
         val message = byId.getValue(new)
-        val payload = message.payload.copy(attachments = remapAttachmentIds(message.payload.attachments, mapped))
+        val payload = message.payload.copy(attachments = remapAttachmentIds(message.payload.attachments, mapped, paths))
         putMessage(message.copy(payload = payload))
     }
     conversation.blocks.forEach { putBranchBlock(it, conversation.session.id) }
     for ((old, new) in plan.ids.messages) {
-        for ((previous, current) in attachments.getValue(old)) copyBranchAttachment(previous, current, new, plan.ids.blocks)
+        for ((previous, current) in attachmentIds.getValue(old)) {
+            copyBranchAttachment(previous, current, new, plan.ids.blocks, paths[previous])
+        }
     }
-    return attachments.values.flatMap { it.entries }.associate { it.key to it.value }
+    return attachmentIds.values.flatMap { it.entries }.associate { it.key to it.value }
 }
 
 private fun SqlOperations.putBranchBlock(block: ChatBlock, sessionId: String) {
@@ -38,31 +71,41 @@ private fun SqlOperations.putBranchBlock(block: ChatBlock, sessionId: String) {
     }
 }
 
-private fun SqlOperations.branchAttachmentIds(messageId: String): Map<String, String> = query(
-    "SELECT id FROM chat_v2_attachments WHERE message_id=? AND deleted_at IS NULL ORDER BY id",
-    listOf(text(messageId)),
-) { it.text(0) }.associateWith { "att_${UUID.randomUUID()}" }
-
-private fun remapAttachmentIds(value: JsonValue?, ids: Map<String, String>): JsonValue? {
+private fun remapAttachmentIds(value: JsonValue?, ids: Map<String, String>, paths: Map<String, String>): JsonValue? {
     val array = value as? JsonValue.Array ?: return value
     return JsonValue.array(
         array.values.map { entry ->
             val row = entry as? JsonValue.Object ?: return@map entry
-            val id = (row["id"] as? JsonValue.Text)?.value?.let(ids::get) ?: return@map row
-            JsonValue.Object.from(row.asMap() + ("id" to JsonValue.text(id)))
+            val sourceId = (row["id"] as? JsonValue.Text)?.value ?: return@map row
+            val id = ids[sourceId] ?: return@map row
+            val values = row.asMap().toMutableMap()
+            values["id"] = JsonValue.text(id)
+            paths[sourceId]?.let { path ->
+                if (row.containsKey("storagePath")) values["storagePath"] = JsonValue.text(path)
+                if (row.containsKey("storage_path")) values["storage_path"] = JsonValue.text(path)
+            }
+            JsonValue.Object.from(values)
         },
     )
 }
 
-private fun SqlOperations.copyBranchAttachment(old: String, new: String, owner: String, blocks: Map<String, String>) {
-    val block = query("SELECT block_id FROM chat_v2_attachments WHERE id=?", listOf(text(old))) { it.nullableText(0) }.single()
+private fun SqlOperations.copyBranchAttachment(
+    old: String,
+    new: String,
+    owner: String,
+    blocks: Map<String, String>,
+    storagePath: String?,
+) {
+    val row = query("SELECT block_id,storage_path FROM chat_v2_attachments WHERE id=?", listOf(text(old))) {
+        it.nullableText(0) to it.nullableText(1)
+    }.single()
     execute(
         """INSERT INTO chat_v2_attachments(id,message_id,name,type,mime_type,size,status,preview_url,storage_path,error,
             content_hash,created_at,block_id,updated_at)
-            SELECT ?,?,name,type,mime_type,size,status,preview_url,storage_path,error,content_hash,created_at,?,updated_at
+            SELECT ?,?,name,type,mime_type,size,status,preview_url,?,error,content_hash,created_at,?,updated_at
             FROM chat_v2_attachments WHERE id=?
         """.trimIndent(),
-        listOf(text(new), text(owner), text(block?.let(blocks::get)), text(old)),
+        listOf(text(new), text(owner), text(storagePath ?: row.second), text(row.first?.let(blocks::get)), text(old)),
     )
 }
 

@@ -23,8 +23,10 @@ import com.deepstudent.features.chat.api.ChatConversationPorts
 import com.deepstudent.features.chat.backend.application.ChatGenerationTransport
 import com.deepstudent.features.chat.backend.application.ChatRunBudgetPolicy
 import com.deepstudent.features.chat.backend.application.RuntimeChatGeneration
+import com.deepstudent.features.chat.data.ChatBranchAssetCopies
 import com.deepstudent.features.chat.data.SqlChatConversationMutations
 import com.deepstudent.features.chat.data.SqlChatGenerationStore
+import com.deepstudent.features.chat.data.SqlChatHistoryAttachments
 import com.deepstudent.features.chat.data.SqlChatTurnStore
 import com.deepstudent.features.chat.data.SqlChatTurnUsageReconciler
 import com.deepstudent.platform.database.SqlDatabase
@@ -62,7 +64,11 @@ internal class MainChatConversationRuntime private constructor(
         ): MainChatConversationRuntime {
             val tools = authority.tools
             val attachments = MainChatAttachments(storage, MainDeepSeekFiles(storage.network, provider.access.credentials))
-            val replay = MainGenerationAttachmentReplay(storage.attachments, attachments)
+            val replay = MainGenerationAttachmentReplay(
+                storage.attachments,
+                SqlChatHistoryAttachments(storage::chatDatabase),
+                attachments,
+            )
             val loop = S318ProviderToolLoop(
                 provider.config,
                 provider.access,
@@ -94,6 +100,7 @@ internal class MainChatConversationRuntime private constructor(
                 AndroidOperationLogger,
                 completion,
                 skills?.let { MainSkillHost(it, storage.chatRepository) },
+                MainChatBranchAssetCopies(storage.activeRoot),
             )
         }
 
@@ -107,6 +114,7 @@ internal class MainChatConversationRuntime private constructor(
                 SqlChatTurnUsageReconciler(chat, usage, logger = logger),
             ),
             skillHost: MainSkillHost? = null,
+            branchAssetCopies: ChatBranchAssetCopies? = null,
         ): MainChatConversationRuntime {
             val store = SqlChatGenerationStore(chat, ChatRunBudgetPolicy)
             val recovery = RecoveryHandler { task ->
@@ -118,7 +126,7 @@ internal class MainChatConversationRuntime private constructor(
             val handler = RuntimeChatGeneration(store, transport, logger, goalSubmissions = goals)
             goals.attach(handler)
             return MainChatConversationRuntime(
-                SqlChatConversationMutations(chat, logger),
+                SqlChatConversationMutations(chat, logger, branchAssetCopies = branchAssetCopies),
                 handler,
                 completion,
                 recovery,

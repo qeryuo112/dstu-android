@@ -2,6 +2,14 @@
 
 本页记录测试能证明什么、还缺哪些证据。正式状态查[集成基线的 S3 回执](../config/stages/s3-progress.json)，实现提交、逐项结果与历史证据索引查[S3 交接](handoff-s3.md)。S2 遗留范围见[补测闭环与后续验收](archive/handoff-s2.md#s2-final-test-coverage)。
 
+<a id="s3-28"></a>
+
+## S3.28 聊天跨端同步：设备与候选范围
+
+- [平板](evidence/logs-index-s3-28-4845bd8ccc42-ipa2475-20261213.json)与[手机](evidence/logs-index-s3-28-333f48a36773-v2232a-20261213.json)在 `4845bd8ccc42` 使用同一对 ARM64 隔离 APK、同一个 `S328ChatSyncDeviceTest` 方法。iPA2475 默认横屏 400 dpi、V2232A 默认竖屏 480 dpi 分别完成 10 阶段。提取 S3.28 后，`333f48a36773` 的独立 APK 在 V2232A 复跑 1/1。按[阶段回执](../config/stages/s3-progress.json)区分双机共用版本和合入版本。
+- 手机首次运行 360 秒超时。诊断轮在 `initial-sync` 确认隔离仪器进程 `isFrozen=true`，系统解冻命令后仍冻结；启动该隔离包的 `MainActivity` 返回前台后完成。独立复验再次观察到冻结，直接恢复前台后通过。两次均核对 APK 读回、隔离包清理、正式包和 ADB reverse。该结果覆盖前台使用及恢复，后台连续运行另按后台任务合同验证。
+- 复验使用 Node 24，按[设备规则](device-acceptance-prerequisites.md)安装并核对隔离包后，执行 `node tools/s3/s3-28-device.mjs --physical --serial <设备> --out <尚不存在的绝对路径>`。冻结桌面、本地 WebDAV、模型回环及合成会话覆盖变体、分支重试、双向附件、引用、记忆、重复接收和本机目标、会话状态及回执租约隔离。
+
 ## S3.27 聊天 Compose：双机签收范围
 
 [最终证据](evidence/logs-index-s3-27-2a11b5bb-20261212.json)对应 `16b08d3` 与工作树候选 `2a11b5bb9fdb`。按[共用清单](s3-27-test-package.md)实测正式入口、回环 HTTP/SSE、合成模型和 Android SQLite。两机均为 API 36；待审批时从竖屏旋至横屏，另测 Activity 重建。
