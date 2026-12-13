@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
@@ -47,4 +47,13 @@ test('new test modules cannot silently escape the unit-test shards', t => {
   const { root, write } = fixture(t);
   write('core/common/build.gradle.kts', 'plugins { id("custom.test.plugin") }');
   assert.throws(() => unitTestTasks('jvm', root), /unclassified test module/u);
+});
+
+test('JVM task discovery exposes a stable module scope for coverage', t => {
+  const { root, write } = fixture(t);
+  write('services/new/api/build.gradle.kts', 'plugins { id("dstu.kotlin.library") }');
+  write('services/new/api/src/test/kotlin/Test.kt');
+  write('settings.gradle.kts', 'include(":benchmark:startup")\ninclude(":core:common")\ninclude(":services:new:api")');
+  assert.deepEqual(unitTestTasks('jvm', root), [':core:common:test', ':services:new:api:test']);
+  assert.equal(readFileSync(resolve(root, 'settings.gradle.kts'), 'utf8').includes(':services:new:api'), true);
 });

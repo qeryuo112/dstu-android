@@ -19,6 +19,7 @@ val preparePdfNative by tasks.registering(Exec::class) {
     // External source checkout and its transitive DEPS are verified by the command on every build.
     outputs.upToDateWhen { false }
     inputs.files(fileTree("src/main/cpp"), rootProject.file("config/stages/s1-pdf-source.json"))
+    inputs.file(rootProject.file("config/publication/build-inputs/corrupt-body.pdf"))
     inputs.files(rootProject.fileTree("tools/s1") { include("pdf-*.mjs") })
     outputs.dir(layout.buildDirectory.dir("generated/pdf-jni"))
     outputs.dir(layout.buildDirectory.dir("generated/pdf-fixtures"))

@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 export const root = resolve(import.meta.dirname, '../..');
 export const baselinePath = resolve(root, 'config/design/tokens.baseline.json');
 export const brandPath = resolve(root, 'config/design/brand.baseline.json');
-export const desktop = resolve(root, '../dstu-node');
+export const desktop = resolve(process.env.DSTU_DESKTOP_ROOT || resolve(root, '../dstu-node'));
 export const frozenCommit = 'e6b2657fd59014a73f5bbb1d14c2db732cf23e87';
 
 export const readJson = path => JSON.parse(readFileSync(path, 'utf8'));

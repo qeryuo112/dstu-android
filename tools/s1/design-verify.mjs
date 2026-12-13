@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import { FROZEN_PLAN, FROZEN_REF, readFrozenPlanningFile } from '../publication/frozen-inputs.mjs';
@@ -35,7 +35,7 @@ export function semanticSnapshot(snapshot) {
   return semantic;
 }
 
-async function collectWithFrozenSource() {
+async function collectWithFrozenSource(desktopRoot) {
   const temp = mkdtempSync(resolve(tmpdir(), 'dstu-design-snapshot-'));
   try {
     const root = resolve(temp, 'dstu-android');
@@ -45,10 +45,10 @@ async function collectWithFrozenSource() {
     const tools = resolve(root, 'tools/baseline');
     mkdirSync(tools, { recursive: true });
     copyFileSync(resolve(import.meta.dirname, '../baseline/design.mjs'), resolve(tools, 'design.mjs'));
-    // The frozen collector slices resolved package paths by the real desktop root length.
-    const library = new URL('../baseline/lib.mjs', import.meta.url);
-    writeFileSync(resolve(tools, 'lib.mjs'),
-      `export * from ${JSON.stringify(library.href)};\nexport const root = ${JSON.stringify(root)};\n`);
+    const library = readFileSync(resolve(import.meta.dirname, '../baseline/lib.mjs'), 'utf8')
+      .replace('export const workspace = dirname(root);', `export const workspace = ${JSON.stringify(dirname(desktopRoot))};`)
+      .replace("export const desktop = resolve(workspace, 'dstu-node');", `export const desktop = ${JSON.stringify(desktopRoot)};`);
+    writeFileSync(resolve(tools, 'lib.mjs'), library);
     const collector = await import(pathToFileURL(resolve(tools, 'design.mjs')).href);
     return await collector.collect();
   } finally {
@@ -56,16 +56,17 @@ async function collectWithFrozenSource() {
   }
 }
 
-export async function verify() {
+export async function verify(desktopPath = desktop) {
+  const desktopRoot = realpathSync(desktopPath);
   const baseline = readJson(baselinePath);
   validateBaseline(baseline);
-  const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: desktop, encoding: 'utf8' }).trim();
+  const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: desktopRoot, encoding: 'utf8' }).trim();
   if (head !== frozenCommit) throw new Error(`desktop HEAD is ${head}, expected ${frozenCommit}`);
-  const source = sourceDifferences(baseline);
-  const hashes = sourceHashDifferences(baseline);
+  const source = sourceDifferences(baseline, desktopRoot);
+  const hashes = sourceHashDifferences(baseline, desktopRoot);
   let actual;
   try {
-    actual = await collectWithFrozenSource();
+    actual = await collectWithFrozenSource(desktopRoot);
   } catch (error) {
     for (const entry of source) console.error(JSON.stringify({ event: 's1.design.source-drift', ...entry }));
     for (const entry of hashes) console.error(JSON.stringify({ event: 's1.design.source-hash-drift', ...entry }));
@@ -86,5 +87,6 @@ export async function verify() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  verify().catch(error => { console.error(error.stack); process.exitCode = 1; });
+  verify(process.argv[2] ? resolve(process.argv[2]) : desktop)
+    .catch(error => { console.error(error.stack); process.exitCode = 1; });
 }

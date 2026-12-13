@@ -86,16 +86,6 @@ function output(command, args, cwd = root) {
 
 function verifyInputs() {
   run('python3', [join(root, 'tools/s1/fsrs-sources-check.py'), root, cargoHome], root);
-  const desktop = resolve(root, '../dstu-node');
-  const head = output('git', ['-C', desktop, 'rev-parse', 'HEAD']).trim();
-  const tree = output('git', ['-C', desktop, 'rev-parse', 'HEAD^{tree}']).trim();
-  const dirty = output('git', ['-C', desktop, 'status', '--porcelain', '--untracked-files=no']).trim();
-  if (head !== lock.desktopOracle.commit || tree !== lock.desktopOracle.tree || dirty.length !== 0) {
-    throw new Error(`Frozen desktop oracle drifted: ${head} ${tree} dirty=${dirty.length !== 0}`);
-  }
-  for (const file of lock.desktopOracle.files) {
-    assertHash(join(desktop, file.path), file.sha256, `desktop oracle ${file.path}`);
-  }
   assertHash(join(root, 'engines/fsrs/Cargo.lock'), lock.cargo.lockSha256, 'Cargo.lock');
   assertHash(join(root, 'engines/fsrs/Cargo.toml'), lock.cargo.manifestSha256, 'Cargo.toml');
   assertHash(join(root, 'engines/fsrs/src/bridge.rs'), lock.cargo.bridgeSha256, 'bridge.rs');

@@ -1,29 +1,12 @@
-name: Frozen Android build environment
-description: Set up the locked JDK/SDK, frozen source inputs, and optional native dependencies.
+name: Android build environment
+description: Set up the public Android build environment and optional native dependencies.
 inputs:
-  frozen-desktop-token:
-    description: Dedicated read-only token for the private frozen desktop repository; trusted runs only
-    required: true
   native:
     description: Fetch and verify native-engine build inputs
     default: 'false'
 runs:
   using: composite
   steps:
-    - uses: actions/checkout@v4
-      with:
-        token: ${{ inputs.frozen-desktop-token }}
-        repository: helixnow/dstu-node
-        ref: e6b2657fd59014a73f5bbb1d14c2db732cf23e87
-        path: dstu-node
-        persist-credentials: false
-    - uses: actions/checkout@v4
-      with:
-        repository: AAswordman/Operit
-        ref: 7a39941bad80209973c535046a18195c5da9e647
-        path: Operit
-        submodules: recursive
-        persist-credentials: false
     - uses: actions/setup-java@v4
       with:
         distribution: zulu
@@ -32,7 +15,7 @@ runs:
           21
     - uses: actions/setup-node@v4
       with:
-        node-version: '22'
+        node-version: '24'
     - uses: android-actions/setup-android@v3
     - uses: gradle/actions/setup-gradle@v4
       with:
@@ -44,12 +27,10 @@ runs:
         mkdir -p dstu-android/logs "${GRADLE_USER_HOME:-$HOME/.gradle}"
         # Bound memory so the emulator and Kotlin compiler can coexist on hosted runners.
         printf '%s\n' 'org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8' 'kotlin.daemon.jvmargs=-Xmx1g' >> "${GRADLE_USER_HOME:-$HOME/.gradle}/gradle.properties"
-    - name: Prepare frozen desktop assets
+    - name: Prepare public build inputs
       shell: bash
       working-directory: dstu-android
-      run: |
-        npm ci --ignore-scripts --prefix ../dstu-node
-        node tools/s1/content-fetch.mjs
+      run: node tools/s1/content-fetch.mjs
     - name: Prepare native build inputs
       if: inputs.native == 'true'
       shell: bash
@@ -64,4 +45,3 @@ runs:
         rustup default 1.99.0
         node tools/ci/native-inputs.mjs
         node tools/s1/pdf-fetch.mjs
-        node ../dstu-node/node_modules/playwright/cli.js install --with-deps chromium

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve, relative, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { validateCoverageScope } from './coverage.mjs';
 
 export const root = resolve(import.meta.dirname, '../..');
 export const moduleRoots = ['app', 'core', 'services', 'features', 'platform', 'engines', 'benchmark'];
@@ -54,7 +55,18 @@ export function unitTestTasks(group, base = root) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const modules = verifyModules();
-  console.log(JSON.stringify({ event: 'ci.modules.verified', count: modules.length,
-    optional: ':benchmark:startup (enabled by -Pdstu.benchmarkApp=true)' }));
+  try {
+    const modules = verifyModules();
+    const coverage = validateCoverageScope(root);
+    console.log(JSON.stringify({ event: 'ci.modules.verified', moduleCount: modules.length,
+      coverageScopeCount: coverage.scopeCount, jvmTestCount: coverage.jvmTestCount,
+      defaultThresholdCount: coverage.defaultThresholdCount, exceptionBaselineCount: coverage.baselineCount,
+      optional: ':benchmark:startup (enabled by -Pdstu.benchmarkApp=true)' }));
+  } catch (error) {
+    const issue = error.coverageIssue
+      ? { ...error.coverageIssue, file: relative(root, error.coverageIssue.file) }
+      : { file: 'settings.gradle.kts', line: null, key: null, reason: error.message.split(/\r?\n/u)[0] };
+    console.error(JSON.stringify({ event: 'ci.modules.rejected', error: issue }));
+    process.exitCode = 1;
+  }
 }

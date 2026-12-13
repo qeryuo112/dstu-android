@@ -1,5 +1,7 @@
 import com.deepstudent.buildlogic.quality.DstuCoverageExtension
-import java.util.Properties
+import org.gradle.api.GradleException
+import java.math.BigDecimal
+import java.math.RoundingMode
 
 plugins {
     id("dstu.architecture")
@@ -13,24 +15,100 @@ plugins {
     alias(libs.plugins.kotlin.serialization) apply false
 }
 
-val coverageConfig = Properties().apply {
-    rootProject.file("config/quality/coverage.properties").inputStream().use(::load)
+data class CoverageProperty(val value: String, val line: Int)
+
+val coverageConfigPath = "config/quality/coverage.properties"
+val coverageFile = rootProject.file(coverageConfigPath)
+fun coverageConfigFailure(line: Int, key: String, reason: String): Nothing =
+    throw GradleException("DSTU_COVERAGE_CONFIG_INVALID file=$coverageConfigPath line=$line key=$key reason=$reason")
+
+val coverageProperties = linkedMapOf<String, CoverageProperty>()
+coverageFile.readLines().forEachIndexed { index, source ->
+    val line = index + 1
+    val text = source.trim()
+    if (text.isNotEmpty() && !text.startsWith("#") && !text.startsWith("!")) {
+        val separator = text.indexOf('=')
+        if (separator < 1) coverageConfigFailure(line, text.ifEmpty { "<empty>" }, "expected key=value")
+        val key = text.substring(0, separator).trim()
+        val value = text.substring(separator + 1).trim()
+        if (key.isEmpty()) coverageConfigFailure(line, "<empty>", "property key is empty")
+        if (coverageProperties.containsKey(key)) coverageConfigFailure(line, key, "duplicate property")
+        if (key != "scope" && key != "minimum" && !key.matches(Regex("baseline\\.[a-zA-Z0-9_-]+(?:\\.[a-zA-Z0-9_-]+)*"))) {
+            coverageConfigFailure(line, key, "unknown property")
+        }
+        coverageProperties[key] = CoverageProperty(value, line)
+    }
 }
-val coverageProjects = coverageConfig.getProperty("scope")
-    .split(",")
-    .map(String::trim)
-    .filter(String::isNotEmpty)
-val coverageMinimum = coverageConfig.getProperty("minimum").toBigDecimal()
-check(coverageProjects.isNotEmpty() && coverageProjects.distinct().size == coverageProjects.size) {
-    "Coverage scope must be nonempty and contain no duplicates"
+
+fun requiredCoverageProperty(key: String): CoverageProperty =
+    coverageProperties[key] ?: coverageConfigFailure(0, key, "required property is missing")
+
+val scopeProperty = requiredCoverageProperty("scope")
+val coverageProjects = scopeProperty.value.split(',').map(String::trim)
+if (coverageProjects.any(String::isEmpty)) coverageConfigFailure(scopeProperty.line, "scope", "empty scope entry")
+if (coverageProjects.distinct().size != coverageProjects.size) {
+    coverageConfigFailure(scopeProperty.line, "scope", "duplicate scope entry")
 }
-check(coverageProjects.all { findProject(it) != null }) { "Coverage scope contains an unregistered module" }
+
+val minimumProperty = requiredCoverageProperty("minimum")
+if (!minimumProperty.value.matches(Regex("\\d+(?:\\.\\d+)?"))) {
+    coverageConfigFailure(minimumProperty.line, "minimum", "invalid numeric value")
+}
+val coverageMinimum = minimumProperty.value.toBigDecimal()
+if (coverageMinimum <= BigDecimal.ZERO || coverageMinimum > BigDecimal.ONE) {
+    coverageConfigFailure(minimumProperty.line, "minimum", "expected a ratio in (0,1]")
+}
+if (coverageMinimum < BigDecimal("0.60")) {
+    coverageConfigFailure(minimumProperty.line, "minimum", "must be at least 0.60")
+}
+
+val coverageBaselines = linkedMapOf<String, BigDecimal>()
+coverageProperties.filterKeys { it.startsWith("baseline.") }.forEach { (key, property) ->
+    val module = ":" + key.removePrefix("baseline.").replace('.', ':')
+    val match = Regex("(\\d+)/(\\d+)").matchEntire(property.value)
+        ?: coverageConfigFailure(property.line, key, "invalid numeric value; expected covered/total")
+    val covered = match.groupValues[1].toBigInteger()
+    val total = match.groupValues[2].toBigInteger()
+    if (covered <= java.math.BigInteger.ZERO || total <= java.math.BigInteger.ZERO || covered > total) {
+        coverageConfigFailure(property.line, key, "expected a coverage ratio in (0,1]")
+    }
+    coverageBaselines[module] = BigDecimal(covered).divide(BigDecimal(total), 4, RoundingMode.DOWN)
+}
+
+coverageProjects.forEach { module ->
+    if (findProject(module) == null) coverageConfigFailure(scopeProperty.line, "scope", "unregistered module $module")
+}
+coverageBaselines.forEach { (module, _) ->
+    if (module !in coverageProjects) {
+        val key = "baseline.${module.removePrefix(":").replace(':', '.')}"
+        coverageConfigFailure(coverageProperties.getValue(key).line, "baseline", "module outside scope $module")
+    }
+}
+val coverageThresholds = coverageProjects.associateWith { module -> coverageBaselines[module] ?: coverageMinimum }
+val coverageTaskProjects = coverageProjects.filter { module ->
+    val candidate = findProject(module)
+    val buildScript = candidate?.file("build.gradle.kts")?.takeIf { it.isFile }?.readText().orEmpty()
+    val isJvm = buildScript.contains("id(\"dstu.kotlin.library\")")
+    val isAndroid = Regex("""id\("dstu.android.(?:application|library)"\)""").containsMatchIn(buildScript)
+    candidate != null && isJvm && !isAndroid && candidate.file("src/test").isDirectory
+}
+
+val verifyCoverageScope = tasks.register<Exec>("verifyCoverageScope") {
+    group = "verification"
+    description = "Checks the explicit JaCoCo scope against all JVM unit-test modules and locked floors."
+    commandLine("node", "tools/ci/modules.mjs")
+}
 
 subprojects {
-    if (path in coverageProjects) {
+    if (path in coverageTaskProjects) {
         pluginManager.apply("dstu.coverage")
         extensions.configure(DstuCoverageExtension::class.java) {
-            minimum.set(coverageMinimum)
+            minimum.set(coverageThresholds.getValue(path))
+        }
+        tasks.configureEach {
+            if (name in setOf("test", "requireCoverageData", "jacocoTestReport", "jacocoTestCoverageVerification")) {
+                dependsOn(verifyCoverageScope)
+            }
         }
     }
 }
@@ -42,10 +120,10 @@ val spotlessRatchet = providers.gradleProperty("dstu.spotless.ratchet")
     .get()
 logger.lifecycle("[dstu.quality] spotlessRatchet=$spotlessRatchet")
 
-val verifyModuleRegistry = tasks.register<Exec>("verifyModuleRegistry") {
+val verifyModuleRegistry = tasks.register("verifyModuleRegistry") {
     group = "verification"
-    description = "Checks explicit module includes against actual module build files, including optional benchmarks."
-    commandLine("node", "tools/ci/modules.mjs")
+    description = "Checks explicit module includes and JaCoCo scope against actual build modules."
+    dependsOn(verifyCoverageScope)
 }
 
 spotless {
@@ -82,13 +160,15 @@ spotless {
 tasks.register("coverageReport") {
     group = "verification"
     description = "Generates JaCoCo reports for the explicit quality coverage scope."
-    dependsOn(coverageProjects.map { "$it:jacocoTestReport" })
+    dependsOn(verifyCoverageScope)
+    dependsOn(coverageTaskProjects.map { "$it:jacocoTestReport" })
 }
 
 tasks.register("verifyCoverage") {
     group = "verification"
     description = "Enforces the explicit JaCoCo line-coverage gate."
-    dependsOn(coverageProjects.map { "$it:jacocoTestCoverageVerification" })
+    dependsOn(verifyCoverageScope)
+    dependsOn(coverageTaskProjects.map { "$it:jacocoTestCoverageVerification" })
 }
 
 tasks.register("qualityGate") {

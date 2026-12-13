@@ -5,13 +5,10 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { desktop } from './design-data.mjs';
 
-const requireDesktop = createRequire(resolve(desktop, 'package.json'));
-const ts = requireDesktop('typescript');
-const esbuild = requireDesktop('esbuild');
 const hash = text => createHash('sha256').update(text).digest('hex');
 
-function sidebarPaths(brand) {
-  const file = resolve(desktop, brand.icons.source.file);
+function sidebarPaths(brand, desktopRoot, ts) {
+  const file = resolve(desktopRoot, brand.icons.source.file);
   const text = readFileSync(file, 'utf8');
   assert.equal(hash(text), brand.icons.source.sha256, 'sidebar icon source changed');
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -32,13 +29,13 @@ function sidebarPaths(brand) {
   return found;
 }
 
-async function databasePaths() {
+async function databasePaths(desktopRoot, esbuild, requireDesktop) {
   const source = `import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Database } from '@phosphor-icons/react/dist/csr/Database';
 export const render = weight => renderToStaticMarkup(React.createElement(Database, { weight }));`;
   const built = await esbuild.build({
-    absWorkingDir: desktop, stdin: { contents: source, resolveDir: desktop, loader: 'jsx' },
+    absWorkingDir: desktopRoot, stdin: { contents: source, resolveDir: desktopRoot, loader: 'jsx' },
     bundle: true, write: false, format: 'cjs', platform: 'node', target: 'node22', logLevel: 'silent',
   });
   const module = { exports: {} };
@@ -51,9 +48,12 @@ export const render = weight => renderToStaticMarkup(React.createElement(Databas
   }));
 }
 
-export async function iconPaths(brand) {
-  const found = sidebarPaths(brand);
-  found.set('Database', await databasePaths());
+export async function iconPaths(brand, desktopRoot = desktop) {
+  const requireDesktop = createRequire(resolve(desktopRoot, 'package.json'));
+  const ts = requireDesktop('typescript');
+  const esbuild = requireDesktop('esbuild');
+  const found = sidebarPaths(brand, desktopRoot, ts);
+  found.set('Database', await databasePaths(desktopRoot, esbuild, requireDesktop));
   return brand.icons.navigationIcons.map(icon => {
     const paths = found.get(icon.component);
     assert.ok(paths, `missing icon ${icon.component}`);

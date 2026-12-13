@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { createHash } from 'node:crypto';
-import { baselinePath, brandPath, colorsOf, desktop, metricsOf, readJson, root, scenarioTokens, validateBaseline } from './design-data.mjs';
-import { iconPaths } from './design-icons.mjs';
+import { baselinePath, brandPath, colorsOf, metricsOf, readJson, root, scenarioTokens, validateBaseline } from './design-data.mjs';
+import { readDesignBuildInputs } from './design-inputs.mjs';
 
 const pkg = 'com.deepstudent.design.generated';
 const quote = value => JSON.stringify(value).replaceAll('$', '\\$');
@@ -97,15 +96,15 @@ function expectedAssets(output, baseline) {
 
 export async function generate(output, baseline = readJson(baselinePath), brand = readJson(brandPath)) {
   validateBaseline(baseline);
+  const provenance = readJson(resolve(root, 'config/stages/s1-design-source.json'));
+  const inputs = readDesignBuildInputs(root, brand, provenance);
   const directory = resolve(output, 'kotlin/com/deepstudent/design/generated');
   colorSources(directory, baseline);
   metricSources(directory, baseline);
-  brandSources(directory, brand, await iconPaths(brand));
+  brandSources(directory, brand, inputs.icons);
   expectedAssets(output, baseline);
-  const provenance = readJson(resolve(root, 'config/stages/s1-design-source.json'));
   for (const entry of provenance.adopted) {
-    const text = readFileSync(resolve(desktop, entry.licenseFile));
-    assert.equal(createHash('sha256').update(text).digest('hex'), entry.licenseSha256);
+    const text = inputs.licenses.get(entry.license);
     write(resolve(output, 'mainAssets/licenses/design', `${entry.licenseSha256}.txt`), text);
   }
   write(resolve(output, 'mainAssets/licenses/design/source.json'), `${JSON.stringify(provenance, null, 2)}\n`);

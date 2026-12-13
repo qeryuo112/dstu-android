@@ -11,9 +11,12 @@ val contentAssets by tasks.registering(Exec::class) {
     val output = layout.buildDirectory.dir("generated/s1Content/assets")
     inputs.file(root.resolve("config/stages/s1-content-sources.json"))
     inputs.file(root.resolve("config/source-lock.json"))
-    inputs.file(root.resolve("tools/s1/content-assets.mjs"))
-    inputs.dir(root.resolve("../dstu-node/node_modules/katex"))
-    inputs.dir(root.resolve("../dstu-node/node_modules/mermaid"))
+    inputs.file(root.resolve("config/publication/build-inputs/content-packages.json"))
+    inputs.files(
+        root.resolve("tools/s1/content-assets.mjs"),
+        root.resolve("tools/s1/content-archive.mjs"),
+        root.resolve("tools/s1/content-packages.mjs"),
+    )
     outputs.dir(output)
     outputs.upToDateWhen { false }
     commandLine("node", root.resolve("tools/s1/content-assets.mjs"), output.get().asFile)

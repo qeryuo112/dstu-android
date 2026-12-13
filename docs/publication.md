@@ -55,9 +55,10 @@ node tools/s1/gradle.mjs qualityGate
 
 公开默认许可证为AGPL-3.0-only，第三方原许可保持不变。源码发布不附带APK/AAB、rootfs或私有证据资产。
 
-## 私有外部依赖
+## 公开构建与私有对拍
 
-冻结桌面`helixnow/dstu-node`目前为私有仓库，不因Android源码公开而公开。
-GitHub完整构建需要维护者配置`FROZEN_DESKTOP_TOKEN`（仅该仓库Contents: read）。
-不复制日常gh登录token，不自动扩大权限；PR不执行需要该依赖的job，不通过pull_request_target提权。
-缺凭据时repository合同仍运行，完整检查保持未通过并提示配置要求。源码发布本身不需要公开桌面仓库。
+日常仓库检查、质量门禁、Android 构建及 PR 均使用仓内输入与锁定的公开依赖。发布工作流的签名凭据仍由受保护环境管理。公开导出只带 Android 已采用的图标路径、必要许可文本、合成坏 PDF 样本和公开包元数据，保留冻结摘要校验。禁止导出桌面源文件、完整桌面依赖树、缓存和原始证据。
+
+1. **验证源码快照**：按上方四条命令执行。显式获取公开包、原生工具链与调试 APK 的步骤见[构建入口](../README.md)。复核独立性时，在没有同级 `dstu-node/` 和 `Operit/` 的目录完整克隆公开历史，使用公共工具缓存，禁用 Gradle 构建缓存重跑生成器，避免旧产物掩盖漏项。
+2. **核对冻结桌面来源**：在可信工作区按[来源锁](../config/source-lock.json)准备同级 `dstu-node/`、冻结的 npm 依赖和 Chromium。执行 `npm run verify:desktop-inputs`，核对设计、内容、PDF、FSRS 参考源，并运行 S3.28 桌面和设备脚本的工具回归。两套脚本会间接导入桌面端的 `lossless-json.ts`，因此归入这项检查。缺输入或摘要不符时按锁恢复后重试。
+3. **重放历史**：私有 Git 祖先和归档按上节单独准备。公开输入校验、源码对拍、历史重放和[阶段设备验收](device-acceptance-prerequisites.md)各自记录结果。

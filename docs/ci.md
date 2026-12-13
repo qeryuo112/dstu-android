@@ -5,10 +5,11 @@
 在仓库根执行：
 
 ```bash
-npm run verify:repository       # 模块登记、证据索引、计划引用和公开导出边界
+npm run verify:repository       # 模块与覆盖范围、公开与冻结输入、证据索引、计划、导出边界
 npm run test:repository         # 仓库、归档、CI 合同与工具回归
 npm run quality                # 格式、模块、架构/复杂度、build-logic 测试、覆盖率
 node tools/ci/unit-tests.mjs jvm
+# 下面的 Android 分片先按「原生构建输入与证据」准备资源与引擎
 node tools/ci/unit-tests.mjs android
 bash tools/ci/device-tests.sh   # 已启动的专用测试设备；不要选择日常使用设备
 ```
@@ -21,14 +22,10 @@ bash tools/ci/device-tests.sh   # 已启动的专用测试设备；不要选择�
 ## Pull request 与发布检查
 
 `android.yml` 对 `main`、`release/**` 的 push/PR 运行，也支持手动调用与 release 复用。
-可信push/手动运行分开显示仓库合同、格式/架构/build-logic、JVM/Android单测分片、API26/36仪器测试。
-私有桌面基线不向PR开放；PR只自动执行不依赖私有源码的仓库合同，维护者审阅后在可信分支手动运行完整检查。
-`Android required checks` 聚合所有必需 job；任意失败、取消或跳过都会失败。
+PR 与主线均执行四组检查：`contracts` 仓库合同与工作流语法，`static` 格式、架构、build-logic 及资源生成，`unit` JVM/Android 单测、JaCoCo 与 APK 核验，`device` API 26/36 模拟器仪器测试。
+`Android required checks` 要求四组结果齐全且全部为 `success`。失败、取消、跳过或缺失均阻止通过。
 仓库管理员应把该名称设为分支保护必需检查（本次只修改仓库代码，不修改 GitHub 账号设置）。
-PR 不使用 `pull_request_target`，不获取私有基线或签名密钥；默认 token 仅 `contents: read`。
-`helixnow/dstu-node`实际为私有仓库，完整构建需repository secret `FROZEN_DESKTOP_TOKEN`，
-只授权该仓库的Contents: read；不要使用拥有全部repo写权限的日常登录token。缺凭据或PR输入受限时完整job跳过，
-聚合必需检查会明确失败，不能把合同检查通过伪称全CI通过。
+普通 CI 只读源码；PR 缓存只读，禁止使用 `pull_request_target` 或向 PR 注入桌面访问凭据、签名密钥。私有桌面源码对拍由持有者在可信环境[单独执行](publication.md)。
 所有 job 有超时；PR 新提交取消旧 CI，主线和发布不自动取消。
 
 JUnit4 保留；同步流水线的新回归测试使用 Truth 1.4.5，避免整仓测试框架迁移。
@@ -42,23 +39,21 @@ JUnit4 保留；同步流水线的新回归测试使用 Truth 1.4.5，避免整�
   固定 ratchet 基线在 `config/quality/format-baseline.txt`。从该提交之后变更的文件全部受检，
   包括已经合并到 main 的变更；不使用当前 HEAD/origin/main 作为默认比较目标，防止空 diff 绕过。
   第一次接入不重写历史全仓；`spotlessApply` 可修复当前变更。
-- **覆盖率**：JaCoCo 0.8.13，范围明确列于 `config/quality/coverage.properties`：
-  `:core:common`、`:services:backup:backend` 各自至少 60% 行覆盖率。
-  报告包含模块全部 main class，不以只统计被测 class 的方式制造高覆盖率。
-  空测试/缺少 exec 数据或零阈值会失败；新增范围应补测，不无理由降低门槛。
-  XML/HTML 位于各模块 `build/reports/jacoco/test/`。Android/instrumentation 尚未纳入覆盖率数字。
+- **覆盖率**：JaCoCo 0.8.13 按模块统计全部 `main` 类的行覆盖率。[范围与门槛](../config/quality/coverage.properties)必须与 [JVM 单测分片](../tools/ci/modules.mjs)一致。新增 JVM 测试模块时同步登记并提交测试。执行 `node tools/s1/gradle.mjs coverageReport verifyCoverage`，逐模块查看 `build/reports/jacoco/test/` 下的 XML 和 HTML。
+  - 扩围基准为 40 个 JVM 测试模块。29 个模块执行至少 60% 的行门槛，包括原有 `:core:common`、`:services:backup:backend`、`:services:providers:backend`。其余 11 个首次纳入的模块按各自实测值设置防回退线；补测达标后转入常规门槛。新模块默认 60%。
+  - 任一模块不足都失败，不能靠其他模块的高覆盖率抵消。漏项、重复登记、无效阈值或缺执行数据均须排查。Android 本地单测和仪器测试单独报告，不合入这个分母。
 - **模块登记**：保留 reviewable 显式 `include`；双向检查扫描 app/core/services/features/platform/engines/benchmark，
   拒绝漏登记、无构建文件的登记以及重复登记。可选 `:benchmark:startup` 仍只由
   `-Pdstu.benchmarkApp=true` 启用；校验并不擅自启用它。
 - **仪器测试**：API 26 和 36，x86_64 default 镜像，自动执行平台测试并上传 JUnit/XML、设备属性、logcat。
-  通过执行条目计数检查拒绝空套件或全部 skipped。平台套件覆盖上述三个测试类。各单元按[设备测试规则](device-acceptance-prerequisites.md)复用公共清单、参数化窗口和运行方式，只为独有能力增加专项。整包 ARM64 真机、性能和进程恢复按各自验收要求单独取证。
+  执行条目检查拒绝空套件或全部 skipped。基础平台套件只覆盖上述三个测试类。S4 起普通单元在模拟器上执行该单元适用用例；每个阶段 `.G` 汇总后在同一集成候选上分别验收手机和平板，见[设备测试规则](device-acceptance-prerequisites.md)。
 
 ## 原生构建输入与证据
 
-CI 复用 `.github/actions/android-environment/action.yml`，安装 JDK17/21、SDK36、build-tools36，
-检查出冻结的 desktop/Operit（terminal 使用其锁定 submodule），不追新上游。
+CI 使用[环境脚本](../.github/actions/android-environment/action.yml)配置 Node.js 24、JDK 17/21、SDK 36 与 build-tools 36。仓库检查核对已提交的 [Android 构建输入](../config/publication/build-inputs/)，无需访问私有桌面仓。`node tools/s1/content-fetch.mjs` 准备锁定的公开 npm 包；设计和内容检查会核对来源摘要、字体与许可。终端使用仓内审阅过的来源。
+
 Android 单测与 release 另准备固定 NDK 29.0.13846066 rc3、Rust 1.99.0、FSRS Cargo.lock 下载，
-固定 QuickJS/Zstd/PDFium 源码；既有构建脚本继续校验摘要并离线编译。重型 PDFium 冷构建会更慢。
+配置工具链后运行 `node tools/ci/native-inputs.mjs` 和 `node tools/s1/pdf-fetch.mjs` 准备固定 QuickJS/Zstd/PDFium 源码和 Cargo 缓存，构建脚本校验摘要并离线编译。重型 PDFium 冷构建会更慢。
 CI 报告保留 14 天，release artifact 保留 30 天；长期验收需归档到持久 artifact 存储并提交索引。
 原始 `logs/` 永不提交，历史日志查找和校验见 `docs/evidence/README.md`。
 

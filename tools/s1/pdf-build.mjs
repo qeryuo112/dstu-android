@@ -80,9 +80,7 @@ function stageMaterials() {
   for (const [name, digest] of Object.entries(lock.fixtures)) {
     copyChecked(join(source, 'testing/resources', name), join(build, 'generated/pdf-fixtures', name), digest);
   }
-  const desktop = resolve(root, '../dstu-node');
-  assertGit(desktop, lock.desktopFixture.desktopCommit, '3bee0f058851b9eb113bdc036d9f60433ed29944');
-  copyChecked(join(desktop, lock.desktopFixture.path),
+  copyChecked(join(root, 'config/publication/build-inputs/corrupt-body.pdf'),
     join(build, 'generated/pdf-fixtures', basename(lock.desktopFixture.path)), lock.desktopFixture.sha256);
   for (const name of lock.licenseFiles) {
     copyChecked(join(source, name), join(build, 'generated/pdf-notices/pdfium', name));

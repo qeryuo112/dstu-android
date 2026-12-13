@@ -21,12 +21,12 @@ val generateDesignTokens by tasks.registering(Exec::class) {
     val output = layout.buildDirectory.dir("generated/s1Design")
     inputs.files(root.resolve("config/design/tokens.baseline.json"), root.resolve("config/design/brand.baseline.json"))
     inputs.file(root.resolve("config/stages/s1-design-source.json"))
-    inputs.files(root.resolve("../dstu-node/LICENSE"), root.resolve("../dstu-node/node_modules/@phosphor-icons/react/LICENSE"))
-    inputs.files(fileTree(root.resolve("tools/s1")) { include("design-*.mjs") })
     inputs.files(
-        root.resolve("../dstu-node/src/components/icons/StudySidebarIcons.tsx"),
-        root.resolve("../dstu-node/node_modules/@phosphor-icons/react/dist/defs/Database.es.js"),
+        root.resolve("config/publication/build-inputs/design-icons.json"),
+        root.resolve("config/publication/build-inputs/AGPL-3.0-or-later.txt"),
+        root.resolve("config/publication/build-inputs/MIT.txt"),
     )
+    inputs.files(fileTree(root.resolve("tools/s1")) { include("design-*.mjs") })
     outputs.dir(output)
     commandLine("node", root.resolve("tools/s1/design-generate.mjs"), output.get().asFile)
 }
@@ -34,7 +34,16 @@ val generateDesignTokens by tasks.registering(Exec::class) {
 tasks.named("preBuild") { dependsOn(generateDesignTokens) }
 
 tasks.register<Exec>("verifyDesignTokens") {
-    commandLine("node", rootProject.file("tools/s1/design-verify.mjs"))
+    val root = rootProject.projectDir
+    inputs.files(root.resolve("config/design/tokens.baseline.json"), root.resolve("config/design/brand.baseline.json"))
+    inputs.file(root.resolve("config/stages/s1-design-source.json"))
+    inputs.files(
+        root.resolve("config/publication/build-inputs/design-icons.json"),
+        root.resolve("config/publication/build-inputs/AGPL-3.0-or-later.txt"),
+        root.resolve("config/publication/build-inputs/MIT.txt"),
+    )
+    inputs.files(fileTree(root.resolve("tools/s1")) { include("design-*.mjs") })
+    commandLine("node", root.resolve("tools/s1/design-public-verify.mjs"))
 }
 
 dependencies {

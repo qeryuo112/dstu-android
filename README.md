@@ -10,32 +10,27 @@ DeepStudent 的 Kotlin / Jetpack Compose 原生 Android 重构工程（`dstu-and
 
 ## 构建与测试
 
-固定工具链：Gradle 8.14.2、AGP 8.13.0、Kotlin 2.2.21、JDK 17/21、Node.js 22、
+固定工具链：Gradle 8.14.2、AGP 8.13.0、Kotlin 2.2.21、JDK 17/21、Node.js 24、
 Android compile/target SDK 36、最低 API 26。原生引擎额外使用 NDK 29.0.13846066 rc3 和 Rust 1.99.0。
 
-构建依赖冻结源码，工作目录布局为：
-
-```text
-workspace/
-  dstu-android/   # 本仓库
-  dstu-node/      # e6b2657fd59014a73f5bbb1d14c2db732cf23e87
-  Operit/        # 7a39941bad80209973c535046a18195c5da9e647
-  build-tools/   # 本地下载/构建缓存，不提交
-  artifacts/     # 验收证据，不提交
-```
-
-完整的可执行环境准备过程在 `.github/actions/android-environment/action.yml`；
-它安装并校验冻结的依赖，不自动升级源工程。准备完成后：
+只需检出本仓库。先用 Node.js 执行仓库检查，再准备相应的工具链和公开输入：
 
 ```bash
 npm run verify:repository
 npm run test:repository
+# 安装 JDK 和 Android SDK 后
 node tools/s1/gradle.mjs qualityGate
+# 首次构建整包：先准备下述原生工具链，按锁获取内容资源和引擎源码
+node tools/s1/content-fetch.mjs
+node tools/ci/native-inputs.mjs
+node tools/s1/pdf-fetch.mjs
 node tools/s1/gradle.mjs :app:assembleDebug
 ```
 
+参照 [CI 环境脚本](.github/actions/android-environment/action.yml) 在 Linux 上配置 JDK、SDK、NDK、Rust 和原生编译依赖。预留同级 `build-tools/` 缓存目录；首次获取公开输入需要联网，PDFium 的下载和编译耗时较长。设计资源由仓内冻结输入生成，构建与 PR 检查无需桌面仓权限。需要核对冻结源码或重放历史时，按[专项说明](docs/publication.md)另备材料。
+
 详见 [CI、覆盖率、格式门禁、设备测试与签名发布](docs/ci.md)。
-API 26/36 模拟器平台套件不替代 ARM64 整包真机、性能和人工系统授权验收。
+S4 起在 Android 模拟器验收普通单元，在各阶段 `.G` 集中验收手机和平板。CI 的 API 26/36 平台套件范围见[设备测试规则](docs/device-acceptance-prerequisites.md)。
 
 ## 证据与安全
 
