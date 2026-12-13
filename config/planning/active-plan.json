@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "format": "dstu-active-plan/v1",
-  "generatedAt": "2026-12-12T18:10:17+08:00",
+  "generatedAt": "2026-12-13T22:04:16+08:00",
   "unit": "planning.active-plan-integrity",
   "activePlan": {
     "file": "docs/plans/2026-11-16-native-modular-execution-plan.md",
@@ -310,8 +310,14 @@
       "bytes": 203033,
       "sha256": "203b5de2c32b0cc23b6531198318dce4db6293538ef9befb5ba9b39cb8c3e68f"
     },
+    "s3Archive": {
+      "file": "docs/archive/handoff-s3.md",
+      "source": "docs/handoff-s3.md",
+      "bytes": 27820,
+      "sha256": "1801f0ff66a10a50a78b0ebf1ba1615bbeaee7157bd5aec5be6f3a8f75e396e0"
+    },
     "current": {
-      "file": "docs/handoff-s3.md",
+      "file": "docs/handoff-s4.md",
       "frozen": false,
       "required": true
     }
@@ -367,6 +373,11 @@
       "id": "s2-handoff-archive",
       "file": "docs/archive/handoff-s2.md",
       "sha256": "203b5de2c32b0cc23b6531198318dce4db6293538ef9befb5ba9b39cb8c3e68f"
+    },
+    {
+      "id": "s3-handoff-archive",
+      "file": "docs/archive/handoff-s3.md",
+      "sha256": "1801f0ff66a10a50a78b0ebf1ba1615bbeaee7157bd5aec5be6f3a8f75e396e0"
     }
   ],
   "expected": {
@@ -424,7 +435,8 @@
       "active-plan-unit-and-exit-coverage",
       "frozen-queue-and-signed-receipt-counts",
       "handoff-archive-and-current-files",
-      "s2-progress-next-planRevision-and-remediations"
+      "s2-progress-next-planRevision-and-remediations",
+      "s3-stage-exit-and-s4-ready-units"
     ],
     "excludes": [
       "Android source architecture or module layering",

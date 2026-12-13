@@ -1,6 +1,6 @@
 # S3.27 聊天 Compose：共用测试包与回放
 
-当前候选和失败日志见[单元交接](handoff-s3.md#s3-27)，判据见[测试局限](test-limitations.md)。按[设备测试规则](device-acceptance-prerequisites.md)选目标，真机操作须有本轮授权。
+签收候选和失败日志见[单元交接归档](archive/handoff-s3.md#s3-27)，判据见[测试局限](test-limitations.md)。按[设备测试规则](device-acceptance-prerequisites.md)选目标，真机操作须有本轮授权。
 
 ## 一份清单，按目标传参
 

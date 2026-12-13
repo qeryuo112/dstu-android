@@ -17,12 +17,12 @@
 
 1. [config/planning/active-plan.json](config/planning/active-plan.json)：确认生效计划、现行编号与历史编号映射、当前交接路径。阶段切换后以登记为准，不继续使用旧一阶段的入口。
 2. [分层与并行执行计划](docs/plans/2026-11-16-native-modular-execution-plan.md)：读 §4.1、§4.2 和本单元所在段；S4 起按 [§4.5 并行派工](docs/plans/2026-11-16-native-modular-execution-plan.md#parallel)核对阶段出口、实际依赖和写入范围。查[单元合同](docs/unit-contracts.md)核对交付物与验收条件，[冻结索引](config/execution-plan.json)仅查历史卡与场景。
-3. 读 [S3 回执](config/stages/s3-progress.json) 的 `next`、本单元及前置状态，再读 [S3 交接](docs/handoff-s3.md)的开工检查、最新记录与证据。S3 阶段入口由 [S2 回执](config/stages/s2-progress.json)的出口确认，不拿上阶段的 `next` 代替当前进度。S2 的[核验教训](docs/archive/handoff-s2.md#s2-verification-lessons)和[后续验收](docs/archive/handoff-s2.md#s2-follow-up-acceptance)见归档；更早的前置查 [S1 回执](config/stages/s1-progress.json)、[S0.G 主审回执](config/s0-g-main-review.json)与对应归档。
+3. 读 [S4 回执](config/stages/s4-progress.json)的 `readyUnits`、`next`、已签单元及其前置，再读 [S4 交接](docs/handoff-s4.md)。阶段入口核对 [S3 回执](config/stages/s3-progress.json)与 [S3.G 签收](docs/archive/handoff-s3.md#s3-g-signoff)。上游基础端口查 [S2 回执](config/stages/s2-progress.json)。S2 的[核验教训](docs/archive/handoff-s2.md#s2-verification-lessons)和[后续验收](docs/archive/handoff-s2.md#s2-follow-up-acceptance)见归档；更早的前置查 [S1 回执](config/stages/s1-progress.json)、[S0.G 主审回执](config/s0-g-main-review.json)与对应归档。
 4. [config/source-lock.json](config/source-lock.json)：确定只读参考仓库、冻结提交和 terminal 子模块。涉及共享 schema 时查 [config/schema/final-lock.json](config/schema/final-lock.json) 及适用的补充锁；涉及同步、资产、备份等合同，从计划定位对应的 `config/contracts/`、冻结输入与夹具。
 5. 涉及界面或系统能力，方案和用例设计前先读[设备差异设计](docs/plans/2026-11-16-native-modular-execution-plan.md#device-design)和[设备测试规则与真机签收前置](docs/device-acceptance-prerequisites.md)，确定共用用例、参数及设备专项。实际操作真机以本轮授权为准。
 6. 按任务补读：[docs/README.md](docs/README.md) 是资料导航；构建和打包查 [README.md](README.md) 及 [docs/ci.md](docs/ci.md)；核验证据、整理日志查 [docs/evidence/README.md](docs/evidence/README.md)；判断覆盖范围查 [docs/test-limitations.md](docs/test-limitations.md)。公开源码或发布另查 [docs/publication.md](docs/publication.md)，读到说明不等于获准发布。
 
-读完规则后，可用 `node tools/planning/verify-plan.mjs --query <现行单元 ID>` 查当前卡、前置和历史映射，并核对适用证据。计划校验器给出的 S2 出口 `next` 只表示 S3 入口，不能当作 S3 实时进度。前置未签收时仅做规则允许的隔离准备，不接正式调用链、不推进签收。
+读完规则后，可用 `node tools/planning/verify-plan.mjs --query <现行单元 ID>` 查当前卡、前置和历史映射，并核对适用证据。计划校验器从本地 S4 回执读取 `next`。隔离工作树按 `git show main:config/stages/s4-progress.json` 核对可并行单元及集成顺序。前置未签收时仅做规则允许的隔离准备，不接正式调用链、不推进签收。
 
 ## 第三批：新单元或新功能的冻结源码
 

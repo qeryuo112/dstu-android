@@ -1,0 +1,15 @@
+{
+  "stage": "S4",
+  "reviewer": "main-thread",
+  "s4GateAccepted": false,
+  "prerequisite": "S3.G",
+  "currentPlan": "config/planning/active-plan.json",
+  "units": [],
+  "next": "S4.01",
+  "nextName": "建引擎来源与构建矩阵",
+  "readyUnits": [
+    "S4.01",
+    "S4.23",
+    "S4.28"
+  ]
+}

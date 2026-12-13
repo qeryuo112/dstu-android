@@ -1,0 +1,176 @@
+{
+  "format": "dstu-evidence-index/v1",
+  "generatedAt": "2026-12-13T13:57:45.974Z",
+  "source": {
+    "repository": "s3g-56e56d4-stIJ6g",
+    "ref": "HEAD",
+    "revision": "56e56d47a08913d5aee59783c271afed21559df3",
+    "selection": "worktree",
+    "entryCount": 17,
+    "trackedCount": 0,
+    "presentCount": 17,
+    "missingFromWorktree": []
+  },
+  "archive": {
+    "format": "tar.gz",
+    "root": "PRIVATE_ARTIFACT_ROOT",
+    "relativeLocation": "s3-g-20261213/evidence.tar.gz",
+    "location": "PRIVATE_ARTIFACT_ROOT/s3-g-20261213/evidence.tar.gz",
+    "size": 126408,
+    "checksum": {
+      "algorithm": "sha256",
+      "value": "3443faee29b1d2c5411609123679f785e306c047ea77308828c4f0164043bc42"
+    },
+    "manifest": {
+      "relativeLocation": "s3-g-20261213/manifest.json",
+      "location": "PRIVATE_ARTIFACT_ROOT/s3-g-20261213/manifest.json",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "051ccb661bc04335b81c8aa08bcb46340cb4491bf4f103e7d7475f803cae6143"
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": "logs/s3g-architecture-graph.json",
+      "size": 65828,
+      "sha256": "aadf29ec1b74b5280e0fb442209414ccb175be58130aad82e112d8334798e014",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3g-architecture-sources.json",
+      "size": 402,
+      "sha256": "486dae64f583a70f1751b715fd0deb113e7b575e7841e106cc257c965f33c459",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3g-complexity-psi.json",
+      "size": 932,
+      "sha256": "0091c417c6aa1580d766dfcdc12be5a5e5df16b90016384134f29378949e574b",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3g-contract-review.json",
+      "size": 21597,
+      "sha256": "4c65a076be9792494f7d8365001dd8d415af5e2f4fd43dad3abd1562e6160579",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3g-current-card-map.json",
+      "size": 56887,
+      "sha256": "944955b903328d106b282a784f612e975df4a8fc96e00e8f16735e3c2263fb90",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3g-dependency-check.json",
+      "size": 1886,
+      "sha256": "88435a574408874d819c1eded54013a53819464610e68e94161be9d943de4eb3",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3g-formal-coverage.json",
+      "size": 91213,
+      "sha256": "24e9be1a28f297b374ce365d04da3bb9bfe2c342d134901a0dff217c2298846c",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3g-frozen-inputs.log",
+      "size": 260,
+      "sha256": "a47b90d17e2ee15643f348e22d3a893e9b9d52c0f45ee18e5a3dbe0e637b9d8d",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3g-graph-refresh.log",
+      "size": 15037,
+      "sha256": "18a651369b7c5bee2da46e66b6411cad690aabd9b4cbfcaa93f561ff5e51a0bb",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3g-host-summary.json",
+      "size": 390154,
+      "sha256": "66d78ca473fca4a1c314bac9eac8d1fe881183ae1131e072f343e2d588d2ae12",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3g-module-review.json",
+      "size": 7600,
+      "sha256": "793ef5cccda91c5b5617f3630882bb85971d31bc6e1dd14e9a021671b8bf85b4",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3g-provider-cards.json",
+      "size": 38153,
+      "sha256": "0262067cdce7c7812f61dcc2e3245aa3271f44c9e4dfe6b9fa4ae1e328d5301a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3g-quality-and-host.log",
+      "size": 117031,
+      "sha256": "89d534d1a543e58f9706ea9a6b036b3f71f34528038b61519a871c7f4839e17a",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3g-repository-tests.log",
+      "size": 9625,
+      "sha256": "1aa4447a682507bcb4d0a7465392360a01685eddc452ab9a86cd0c6eb8d0e5f2",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3g-sync-regression.log",
+      "size": 1437,
+      "sha256": "4ffdae6cd7a7b311d6263e853e99e2a909ccbb82780d062036302bde090a859e",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3g-unit-evidence-audit.json",
+      "size": 55779,
+      "sha256": "56e670d83dcb83cc81975d49d1dc943ecd3a8aa23598d084735c42a9e3b733cf",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    },
+    {
+      "path": "logs/s3g-verify-repository.log",
+      "size": 17753,
+      "sha256": "99ab699f8e0de9e7380fab8fa8eb12395cb78b5c9ff13ad91501284297182314",
+      "storage": "evidence.tar.gz",
+      "worktree": "present",
+      "tracked": false
+    }
+  ],
+  "compatibility": {
+    "legacyPathPolicy": "Entries retain original logs/... paths; historical docs/config references are lookup keys, not tracked files.",
+    "localWrites": "logs/ is gitignored; existing tools may continue writing local evidence.",
+    "restoreCommand": "node tools/evidence/restore.mjs <logs/path>"
+  }
+}

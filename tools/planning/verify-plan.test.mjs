@@ -4,7 +4,7 @@ import test from 'node:test';
 import {
   ACTIVE_PLAN,
   ARCHIVE_HANDOFF,
-  CURRENT_HANDOFF,
+  OLD_S3_HANDOFF,
   OLD_HANDOFF,
   OLD_S1_HANDOFF,
   OLD_S2_HANDOFF,
@@ -556,12 +556,12 @@ function s3HandoffFixture() {
   const bytes = files.get(OLD_S2_HANDOFF);
   files.delete(OLD_S2_HANDOFF);
   files.set(S2_ARCHIVE_HANDOFF, bytes);
-  files.set(CURRENT_HANDOFF, Buffer.from('# S3 handoff\n'));
+  files.set(OLD_S3_HANDOFF, Buffer.from('# S3 handoff\n'));
   const sha256 = createHash('sha256').update(bytes).digest('hex');
   metadata.handoffs.s2Archive = {
     file: S2_ARCHIVE_HANDOFF, source: OLD_S2_HANDOFF, bytes: bytes.length, sha256
   };
-  metadata.handoffs.current = { file: CURRENT_HANDOFF, frozen: false, required: true };
+  metadata.handoffs.current = { file: OLD_S3_HANDOFF, frozen: false, required: true };
   metadata.references.push({ id: 's2-handoff-archive', file: S2_ARCHIVE_HANDOFF, sha256 });
   return fixture;
 }
@@ -569,7 +569,7 @@ function s3HandoffFixture() {
 test('S2.G switches the active handoff to S3 and retains S2 as a verified archive', () => {
   const result = verifyPlan(s3HandoffFixture());
   assert.equal(result.next, 'S3.01');
-  assert.equal(result.currentHandoff, CURRENT_HANDOFF);
+  assert.equal(result.currentHandoff, OLD_S3_HANDOFF);
   assert.equal(result.references, 10);
 });
 
@@ -593,8 +593,82 @@ test('requires an intact S2 archive and only the S3 handoff at the document root
   fixture.files.set(OLD_S2_HANDOFF, archive);
   assert.throws(() => verifyPlan(fixture), /legacy handoff still exists: docs\/handoff-s2\.md/u);
   fixture.files.delete(OLD_S2_HANDOFF);
-  fixture.files.delete(CURRENT_HANDOFF);
+  fixture.files.delete(OLD_S3_HANDOFF);
   assert.throws(() => verifyPlan(fixture), /current handoff missing: docs\/handoff-s3\.md/u);
+});
+
+function s4HandoffFixture() {
+  const fixture = s3HandoffFixture();
+  const { metadata, files } = fixture;
+  const source = 'docs/handoff-s3.md';
+  const archive = 'docs/archive/handoff-s3.md';
+  const current = 'docs/handoff-s4.md';
+  const bytes = files.get(source);
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  files.delete(source);
+  files.set(archive, bytes);
+  files.set(current, Buffer.from('# S4 handoff\n'));
+  metadata.handoffs.s3Archive = { file: archive, source, bytes: bytes.length, sha256 };
+  metadata.references.push({ id: 's3-handoff-archive', file: archive, sha256 });
+  metadata.handoffs.current = { file: current, frozen: false, required: true };
+  const next = 'S4.01';
+  const nextName = parseDependencyPlan(fixture.functionalPlanText).byId.get(next).name;
+  const s3 = {
+    stage: 'S3', s3GateAccepted: true, next, nextName,
+    stageGate: { id: 'S3.G', prerequisite: 'S2.G', status: 'accepted', review: archive, acceptedUnitCount: 29 },
+    units: unitIds('S3', NEW_COUNTS).map(id => ({ id, status: 'accepted', review: archive }))
+  };
+  const s4 = { stage: 'S4', prerequisite: 'S3.G', units: [], readyUnits: [next], next, nextName };
+  files.set('config/stages/s3-progress.json', Buffer.from(JSON.stringify(s3)));
+  files.set('config/stages/s4-progress.json', Buffer.from(JSON.stringify(s4)));
+  return { fixture, s3, s4 };
+}
+
+test('S3.G activates S4 and reports next from its live receipt', () => {
+  const { fixture } = s4HandoffFixture();
+  const result = verifyPlan(fixture);
+  assert.equal(result.next, 'S4.01');
+  assert.equal(result.currentHandoff, 'docs/handoff-s4.md');
+  assert.equal(result.references, 11);
+});
+
+test('S4 requires an accepted S3.G and the full set of reviewed S3 units', () => {
+  const { fixture, s3 } = s4HandoffFixture();
+  const verify = () => {
+    fixture.files.set('config/stages/s3-progress.json', Buffer.from(JSON.stringify(s3)));
+    verifyPlan(fixture);
+  };
+  s3.stageGate.status = 'pending';
+  assert.throws(verify, /accepted S3\.G/u);
+  s3.stageGate.status = 'accepted';
+  s3.units[0].status = 'pending';
+  assert.throws(verify, /S3\.01/u);
+  s3.units[0].status = 'accepted';
+  s3.units.pop();
+  assert.throws(verify, /S3.*unit count/u);
+});
+
+test('S3 archive must be sealed and replace the old root handoff', () => {
+  const { fixture } = s4HandoffFixture();
+  const archive = fixture.files.get('docs/archive/handoff-s3.md');
+  fixture.files.set('docs/handoff-s3.md', archive);
+  assert.throws(() => verifyPlan(fixture), /legacy handoff still exists/u);
+  fixture.files.delete('docs/handoff-s3.md');
+  fixture.files.set('docs/archive/handoff-s3.md', Buffer.from('changed archive'));
+  assert.throws(() => verifyPlan(fixture), /s3-handoff-archive: sha256 drift/u);
+});
+
+test('S4 cannot point to an accepted unit or a unit with an outstanding dependency', () => {
+  const { fixture, s4 } = s4HandoffFixture();
+  const verify = () => {
+    fixture.files.set('config/stages/s4-progress.json', Buffer.from(JSON.stringify(s4)));
+    verifyPlan(fixture);
+  };
+  s4.units.push({ id: 'S4.01', status: 'accepted' });
+  assert.throws(verify, /S4\.01/u);
+  s4.units = [];
+  s4.readyUnits.push('S4.02');
+  assert.throws(verify, /S4\.02/u);
 });
 
 test('requires archived review and test coverage locations in the accepted S2 receipts', () => {

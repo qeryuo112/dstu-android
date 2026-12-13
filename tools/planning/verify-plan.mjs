@@ -17,7 +17,11 @@ export const OLD_S1_HANDOFF = 'docs/handoff-s1.md';
 export const S1_ARCHIVE_HANDOFF = 'docs/archive/handoff-s1.md';
 export const OLD_S2_HANDOFF = 'docs/handoff-s2.md';
 export const S2_ARCHIVE_HANDOFF = 'docs/archive/handoff-s2.md';
-export const CURRENT_HANDOFF = 'docs/handoff-s3.md';
+export const OLD_S3_HANDOFF = 'docs/handoff-s3.md';
+export const S3_ARCHIVE_HANDOFF = 'docs/archive/handoff-s3.md';
+export const CURRENT_HANDOFF = 'docs/handoff-s4.md';
+const S3_PROGRESS = 'config/stages/s3-progress.json';
+const S4_PROGRESS = 'config/stages/s4-progress.json';
 export const REQUIRED_REFERENCE_IDS = [
   'source-lock',
   'execution-inputs',
@@ -692,7 +696,48 @@ function verifyReceipt(metadata, finalLock, review, refs) {
   if (review.policy?.file !== gate.file || review.policy?.sha256 !== gate.sha256) fail('signed receipt gate binding');
 }
 
-function verifyHandoffs(metadata, progress, refs, readFile, exists) {
+function verifyS4Entry(s3, s4, plan) {
+  const gate = s3.stageGate;
+  if (s3.stage !== 'S3' || gate?.id !== 'S3.G' || gate.status !== 'accepted' || gate.prerequisite !== 'S2.G') {
+    fail('S4 handoff requires an accepted S3.G receipt');
+  }
+  const expected = plan.rows.filter(row => row.id.startsWith('S3.'));
+  if (s3.units?.length !== expected.length || gate.acceptedUnitCount !== expected.length) fail('S3 receipt unit count');
+  for (const [index, { id }] of expected.entries()) {
+    const unit = s3.units[index];
+    if (unit?.id !== id || unit.status !== 'accepted' || unit.review !== S3_ARCHIVE_HANDOFF) {
+      fail(`${id} requires an accepted receipt and archived S3 review`);
+    }
+  }
+  if (gate.review !== S3_ARCHIVE_HANDOFF || s3.next !== 'S4.01' || s3.nextName !== plan.byId.get(s3.next)?.name) {
+    fail('S3.G receipt must reference the S3 archive and first S4 unit');
+  }
+  if (s4.stage !== 'S4' || s4.prerequisite !== 'S3.G' || !Array.isArray(s4.units) || !Array.isArray(s4.readyUnits)) {
+    fail('S4 receipt must follow S3.G and list accepted and ready units');
+  }
+  const rows = plan.rows.filter(row => row.id.startsWith('S4.'));
+  const accepted = new Set();
+  const ready = new Set(s4.readyUnits);
+  for (const unit of s4.units) {
+    if (unit.status !== 'accepted' || !rows.some(row => row.id === unit.id) || accepted.has(unit.id)) {
+      fail(`invalid S4 receipt: ${unit.id}`);
+    }
+    accepted.add(unit.id);
+  }
+  for (const row of rows) {
+    const satisfied = row.dependencies.every(id => !id.startsWith('S4.') || accepted.has(id));
+    if (accepted.has(row.id) && !satisfied) fail(`unmet dependencies for ${row.id}`);
+    if (ready.has(row.id) !== (satisfied && !accepted.has(row.id))) fail(`incorrect readiness for ${row.id}`);
+  }
+  if (ready.size !== s4.readyUnits.length || [...ready].some(id => !rows.some(row => row.id === id))) {
+    fail('invalid S4 ready units');
+  }
+  if (accepted.size === rows.length ? s4.next !== 'S4.G' : !ready.has(s4.next) || s4.nextName !== plan.byId.get(s4.next)?.name) {
+    fail('S4 receipt next must identify a ready unit or its stage exit');
+  }
+}
+
+function verifyHandoffs(metadata, progress, refs, readFile, exists, plan) {
   const archives = [
     ['archive', 's0-handoff-archive', ARCHIVE_HANDOFF, OLD_HANDOFF],
     ['s1Archive', 's1-handoff-archive', S1_ARCHIVE_HANDOFF, OLD_S1_HANDOFF]
@@ -710,8 +755,21 @@ function verifyHandoffs(metadata, progress, refs, readFile, exists) {
     for (const unit of progress.units) {
       if (unit.review !== S2_ARCHIVE_HANDOFF) fail(`${unit.id} receipt must point to the archived S2 review`);
     }
-  } else if (metadata.handoffs?.s2Archive || refs.has(s2ArchiveId) || exists(S2_ARCHIVE_HANDOFF) || exists(CURRENT_HANDOFF)) {
+  } else if (metadata.handoffs?.s2Archive || refs.has(s2ArchiveId) || exists(S2_ARCHIVE_HANDOFF) || exists(OLD_S3_HANDOFF)) {
     fail('S2 archiving and the S3 handoff require an accepted S2.G');
+  }
+  const s3 = exists(S3_PROGRESS) ? JSON.parse(readRequired(readFile, S3_PROGRESS, 'S3 receipt')) : null;
+  let next = progress.next;
+  let currentFile = s2Archived ? OLD_S3_HANDOFF : OLD_S2_HANDOFF;
+  if (s2Archived && s3?.s3GateAccepted === true) {
+    const s4 = JSON.parse(readRequired(readFile, S4_PROGRESS, 'S4 receipt'));
+    verifyS4Entry(s3, s4, plan);
+    archives.push(['s3Archive', 's3-handoff-archive', S3_ARCHIVE_HANDOFF, OLD_S3_HANDOFF]);
+    currentFile = CURRENT_HANDOFF;
+    next = s4.next;
+  } else if (metadata.handoffs?.s3Archive || refs.has('s3-handoff-archive') || exists(S3_ARCHIVE_HANDOFF) ||
+      exists(CURRENT_HANDOFF) || exists(S4_PROGRESS)) {
+    fail('S3 archiving and the S4 handoff require an accepted S3.G');
   }
   for (const [key, id, file, source] of archives) {
     const archive = metadata.handoffs?.[key];
@@ -727,10 +785,11 @@ function verifyHandoffs(metadata, progress, refs, readFile, exists) {
     if (length !== archive.bytes) fail(`${id}: handoff archive bytes: ${length} !== ${archive.bytes}`);
   }
   const current = metadata.handoffs?.current;
-  if (current?.file !== (s2Archived ? CURRENT_HANDOFF : OLD_S2_HANDOFF)) fail('current handoff metadata');
+  if (current?.file !== currentFile) fail('current handoff metadata');
   if (!exists(current.file)) fail(`current handoff missing: ${current.file}`);
   const currentBytes = Buffer.from(readRequired(readFile, current.file, 'current handoff'));
   if (currentBytes.length === 0) fail('current handoff is empty');
+  return next;
 }
 
 function verifyProgress(metadata, progress, currentPlan) {
@@ -805,7 +864,7 @@ export function verifyPlan(input) {
   verifyCurrentCounts(metadata, functional.currentPlan);
   verifyReceipt(metadata, finalLock, review, refs);
   verifyProgress(metadata, progress, functional.currentPlan);
-  verifyHandoffs(metadata, progress, refs, readFile, exists);
+  const next = verifyHandoffs(metadata, progress, refs, readFile, exists, functional.currentPlan);
   return {
     activePlan: metadata.activePlan.file,
     currentHandoff: metadata.handoffs.current.file,
@@ -817,7 +876,7 @@ export function verifyPlan(input) {
     functionalStageExits: functional.currentPlan.exits.length,
     functionalEntries: functional.currentPlan.units.length + functional.currentPlan.exits.length,
     revision: metadata.revision.id,
-    next: progress.next,
+    next,
     references: refs.size,
     frozenQueue: FROZEN_COUNTS,
     currentQueue: CURRENT_COUNTS,

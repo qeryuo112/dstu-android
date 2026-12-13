@@ -6,7 +6,7 @@
 
 | 要确认什么 | 从哪里查 |
 | --- | --- |
-| 当前做到哪里、哪一项已签收？ | [主线 S3 回执](../config/stages/s3-progress.json)的 `units`、`next` 和 `s3GateAccepted`；[S3 交接](handoff-s3.md)页首先列当前候选和阻塞项 |
+| 当前做到哪里、哪一项已签收？ | [主线 S4 回执](../config/stages/s4-progress.json)的 `units`、`readyUnits`、`next` 和 `s4GateAccepted`；[S4 交接](handoff-s4.md)列出开工条件与写入边界 |
 | 本单元交付什么、代码放在哪里？ | [功能与单元验收合同](unit-contracts.md)、[分层与并行执行计划](plans/2026-11-16-native-modular-execution-plan.md)、[派工与收尾](plans/2026-11-16-native-modular-execution-plan.md#agent-workflow) |
 | S4 起哪些单元能一起做？ | 查[滚动派工与写入冲突](plans/2026-11-16-native-modular-execution-plan.md#parallel)，各阶段列出首派、补位和汇合点。按 `--query` 的 `dependencies` 对照主线签收记录，再核对文件和设备占用。 |
 | 模拟器、手机、平板有哪些差异？ | 开发前查[设备差异与代码分支](plans/2026-11-16-native-modular-execution-plan.md#device-design)，设计用例时查[公共清单、参数和设备专项](device-acceptance-prerequisites.md) |
@@ -15,14 +15,14 @@
 在仓库根用主线回执的 `next` 查询单元前置、现行卡与历史场景映射，或查看阶段出口的前置清单。出口签收状态以阶段回执为准：
 
 ```bash
-unit=$(node -p "require('./config/stages/s3-progress.json').next")
+unit=$(node -p "require('./config/stages/s4-progress.json').next")
 case "$unit" in
   *.G) node -e 'console.log(require("./config/execution-plan.json").stageExits.find(x => x.id === process.argv[1]))' "$unit" ;;
   *) node tools/planning/verify-plan.mjs --query "$unit" ;;
 esac
 ```
 
-在隔离分支上先核对 `git show main:config/stages/s3-progress.json`，再用主线的单元 ID 查询。计划校验器汇总中的 `next` 来自 [S2 出口](../config/stages/s2-progress.json)，只标识 S3 的起点。
+在隔离分支上先核对 `git show main:config/stages/s4-progress.json`，再用主线的单元 ID 查询。校验器汇总的 `next` 来自当前工作树的 S4 回执；并行派工按主线 `readyUnits` 逐项复核。
 
 ## 工程与验证
 
@@ -35,8 +35,9 @@ esac
 - [S0 交接归档](archive/handoff-s0.md)：冻结基线与 [S0.G / M0 签收](../config/s0-g-main-review.json)。
 - [S1 交接归档](archive/handoff-s1.md)：S1.01–S1.27 的实现与验收记录及 [S1.G / M1 签收](../config/stages/s1-progress.json)。
 - [S2 交接归档](archive/handoff-s2.md)：S2.01–S2.31 与 [S2.G / M2 签收](archive/handoff-s2.md#s2-g-signoff)，含[补测闭环与后续验收](archive/handoff-s2.md#s2-final-test-coverage)。
+- [S3 交接归档](archive/handoff-s3.md)：S3.01–S3.29、[S3.G 签收](archive/handoff-s3.md#s3-g-signoff)与[阶段回执](../config/stages/s3-progress.json)。
 
-三份归档均校验字节数与 SHA-256。S0、S1 保留原始字节，旧相对引用按当时位置理解；S2 已调整迁移后的链接并补充验收边界。
+四份归档均校验字节数与 SHA-256。S0、S1 的旧相对引用按原位置理解；S2 原文中的下一阶段链接对应上方 S3 归档。
 
 ## 计划版本与冻结依据
 
