@@ -38,7 +38,7 @@ node tools/publication/export.mjs /home/xutao/deepstudent/dstu-android-public
 不是日志、截图或验收报告。其字节再受原S0摘要校验，用于现有计划修订合法性检查。
 
 - `verify:repository`、`test:repository`、`qualityGate`和当前构建/测试不要求私有Git祖先。
-- `tools/s1/frozen-inputs.mjs` 在私有仓库与原Git逐项比较，在公开仓库验证固定清单；输出明确区分来源。
+- `node tools/s1/frozen-inputs.mjs` 在有原始 Git 历史时逐项比对，否则使用摘要锁定的公开清单。两条路径都检查 286 份冻结输入和 249 条历史证据索引。独立命令只读本仓，输出的 `verificationSource` 标明依据，`sourceCheckouts` 为空。完整 S0 重放和 `verify:s1` 则另行校验同级桌面仓、Operit 和 terminal 的提交、文件树及已跟踪文件状态。
 - `npm run verify` 是完整历史S0重放。公开仓库必须显式提供`DSTU_PRIVATE_HISTORY`指向保留的私有仓库。
   缺少历史时退出失败并说明要求，不虚报通过，也不自动下载私有历史。
 - `verify:progress` / `verify:s1` 等历史回执验证仍要求持有私有artifact。

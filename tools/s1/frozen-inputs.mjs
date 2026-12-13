@@ -56,7 +56,7 @@ export function verifyArchivedFrozenEvidence(paths, entries, readOld, expectedCo
   return paths.length;
 }
 
-export function verifyFrozenInputs() {
+export function verifyFrozenInputs({ checkSourceCheckouts = true } = {}) {
   // User-owned development rules are live instructions, never an immutable product baseline.
   const manifest = readFrozenManifest(root);
   const privateHistory = hasFrozenHistory(root);
@@ -82,8 +82,10 @@ export function verifyFrozenInputs() {
   const index = readIndex(resolve(root, 'docs/evidence/logs-index.json'));
   const archivedEvidence = privateHistory ? verifyArchivedFrozenEvidence(archivedPaths,
     index.entries, path => git('show', `${S0_REF}:${path}`)) : verifyPrivateEvidenceIndex(manifest.privateEvidence, index.entries);
-  const lock = JSON.parse(readFileSync(resolve(root, 'config/source-lock.json'), 'utf8'));
-  for (const source of lock.repositories) {
+  const sources = checkSourceCheckouts
+    ? JSON.parse(readFileSync(resolve(root, 'config/source-lock.json'), 'utf8')).repositories
+    : [];
+  for (const source of sources) {
     const cwd = resolve(root, '..', source.path);
     const run = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
     assert.equal(run('rev-parse', 'HEAD'), source.commit, `${source.id}: frozen HEAD`);
@@ -96,7 +98,8 @@ export function verifyFrozenInputs() {
     owner: 'S1.01',
     ref: S0_REF,
     files: result.total,
-    verificationSource: privateHistory ? "private-git-history" : "hash-pinned-public-manifest",
+    verificationSource: privateHistory ? 'private-git-history' : 'hash-pinned-public-manifest',
+    sourceCheckouts: sources.map(source => source.id),
     archivedEvidence,
     historicalBytes: result.historical,
     authorizedRevision: result.authorized
@@ -104,4 +107,6 @@ export function verifyFrozenInputs() {
   return result.total;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) verifyFrozenInputs();
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  verifyFrozenInputs({ checkSourceCheckouts: false });
+}
