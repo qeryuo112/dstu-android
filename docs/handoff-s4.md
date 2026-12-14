@@ -6,6 +6,7 @@
 
 - **范围与入口**：`5217b44` 将 S4 起的设备验收调整为普通单元验模拟器、阶段出口验手机和平板。`827f93f` 将 JaCoCo 扩至全部 40 个 JVM 测试模块。`af151fa` 将构建所需的公开输入与冻结桌面源码对拍分开，`7d2c02a` 接入 PR 和主线[四组必跑检查](ci.md)。日常从[构建入口](../README.md)开始；实际对拍另按[私有专项](publication.md)准备。
 - **本机复验**：57 份设计文件、124 份内容资源与原链路的路径和字节逐项一致。仓库测试 171/171、JVM 840/840、Android 本地单测 1,682/1,682 通过；本机提供了桌面备份夹具。桌面设计与 S3.28 工具回归分别为 7/7、14/14。调试 App 和仪器包构建成功，App 的签名和 16 KiB 对齐通过。S4 首批仍从下表选取。
+- **CI 环境复验 · 2026-12-14T10:17:55+08:00**：[公开仓 `0254cdc` 的五个任务](https://github.com/qeryuo112/dstu-android/actions/runs/49136673496)都因 `setup-android@v3` 默认安装旧包 `tools` 而中断。[共享配置](../.github/actions/android-environment/action.yml)改为显式指定 `platform-tools`。在空 SDK 目录用 `sdkmanager` 16.0 复现原错误后，按新配置成功安装 `platform-tools`、Android 36 和 Build Tools 36.0.0；[工作流回归](../tools/ci/workflows.test.mjs)先失败、修复后 6/6 通过。待推送后核对新一轮 `Android required checks`。
 
 ## 开工检查
 

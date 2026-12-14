@@ -48,6 +48,13 @@ test('required aggregation accepts only all four successful results', () => {
   }
 });
 
+test('Android setup overrides the obsolete tools package default', () => {
+  const environment = read('.github/actions/android-environment/action.yml');
+  const setup = environment.split(/^    - /mu).find(step => step.startsWith('uses: android-actions/setup-android@'));
+  assert.ok(setup, 'expected the shared Android SDK setup step');
+  assert.match(setup, /^        packages: platform-tools$/mu);
+});
+
 test('CI uses public build inputs and never checks out private desktop repositories', () => {
   const ci = read('.github/workflows/android.yml');
   const environment = read('.github/actions/android-environment/action.yml');
